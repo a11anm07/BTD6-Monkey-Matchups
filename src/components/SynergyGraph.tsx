@@ -56,6 +56,7 @@ interface SynergyGraphProps {
   onResetFilters: () => void;
   onApplyPreset: (preset: GraphPreset) => void;
   onToggleChimps: () => void;
+  requireModifierForWheelZoom?: boolean;
 }
 
 const SemanticNodeList = memo(function SemanticNodeList({
@@ -209,6 +210,7 @@ export function SynergyGraph({
   onResetFilters,
   onApplyPreset,
   onToggleChimps,
+  requireModifierForWheelZoom = false,
 }: SynergyGraphProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -476,6 +478,9 @@ export function SynergyGraph({
     if (!canvas) return undefined;
 
     const handleWheel = (e: WheelEvent) => {
+      if (requireModifierForWheelZoom && !(e.ctrlKey || e.metaKey)) {
+        return;
+      }
       e.preventDefault();
       if (!rectRef.current.initialized) {
         refreshRect();
@@ -496,7 +501,7 @@ export function SynergyGraph({
     return () => {
       canvas.removeEventListener('wheel', handleWheel);
     };
-  }, [hasNodes, refreshRect, scheduleDraw]);
+  }, [hasNodes, refreshRect, scheduleDraw, requireModifierForWheelZoom]);
 
   const handlePointerEnter = () => {
     refreshRect();
@@ -696,6 +701,12 @@ export function SynergyGraph({
       />
 
       <SemanticNodeList nodes={nodes} onSelectNode={onSelectNode} />
+
+      {requireModifierForWheelZoom && (
+        <div className="pointer-events-none absolute top-3 left-3 z-20 rounded-md border border-[#334155] bg-[#111827]/90 px-2.5 py-1 text-[10px] font-medium text-slate-300 shadow">
+          Drag to pan · Ctrl+Scroll or +/- to zoom
+        </div>
+      )}
 
       {/* Floating Banner Pill when CHIMPS Mode leaves MK-only preset with 0 edges */}
       {showChimpsMkBanner && (

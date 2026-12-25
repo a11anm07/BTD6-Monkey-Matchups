@@ -445,13 +445,14 @@ function computeGraphLayout(
       );
 
       const r1 = Math.max(210, Math.min(350, 150 + hop1.length * 10));
-      placeOnFullRing(hop1, r1, -90, 'inner', 12, positions);
+      const stagger1 = hop1.length > 22 ? r1 + 52 : undefined;
+      placeOnFullRing(hop1, r1, -90, 'inner', 12, positions, stagger1);
       if (hop1.length > 0) {
         guides.push({
           id: 'ego-hop-1',
-          label: '1-Hop Neighbors',
+          label: hop2.length === 0 ? 'Direct Synergies' : '1-Hop Neighbors',
           color: '#38BDF8',
-          radius: r1,
+          radius: stagger1 ? r1 + 26 : r1,
           labelRadius: r1 - 38,
           startAngle: 0,
           endAngle: Math.PI * 2,

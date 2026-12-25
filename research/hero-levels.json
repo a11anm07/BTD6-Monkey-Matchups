@@ -1,0 +1,1478 @@
+{
+  "hero:admiral-brickell": [
+    {
+      "level": 1,
+      "description": "Drops powerful sea mines that seek out and destroy Bloons."
+    },
+    {
+      "level": 2,
+      "description": "Increased attack speed."
+    },
+    {
+      "level": 3,
+      "description": "Naval Tactics: greatly increases attack speed of Brickell and nearby Monkey Subs and Monkey Buccaneers for a short time."
+    },
+    {
+      "level": 4,
+      "description": "Water tower in radius gain extra pierce."
+    },
+    {
+      "level": 5,
+      "description": "Naval Tactics increases popping power and allows affected Monkeys to hit all Bloon types except Camo."
+    },
+    {
+      "level": 6,
+      "description": "Increases the damage of Sea Mines and Pistol attacks."
+    },
+    {
+      "level": 7,
+      "description": "Blast Chain: Sea mines fire off quicker for a short time. Brickell gains increased attack range and Camo Bloon detection."
+    },
+    {
+      "level": 8,
+      "description": "Naval Tactics can apply to all water towers, and allows affected Monkeys to hit Camo Bloons."
+    },
+    {
+      "level": 9,
+      "description": "Sea Mines do extra damage."
+    },
+    {
+      "level": 10,
+      "description": "Mega Mine: deploys to any water area a devastating Mine that triggers on MOABs and stuns nearby Bloons. Mega Mines last 3 rounds."
+    },
+    {
+      "level": 11,
+      "description": "Faster deploy speed and deploy rate for Sea Mines."
+    },
+    {
+      "level": 12,
+      "description": "Pistol attack increased speed and damage, Sea Mines increased damage."
+    },
+    {
+      "level": 13,
+      "description": "Mega Mine cooldown reduced, and placed Mega Mines last longer."
+    },
+    {
+      "level": 14,
+      "description": "Naval Tactics duration increased and gives affected Monkeys bonus damage."
+    },
+    {
+      "level": 15,
+      "description": "Enhanced Sea Mines have larger explosion, can damage Black Bloons and remove Camo property. Pistol does more damage."
+    },
+    {
+      "level": 16,
+      "description": "Naval Tactics give affected Monkeys even more attack speed."
+    },
+    {
+      "level": 17,
+      "description": "Sea Mines do greatly increased damage. Pistol does more damage."
+    },
+    {
+      "level": 18,
+      "description": "Mega Mine cooldown reduced even further."
+    },
+    {
+      "level": 19,
+      "description": "Naval Tactics range extends globally."
+    },
+    {
+      "level": 20,
+      "description": "Mega Mine does massively increased damage and longer stun."
+    }
+  ],
+  "hero:adora": [
+    {
+      "level": 1,
+      "description": "Divine Bolt seeks out and destroys."
+    },
+    {
+      "level": 2,
+      "description": "Increased attack range."
+    },
+    {
+      "level": 3,
+      "description": "The Long Arm of Light: Greatly increases attack range and power for a short time & damages all Bloon Types."
+    },
+    {
+      "level": 4,
+      "description": "Shoots double Divine Bolts."
+    },
+    {
+      "level": 5,
+      "description": "Divine bolts pierce through more Bloons."
+    },
+    {
+      "level": 6,
+      "description": "Shoots 3 Divine Bolts at a time."
+    },
+    {
+      "level": 7,
+      "description": "Blood Sacrifice: Sacrifice a targeted Tower to grant Adora large amounts of XP and boost her attack range and rate of fire for a short time."
+    },
+    {
+      "level": 8,
+      "description": "Shoots 4 Divine Bolts at a time."
+    },
+    {
+      "level": 9,
+      "description": "Increased attack range and increased damage to Fortified Bloons."
+    },
+    {
+      "level": 10,
+      "description": "Ball of Light: Brings forth a powerful ball of energy to strike down the Bloons."
+    },
+    {
+      "level": 11,
+      "description": "Adora increases attack speed."
+    },
+    {
+      "level": 12,
+      "description": "Shoots 5 Divine Bolts at a time."
+    },
+    {
+      "level": 13,
+      "description": "Divine Bolts pierce through even more Bloons. Increased damage to Fortified Bloons."
+    },
+    {
+      "level": 14,
+      "description": "Shoots 6 Divine Bolts at a time."
+    },
+    {
+      "level": 15,
+      "description": "Divine Bolts burn through an extra Bloon layer, plus Ball of Light deals more damage."
+    },
+    {
+      "level": 16,
+      "description": "Long Arm of Light becomes even more deadly."
+    },
+    {
+      "level": 17,
+      "description": "Adora increases attack speed even more."
+    },
+    {
+      "level": 18,
+      "description": "Shoots 8 Divine Bolts at a time."
+    },
+    {
+      "level": 19,
+      "description": "Increased attack range. Increased damage to Fortified Bloons."
+    },
+    {
+      "level": 20,
+      "description": "Ball of Light is greatly improved, plus increased rate of fire, range, and duration buffs from Sacrifices."
+    }
+  ],
+  "hero:benjamin": [
+    {
+      "level": 1,
+      "description": "Hacks in $90 every round."
+    },
+    {
+      "level": 2,
+      "description": "Generates $140 per round instead of $90."
+    },
+    {
+      "level": 3,
+      "description": "Biohack: 4 closest Monkeys pop an extra layer per attack for 6 seconds. Affected Monkeys can't attack for 2 seconds after effect ends."
+    },
+    {
+      "level": 4,
+      "description": "Cyber Security - Restores 5 lives at the end of each round."
+    },
+    {
+      "level": 5,
+      "description": "Bank Hack - all banks earn +5% income."
+    },
+    {
+      "level": 6,
+      "description": "Skimming - earns +$1 for every new Bloon spawned."
+    },
+    {
+      "level": 7,
+      "description": "Bloon Trojan - Every few seconds sends a Trojan software virus to random Bloon. Affected Bloon spawns no children when destroyed and produces 1 extra cash for every layer."
+    },
+    {
+      "level": 8,
+      "description": "Income increased to $250 per round."
+    },
+    {
+      "level": 9,
+      "description": "Bank hack increased to 12%."
+    },
+    {
+      "level": 10,
+      "description": "Syphon Funding: Downgrades most newly spawned Bloons by 1 rank. Cash per pop from affected Bloons is double. Lasts 10 seconds."
+    },
+    {
+      "level": 11,
+      "description": "Income increased to $1000 per round."
+    },
+    {
+      "level": 12,
+      "description": "Skimming increased to $2 per Bloon."
+    },
+    {
+      "level": 13,
+      "description": "Biohack increases bonus damage and affects 6 Monkeys for 8 seconds."
+    },
+    {
+      "level": 14,
+      "description": "Cyber Security adds 10 lives per round and can go up to 100 over starting lives."
+    },
+    {
+      "level": 15,
+      "description": "Income increased to $2500 per round."
+    },
+    {
+      "level": 16,
+      "description": "Bloon Trojan is sent more often and earns more cash."
+    },
+    {
+      "level": 17,
+      "description": "Income increased to $5000 per round."
+    },
+    {
+      "level": 18,
+      "description": "Bloon Trojan can affect BFB and DDT Bloons."
+    },
+    {
+      "level": 19,
+      "description": "Biohack lasts 9 seconds and affected Monkeys pop 3 extra layers instead of 2."
+    },
+    {
+      "level": 20,
+      "description": "Syphon Funding lasts 20 seconds and cash per pop is triple normal for affected Bloons."
+    }
+  ],
+  "hero:captain-churchill": [
+    {
+      "level": 1,
+      "description": "Piercing bombs shot from the tank can explode up to 3 times."
+    },
+    {
+      "level": 2,
+      "description": "Increased popping power per shot."
+    },
+    {
+      "level": 3,
+      "description": "Armor Piercing Shells: Shots can pop Black Bloons and do extra damage to Ceramic Bloons. Duration increases as Churchill levels."
+    },
+    {
+      "level": 4,
+      "description": "Increased attack range."
+    },
+    {
+      "level": 5,
+      "description": "Adds a fast firing machine gun attack to the tank."
+    },
+    {
+      "level": 6,
+      "description": "Binoculars allow Churchill to pop Camo Bloons."
+    },
+    {
+      "level": 7,
+      "description": "Weapons deal more damage and shells can explode more times."
+    },
+    {
+      "level": 8,
+      "description": "Increased attack speed."
+    },
+    {
+      "level": 9,
+      "description": "Shells can explode 5 times."
+    },
+    {
+      "level": 10,
+      "description": "MOAB Barrage: Launches a barrage of shells at up to 10 MOAB-Class Bloons on screen, dealing massive damage each time."
+    },
+    {
+      "level": 11,
+      "description": "Increased popping power per shell."
+    },
+    {
+      "level": 12,
+      "description": "Weapons get additional increased damage and shells can explode 6 times."
+    },
+    {
+      "level": 13,
+      "description": "Armor Piercing Shells pop 3 layers of Bloon and do extra damage to Ceramic and higher. MOAB Barrage damage increased."
+    },
+    {
+      "level": 14,
+      "description": "Main Gun can pop 3 additional layers and Machine Gun can pop 1 additional layer per shot."
+    },
+    {
+      "level": 15,
+      "description": "All attacks do extra damage vs Camo, Lead, Fortified, and Stunned Bloons."
+    },
+    {
+      "level": 16,
+      "description": "Armor Piercing Shells do even more damage. MOAB Barrage damage increased."
+    },
+    {
+      "level": 17,
+      "description": "Increased attack speed."
+    },
+    {
+      "level": 18,
+      "description": "All shells pop 3 extra layers of Bloon and Machine Gun can pop 1 additional layer."
+    },
+    {
+      "level": 19,
+      "description": "Shells can explode 7 times."
+    },
+    {
+      "level": 20,
+      "description": "MOAB Barrage shells, Main Gun, and Machine Gun do massively increased damage per hit."
+    }
+  ],
+  "hero:corvus": [
+    {
+      "level": 1,
+      "description": "Haunted Bloons are weakened and explode when popped, adding Mana to the Mana Pool. The Spirit attacks Bloons anywhere on the map at Corvus' command. Learns: Spear, Nourishment, Repel."
+    },
+    {
+      "level": 2,
+      "description": "The Spirit grows in size and can hit more Bloons."
+    },
+    {
+      "level": 3,
+      "description": "Soul Harvest ability: Harvests nearby Bloons in an instant. Learns: Echo, Haste."
+    },
+    {
+      "level": 4,
+      "description": "The Spirit does more damage. Learns: Soul Barrier, Trample"
+    },
+    {
+      "level": 5,
+      "description": "Learns: Frostbound, Aggression, Vision"
+    },
+    {
+      "level": 6,
+      "description": "Increased damage when Haunted Bloons explode. The Spirit does more damage. Learns: Ember"
+    },
+    {
+      "level": 7,
+      "description": "Spirit Walk ability: Corvus can shift to a valid location. Learns: Ancestral Might, Malevolence"
+    },
+    {
+      "level": 8,
+      "description": "Spiritual Balance means the Mana Pool fills faster when it is nearly empty. Haste gives increased speed and agility. Learns: Storm"
+    },
+    {
+      "level": 9,
+      "description": "The Spirit's base damage increased and does extra damage to MOABs. Frostbound can hit MOABs. Soul Barrier can block more Bloons from leaking."
+    },
+    {
+      "level": 10,
+      "description": "Dark Ritual ability: Harvests a huge number of Bloons near Corvus. Trample does more damage to more Bloons. Learns: Recovery"
+    },
+    {
+      "level": 11,
+      "description": "Spiritual Attunement means the Spirit grows in power as the Mana Pool fills. Soul Harvest does more damage, and extra damage to Ceramic Bloons. Frostbound gains permafrost."
+    },
+    {
+      "level": 12,
+      "description": "Increased damage when Haunted Bloons explode. Spear does more damage. Repel can push MOABs."
+    },
+    {
+      "level": 13,
+      "description": "Ancestral Might does more damage. Learns: Overload"
+    },
+    {
+      "level": 14,
+      "description": "The Spirit does more damage to Bloons. Malevolence does more damage and extra damage to Ceramic Bloons."
+    },
+    {
+      "level": 15,
+      "description": "Ember's fire drops more often and does more damage. Nourishment gives more Cash per Mana."
+    },
+    {
+      "level": 16,
+      "description": "Corvus has increased range. The Spirit does more damage to Bloons."
+    },
+    {
+      "level": 17,
+      "description": "Haunted Bloons are weaker, and explosions do more damage. Soul Barrier can block more Bloons from leaking."
+    },
+    {
+      "level": 18,
+      "description": "Storm's energy blades hit more Bloons and do more damage. Spear does more damage."
+    },
+    {
+      "level": 19,
+      "description": "Corvus can Haunt MOAB-Class Bloons. Trample does more damage to Bloons."
+    },
+    {
+      "level": 20,
+      "description": "The Spirit base damage increases and does extra damage to MOABs. Ancestral Might does more damage. Overload does more damage. Nourishment gives more Cash."
+    }
+  ],
+  "hero:dan-d-monke": [
+    {
+      "level": 1,
+      "description": "Dan D'Monke: Dan D'Monke stabs at Bloons with his sword. | The Masqued Macaque: The Masqued Macaque, Dan D'Monke's alter ego, is only available at level 3."
+    },
+    {
+      "level": 2,
+      "description": "Dan D'Monke: Dan D'Monke gets his eye in and is able to wield his sword to hit more Bloons at once. | The Masqued Macaque: The Masqued Macaque, Dan D'Monke's alter ego, is only available at level 3."
+    },
+    {
+      "level": 3,
+      "description": "Dan D'Monke: Dan D'Monke's fearsome thrusts occasionally send Bloons backwards. Transformation ability: Switch between Dan D'Monke and The Masqued Macaque with a surge of energy that damages nearby Bloons and increases attack speed briefly. | The Masqued Macaque: The Masqued Macaque's dashing slashes occasionally lash nearby Bloons with damaging lightning. Transformation ability: Switch between The Masqued Macaque and Dan D'Monke with a surge of energy that damages nearby Bloons and increases attack speed briefly."
+    },
+    {
+      "level": 4,
+      "description": "Dan D'Monke: Intermediate swordplay techniques increase sword damage. Dan D'Monke occasionally throws a net trap on the track which can grab Bloons. | The Masqued Macaque: Intermediate swordplay techniques increase sword damage, and The Masqued Macaque’s lightning damage is increased."
+    },
+    {
+      "level": 5,
+      "description": "Dan D'Monke: Upon a Bloon leaking, Dan D'Monke's intimidating presence reduces the damage taken while pushing back any more Bloons that try to escape. | The Masqued Macaque: Upon a Bloon leaking, The Masqued Macaque's intimidating presence reduces the damage taken while pushing back any more Bloons that try to escape."
+    },
+    {
+      "level": 6,
+      "description": "Dan D'Monke: Damage of sword attacks and Transformation ability increased. | The Masqued Macaque: Damage of sword attacks and chain lightning increased."
+    },
+    {
+      "level": 7,
+      "description": "Dan D'Monke: Reposition ability: Dan D'Monke can move a Monkey to a new location, including himself. | The Masqued Macaque: Volant Strike ability: The Masqued Macaque leaps to target location, stunning and dealing incredible damage to the surrounding area."
+    },
+    {
+      "level": 8,
+      "description": "Dan D'Monke: Dan D'Monke occasionally unleashes his searing wit against the Bloons, distracting and weakening them, and dulling their attacks for a short time. | The Masqued Macaque: The Masqued Macaque stomps occasionally, dealing damage to nearby Bloons, disorienting and scattering any that aren't popped."
+    },
+    {
+      "level": 9,
+      "description": "Dan D'Monke: Dan D'Monke's advanced swordplay techniques allow him to unleash a flurry of jabs every few attacks. | The Masqued Macaque: The Masqued Macaque’s advanced swordplay techniques allow him to attack faster."
+    },
+    {
+      "level": 10,
+      "description": "Dan D'Monke: Rabble Rouser ability: Dan D'Monke rouses nearby Monkeys. They attack slower, but deal more damage. Passive life loss abilities activate. Buffed Monkeys are immune to enemy debuff mechanics. | The Masqued Macaque: Berserk Frenzy ability: The Masqued Macaque goes into a frenzy, savagely attacking Bloons in a wide area faster than can be seen."
+    },
+    {
+      "level": 11,
+      "description": "Dan D'Monke: Dan D'Monke's sword attacks have extended range and increased pierce. | The Masqued Macaque: Range and pierce of sword attacks, chain lightning, Stomp, and abilities increased."
+    },
+    {
+      "level": 12,
+      "description": "When a Bloon leaks, gain a short period of reduced lives lost, and up to 40 Bloons that would leak are distracted instead. Has a cooldown after triggering. Passive life loss abilities still trigger."
+    },
+    {
+      "level": 13,
+      "description": "Dan D'Monke: Dan D'Monke's masterful swordplay improves his flurry of jabs technique. | The Masqued Macaque: The Masqued Macaque masterful swordplay allow him to attack even faster.[sic]"
+    },
+    {
+      "level": 14,
+      "description": "Dan D'Monke: Dan D'Monke slowly recovers lives lost from the most recent Bloon to leak. This is disrupted and restarts when more Bloons leak. | The Masqued Macaque: The Masqued Macaque can force a base MOAB back along the track, dealing damage itself and other Bloons as it smashes through them."
+    },
+    {
+      "level": 15,
+      "description": "Pierce of sword attacks increased. All Monkey distraction and wind effects blow Bloons back even more."
+    },
+    {
+      "level": 16,
+      "description": "Dan D'Monke: Damage of sword attacks and Transformation ability increased further. | The Masqued Macaque: Damage of sword attacks, chain lightning, Stomp, and abilities increased further."
+    },
+    {
+      "level": 17,
+      "description": "Post-transformation buff duration increased. Level 7 and 10 ability cooldowns reduced."
+    },
+    {
+      "level": 18,
+      "description": "Dan D'Monke: Dan D'Monke's flurry of jabs technique performs extra strikes on 2nd and 3rd hits. | The Masqued Macaque: The Masqued Macaque has honed his skills to perfection - attacks even faster again."
+    },
+    {
+      "level": 19,
+      "description": "Dan D'Monke: Each Bloon popped by Dan D'Monke generates Mana Shield. Dan D'Monke deals more damage per Mana Shield. | The Masqued Macaque: The Masqued Macaque deals more damage as lives get lower."
+    },
+    {
+      "level": 20,
+      "description": "Dan D'Monke: The more perilous the battle, the more powerful Dan D'Monke becomes. Damage increases the more Bloons there are, and attack speed increases the closer Bloons are to leaking. | The Masqued Macaque: The more perilous the battle, the more powerful The Masqued Macaque becomes. Damage increases the more Bloons there are, and attack speed increases the closer Bloons are to leaking."
+    }
+  ],
+  "hero:etienne": [
+    {
+      "level": 1,
+      "description": "Flies a deadly little drone around to shoot at the Bloons."
+    },
+    {
+      "level": 2,
+      "description": "Etienne's range increased and Monkeys in radius get 10% more range."
+    },
+    {
+      "level": 3,
+      "description": "Drone Swarm: Etienne launches 4 more temporary drones to wreak some Bloon popping havoc."
+    },
+    {
+      "level": 4,
+      "description": "Drones increase in popping power."
+    },
+    {
+      "level": 5,
+      "description": "Drone increased attack speed and infrared camera allows shooting of Camo Bloons."
+    },
+    {
+      "level": 6,
+      "description": "Drone Swarm ability cooldown reduced."
+    },
+    {
+      "level": 7,
+      "description": "Etienne now controls 2 drones at once."
+    },
+    {
+      "level": 8,
+      "description": "UAV: all Monkeys gain Camo Bloon detection."
+    },
+    {
+      "level": 9,
+      "description": "Drones pop an extra Bloon layer."
+    },
+    {
+      "level": 10,
+      "description": "UCAV: high altitude surveillance drone becomes devastating combat drone for a short time."
+    },
+    {
+      "level": 11,
+      "description": "Etienne gains a third drone to control."
+    },
+    {
+      "level": 12,
+      "description": "Drone upgrades! Increased popping power and flight speed."
+    },
+    {
+      "level": 13,
+      "description": "UCAV ability cooldown reduced."
+    },
+    {
+      "level": 14,
+      "description": "Drones damage increased greatly."
+    },
+    {
+      "level": 15,
+      "description": "UCAV damage output and duration greatly increased."
+    },
+    {
+      "level": 16,
+      "description": "Etienne's range, drone popping power, and Drone Swarm cooldown all improved. Monkeys in radius get 20% more range."
+    },
+    {
+      "level": 17,
+      "description": "UCAV damage output greatly increased again!"
+    },
+    {
+      "level": 18,
+      "description": "Drone damage increased."
+    },
+    {
+      "level": 19,
+      "description": "Etienne now controls four drones all the time!"
+    },
+    {
+      "level": 20,
+      "description": "Perma-UCAV: Surveillance drone becomes permanent UCAV. When activated becomes more powerful for a short time and can pop all Bloon types."
+    }
+  ],
+  "hero:ezili": [
+    {
+      "level": 1,
+      "description": "Ezili curses Bloons with dark voodoo power. Can see Camo."
+    },
+    {
+      "level": 2,
+      "description": "Increased attack range."
+    },
+    {
+      "level": 3,
+      "description": "Heartstopper: allows Purple popping and prevents any regrow from happening for 10 seconds."
+    },
+    {
+      "level": 4,
+      "description": "Ezili's main attack now curses multiple Bloons."
+    },
+    {
+      "level": 5,
+      "description": "Increased attack speed."
+    },
+    {
+      "level": 6,
+      "description": "Ezili's attack does far more damage to MOAB-Class Bloons."
+    },
+    {
+      "level": 7,
+      "description": "Sacrificial Totem: A totem that gives Camo detection, extra pierce, attack range, attack speed, and projectile speed to nearby Monkeys, especially Wizard Monkeys. Drains 10 lives."
+    },
+    {
+      "level": 8,
+      "description": "Damage over time lasts longer and damages faster."
+    },
+    {
+      "level": 9,
+      "description": "Ezili's attack strips off Camo, Regrow and Fortified properties from non-MOAB class Bloons."
+    },
+    {
+      "level": 10,
+      "description": "MOAB Hex: places a curse on a MOAB-Class Bloon, it takes damage every second until annihilated."
+    },
+    {
+      "level": 11,
+      "description": "Increased attack range. Sacrificial Totem increases pierce of reanimated Bloons by 50%."
+    },
+    {
+      "level": 12,
+      "description": "Heartstopper reduced cooldown and increased duration. Deals increased damage to MOABs."
+    },
+    {
+      "level": 13,
+      "description": "Base attack has larger splash radius and increased pierce."
+    },
+    {
+      "level": 14,
+      "description": "Heartstopper lasts much longer."
+    },
+    {
+      "level": 15,
+      "description": "Damage over time lasts longer and damages faster."
+    },
+    {
+      "level": 16,
+      "description": "Sacrificial Totem lasts longer and costs only 1 life to use. Main attack removes Camo from DDTs."
+    },
+    {
+      "level": 17,
+      "description": "Base attack has larger splash radius and increased pierce."
+    },
+    {
+      "level": 18,
+      "description": "Increased attack speed."
+    },
+    {
+      "level": 19,
+      "description": "Dark voodoo curse pops more layers with each damage tick."
+    },
+    {
+      "level": 20,
+      "description": "MOAB Hex works faster and can destroy BAD Bloons."
+    }
+  ],
+  "hero:geraldo": [
+    {
+      "level": 1,
+      "description": "Available Items! Shooty Turret, Stack of Old Nails, Creepy Idol, Jar of Pickles. Geraldo also has a short range magical attack."
+    },
+    {
+      "level": 2,
+      "description": "New Item! Rare Quincy Action Figure - increases in value the longer you possess it!"
+    },
+    {
+      "level": 3,
+      "description": "New Item! See Invisibility Potion - grants short term camo detection to a Monkey Tower or Hero. Geraldo's attack range increases."
+    },
+    {
+      "level": 4,
+      "description": "New Item! Tube of Amaz-o-Glue - can be placed on the track to slow Bloons down."
+    },
+    {
+      "level": 5,
+      "description": "New Item! Sharpening Stone - boosts the pierce of a Monkey Tower or Hero when doing sharp-type damage. Geraldo attacks faster."
+    },
+    {
+      "level": 6,
+      "description": "New Item! Worn Hero's Cape - converts a Tier 2 or lower Dart Monkey into a Super Monkey! These converted Super Monkeys can only be upgraded to Tier 3."
+    },
+    {
+      "level": 7,
+      "description": "New Item! Blade Trap - when a visible Bloon touches the trap, a Blade Maelstrom goes off. Geraldo's main attack increases in damage and pierce."
+    },
+    {
+      "level": 8,
+      "description": "New Item! Bottle of 'Gerry's Fire' - 2.8 million Bloonville units of pure hot sauce fire! Gives a Monkey, Hero, or minion a fiery attack for 5 rounds."
+    },
+    {
+      "level": 9,
+      "description": "New Item! Fertilizer - targeted Banana Farms increase production and get a cash bonus over several rounds. Geraldo's main attack blast radius increases."
+    },
+    {
+      "level": 10,
+      "description": "New Item! Pet Rabbit - aww what a cute widdle bunny wabbit!"
+    },
+    {
+      "level": 11,
+      "description": "New Item! Rejuv Potion - resets all Monkey Tower and Hero cooldowns, restores 50 lives. Geraldo's main attack pierce increases."
+    },
+    {
+      "level": 12,
+      "description": "New Item! Genie Bottle - summons a plasma-powered Genie Monkey that lasts for 2 rounds. Creepy Idol can now apply an occasional short stun to passing visible MOAB-class Bloons."
+    },
+    {
+      "level": 13,
+      "description": "Shooty Turret fires faster with increased damage, and Stack of Old Nails do more damage."
+    },
+    {
+      "level": 14,
+      "description": "See Invisibility Potion grants additional range and lasts longer."
+    },
+    {
+      "level": 15,
+      "description": "Sharpening Stone increases pierce even more, and Blade Trap creates a more powerful effect when triggered."
+    },
+    {
+      "level": 16,
+      "description": "Stack of Old Nails becomes a Nail Mine, Jar of Pickles grants additional bonus damage vs. Fortified Bloons, and Gerry's Fire gains bonus burny damage and lasts 10 rounds."
+    },
+    {
+      "level": 17,
+      "description": "Geraldo's main attack does more damage and Amaz-o-Glue now has a small effect on MOAB-class Bloons."
+    },
+    {
+      "level": 18,
+      "description": "Genie gains a second close-target attack. When Creepy Idol expires, it covers nearby MOAB-class Bloons with a Mystical Shroud, causing damage when popped."
+    },
+    {
+      "level": 19,
+      "description": "Geraldo's main attack greatly improved and See Invisibility Potion gains bonus damage to Camo Bloons."
+    },
+    {
+      "level": 20,
+      "description": "New Item! Paragon Power Totem - adds paragon power to the next paragon created. Shop restocks fully! Geraldo's main attack does more damage."
+    }
+  ],
+  "hero:gwendolin": [
+    {
+      "level": 1,
+      "description": "Blasts Bloons with fire from her pyro gun."
+    },
+    {
+      "level": 2,
+      "description": "Slightly increased popping power per shot."
+    },
+    {
+      "level": 3,
+      "description": "Cocktail of Fire: Hurls a flask of flammable liquid, burning Bloons that pass through the fire."
+    },
+    {
+      "level": 4,
+      "description": "Heat it up - Every 40 attacks Gwendolin creates a powerful blast wave of fire that pops Bloons and adds fire to nearby Monkeys’ attacks."
+    },
+    {
+      "level": 5,
+      "description": "Increased popping power. 10% improved attack speed and radius for Ring of Fire, Signal Flare and Dragon's Breath."
+    },
+    {
+      "level": 6,
+      "description": "Attacks cause a burn effect on target Bloon."
+    },
+    {
+      "level": 7,
+      "description": "Heat it up has increased radius, Cocktail of Fire is more effective."
+    },
+    {
+      "level": 8,
+      "description": "Shoots 2 blasts of fire per shot."
+    },
+    {
+      "level": 9,
+      "description": "Initial hit per blast pops 1 extra layer. Gains increased burn damage and duration for every level."
+    },
+    {
+      "level": 10,
+      "description": "Firestorm: Sets the whole screen alight, burning all Bloons and granting the Heat It Up buff to all Monkeys."
+    },
+    {
+      "level": 11,
+      "description": "Increased attack range, and Cocktail of Fire is more effective."
+    },
+    {
+      "level": 12,
+      "description": "Increased attack speed and increases damage of Heat it Up."
+    },
+    {
+      "level": 13,
+      "description": "Greatly increased popping power, plus projectiles move faster and last longer."
+    },
+    {
+      "level": 14,
+      "description": "Cocktail of Fire does extra damage and sets MOAB class Bloons alight."
+    },
+    {
+      "level": 15,
+      "description": "Increased attack speed and increases damage of Heat it Up."
+    },
+    {
+      "level": 16,
+      "description": "Firestorm has increased duration and does more damage. Purple Bloons are no longer immune to Gwendolin's attacks."
+    },
+    {
+      "level": 17,
+      "description": "Heat it up empowers affected Monkeys to pop 1 extra layer, and do +2 damage to Lead Bloons."
+    },
+    {
+      "level": 18,
+      "description": "Increased attack speed and increases damage of Heat it Up. 20% improved attack speed and radius for Ring of Fire, Signal Flare and Dragon's Breath."
+    },
+    {
+      "level": 19,
+      "description": "Shoots 3 blasts of fire per shot."
+    },
+    {
+      "level": 20,
+      "description": "Firestorm does hugely increased damage."
+    }
+  ],
+  "hero:obyn-greenfoot": [
+    {
+      "level": 1,
+      "description": "Sends wolf spirits to attack the Bloons."
+    },
+    {
+      "level": 2,
+      "description": "Nature's Wrath - all Druids and Skywardens in range get +1 pierce."
+    },
+    {
+      "level": 3,
+      "description": "Brambles: Creates a spiked bush on the track that can pop 50 Bloons. Lasts multiple rounds if not destroyed."
+    },
+    {
+      "level": 4,
+      "description": "Every 18 seconds creates a totem that slows all Bloons near the totem by 30%. Less effective vs MOAB-class Bloons."
+    },
+    {
+      "level": 5,
+      "description": "Increased attack speed. Druids of the Jungle and Wind Weaver Skywardens have increased range. Grants bonus cash generation to Druids."
+    },
+    {
+      "level": 6,
+      "description": "Increased popping power and projectiles move faster."
+    },
+    {
+      "level": 7,
+      "description": "Brambles can pop 100 Bloons."
+    },
+    {
+      "level": 8,
+      "description": "Nature's ward totems slow Bloons 40%. All Druids and Skywardens in range get Camo detection."
+    },
+    {
+      "level": 9,
+      "description": "Obyn deals more damage. Druids of the Storm create larger storms more frequently, and Galvanic Conduit Skywardens have larger blast radius."
+    },
+    {
+      "level": 10,
+      "description": "Wall of Trees: Summons a wall of trees across the track that destroy all Bloons that enter. When full, the trees burst into money."
+    },
+    {
+      "level": 11,
+      "description": "Nature's Clarity - all Magic Monkeys in range get +5 range and +2 pierce. Druids and Skywardens get an additional +1 pierce."
+    },
+    {
+      "level": 12,
+      "description": "Increased attack speed and Magic Monkeys cooldowns reduced by 5%."
+    },
+    {
+      "level": 13,
+      "description": "Further increased popping power and projectile speed."
+    },
+    {
+      "level": 14,
+      "description": "Attack pops extra layers."
+    },
+    {
+      "level": 15,
+      "description": "Nature's Ward slows Bloons by 60%, and has reduced cooldown."
+    },
+    {
+      "level": 16,
+      "description": "Brambles pop 500 Bloons each and can damage all Bloon types."
+    },
+    {
+      "level": 17,
+      "description": "Increased attack speed."
+    },
+    {
+      "level": 18,
+      "description": "Improved Wrath - all Druid of Wrath pops start each round at 200. Coldchain Skywardens can shatter even stronger frozen Bloons."
+    },
+    {
+      "level": 19,
+      "description": "Attack pops extra layers."
+    },
+    {
+      "level": 20,
+      "description": "Wall of Trees can hold a lot more Bloons, and has shorter cooldown."
+    }
+  ],
+  "hero:pat-fusty": [
+    {
+      "level": 1,
+      "description": "Pat slams Bloons into the ground."
+    },
+    {
+      "level": 2,
+      "description": "Increase radius of slam attack."
+    },
+    {
+      "level": 3,
+      "description": "Rallying Roar: All nearby Monkeys can pop +1 layer for a short time."
+    },
+    {
+      "level": 4,
+      "description": "Increased attack speed."
+    },
+    {
+      "level": 5,
+      "description": "Sometimes does a powerful slap that pushes Bloons away from the exit."
+    },
+    {
+      "level": 6,
+      "description": "Bloons struck by Pat are stunned for a short time."
+    },
+    {
+      "level": 7,
+      "description": "Pat has increased pierce and deals more damage."
+    },
+    {
+      "level": 8,
+      "description": "Increased attack speed."
+    },
+    {
+      "level": 9,
+      "description": "Increased attack range, and Rallying Roar further increases damage of rallied Monkeys."
+    },
+    {
+      "level": 10,
+      "description": "Big Squeeze: Grabs a MOAB, BFB, DDT (if visible), or ZOMG and crushes it to bits over 5 seconds."
+    },
+    {
+      "level": 11,
+      "description": "Attack pops more layers."
+    },
+    {
+      "level": 12,
+      "description": "Increased attack speed."
+    },
+    {
+      "level": 13,
+      "description": "Attack stuns Bloons for longer and can stun MOAB-Class Bloons very briefly."
+    },
+    {
+      "level": 14,
+      "description": "Rallying Roar increased duration and increased damage of rallied monkeys."
+    },
+    {
+      "level": 15,
+      "description": "Slam and Slap attacks can hit more Bloons."
+    },
+    {
+      "level": 16,
+      "description": "Pat deals much more damage to Ceramic Bloons."
+    },
+    {
+      "level": 17,
+      "description": "Increased attack speed."
+    },
+    {
+      "level": 18,
+      "description": "Increased pierce."
+    },
+    {
+      "level": 19,
+      "description": "Attack pops more layers."
+    },
+    {
+      "level": 20,
+      "description": "Squeeze can hug several big Bloons at once, with such intensity nearby Bloons are left stunned!"
+    }
+  ],
+  "hero:psi": [
+    {
+      "level": 1,
+      "description": "Over any range or obstacle, Psi sets up deadly vibrations that completely destroy one Bloon at a time. Can target Camo."
+    },
+    {
+      "level": 2,
+      "description": "The psionic vibrations destroy Bloons faster than normal."
+    },
+    {
+      "level": 3,
+      "description": "Psychic Blast: Psi unleashes a wave of power that stuns nearby Bloons for a long time."
+    },
+    {
+      "level": 4,
+      "description": "Psi's attack can hit another Bloon if very close to the targeted Bloon."
+    },
+    {
+      "level": 5,
+      "description": "Attacks slightly faster."
+    },
+    {
+      "level": 6,
+      "description": "Psi's powerful mind can penetrate through Lead Bloons."
+    },
+    {
+      "level": 7,
+      "description": "Psychic Blast pulses twice. Psi can now destroy Ceramic Bloons."
+    },
+    {
+      "level": 8,
+      "description": "Destructive Resonance causes Bloons destroyed by Psi's main attack to damage other Bloons nearby."
+    },
+    {
+      "level": 9,
+      "description": "Split the Mind. Psi can now target two different Bloons at once."
+    },
+    {
+      "level": 10,
+      "description": "Psionic Scream: Psi unleashes a silent scream that throws the Bloons into utter chaos."
+    },
+    {
+      "level": 11,
+      "description": "Not even Purple Bloons can resist the power of Psi's mind attacks."
+    },
+    {
+      "level": 12,
+      "description": "Psychic Blast pulses three times."
+    },
+    {
+      "level": 13,
+      "description": "The psionic vibrations destroy Bloons even faster."
+    },
+    {
+      "level": 14,
+      "description": "Psi's immense psychic power allows targeting and destruction of MOABs."
+    },
+    {
+      "level": 15,
+      "description": "Destructive Resonance is more destructive."
+    },
+    {
+      "level": 16,
+      "description": "The psionic vibrations destroy Bloons very fast. Psi can now target BFBs."
+    },
+    {
+      "level": 17,
+      "description": "Split the Mind. Psi can now target three different Bloons at once."
+    },
+    {
+      "level": 18,
+      "description": "Psi's attacks affect Bloons within a larger radius of the target Bloon."
+    },
+    {
+      "level": 19,
+      "description": "Destructive Resonance is much much more destructive."
+    },
+    {
+      "level": 20,
+      "description": "Psionic Scream holds and damages all Bloons on screen. Psi can now target DDTs and ZOMGs."
+    }
+  ],
+  "hero:quincy": [
+    {
+      "level": 1,
+      "description": "Quincy's arrows bounce to up to 3 different targets."
+    },
+    {
+      "level": 2,
+      "description": "Base attack bounces to up to 4 targets."
+    },
+    {
+      "level": 3,
+      "description": "Rapid Shot: Triple attack speed for a short time."
+    },
+    {
+      "level": 4,
+      "description": "Quincy has more range and can focus to shoot farther with greater precision at a slower attack rate."
+    },
+    {
+      "level": 5,
+      "description": "Uses his sharp eyesight to shoot Camo Bloons."
+    },
+    {
+      "level": 6,
+      "description": "Shoots 2 arrows at a time."
+    },
+    {
+      "level": 7,
+      "description": "Fires exploding arrows every 3rd shot."
+    },
+    {
+      "level": 8,
+      "description": "Arrows do triple damage to MOAB-Class Bloons."
+    },
+    {
+      "level": 9,
+      "description": "Base attack bounces to up to 6 targets."
+    },
+    {
+      "level": 10,
+      "description": "Storm of Arrows: Covers a large area in a deadly rain of arrows."
+    },
+    {
+      "level": 11,
+      "description": "Increased attack speed."
+    },
+    {
+      "level": 12,
+      "description": "Each arrow gets more popping power."
+    },
+    {
+      "level": 13,
+      "description": "Small range increase and Rapid Shot lasts longer."
+    },
+    {
+      "level": 14,
+      "description": "Arrows do quad damage to MOAB-Class Bloons."
+    },
+    {
+      "level": 15,
+      "description": "Rapid Shot becomes x4 attack speed and cooldown is reduced."
+    },
+    {
+      "level": 16,
+      "description": "More increased attack speed."
+    },
+    {
+      "level": 17,
+      "description": "Arrows last 25% longer. Fires exploding arrows every 2nd shot."
+    },
+    {
+      "level": 18,
+      "description": "Quincy attacks faster and Storm of Arrows is greatly enhanced."
+    },
+    {
+      "level": 19,
+      "description": "Shoots 3 arrows at a time, and each arrow gets even more popping power."
+    },
+    {
+      "level": 20,
+      "description": "Quincy attacks even faster. Storm of Arrows deals more damage per arrow and fires even more arrows."
+    }
+  ],
+  "hero:rosalia": [
+    {
+      "level": 1,
+      "description": "Rosalia jets around her workshop equipped with a powerful laser. Toggle Jetpack mode to pursue Bloons in workshop radius, or hover over a set location."
+    },
+    {
+      "level": 2,
+      "description": "Grenade attack unlocked! Switch between weapons to deal with all sorts of Bloons."
+    },
+    {
+      "level": 3,
+      "description": "Scatter Missile ability: Rosalia's Workshop launches a missile that rains destruction from above."
+    },
+    {
+      "level": 4,
+      "description": "Tinker Targets (Tack Shooter, Monkey Sub, Monkey Ace, Heli Pilot, Spike Factory, and Bloonscrapper) near the workshop get +1 pierce."
+    },
+    {
+      "level": 5,
+      "description": "Rosalia’s attacks are improved, grenades can bounce multiple times, and weapons fire an enhanced shot every 10th attack."
+    },
+    {
+      "level": 6,
+      "description": "Tinker Targets near the workshop have all upgrade costs reduced. Tinker Targets with movement are faster."
+    },
+    {
+      "level": 7,
+      "description": "Flight Boost ability: for a short time Rosalia pursues Bloons over the whole map, using both weapons!"
+    },
+    {
+      "level": 8,
+      "description": "Grenades deal more damage, and Laser deals much more damage to MOAB-Class Bloons."
+    },
+    {
+      "level": 9,
+      "description": "Scatter Missile releases more mini-missiles when used."
+    },
+    {
+      "level": 10,
+      "description": "Kinetic Charge ability: Charge attaches to a Bloon, harnessing energy when the target takes damage. Then releases accumulated energy in a huge detonation."
+    },
+    {
+      "level": 11,
+      "description": "Spark of Brilliance: Rosalia gains Inspired stacks based on current value of Tinker Targets in workshop radius. 1 stack per 5000, max 10 stacks. Inspired increases Rosalia's attack and move speed."
+    },
+    {
+      "level": 12,
+      "description": "Grenades become much bouncier and Laser deals more damage!"
+    },
+    {
+      "level": 13,
+      "description": "Rosalia’s attacks are improved with Bouncy Grenades now also creating cluster explosions, Lasers upgrading to Plasma, and even stronger enhanced 10th attacks."
+    },
+    {
+      "level": 14,
+      "description": "Scatter Missile deals more damage, especially to MOABs!"
+    },
+    {
+      "level": 15,
+      "description": "Laser attack deals much more damage to MOAB-Class Bloons, and Grenades deal more to Ceramic Bloons."
+    },
+    {
+      "level": 16,
+      "description": "Flight Boost, Kinetic Charge, and Scatter Missile cooldowns reduced. Tinker Targets' ability cooldowns also reduced."
+    },
+    {
+      "level": 17,
+      "description": "Inspired buff can stack up to 20. Super Monkey Tech Terror and The Anti-Bloon, and Dartling Gunners tier 4 and up are now considered Tinker Targets."
+    },
+    {
+      "level": 18,
+      "description": "Scatter missiles fires more missiles, and Kinetic Charge does heaps more damage."
+    },
+    {
+      "level": 19,
+      "description": "Rosalia’s attacks are improved, Grenades have larger clusters and Laser deals even more damage to MOAB-Class Bloons."
+    },
+    {
+      "level": 20,
+      "description": "Repurposed Parts: Your Tinker Target Tier 5 upgrades cost 1% less for each Inspired buff."
+    }
+  ],
+  "hero:sauda": [
+    {
+      "level": 1,
+      "description": "Slashes with both swords at nearby Bloons. Can pop Camo."
+    },
+    {
+      "level": 2,
+      "description": "Pops more Bloons per attack."
+    },
+    {
+      "level": 3,
+      "description": "Leaping Sword Attack: Sauda's dramatic Lead popping leap attack slams down on her targeted Bloons."
+    },
+    {
+      "level": 4,
+      "description": "Sauda's swords slice through 2 layers of Bloons."
+    },
+    {
+      "level": 5,
+      "description": "Sauda attacks faster."
+    },
+    {
+      "level": 6,
+      "description": "Increased attack range and popping power."
+    },
+    {
+      "level": 7,
+      "description": "Sauda preys on the Bloons' weakness, doing extra damage if they are stunned, and she can now pop frozen Bloons."
+    },
+    {
+      "level": 8,
+      "description": "Sauda attacks even faster."
+    },
+    {
+      "level": 9,
+      "description": "Bloon Bleed: Sauda pops through 3 layers of Bloon with each strike, and causes a slow damage over time effect."
+    },
+    {
+      "level": 10,
+      "description": "Sword Charge: Sauda slides along the whole track, devastating Bloons as she goes."
+    },
+    {
+      "level": 11,
+      "description": "Sauda inflicts extra damage to any Bloon slowed, immobilized, or taking damage over time from other monkeys."
+    },
+    {
+      "level": 12,
+      "description": "Leaping Sword Attack increases greatly in power."
+    },
+    {
+      "level": 13,
+      "description": "Enchanted blades do more damage and allow Sauda to damage all Bloons."
+    },
+    {
+      "level": 14,
+      "description": "Sauda attacks even faster, and Sword Charge sweeps all track paths two times!"
+    },
+    {
+      "level": 15,
+      "description": "Increased attack range and popping power, and Leaping Sword Attack deals more damage."
+    },
+    {
+      "level": 16,
+      "description": "Sword Charge greatly increased damage."
+    },
+    {
+      "level": 17,
+      "description": "Sauda's sword attacks slice through many Bloon layers at once."
+    },
+    {
+      "level": 18,
+      "description": "Sauda's swords attack with a blur of speed."
+    },
+    {
+      "level": 19,
+      "description": "Enchanted Blades do extra damage to Regrow, Fortified, and Camo Bloons."
+    },
+    {
+      "level": 20,
+      "description": "More powerful Sword Charge sweeps all track paths three times! Leaping Sword power greatly increased."
+    }
+  ],
+  "hero:silas": [
+    {
+      "level": 1,
+      "description": "Silas attacks with magical ice. Hit Bloons are rimed. Already rimed Bloons are frozen. Already rimed and frozen Bloons burst in an icy explosion. Bloons are slowed near Silas. Can see Camo."
+    },
+    {
+      "level": 2,
+      "description": "Ice Monkeys in radius create orbiting Ice Fragment projectiles when they attack."
+    },
+    {
+      "level": 3,
+      "description": "Frostbite ability: Silas can hit all Bloons while active. When hitting frozen Bloons, target takes extra damage based on remaining freeze time."
+    },
+    {
+      "level": 4,
+      "description": "Ice Walls form on the track near Silas. Ice Walls push back and freeze Bloons. MOABs are frozen for less time."
+    },
+    {
+      "level": 5,
+      "description": "White Bloons are less resistant to Ice attacks. Monkeys that freeze Bloons freeze them for longer."
+    },
+    {
+      "level": 6,
+      "description": "Silas can attack Bloons in the range of Ice Monkeys anywhere."
+    },
+    {
+      "level": 7,
+      "description": "Frozen Cascade ability: Creates a shattering blast of ice around Silas then other Ice Monkeys and Coldchain Skywardens, spreading out from Silas. Frozen Bloons take extra damage from ability."
+    },
+    {
+      "level": 8,
+      "description": "Buffs the ranges of all Ice Monkeys and Coldchain Skywardens, and grants more Hero XP for each Tier 3 Ice Monkey."
+    },
+    {
+      "level": 9,
+      "description": "Frozen Bloons damaged during Frostbite take more damage. Ice Fragment damage & pierce increased."
+    },
+    {
+      "level": 10,
+      "description": "Frozen Burial ability: Immediately freezes and damages all Bloons, dealing far more damage to already frozen Bloons. Then fills the track with Ice Walls."
+    },
+    {
+      "level": 11,
+      "description": "Slowing aura around Silas slows Bloons more, and can slow MOABs. Rime slows MOABs by more."
+    },
+    {
+      "level": 12,
+      "description": "Ice Walls can hit more Bloons and last longer. Rime explosion does more damage."
+    },
+    {
+      "level": 13,
+      "description": "Ice Monkey Tier 5s are cheaper, and you can build a 4th Tier 5 of any path. White Bloons lose all resistance to Ice attacks."
+    },
+    {
+      "level": 14,
+      "description": "Ice Monkeys create more orbiting Ice Fragments when they attack."
+    },
+    {
+      "level": 15,
+      "description": "Frozen Bloons take more damage from all abilities. Frostbite lasts longer, and Frozen Cascade and Frozen Burial have shorter cooldowns."
+    },
+    {
+      "level": 16,
+      "description": "Rime explosion does even more damage, and orbiting Ice Fragments do more damage to frozen Bloons."
+    },
+    {
+      "level": 17,
+      "description": "Tier 3 Ice Monkeys create even more orbiting Ice Fragments."
+    },
+    {
+      "level": 18,
+      "description": "Slowing aura around Silas slows Bloons even more. Rimed Bloons take even more damage from Ice attacks, rime explosion damage increased even further."
+    },
+    {
+      "level": 19,
+      "description": "Ice Walls have more pierce & lifespan. Ice Fragments pierce more and deal even more damage to frozen Bloons."
+    },
+    {
+      "level": 20,
+      "description": "Frozen Bloons take even more damage during Frostbite. Silas creates Ice Walls more often. Monkeys that freeze Bloons freeze them yet longer again."
+    }
+  ],
+  "hero:striker-jones": [
+    {
+      "level": 1,
+      "description": "Striker Jones shoots a powerful bazooka to explode the Bloons and push them back on hit."
+    },
+    {
+      "level": 2,
+      "description": "Increased blast radius."
+    },
+    {
+      "level": 3,
+      "description": "Concussive Shell: Shoots a guided shell following target priority, stunning whatever Bloon it hits."
+    },
+    {
+      "level": 4,
+      "description": "All Bomb Shooters and Mortar Monkeys on screen shoot 10% faster."
+    },
+    {
+      "level": 5,
+      "description": "Makes all Black Bloons less resistant to explosive damage from all Monkeys."
+    },
+    {
+      "level": 6,
+      "description": "Blast radius and pops for Jones' normal attacks increases greatly."
+    },
+    {
+      "level": 7,
+      "description": "Pops 4 layers per shot and Mortar Monkeys blast radius increased by 10%. Target Focus: For 15 seconds Mortar Monkeys target touch/cursor with increased accuracy."
+    },
+    {
+      "level": 8,
+      "description": "Towers near the hero get +5% range and +25% pierce."
+    },
+    {
+      "level": 9,
+      "description": "Increased attack speed and increased Concussive Shell pierce, damage, and stun."
+    },
+    {
+      "level": 10,
+      "description": "Artillery Command: Resets cooldown on all Bomb Shooters and Mortar Monkeys."
+    },
+    {
+      "level": 11,
+      "description": "Increased attack speed."
+    },
+    {
+      "level": 12,
+      "description": "Slightly increased attack range and pops 2 extra layers per shot."
+    },
+    {
+      "level": 13,
+      "description": "Increased attack speed."
+    },
+    {
+      "level": 14,
+      "description": "Concussive Shell affects a larger area and for a longer duration."
+    },
+    {
+      "level": 15,
+      "description": "Concussive Shell cooldown reduced to 11 seconds."
+    },
+    {
+      "level": 16,
+      "description": "Increased attack speed."
+    },
+    {
+      "level": 17,
+      "description": "Increased range and pops 8 layers per shot."
+    },
+    {
+      "level": 18,
+      "description": "All Bomb Shooters and Mortar Monkeys attack an additional 10% faster."
+    },
+    {
+      "level": 19,
+      "description": "Increased attack speed and makes all Black Bloons vulnerable to explosive damage."
+    },
+    {
+      "level": 20,
+      "description": "Artillery Command also gives double damage and pops per shot to all Bomb Shooters and Mortar Monkeys for 10 seconds."
+    }
+  ]
+}

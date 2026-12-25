@@ -66,6 +66,22 @@ export interface NodeSynergiesResult {
   affectedEntities: AnyNode[];
 }
 
+export interface EntityHubGraphOptions {
+  chimpsMode?: boolean;
+  includeClassWideMk?: boolean;
+  neighborTypes?: NodeType[];
+}
+
+export interface EntityHubGraphResult {
+  centerNode: AnyNode;
+  nodes: AnyNode[];
+  edges: SynergyEdge[];
+  filterState: GraphFilterState;
+  directMkCount: number;
+  classWideMkCount: number;
+  applicableClassAndGlobalMks: MonkeyKnowledgeNode[];
+}
+
 export interface SquadInput {
   heroId: string | null;
   towerIds: string[];
@@ -308,6 +324,97 @@ export function getNodeSynergies(
     allDirect,
     applicableClassAndGlobalMks,
     affectedEntities,
+  };
+}
+
+export function getEntityHubGraph(
+  entityId: string,
+  opts?: EntityHubGraphOptions,
+): EntityHubGraphResult | null {
+  const chimpsMode = Boolean(opts?.chimpsMode);
+  const includeClassWideMk = Boolean(opts?.includeClassWideMk) && !chimpsMode;
+  const centerNode = getNodeById(entityId);
+
+  if (!centerNode || (chimpsMode && centerNode.nodeType === 'mk')) {
+    return null;
+  }
+
+  const allowedNeighborTypes = new Set<NodeType>(
+    opts?.neighborTypes ?? ['hero', 'tower', 'mk'],
+  );
+  if (chimpsMode) {
+    allowedNeighborTypes.delete('mk');
+  }
+
+  const classWideCandidates = chimpsMode
+    ? []
+    : synthesizeClassWideMkEdges(false).filter(
+        (edge) => edge.sourceId === entityId || edge.targetId === entityId,
+      );
+  const classWideMkCount = classWideCandidates.length;
+
+  const edgePool: SynergyEdge[] = includeClassWideMk
+    ? [...SYNERGIES, ...classWideCandidates]
+    : [...SYNERGIES];
+
+  const neighborMap = new Map<string, AnyNode>();
+  const directMkIds = new Set<string>();
+  const edges: SynergyEdge[] = [];
+
+  for (const edge of edgePool) {
+    if (edge.sourceId !== entityId && edge.targetId !== entityId) {
+      continue;
+    }
+    if (chimpsMode && !isEdgeAllowedInChimps(edge)) {
+      continue;
+    }
+    const otherId = edge.sourceId === entityId ? edge.targetId : edge.sourceId;
+    const otherNode = NODE_BY_ID.get(otherId);
+    if (!otherNode) {
+      continue;
+    }
+    if (otherId !== entityId && !allowedNeighborTypes.has(otherNode.nodeType)) {
+      continue;
+    }
+    edges.push(edge);
+    if (otherId !== entityId) {
+      neighborMap.set(otherId, otherNode);
+      if (otherNode.nodeType === 'mk') {
+        directMkIds.add(otherNode.id);
+      }
+    }
+  }
+
+  edges.sort(compareEdgesByStrengthThenTitle);
+
+  const typeOrder: Record<NodeType, number> = { hero: 0, tower: 1, mk: 2 };
+  const sortedNeighbors = Array.from(neighborMap.values()).sort(
+    (a, b) =>
+      typeOrder[a.nodeType] - typeOrder[b.nodeType] ||
+      a.name.localeCompare(b.name),
+  );
+
+  const nodes: AnyNode[] = [centerNode, ...sortedNeighbors];
+  const nodeSynergies = getNodeSynergies(entityId, { chimpsMode });
+
+  const filterState: GraphFilterState = {
+    ...DEFAULT_FILTER_STATE,
+    preset: 'all',
+    nodeTypes: ['tower', 'hero', 'mk'],
+    chimpsMode,
+    includeClassWideMkEdges: includeClassWideMk,
+    focusNodeId: entityId,
+    hopDepth: 1,
+  };
+
+  return {
+    centerNode,
+    nodes,
+    edges,
+    filterState,
+    directMkCount: directMkIds.size,
+    classWideMkCount,
+    applicableClassAndGlobalMks: nodeSynergies.applicableClassAndGlobalMks,
   };
 }
 

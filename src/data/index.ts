@@ -20,6 +20,8 @@ export type {
   CoverageKey,
   CoverageMap,
   DatasetMeta,
+  DifficultyCosts,
+  HeroLevel,
   HeroNode,
   HeroSynergyHighlight,
   MkScope,
@@ -34,6 +36,9 @@ export type {
   TowerCategory,
   TowerKeyPath,
   TowerNode,
+  TowerParagonUpgrade,
+  TowerUpgrade,
+  TowerUpgradePaths,
 } from './types';
 
 export const DATASET: CompiledDataset = rawDataset as CompiledDataset;
