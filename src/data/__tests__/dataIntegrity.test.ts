@@ -128,4 +128,46 @@ describe('BTD6 v58.1 compiled dataset integrity', () => {
       }
     }
   });
+
+  it('includes complete 3x5 upgrades and 14 Paragons across all 27 towers', () => {
+    for (const tower of TOWERS) {
+      for (const pathKey of ['top', 'middle', 'bottom'] as const) {
+        const pathUpgrades = tower.upgrades[pathKey];
+        expect(pathUpgrades).toHaveLength(5);
+        pathUpgrades.forEach((upg, idx) => {
+          expect(upg.tier).toBe(idx + 1);
+          expect(upg.name.length).toBeGreaterThan(0);
+          expect(Number.isFinite(upg.cost)).toBe(true);
+          expect(upg.cost).toBeGreaterThanOrEqual(0);
+          expect(upg.description.length).toBeGreaterThan(0);
+        });
+      }
+
+      if (tower.paragonName) {
+        expect(tower.upgrades.paragon).not.toBeNull();
+        expect(tower.upgrades.paragon?.name).toBe(tower.paragonName);
+        expect(tower.upgrades.paragon?.description.length).toBeGreaterThan(0);
+      } else {
+        expect(tower.upgrades.paragon).toBeNull();
+      }
+    }
+  });
+
+  it('includes all 20 levels with descriptions across all 18 heroes', () => {
+    for (const hero of HEROES) {
+      expect(hero.levels).toHaveLength(20);
+      hero.levels.forEach((lvl, idx) => {
+        expect(lvl.level).toBe(idx + 1);
+        expect(lvl.description.length).toBeGreaterThan(0);
+      });
+    }
+  });
+
+  it('uses valid nullable /images/ paths for all tower and hero portraits', () => {
+    for (const entity of [...TOWERS, ...HEROES]) {
+      if (entity.imagePath !== null) {
+        expect(entity.imagePath.startsWith('/images/')).toBe(true);
+      }
+    }
+  });
 });

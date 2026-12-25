@@ -50,6 +50,40 @@ export type CoverageKey =
 
 export type CoverageMap = Record<CoverageKey, boolean>;
 
+export interface DifficultyCosts {
+  easy?: number;
+  medium: number;
+  hard?: number;
+  impoppable?: number;
+}
+
+export interface TowerUpgrade {
+  tier: 1 | 2 | 3 | 4 | 5;
+  name: string;
+  cost: number;
+  costs?: DifficultyCosts;
+  description: string;
+}
+
+export interface TowerParagonUpgrade {
+  name: string;
+  cost: number | null;
+  costs?: DifficultyCosts;
+  description: string;
+}
+
+export interface TowerUpgradePaths {
+  top: TowerUpgrade[];
+  middle: TowerUpgrade[];
+  bottom: TowerUpgrade[];
+  paragon: TowerParagonUpgrade | null;
+}
+
+export interface HeroLevel {
+  level: number;
+  description: string;
+}
+
 export interface TowerKeyPath {
   path: 'top' | 'middle' | 'bottom';
   tier5: string;
@@ -74,6 +108,8 @@ export interface TowerNode {
   keyPaths: TowerKeyPath[];
   summary: string;
   wikiUrl: string;
+  imagePath: string | null;
+  upgrades: TowerUpgradePaths;
 }
 
 export interface HeroNode {
@@ -88,6 +124,8 @@ export interface HeroNode {
   synergyHighlights: HeroSynergyHighlight[];
   summary: string;
   wikiUrl: string;
+  imagePath: string | null;
+  levels: HeroLevel[];
 }
 
 export interface MonkeyKnowledgeNode {

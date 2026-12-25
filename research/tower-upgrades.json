@@ -1,0 +1,5245 @@
+{
+  "tower:alchemist": {
+    "top": [
+      {
+        "tier": 1,
+        "name": "Larger Potions",
+        "cost": 250,
+        "costs": {
+          "easy": 215,
+          "medium": 250,
+          "hard": 270,
+          "impoppable": 300
+        },
+        "description": "Potions splash over more Bloons in a larger area."
+      },
+      {
+        "tier": 2,
+        "name": "Acidic Mixture Dip",
+        "cost": 350,
+        "costs": {
+          "easy": 300,
+          "medium": 350,
+          "hard": 380,
+          "impoppable": 420
+        },
+        "description": "Throws a helpful potion at nearby Monkeys that allows them to pop Lead Bloons and do extra damage to Ceramic and MOAB-class Bloons. Wears off after several attacks."
+      },
+      {
+        "tier": 3,
+        "name": "Berserker Brew",
+        "cost": 1400,
+        "costs": {
+          "easy": 1190,
+          "medium": 1400,
+          "hard": 1510,
+          "impoppable": 1680
+        },
+        "description": "Throws special brew to a nearby Monkey giving it increased damage, range, and attack speed briefly. Multiple Monkeys can be buffed at once."
+      },
+      {
+        "tier": 4,
+        "name": "Stronger Stimulant",
+        "cost": 2850,
+        "costs": {
+          "easy": 2425,
+          "medium": 2850,
+          "hard": 3080,
+          "impoppable": 3420
+        },
+        "description": "Extra strong berserker brew has even more powerful effect on the target. Lasts even longer."
+      },
+      {
+        "tier": 5,
+        "name": "Permanent Brew",
+        "cost": 48000,
+        "costs": {
+          "easy": 40800,
+          "medium": 48000,
+          "hard": 51840,
+          "impoppable": 57600
+        },
+        "description": "Berserker brew becomes PERMANENT on Monkeys who drink it."
+      }
+    ],
+    "middle": [
+      {
+        "tier": 1,
+        "name": "Stronger Acid",
+        "cost": 250,
+        "costs": {
+          "easy": 215,
+          "medium": 250,
+          "hard": 270,
+          "impoppable": 300
+        },
+        "description": "Acid potions dissolve Bloons faster."
+      },
+      {
+        "tier": 2,
+        "name": "Perishing Potions",
+        "cost": 475,
+        "costs": {
+          "easy": 405,
+          "medium": 475,
+          "hard": 515,
+          "impoppable": 570
+        },
+        "description": "Attack potions deal more damage to MOAB-class Bloons and strip Fortified off smaller Bloons. Buff potions last longer."
+      },
+      {
+        "tier": 3,
+        "name": "Unstable Concoction",
+        "cost": 2800,
+        "costs": {
+          "easy": 2380,
+          "medium": 2800,
+          "hard": 3025,
+          "impoppable": 3360
+        },
+        "description": "Coats MOAB-Class in an explosive substance that causes a large explosion when they are popped."
+      },
+      {
+        "tier": 4,
+        "name": "Transforming Tonic",
+        "cost": 4200,
+        "costs": {
+          "easy": 3570,
+          "medium": 4200,
+          "hard": 4535,
+          "impoppable": 5040
+        },
+        "description": "Transformation ability: Turns Alchemist into powerful attack Monster for 20 seconds."
+      },
+      {
+        "tier": 5,
+        "name": "Total Transformation",
+        "cost": 45000,
+        "costs": {
+          "easy": 38250,
+          "medium": 45000,
+          "hard": 48600,
+          "impoppable": 54000
+        },
+        "description": "Transforms five Monkeys nearby into crazy attack monsters for 20 seconds."
+      }
+    ],
+    "bottom": [
+      {
+        "tier": 1,
+        "name": "Faster Throwing",
+        "cost": 650,
+        "costs": {
+          "easy": 555,
+          "medium": 650,
+          "hard": 700,
+          "impoppable": 780
+        },
+        "description": "Throws potions and attacks faster."
+      },
+      {
+        "tier": 2,
+        "name": "Acid Pool",
+        "cost": 450,
+        "costs": {
+          "easy": 385,
+          "medium": 450,
+          "hard": 485,
+          "impoppable": 540
+        },
+        "description": "Every few attacks spills an acid pool on the track, and if no Bloons are nearby Alchemist can drench nearby track with acid."
+      },
+      {
+        "tier": 3,
+        "name": "Lead to Gold",
+        "cost": 1000,
+        "costs": {
+          "easy": 850,
+          "medium": 1000,
+          "hard": 1080,
+          "impoppable": 1200
+        },
+        "description": "Converts Lead Bloons to GOLD! Special solvents do extra damage to Lead Bloons, destroying them in one shot and generating cash."
+      },
+      {
+        "tier": 4,
+        "name": "Rubber to Gold",
+        "cost": 2750,
+        "costs": {
+          "easy": 2340,
+          "medium": 2750,
+          "hard": 2970,
+          "impoppable": 3300
+        },
+        "description": "Converts all Bloons partially into gold, disabling Bloon immunity and getting more cash per pop from affected Bloons."
+      },
+      {
+        "tier": 5,
+        "name": "Bloon Master Alchemist",
+        "cost": 40000,
+        "costs": {
+          "easy": 34000,
+          "medium": 40000,
+          "hard": 43200,
+          "impoppable": 48000
+        },
+        "description": "Secret shrink potion converts all affected Bloons to Red Bloons."
+      }
+    ],
+    "paragon": null
+  },
+  "tower:banana-farm": {
+    "top": [
+      {
+        "tier": 1,
+        "name": "Increased Production",
+        "cost": 500,
+        "costs": {
+          "easy": 425,
+          "medium": 500,
+          "hard": 540,
+          "impoppable": 600
+        },
+        "description": "Grows 2 extra Banana bunches per round."
+      },
+      {
+        "tier": 2,
+        "name": "Greater Production",
+        "cost": 600,
+        "costs": {
+          "easy": 510,
+          "medium": 600,
+          "hard": 650,
+          "impoppable": 720
+        },
+        "description": "Grows 2 MORE extra Banana bunches per round."
+      },
+      {
+        "tier": 3,
+        "name": "Banana Plantation",
+        "cost": 3000,
+        "costs": {
+          "easy": 2550,
+          "medium": 3000,
+          "hard": 3240,
+          "impoppable": 3600
+        },
+        "description": "Grows 16 Banana bunches per round."
+      },
+      {
+        "tier": 4,
+        "name": "Banana Research Facility",
+        "cost": 19000,
+        "costs": {
+          "easy": 16150,
+          "medium": 19000,
+          "hard": 20520,
+          "impoppable": 22800
+        },
+        "description": "Produces 5 large Banana crates every round worth $300 each."
+      },
+      {
+        "tier": 5,
+        "name": "Banana Central",
+        "cost": 115000,
+        "costs": {
+          "easy": 97750,
+          "medium": 115000,
+          "hard": 124200,
+          "impoppable": 138000
+        },
+        "description": "You want Banana? We have Banana!"
+      }
+    ],
+    "middle": [
+      {
+        "tier": 1,
+        "name": "Long Life Bananas",
+        "cost": 300,
+        "costs": {
+          "easy": 255,
+          "medium": 300,
+          "hard": 325,
+          "impoppable": 360
+        },
+        "description": "Bananas last 30 seconds before rotting instead of 15."
+      },
+      {
+        "tier": 2,
+        "name": "Valuable Bananas",
+        "cost": 800,
+        "costs": {
+          "easy": 680,
+          "medium": 800,
+          "hard": 865,
+          "impoppable": 960
+        },
+        "description": "Bananas are worth 25% more cash per bunch."
+      },
+      {
+        "tier": 3,
+        "name": "Monkey Bank",
+        "cost": 3650,
+        "costs": {
+          "easy": 3105,
+          "medium": 3650,
+          "hard": 3940,
+          "impoppable": 4380
+        },
+        "description": "All money generated by this farm is now stored in the bank and earns 15% interest each round."
+      },
+      {
+        "tier": 4,
+        "name": "IMF Loan",
+        "cost": 7200,
+        "costs": {
+          "easy": 6120,
+          "medium": 7200,
+          "hard": 7775,
+          "impoppable": 8640
+        },
+        "description": "IMF Loan ability: Gives you $9,000 but you have to pay it back over time."
+      },
+      {
+        "tier": 5,
+        "name": "Monkey-Nomics",
+        "cost": 100000,
+        "costs": {
+          "easy": 85000,
+          "medium": 100000,
+          "hard": 108000,
+          "impoppable": 120000
+        },
+        "description": "For when you're too big to fail..."
+      }
+    ],
+    "bottom": [
+      {
+        "tier": 1,
+        "name": "EZ Collect",
+        "cost": 250,
+        "costs": {
+          "easy": 215,
+          "medium": 250,
+          "hard": 270,
+          "impoppable": 300
+        },
+        "description": "The collect radius of Bananas is larger and uncollected Bananas auto-collect for half value. Monkey Banks will glow when full and ready to collect."
+      },
+      {
+        "tier": 2,
+        "name": "Banana Salvage",
+        "cost": 400,
+        "costs": {
+          "easy": 340,
+          "medium": 400,
+          "hard": 430,
+          "impoppable": 480
+        },
+        "description": "Uncollected Bananas auto-collect for almost their full amount, and Banks auto-collect when full. Farm sellback rate increased by 10%"
+      },
+      {
+        "tier": 3,
+        "name": "Marketplace",
+        "cost": 2700,
+        "costs": {
+          "easy": 2295,
+          "medium": 2700,
+          "hard": 2915,
+          "impoppable": 3240
+        },
+        "description": "Generates money each round and adds it to your total. No fuss."
+      },
+      {
+        "tier": 4,
+        "name": "Central Market",
+        "cost": 15000,
+        "costs": {
+          "easy": 12750,
+          "medium": 15000,
+          "hard": 16200,
+          "impoppable": 18000
+        },
+        "description": "Earns heaps of money each round and gives Merchantmen +10% income."
+      },
+      {
+        "tier": 5,
+        "name": "Monkey Wall Street",
+        "cost": 70000,
+        "costs": {
+          "easy": 59500,
+          "medium": 70000,
+          "hard": 75600,
+          "impoppable": 84000
+        },
+        "description": "Hub of Monkey trades earns colossal income, generates lives each round, and collects income in radius."
+      }
+    ],
+    "paragon": null
+  },
+  "tower:beast-handler": {
+    "top": [
+      {
+        "tier": 1,
+        "name": "Piranha",
+        "cost": 160,
+        "costs": {
+          "easy": 135,
+          "medium": 160,
+          "hard": 170,
+          "impoppable": 190
+        },
+        "description": "Command a small but feisty little fish to leap from the water at the Bloons."
+      },
+      {
+        "tier": 2,
+        "name": "Barracuda",
+        "cost": 810,
+        "costs": {
+          "easy": 690,
+          "medium": 810,
+          "hard": 875,
+          "impoppable": 970
+        },
+        "description": "The Barracuda slaps Bloons backwards and pops multiple layers with their razor sharp teeth."
+      },
+      {
+        "tier": 3,
+        "name": "Great White",
+        "cost": 2010,
+        "costs": {
+          "easy": 1710,
+          "medium": 2010,
+          "hard": 2170,
+          "impoppable": 2410
+        },
+        "description": "The Great White will crush Bloons, including Lead Bloons in its jaws, dragging them back to the water if needed. At max Beast Power the Great White can drag down MOABs."
+      },
+      {
+        "tier": 4,
+        "name": "Orca",
+        "cost": 12500,
+        "costs": {
+          "easy": 10625,
+          "medium": 12500,
+          "hard": 13500,
+          "impoppable": 15000
+        },
+        "description": "The mighty Orca's huge mouth can grab and drag all but the very largest Bloons into the depths. At max Beast Power the Orca can drag down ZOMGs."
+      },
+      {
+        "tier": 5,
+        "name": "Megalodon",
+        "cost": 45000,
+        "costs": {
+          "easy": 38250,
+          "medium": 45000,
+          "hard": 48600,
+          "impoppable": 54000
+        },
+        "description": "A truly colossal shark with a taste for Bloon. Requires 3 additional Orca Handlers to control."
+      }
+    ],
+    "middle": [
+      {
+        "tier": 1,
+        "name": "Microraptor",
+        "cost": 175,
+        "costs": {
+          "easy": 150,
+          "medium": 175,
+          "hard": 190,
+          "impoppable": 210
+        },
+        "description": "Command a sharp clawed little dinosaur."
+      },
+      {
+        "tier": 2,
+        "name": "Adasaurus",
+        "cost": 830,
+        "costs": {
+          "easy": 705,
+          "medium": 830,
+          "hard": 895,
+          "impoppable": 995
+        },
+        "description": "The sharp teeth of the Adasaurus deal high short range damage that can tear through Lead."
+      },
+      {
+        "tier": 3,
+        "name": "Velociraptor",
+        "cost": 2065,
+        "costs": {
+          "easy": 1755,
+          "medium": 2065,
+          "hard": 2230,
+          "impoppable": 2475
+        },
+        "description": "Velociraptor viciously slashes and chomps, dealing more damage to stunned Bloons."
+      },
+      {
+        "tier": 4,
+        "name": "Tyrannosaurus Rex",
+        "cost": 9500,
+        "costs": {
+          "easy": 8075,
+          "medium": 9500,
+          "hard": 10260,
+          "impoppable": 11400
+        },
+        "description": "The Tyrannosaurus Rex's huge jaw and sharp teeth deal a ton of damage with each bite. T Rex Stomp ability: Stuns up to ZOMG Bloons in a wide area."
+      },
+      {
+        "tier": 5,
+        "name": "Giganotosaurus",
+        "cost": 60000,
+        "costs": {
+          "easy": 51000,
+          "medium": 60000,
+          "hard": 64800,
+          "impoppable": 72000
+        },
+        "description": "The biggest and most fierce dinosaur of them all, Giganotosaurus can shred almost any Bloon instantly and with ease. Stomp ability hits the whole map and lasts longer. Requires 3 additional Tyrannosaurus Handlers to control."
+      }
+    ],
+    "bottom": [
+      {
+        "tier": 1,
+        "name": "Gyrfalcon",
+        "cost": 190,
+        "costs": {
+          "easy": 160,
+          "medium": 190,
+          "hard": 205,
+          "impoppable": 225
+        },
+        "description": "Command a noble little bird of prey that can grab and move Bloons to the drop-off target. Bloons up-track of the target get scratched."
+      },
+      {
+        "tier": 2,
+        "name": "Horned Owl",
+        "cost": 860,
+        "costs": {
+          "easy": 730,
+          "medium": 860,
+          "hard": 930,
+          "impoppable": 1030
+        },
+        "description": "The Horned Owl is strong enough to grab Ceramic Bloons, and has keen eyes that can detect Camo Bloons."
+      },
+      {
+        "tier": 3,
+        "name": "Golden Eagle",
+        "cost": 2120,
+        "costs": {
+          "easy": 1805,
+          "medium": 2120,
+          "hard": 2290,
+          "impoppable": 2545
+        },
+        "description": "The Golden Eagle's huge talons make it an expert at grabbing large numbers of Bloons at once. At max Beast Power the Golden Eagle can grab lowest tiers of MOAB."
+      },
+      {
+        "tier": 4,
+        "name": "Giant Condor",
+        "cost": 9000,
+        "costs": {
+          "easy": 7650,
+          "medium": 9000,
+          "hard": 9720,
+          "impoppable": 10800
+        },
+        "description": "The huge talons of the fearsome Giant Condor can pick up smaller MOAB-Class Bloons."
+      },
+      {
+        "tier": 5,
+        "name": "Pouākai",
+        "cost": 30000,
+        "costs": {
+          "easy": 25500,
+          "medium": 30000,
+          "hard": 32400,
+          "impoppable": 36000
+        },
+        "description": "The legendary Pouākai: a bird so large that it can pick up, carry off and destroy almost any number of Bloons of almost any size. Requires 3 additional Condor Handlers to control."
+      }
+    ],
+    "paragon": null
+  },
+  "tower:bloonscrapper": {
+    "top": [
+      {
+        "tier": 1,
+        "name": "Suckier",
+        "cost": 350,
+        "costs": {
+          "easy": 300,
+          "medium": 350,
+          "hard": 380,
+          "impoppable": 420
+        },
+        "description": "Increased suction slows more Bloons and sucks Bloons in faster."
+      },
+      {
+        "tier": 2,
+        "name": "Heavy Duty Suction",
+        "cost": 450,
+        "costs": {
+          "easy": 385,
+          "medium": 450,
+          "hard": 485,
+          "impoppable": 540
+        },
+        "description": "Bloonscrapper has more pierce. Rainbows and Ceramics are easier to suck in."
+      },
+      {
+        "tier": 3,
+        "name": "Xenofitted Bloonchipper",
+        "cost": 2500,
+        "costs": {
+          "easy": 2125,
+          "medium": 2500,
+          "hard": 2700,
+          "impoppable": 3000
+        },
+        "description": "Scrapped xenotech has greater coverage and Bloon capacity, and can lock onto and shred MOAB-class Bloons from a distance."
+      },
+      {
+        "tier": 4,
+        "name": "Super Warp Funnel",
+        "cost": 9500,
+        "costs": {
+          "easy": 8075,
+          "medium": 9500,
+          "hard": 10260,
+          "impoppable": 11400
+        },
+        "description": "Super xenotech warp funnel can suck in a medium sized MOAB-Class Bloon, shredding it on the spot briefly before ejecting it back onto the track."
+      },
+      {
+        "tier": 5,
+        "name": "Omni-Scrapper",
+        "cost": 43210,
+        "costs": {
+          "easy": 36730,
+          "medium": 43210,
+          "hard": 46665,
+          "impoppable": 51850
+        },
+        "description": "Xenotech dimensional tearing harnessed to suck in ZOMGs and shred multiple MOAB-Class Bloons at once for massive damage, while continuing to suck in smaller Bloons."
+      }
+    ],
+    "middle": [
+      {
+        "tier": 1,
+        "name": "Wider Maw",
+        "cost": 200,
+        "costs": {
+          "easy": 170,
+          "medium": 200,
+          "hard": 215,
+          "impoppable": 240
+        },
+        "description": "A wider maw slows Bloons more, and attacks a wider area."
+      },
+      {
+        "tier": 2,
+        "name": "Metal Muncher",
+        "cost": 500,
+        "costs": {
+          "easy": 425,
+          "medium": 500,
+          "hard": 540,
+          "impoppable": 600
+        },
+        "description": "Hardened shredders shred faster and can scrap Lead Bloons."
+      },
+      {
+        "tier": 3,
+        "name": "Scrap Chomper",
+        "cost": 1200,
+        "costs": {
+          "easy": 1020,
+          "medium": 1200,
+          "hard": 1295,
+          "impoppable": 1440
+        },
+        "description": "Hyper-suction greatly slows Bloons while shredding from a distance, storing Bloon scrap to convert to cash after the round. Can see Camo, and strips off Camo, Lead & Regrow properties for extra Bloon scrap."
+      },
+      {
+        "tier": 4,
+        "name": "Scrap Belcher",
+        "cost": 7200,
+        "costs": {
+          "easy": 6120,
+          "medium": 7200,
+          "hard": 7775,
+          "impoppable": 8640
+        },
+        "description": "Scrap Launch ability: A kiloton wastecube impacts the target, expending all scrap to release amplified power. Recycle ability: Converts all collected scrap into cash. Can scrap cash directly and overflow capacity, excess scrap boosts ability recharge."
+      },
+      {
+        "tier": 5,
+        "name": "Molten Maw",
+        "cost": 50000,
+        "costs": {
+          "easy": 42500,
+          "medium": 50000,
+          "hard": 54000,
+          "impoppable": 60000
+        },
+        "description": "Scrap Launch ability launches a superheated ball of scrap that explodes and leaves superheated slag on the track to damage and slow MOABs, incinerating any that are too damaged."
+      }
+    ],
+    "bottom": [
+      {
+        "tier": 1,
+        "name": "Long Range Suck",
+        "cost": 150,
+        "costs": {
+          "easy": 130,
+          "medium": 150,
+          "hard": 160,
+          "impoppable": 180
+        },
+        "description": "Bloonscrapper holds Bloons for longer, and sucks Bloons in from further away."
+      },
+      {
+        "tier": 2,
+        "name": "Larger Capacity",
+        "cost": 650,
+        "costs": {
+          "easy": 555,
+          "medium": 650,
+          "hard": 700,
+          "impoppable": 780
+        },
+        "description": "Bloonscrapper can hold more Bloons at once."
+      },
+      {
+        "tier": 3,
+        "name": "All-Terrain Vac",
+        "cost": 1100,
+        "costs": {
+          "easy": 935,
+          "medium": 1100,
+          "hard": 1190,
+          "impoppable": 1320
+        },
+        "description": "Ridable Bloonscrapper allows the Monkey to hold and shred for longer while charging through and mowing down Bloons in a large area."
+      },
+      {
+        "tier": 4,
+        "name": "Red-Activated Grind Engine",
+        "cost": 3000,
+        "costs": {
+          "easy": 2550,
+          "medium": 3000,
+          "hard": 3240,
+          "impoppable": 3600
+        },
+        "description": "Can attack MOAB-Class Bloons and move anywhere on the map. Rage grows, increasing movement and shred speed more and more whenever Red Bloons are popped!"
+      },
+      {
+        "tier": 5,
+        "name": "Roving Instrument Of Termination",
+        "cost": 48000,
+        "costs": {
+          "easy": 40800,
+          "medium": 48000,
+          "hard": 51840,
+          "impoppable": 57600
+        },
+        "description": "Shears the very air into a lethal sawblade, relentlessly shredding anything in its path."
+      }
+    ],
+    "paragon": null
+  },
+  "tower:bomb-shooter": {
+    "top": [
+      {
+        "tier": 1,
+        "name": "Bigger Bombs",
+        "cost": 250,
+        "costs": {
+          "easy": 215,
+          "medium": 250,
+          "hard": 270,
+          "impoppable": 300
+        },
+        "description": "Shoots larger bombs, they have a larger blast area and more popping power."
+      },
+      {
+        "tier": 2,
+        "name": "Heavy Bombs",
+        "cost": 650,
+        "costs": {
+          "easy": 555,
+          "medium": 650,
+          "hard": 700,
+          "impoppable": 780
+        },
+        "description": "Heavy duty bombs can smash through 2 layers of Bloon at once and pop more Bloons."
+      },
+      {
+        "tier": 3,
+        "name": "Really Big Bombs",
+        "cost": 1100,
+        "costs": {
+          "easy": 935,
+          "medium": 1100,
+          "hard": 1190,
+          "impoppable": 1320
+        },
+        "description": "Huge bombs deal greater damage in a large area and knock Bloons back along the path."
+      },
+      {
+        "tier": 4,
+        "name": "Bloon Impact",
+        "cost": 2800,
+        "costs": {
+          "easy": 2380,
+          "medium": 2800,
+          "hard": 3025,
+          "impoppable": 3360
+        },
+        "description": "Explosions become so violent Bloons are stunned for a short time when they are hit. Range is increased and frags are even more effective."
+      },
+      {
+        "tier": 5,
+        "name": "Bloon Crush",
+        "cost": 55000,
+        "costs": {
+          "easy": 46750,
+          "medium": 55000,
+          "hard": 59400,
+          "impoppable": 66000
+        },
+        "description": "Bloon shattering explosions do massive damage and can stun MOAB-Class Bloons."
+      }
+    ],
+    "middle": [
+      {
+        "tier": 1,
+        "name": "Faster Reload",
+        "cost": 250,
+        "costs": {
+          "easy": 215,
+          "medium": 250,
+          "hard": 270,
+          "impoppable": 300
+        },
+        "description": "Reloads faster."
+      },
+      {
+        "tier": 2,
+        "name": "Missile Launcher",
+        "cost": 400,
+        "costs": {
+          "easy": 340,
+          "medium": 400,
+          "hard": 430,
+          "impoppable": 480
+        },
+        "description": "Exchanges bombs for missiles, which fire faster, fly faster, and increase range."
+      },
+      {
+        "tier": 3,
+        "name": "MOAB Mauler",
+        "cost": 1000,
+        "costs": {
+          "easy": 850,
+          "medium": 1000,
+          "hard": 1080,
+          "impoppable": 1200
+        },
+        "description": "MOAB Maulers do much more damage to MOAB-Class Bloons."
+      },
+      {
+        "tier": 4,
+        "name": "MOAB Assassin",
+        "cost": 3450,
+        "costs": {
+          "easy": 2935,
+          "medium": 3450,
+          "hard": 3725,
+          "impoppable": 4140
+        },
+        "description": "Assassinate MOAB Ability: Special missile flies out and does massive damage to MOAB class Bloons. Regular attack range and MOAB-class damage also increased."
+      },
+      {
+        "tier": 5,
+        "name": "MOAB Eliminator",
+        "cost": 26000,
+        "costs": {
+          "easy": 22100,
+          "medium": 26000,
+          "hard": 28080,
+          "impoppable": 31200
+        },
+        "description": "Massive damage to MOABs and Assassinate ability deals 6x damage with a short cooldown."
+      }
+    ],
+    "bottom": [
+      {
+        "tier": 1,
+        "name": "Extra Range",
+        "cost": 200,
+        "costs": {
+          "easy": 170,
+          "medium": 200,
+          "hard": 215,
+          "impoppable": 240
+        },
+        "description": "Increases attack range."
+      },
+      {
+        "tier": 2,
+        "name": "Frag Bombs",
+        "cost": 300,
+        "costs": {
+          "easy": 255,
+          "medium": 300,
+          "hard": 325,
+          "impoppable": 360
+        },
+        "description": "Explosions throw out sharp fragments that can pop more Bloons."
+      },
+      {
+        "tier": 3,
+        "name": "Cluster Bombs",
+        "cost": 700,
+        "costs": {
+          "easy": 595,
+          "medium": 700,
+          "hard": 755,
+          "impoppable": 840
+        },
+        "description": "Throws out secondary bombs instead of sharp fragments every shot."
+      },
+      {
+        "tier": 4,
+        "name": "Recursive Cluster",
+        "cost": 2500,
+        "costs": {
+          "easy": 2125,
+          "medium": 2500,
+          "hard": 2700,
+          "impoppable": 3000
+        },
+        "description": "Every second shot the cluster bombs send out more cluster bombs for even more destruction."
+      },
+      {
+        "tier": 5,
+        "name": "Bomb Blitz",
+        "cost": 30000,
+        "costs": {
+          "easy": 25500,
+          "medium": 30000,
+          "hard": 32400,
+          "impoppable": 36000
+        },
+        "description": "Deals much more damage and gains the passive Bomb Storm Ability - when lives would be lost, the Bomb Storm automatically triggers, which destroys all but the biggest of Bloons."
+      }
+    ],
+    "paragon": {
+      "name": "Ballistic Obliteration Missile Bunker",
+      "cost": 650000,
+      "costs": {
+        "easy": 552500,
+        "medium": 650000,
+        "hard": 702000,
+        "impoppable": 780000
+      },
+      "description": "Cluster explosions, anti-MOAB explosions, Bloon stunning explosions, knockback explosions. BOMB has it all!"
+    }
+  },
+  "tower:boomerang-monkey": {
+    "top": [
+      {
+        "tier": 1,
+        "name": "Improved Rangs",
+        "cost": 200,
+        "costs": {
+          "easy": 170,
+          "medium": 200,
+          "hard": 215,
+          "impoppable": 240
+        },
+        "description": "Can pop up to 8 Bloons per throw."
+      },
+      {
+        "tier": 2,
+        "name": "Glaives",
+        "cost": 280,
+        "costs": {
+          "easy": 240,
+          "medium": 280,
+          "hard": 300,
+          "impoppable": 335
+        },
+        "description": "Throws glaives instead of boomerangs. Glaives are bigger and faster, hitting more Bloons with each throw."
+      },
+      {
+        "tier": 3,
+        "name": "Glaive Ricochet",
+        "cost": 600,
+        "costs": {
+          "easy": 510,
+          "medium": 600,
+          "hard": 650,
+          "impoppable": 720
+        },
+        "description": "Glaives will bounce from Bloon to Bloon automatically and aggressively."
+      },
+      {
+        "tier": 4,
+        "name": "M.O.A.R Glaives",
+        "cost": 2000,
+        "costs": {
+          "easy": 1700,
+          "medium": 2000,
+          "hard": 2160,
+          "impoppable": 2400
+        },
+        "description": "Multiple Object Advanced Ricochet greatly enhances the already extraordinary powers of the Glaive Ricochet Monkey."
+      },
+      {
+        "tier": 5,
+        "name": "Glaive Lord",
+        "cost": 32500,
+        "costs": {
+          "easy": 27625,
+          "medium": 32500,
+          "hard": 35100,
+          "impoppable": 39000
+        },
+        "description": "Glaive Lord surrounds itself in 3 special glaives that shred anything that comes near. Glaive Lord's glaives now rip through MOAB-class Bloons, slowly tearing them apart from the inside."
+      }
+    ],
+    "middle": [
+      {
+        "tier": 1,
+        "name": "Faster Throwing",
+        "cost": 175,
+        "costs": {
+          "easy": 150,
+          "medium": 175,
+          "hard": 190,
+          "impoppable": 210
+        },
+        "description": "Throws boomerangs faster."
+      },
+      {
+        "tier": 2,
+        "name": "Faster Rangs",
+        "cost": 250,
+        "costs": {
+          "easy": 215,
+          "medium": 250,
+          "hard": 270,
+          "impoppable": 300
+        },
+        "description": "Boomerangs fire and travel faster."
+      },
+      {
+        "tier": 3,
+        "name": "Bionic Boomerang",
+        "cost": 1250,
+        "costs": {
+          "easy": 1065,
+          "medium": 1250,
+          "hard": 1350,
+          "impoppable": 1500
+        },
+        "description": "Replaces arm with a strong bionic arm that can throw boomerangs extremely fast and do more damage to MOAB class Bloons."
+      },
+      {
+        "tier": 4,
+        "name": "Turbo Charge",
+        "cost": 4200,
+        "costs": {
+          "easy": 3570,
+          "medium": 4200,
+          "hard": 4535,
+          "impoppable": 5040
+        },
+        "description": "Turbo Charge ability: Makes this Monkey attack incredibly fast for 10 seconds."
+      },
+      {
+        "tier": 5,
+        "name": "Perma Charge",
+        "cost": 35000,
+        "costs": {
+          "easy": 29750,
+          "medium": 35000,
+          "hard": 37800,
+          "impoppable": 42000
+        },
+        "description": "Perma Charge has permanent super fast attack speed. Ability increases the lethality even more."
+      }
+    ],
+    "bottom": [
+      {
+        "tier": 1,
+        "name": "Long Range Rangs",
+        "cost": 100,
+        "costs": {
+          "easy": 85,
+          "medium": 100,
+          "hard": 110,
+          "impoppable": 120
+        },
+        "description": "Can throw boomerangs further than normal."
+      },
+      {
+        "tier": 2,
+        "name": "Red Hot Rangs",
+        "cost": 300,
+        "costs": {
+          "easy": 255,
+          "medium": 300,
+          "hard": 325,
+          "impoppable": 360
+        },
+        "description": "Boomerangs now pop Frozen and Lead Bloons and do more damage to all."
+      },
+      {
+        "tier": 3,
+        "name": "Kylie Boomerang",
+        "cost": 1300,
+        "costs": {
+          "easy": 1105,
+          "medium": 1300,
+          "hard": 1405,
+          "impoppable": 1560
+        },
+        "description": "Throws heavy Kylie boomerangs that follow a straight path instead of curved."
+      },
+      {
+        "tier": 4,
+        "name": "MOAB Press",
+        "cost": 2700,
+        "costs": {
+          "easy": 2295,
+          "medium": 2700,
+          "hard": 2915,
+          "impoppable": 3240
+        },
+        "description": "Heavy Kylie boomerang hits MOAB-Class Bloons multiple times per throw and sometimes knocks them back a short way along the path."
+      },
+      {
+        "tier": 5,
+        "name": "MOAB Domination",
+        "cost": 50000,
+        "costs": {
+          "easy": 42500,
+          "medium": 50000,
+          "hard": 54000,
+          "impoppable": 60000
+        },
+        "description": "Special knockback kylies trigger more often and do lots of extra damage."
+      }
+    ],
+    "paragon": {
+      "name": "Glaive Dominus",
+      "cost": 375000,
+      "costs": {
+        "easy": 318750,
+        "medium": 375000,
+        "hard": 405000,
+        "impoppable": 450000
+      },
+      "description": "The Bloons will look upon my Glaives, and they will know fear."
+    }
+  },
+  "tower:dart-monkey": {
+    "top": [
+      {
+        "tier": 1,
+        "name": "Sharp Shots",
+        "cost": 140,
+        "costs": {
+          "easy": 120,
+          "medium": 140,
+          "hard": 150,
+          "impoppable": 165
+        },
+        "description": "Can pop 1 extra Bloon per shot."
+      },
+      {
+        "tier": 2,
+        "name": "Razor Sharp Shots",
+        "cost": 200,
+        "costs": {
+          "easy": 170,
+          "medium": 200,
+          "hard": 215,
+          "impoppable": 240
+        },
+        "description": "Can pop 2 more Bloons per shot."
+      },
+      {
+        "tier": 3,
+        "name": "Spike-o-pult",
+        "cost": 320,
+        "costs": {
+          "easy": 275,
+          "medium": 320,
+          "hard": 345,
+          "impoppable": 385
+        },
+        "description": "Converts the Dart Monkey into a slower attacking Spike-o-pult that hurls large spiked balls. Each ball can pop lots of Bloons and rebounds off obstacles."
+      },
+      {
+        "tier": 4,
+        "name": "Juggernaut",
+        "cost": 1800,
+        "costs": {
+          "easy": 1530,
+          "medium": 1800,
+          "hard": 1945,
+          "impoppable": 2160
+        },
+        "description": "Hurls a giant spiked ball that pops Lead and excels at crushing Ceramic and Fortified Bloons."
+      },
+      {
+        "tier": 5,
+        "name": "Ultra-Juggernaut",
+        "cost": 15000,
+        "costs": {
+          "easy": 12750,
+          "medium": 15000,
+          "hard": 16200,
+          "impoppable": 18000
+        },
+        "description": "Gigantic spiked ball splits twice into 6 Juggernaut balls for even more destructive power against Ceramic, Fortified and Lead Bloons."
+      }
+    ],
+    "middle": [
+      {
+        "tier": 1,
+        "name": "Quick Shots",
+        "cost": 100,
+        "costs": {
+          "easy": 85,
+          "medium": 100,
+          "hard": 110,
+          "impoppable": 120
+        },
+        "description": "Shoots 15% faster."
+      },
+      {
+        "tier": 2,
+        "name": "Very Quick Shots",
+        "cost": 190,
+        "costs": {
+          "easy": 160,
+          "medium": 190,
+          "hard": 205,
+          "impoppable": 225
+        },
+        "description": "Shoots 33% faster!"
+      },
+      {
+        "tier": 3,
+        "name": "Triple Shot",
+        "cost": 450,
+        "costs": {
+          "easy": 385,
+          "medium": 450,
+          "hard": 485,
+          "impoppable": 540
+        },
+        "description": "Throws 3 darts at a time instead of 1."
+      },
+      {
+        "tier": 4,
+        "name": "Super Monkey Fan Club",
+        "cost": 7200,
+        "costs": {
+          "easy": 6120,
+          "medium": 7200,
+          "hard": 7775,
+          "impoppable": 8640
+        },
+        "description": "Super Monkey Fan Club Ability: Converts up to 10 nearby Dart Monkeys including itself into Super Monkeys for 15 seconds."
+      },
+      {
+        "tier": 5,
+        "name": "Plasma Monkey Fan Club",
+        "cost": 45000,
+        "costs": {
+          "easy": 38250,
+          "medium": 45000,
+          "hard": 48600,
+          "impoppable": 54000
+        },
+        "description": "Elite membership of this club grants the Dart Monkeys even more power!"
+      }
+    ],
+    "bottom": [
+      {
+        "tier": 1,
+        "name": "Long Range Darts",
+        "cost": 90,
+        "costs": {
+          "easy": 75,
+          "medium": 90,
+          "hard": 95,
+          "impoppable": 105
+        },
+        "description": "Makes the Dart Monkey shoot further than normal."
+      },
+      {
+        "tier": 2,
+        "name": "Enhanced Eyesight",
+        "cost": 200,
+        "costs": {
+          "easy": 170,
+          "medium": 200,
+          "hard": 215,
+          "impoppable": 240
+        },
+        "description": "Shoots even further and can detect Camo Bloons."
+      },
+      {
+        "tier": 3,
+        "name": "Crossbow",
+        "cost": 575,
+        "costs": {
+          "easy": 490,
+          "medium": 575,
+          "hard": 620,
+          "impoppable": 690
+        },
+        "description": "Uses a long range Crossbow that can pop 3 layers of Bloon for every hit."
+      },
+      {
+        "tier": 4,
+        "name": "Sharp Shooter",
+        "cost": 2050,
+        "costs": {
+          "easy": 1745,
+          "medium": 2050,
+          "hard": 2215,
+          "impoppable": 2460
+        },
+        "description": "Sharp Shooter attacks faster and does powerful Crit shots every few shots that do a lot more damage."
+      },
+      {
+        "tier": 5,
+        "name": "Crossbow Master",
+        "cost": 21500,
+        "costs": {
+          "easy": 18275,
+          "medium": 21500,
+          "hard": 23220,
+          "impoppable": 25800
+        },
+        "description": "Crossbow Master shoots really fast and devastates most Bloon types with ease."
+      }
+    ],
+    "paragon": {
+      "name": "Apex Plasma Master",
+      "cost": 150000,
+      "costs": {
+        "easy": 127500,
+        "medium": 150000,
+        "hard": 162000,
+        "impoppable": 180000
+      },
+      "description": "Fill the area with Bloon shredding plasma juggernaut balls, leaving nothing behind..."
+    }
+  },
+  "tower:dartling-gunner": {
+    "top": [
+      {
+        "tier": 1,
+        "name": "Focused Firing",
+        "cost": 300,
+        "costs": {
+          "easy": 255,
+          "medium": 300,
+          "hard": 325,
+          "impoppable": 360
+        },
+        "description": "Increases accuracy of the Dartling Gun."
+      },
+      {
+        "tier": 2,
+        "name": "Laser Shock",
+        "cost": 900,
+        "costs": {
+          "easy": 765,
+          "medium": 900,
+          "hard": 970,
+          "impoppable": 1080
+        },
+        "description": "Laser tipped shots shock Bloons into popping again 1 second after being struck."
+      },
+      {
+        "tier": 3,
+        "name": "Laser Cannon",
+        "cost": 3000,
+        "costs": {
+          "easy": 2550,
+          "medium": 3000,
+          "hard": 3240,
+          "impoppable": 3600
+        },
+        "description": "Rapidly fires much more powerful laser blasts that can pop Frozen Bloons, and deal increased MOAB damage."
+      },
+      {
+        "tier": 4,
+        "name": "Plasma Accelerator",
+        "cost": 11750,
+        "costs": {
+          "easy": 9990,
+          "medium": 11750,
+          "hard": 12690,
+          "impoppable": 14100
+        },
+        "description": "Concentrates a powerful beam of energy to a single point."
+      },
+      {
+        "tier": 5,
+        "name": "Ray of Doom",
+        "cost": 75000,
+        "costs": {
+          "easy": 63750,
+          "medium": 75000,
+          "hard": 81000,
+          "impoppable": 90000
+        },
+        "description": "Creates a solid line of annihilation. You can erase most Bloons at your leisure."
+      }
+    ],
+    "middle": [
+      {
+        "tier": 1,
+        "name": "Advanced Targeting",
+        "cost": 250,
+        "costs": {
+          "easy": 215,
+          "medium": 250,
+          "hard": 270,
+          "impoppable": 300
+        },
+        "description": "Allows Dartling Gunner to hit Camo Bloons."
+      },
+      {
+        "tier": 2,
+        "name": "Faster Barrel Spin",
+        "cost": 950,
+        "costs": {
+          "easy": 810,
+          "medium": 950,
+          "hard": 1025,
+          "impoppable": 1140
+        },
+        "description": "Makes gun fire much faster."
+      },
+      {
+        "tier": 3,
+        "name": "Hydra Rocket Pods",
+        "cost": 4500,
+        "costs": {
+          "easy": 3825,
+          "medium": 4500,
+          "hard": 4860,
+          "impoppable": 5400
+        },
+        "description": "Shoots depleted bloontonium missiles that can damage all Bloon types and trigger multiple explosions."
+      },
+      {
+        "tier": 4,
+        "name": "Rocket Storm",
+        "cost": 5000,
+        "costs": {
+          "easy": 4250,
+          "medium": 5000,
+          "hard": 5400,
+          "impoppable": 6000
+        },
+        "description": "Rocket Storm ability: Launches a powerful storm of rockets in a wide cone."
+      },
+      {
+        "tier": 5,
+        "name": "M.A.D",
+        "cost": 55000,
+        "costs": {
+          "easy": 46750,
+          "medium": 55000,
+          "hard": 59400,
+          "impoppable": 66000
+        },
+        "description": "MOAB Assured Destroyer. Slower firing mega missiles deal extreme damage to MOAB-class Bloons."
+      }
+    ],
+    "bottom": [
+      {
+        "tier": 1,
+        "name": "Faster Swivel",
+        "cost": 150,
+        "costs": {
+          "easy": 130,
+          "medium": 150,
+          "hard": 160,
+          "impoppable": 180
+        },
+        "description": "Barrel can swivel much faster."
+      },
+      {
+        "tier": 2,
+        "name": "Powerful Darts",
+        "cost": 1200,
+        "costs": {
+          "easy": 1020,
+          "medium": 1200,
+          "hard": 1295,
+          "impoppable": 1440
+        },
+        "description": "Darts move faster, can pop frozen Bloons and can pop 3 Bloons each."
+      },
+      {
+        "tier": 3,
+        "name": "Buckshot",
+        "cost": 3000,
+        "costs": {
+          "easy": 2550,
+          "medium": 3000,
+          "hard": 3240,
+          "impoppable": 3600
+        },
+        "description": "Shoots blasts of deadly buckshot instead of darts."
+      },
+      {
+        "tier": 4,
+        "name": "Bloon Area Denial System",
+        "cost": 12000,
+        "costs": {
+          "easy": 10200,
+          "medium": 12000,
+          "hard": 12960,
+          "impoppable": 14400
+        },
+        "description": "4-barreled auto-cannon that can be set to attack automatically."
+      },
+      {
+        "tier": 5,
+        "name": "Bloon Exclusion Zone",
+        "cost": 58000,
+        "costs": {
+          "easy": 49300,
+          "medium": 58000,
+          "hard": 62640,
+          "impoppable": 69600
+        },
+        "description": "Upgraded to 6 barrels and massively increased damage. Bloons are excluded from existence."
+      }
+    ],
+    "paragon": null
+  },
+  "tower:desperado": {
+    "top": [
+      {
+        "tier": 1,
+        "name": "Quickdraw",
+        "cost": 200,
+        "costs": {
+          "easy": 170,
+          "medium": 200,
+          "hard": 215,
+          "impoppable": 240
+        },
+        "description": "Attacks faster the further Bloons are from Desperado."
+      },
+      {
+        "tier": 2,
+        "name": "Standoff",
+        "cost": 200,
+        "costs": {
+          "easy": 170,
+          "medium": 200,
+          "hard": 215,
+          "impoppable": 240
+        },
+        "description": "Attacks faster the fewer Bloons are in range."
+      },
+      {
+        "tier": 3,
+        "name": "Big Iron",
+        "cost": 1200,
+        "costs": {
+          "easy": 1020,
+          "medium": 1200,
+          "hard": 1295,
+          "impoppable": 1440
+        },
+        "description": "Upgrades pistol to a 6-shot revolver that can pop Lead Bloons. Attacks even faster the fewer Bloons are in range."
+      },
+      {
+        "tier": 4,
+        "name": "Twin Sixes",
+        "cost": 5800,
+        "costs": {
+          "easy": 4930,
+          "medium": 5800,
+          "hard": 6265,
+          "impoppable": 6960
+        },
+        "description": "Gains twin higher damage revolvers."
+      },
+      {
+        "tier": 5,
+        "name": "The Blazing Sun",
+        "cost": 16500,
+        "costs": {
+          "easy": 14025,
+          "medium": 16500,
+          "hard": 17820,
+          "impoppable": 19800
+        },
+        "description": "They say Desperado shoots so fast them revolvers catch alight."
+      }
+    ],
+    "middle": [
+      {
+        "tier": 1,
+        "name": "Eagle Eye",
+        "cost": 150,
+        "costs": {
+          "easy": 130,
+          "medium": 150,
+          "hard": 160,
+          "impoppable": 180
+        },
+        "description": "Desperado can see Camo Bloons."
+      },
+      {
+        "tier": 2,
+        "name": "Bullseye",
+        "cost": 350,
+        "costs": {
+          "easy": 300,
+          "medium": 350,
+          "hard": 380,
+          "impoppable": 420
+        },
+        "description": "Shots get a chance to Crit. Chance to Crit goes up when target Bloon is further away."
+      },
+      {
+        "tier": 3,
+        "name": "Deadeye",
+        "cost": 3000,
+        "costs": {
+          "easy": 2550,
+          "medium": 3000,
+          "hard": 3240,
+          "impoppable": 3600
+        },
+        "description": "Take Aim ability: target Monkey gains improved range, accuracy, and Camo detection. Desperado gains a long range rifle to use against distant targets. Rifle shots excel against Fortified targets and can pop Lead Bloons."
+      },
+      {
+        "tier": 4,
+        "name": "Bounty Hunter",
+        "cost": 6000,
+        "costs": {
+          "easy": 5100,
+          "medium": 6000,
+          "hard": 6480,
+          "impoppable": 7200
+        },
+        "description": "Marked to Pop ability: Marks extra Bloons, then proceeds to attack all Marked Bloons. Marked Bloons take more damage and give more cash. All Desperados can target Marked Bloons."
+      },
+      {
+        "tier": 5,
+        "name": "Golden Justice",
+        "cost": 42000,
+        "costs": {
+          "easy": 35700,
+          "medium": 42000,
+          "hard": 45360,
+          "impoppable": 50400
+        },
+        "description": "They say Desperado's longarm can hit clean through an army of Bloons."
+      }
+    ],
+    "bottom": [
+      {
+        "tier": 1,
+        "name": "Wanderer",
+        "cost": 220,
+        "costs": {
+          "easy": 190,
+          "medium": 220,
+          "hard": 235,
+          "impoppable": 265
+        },
+        "description": "A Wanderer works best alone. Desperado attacks much faster, but less so when more Monkeys are in each weapon's attack range."
+      },
+      {
+        "tier": 2,
+        "name": "Nomad",
+        "cost": 280,
+        "costs": {
+          "easy": 240,
+          "medium": 280,
+          "hard": 300,
+          "impoppable": 335
+        },
+        "description": "Attacks faster the more Bloons are in range. When lives are lost gets temporary range and attack speed increase, plus a small amount of cash if a Bloon leaked."
+      },
+      {
+        "tier": 3,
+        "name": "Enforcer",
+        "cost": 2100,
+        "costs": {
+          "easy": 1785,
+          "medium": 2100,
+          "hard": 2270,
+          "impoppable": 2520
+        },
+        "description": "Uses a shotgun that can knock back Bloons when they get within close range."
+      },
+      {
+        "tier": 4,
+        "name": "Avenger",
+        "cost": 9500,
+        "costs": {
+          "easy": 8075,
+          "medium": 9500,
+          "hard": 10260,
+          "impoppable": 11400
+        },
+        "description": "Shotgun hits release shrapnel and can even knock back MOABs. When lives are lost, weaker Bloons only take 1 life each for a short time."
+      },
+      {
+        "tier": 5,
+        "name": "The Desert Phantom",
+        "cost": 31000,
+        "costs": {
+          "easy": 26350,
+          "medium": 31000,
+          "hard": 33480,
+          "impoppable": 37200
+        },
+        "description": "They say Desperado hits so hard it's like a mine blast."
+      }
+    ],
+    "paragon": null
+  },
+  "tower:druid": {
+    "top": [
+      {
+        "tier": 1,
+        "name": "Hard Thorns",
+        "cost": 350,
+        "costs": {
+          "easy": 300,
+          "medium": 350,
+          "hard": 380,
+          "impoppable": 420
+        },
+        "description": "Hard thorns can pop 2 Bloons each and pop any Bloon type."
+      },
+      {
+        "tier": 2,
+        "name": "Heart of Thunder",
+        "cost": 850,
+        "costs": {
+          "easy": 725,
+          "medium": 850,
+          "hard": 920,
+          "impoppable": 1020
+        },
+        "description": "Unleashes regular blasts of forked lightning that arc from Bloon to Bloon."
+      },
+      {
+        "tier": 3,
+        "name": "Druid of the Storm",
+        "cost": 1700,
+        "costs": {
+          "easy": 1445,
+          "medium": 1700,
+          "hard": 1835,
+          "impoppable": 2040
+        },
+        "description": "Gusts of wind blow Bloons off the track away from the exit."
+      },
+      {
+        "tier": 4,
+        "name": "Ball Lightning",
+        "cost": 4500,
+        "costs": {
+          "easy": 3825,
+          "medium": 4500,
+          "hard": 4860,
+          "impoppable": 5400
+        },
+        "description": "Able to perceive Camo Bloons. Creates powerful balls of lightning that can freeze Bloons. Additional lightning bolts arc off main attack to nearby Bloons."
+      },
+      {
+        "tier": 5,
+        "name": "Monarch of Storms",
+        "cost": 60000,
+        "costs": {
+          "easy": 51000,
+          "medium": 60000,
+          "hard": 64800,
+          "impoppable": 72000
+        },
+        "description": "Calls forth a relentless barrage of superstorms. Blasts all Bloon types for massive damage and blows them away from the exit."
+      }
+    ],
+    "middle": [
+      {
+        "tier": 1,
+        "name": "Thorn Swarm",
+        "cost": 250,
+        "costs": {
+          "easy": 215,
+          "medium": 250,
+          "hard": 270,
+          "impoppable": 300
+        },
+        "description": "Shoots 8 thorns per shot instead of 5."
+      },
+      {
+        "tier": 2,
+        "name": "Heart of Oak",
+        "cost": 350,
+        "costs": {
+          "easy": 300,
+          "medium": 350,
+          "hard": 380,
+          "impoppable": 420
+        },
+        "description": "Attacks convert Regrow Bloons into normal Bloons. Gains 1% pierce for every life gained from the starting value after the upgrade. Maxes at 100% and diminishes if lives are lost."
+      },
+      {
+        "tier": 3,
+        "name": "Druid of the Jungle",
+        "cost": 1050,
+        "costs": {
+          "easy": 895,
+          "medium": 1050,
+          "hard": 1135,
+          "impoppable": 1260
+        },
+        "description": "Calls a vine from the ground to entangle and crush Bloons one at a time, leaving behind a deadly thorn pile."
+      },
+      {
+        "tier": 4,
+        "name": "Jungle's Bounty",
+        "cost": 4900,
+        "costs": {
+          "easy": 4165,
+          "medium": 4900,
+          "hard": 5290,
+          "impoppable": 5880
+        },
+        "description": "Vines create stronger thorn piles. Druid generates cash and lives at the end of each round, plus extra cash per Banana Farm near the Druid. Vine Crush Ability: Vines grab many Bloons at once, following Druid's target priority."
+      },
+      {
+        "tier": 5,
+        "name": "Spirit of the Forest",
+        "cost": 35000,
+        "costs": {
+          "easy": 29750,
+          "medium": 35000,
+          "hard": 37800,
+          "impoppable": 42000
+        },
+        "description": "Grows thorned vines along the path that deal constant damage and bonus damage to ceramics. Vines nearest the Spirit of the Forest do more damage. Activated ability grabs more Bloons."
+      }
+    ],
+    "bottom": [
+      {
+        "tier": 1,
+        "name": "Druidic Reach",
+        "cost": 100,
+        "costs": {
+          "easy": 85,
+          "medium": 100,
+          "hard": 110,
+          "impoppable": 120
+        },
+        "description": "Increases range by a large amount."
+      },
+      {
+        "tier": 2,
+        "name": "Heart of Vengeance",
+        "cost": 300,
+        "costs": {
+          "easy": 255,
+          "medium": 300,
+          "hard": 325,
+          "impoppable": 360
+        },
+        "description": "Gains 10% attack speed and 1% for every life lost from the starting value after the upgrade. Maxes at 50% and diminishes if lives are restored."
+      },
+      {
+        "tier": 3,
+        "name": "Druid of Wrath",
+        "cost": 600,
+        "costs": {
+          "easy": 510,
+          "medium": 600,
+          "hard": 650,
+          "impoppable": 720
+        },
+        "description": "Gains attack speed during the round as long as the Druid is attacking Bloons."
+      },
+      {
+        "tier": 4,
+        "name": "Poplust",
+        "cost": 2350,
+        "costs": {
+          "easy": 2000,
+          "medium": 2350,
+          "hard": 2540,
+          "impoppable": 2820
+        },
+        "description": "Boosts attack speed and pierce for other Druids in the radius. Can stack up to 5 times on any single Druid."
+      },
+      {
+        "tier": 5,
+        "name": "Avatar of Wrath",
+        "cost": 45000,
+        "costs": {
+          "easy": 38250,
+          "medium": 45000,
+          "hard": 48600,
+          "impoppable": 54000
+        },
+        "description": "The more Bloons there are, the more damage it does!"
+      }
+    ],
+    "paragon": {
+      "name": "Root of all Nature",
+      "cost": 475000,
+      "costs": {
+        "easy": 403750,
+        "medium": 475000,
+        "hard": 513000,
+        "impoppable": 570000
+      },
+      "description": "That from which all life branches."
+    }
+  },
+  "tower:engineer-monkey": {
+    "top": [
+      {
+        "tier": 1,
+        "name": "Sentry Gun",
+        "cost": 500,
+        "costs": {
+          "easy": 425,
+          "medium": 500,
+          "hard": 540,
+          "impoppable": 600
+        },
+        "description": "Creates temporary sentry guns and deploys them close to track anywhere in radius."
+      },
+      {
+        "tier": 2,
+        "name": "Faster Engineering",
+        "cost": 400,
+        "costs": {
+          "easy": 340,
+          "medium": 400,
+          "hard": 430,
+          "impoppable": 480
+        },
+        "description": "Increased efficiency allows the Engineer to produce sentries, foam and bloon traps more often."
+      },
+      {
+        "tier": 3,
+        "name": "Sprockets",
+        "cost": 575,
+        "costs": {
+          "easy": 490,
+          "medium": 575,
+          "hard": 620,
+          "impoppable": 690
+        },
+        "description": "Increases sentry gun and Engineer attack speed."
+      },
+      {
+        "tier": 4,
+        "name": "Sentry Expert",
+        "cost": 2500,
+        "costs": {
+          "easy": 2125,
+          "medium": 2500,
+          "hard": 2700,
+          "impoppable": 3000
+        },
+        "description": "Sentries deploy with different damage types based on your need."
+      },
+      {
+        "tier": 5,
+        "name": "Sentry Champion",
+        "cost": 32000,
+        "costs": {
+          "easy": 27200,
+          "medium": 32000,
+          "hard": 34560,
+          "impoppable": 38400
+        },
+        "description": "Creates super-powerful but highly unstable sentries."
+      }
+    ],
+    "middle": [
+      {
+        "tier": 1,
+        "name": "Larger Service Area",
+        "cost": 250,
+        "costs": {
+          "easy": 215,
+          "medium": 250,
+          "hard": 270,
+          "impoppable": 300
+        },
+        "description": "Shoots further and deploys sentries in a much larger area. Sentries have longer range."
+      },
+      {
+        "tier": 2,
+        "name": "Deconstruction",
+        "cost": 350,
+        "costs": {
+          "easy": 300,
+          "medium": 350,
+          "hard": 380,
+          "impoppable": 420
+        },
+        "description": "Nail gun and Sentry shots do extra damage to MOAB-class and Fortified Bloons."
+      },
+      {
+        "tier": 3,
+        "name": "Cleansing Foam",
+        "cost": 900,
+        "costs": {
+          "easy": 765,
+          "medium": 900,
+          "hard": 970,
+          "impoppable": 1080
+        },
+        "description": "Sprays foam that removes Camo and Regrow and pops Lead Bloons."
+      },
+      {
+        "tier": 4,
+        "name": "Overclock",
+        "cost": 13500,
+        "costs": {
+          "easy": 11475,
+          "medium": 13500,
+          "hard": 14580,
+          "impoppable": 16200
+        },
+        "description": "Overclock Ability: Target another tower to supercharge its attack speed for a short time."
+      },
+      {
+        "tier": 5,
+        "name": "Ultraboost",
+        "cost": 72000,
+        "costs": {
+          "easy": 61200,
+          "medium": 72000,
+          "hard": 77760,
+          "impoppable": 86400
+        },
+        "description": "Ultra-Overclocked Monkeys gain a small but permanent boost every time they are overclocked."
+      }
+    ],
+    "bottom": [
+      {
+        "tier": 1,
+        "name": "Oversize Nails",
+        "cost": 450,
+        "costs": {
+          "easy": 385,
+          "medium": 450,
+          "hard": 485,
+          "impoppable": 540
+        },
+        "description": "Massivization allows nails to pop 8 Bloons at once, including frozen. Also increases Foam and Sentry effectiveness."
+      },
+      {
+        "tier": 2,
+        "name": "Pin",
+        "cost": 220,
+        "costs": {
+          "easy": 190,
+          "medium": 220,
+          "hard": 235,
+          "impoppable": 265
+        },
+        "description": "Pins Bloons in place for a short time when struck."
+      },
+      {
+        "tier": 3,
+        "name": "Double Gun",
+        "cost": 450,
+        "costs": {
+          "easy": 385,
+          "medium": 450,
+          "hard": 485,
+          "impoppable": 540
+        },
+        "description": "Two guns for twice the fun."
+      },
+      {
+        "tier": 4,
+        "name": "Bloon Trap",
+        "cost": 3600,
+        "costs": {
+          "easy": 3060,
+          "medium": 3600,
+          "hard": 3890,
+          "impoppable": 4320
+        },
+        "description": "Bloon trap captures Bloons until full. Select to empty full trap for cash."
+      },
+      {
+        "tier": 5,
+        "name": "XXXL Trap",
+        "cost": 45000,
+        "costs": {
+          "easy": 38250,
+          "medium": 45000,
+          "hard": 48600,
+          "impoppable": 54000
+        },
+        "description": "Huge Bloon traps can trap some of the largest Bloons in them..."
+      }
+    ],
+    "paragon": {
+      "name": "Master Builder",
+      "cost": 600000,
+      "costs": {
+        "easy": 510000,
+        "medium": 600000,
+        "hard": 648000,
+        "impoppable": 720000
+      },
+      "description": "Monkey engineering developed to perfection. Can Overclock other Paragons, and creates three Mega Sentries that can build their own sentries."
+    }
+  },
+  "tower:glue-gunner": {
+    "top": [
+      {
+        "tier": 1,
+        "name": "Glue Soak",
+        "cost": 200,
+        "costs": {
+          "easy": 170,
+          "medium": 200,
+          "hard": 215,
+          "impoppable": 240
+        },
+        "description": "Glue soaks through all layers of Bloon."
+      },
+      {
+        "tier": 2,
+        "name": "Corrosive Glue",
+        "cost": 300,
+        "costs": {
+          "easy": 255,
+          "medium": 300,
+          "hard": 325,
+          "impoppable": 360
+        },
+        "description": "Glued Bloons pop one layer every few seconds."
+      },
+      {
+        "tier": 3,
+        "name": "Bloon Dissolver",
+        "cost": 2000,
+        "costs": {
+          "easy": 1700,
+          "medium": 2000,
+          "hard": 2160,
+          "impoppable": 2400
+        },
+        "description": "Can glue one additional Bloon per shot and solvents melt two layers every second."
+      },
+      {
+        "tier": 4,
+        "name": "Bloon Liquefier",
+        "cost": 5000,
+        "costs": {
+          "easy": 4250,
+          "medium": 5000,
+          "hard": 5400,
+          "impoppable": 6000
+        },
+        "description": "Applies liquifying compounds that do 10 pops every second, and drops powerful acid onto the track after destroying a Bloon."
+      },
+      {
+        "tier": 5,
+        "name": "The Bloon Solver",
+        "cost": 22500,
+        "costs": {
+          "easy": 19125,
+          "medium": 22500,
+          "hard": 24300,
+          "impoppable": 27000
+        },
+        "description": "Bloons a problem? Here's the solution."
+      }
+    ],
+    "middle": [
+      {
+        "tier": 1,
+        "name": "Bigger Globs",
+        "cost": 100,
+        "costs": {
+          "easy": 85,
+          "medium": 100,
+          "hard": 110,
+          "impoppable": 120
+        },
+        "description": "Can coat 2 Bloons per shot."
+      },
+      {
+        "tier": 2,
+        "name": "Glue Splatter",
+        "cost": 650,
+        "costs": {
+          "easy": 555,
+          "medium": 650,
+          "hard": 700,
+          "impoppable": 780
+        },
+        "description": "Splatters glue across up to 5 Bloons per shot."
+      },
+      {
+        "tier": 3,
+        "name": "Glue Hose",
+        "cost": 1950,
+        "costs": {
+          "easy": 1660,
+          "medium": 1950,
+          "hard": 2105,
+          "impoppable": 2340
+        },
+        "description": "Shoots glue 3x as fast and in a wider area!"
+      },
+      {
+        "tier": 4,
+        "name": "Glue Strike",
+        "cost": 6000,
+        "costs": {
+          "easy": 5100,
+          "medium": 6000,
+          "hard": 6480,
+          "impoppable": 7200
+        },
+        "description": "Glue Strike Ability: Glues all Bloons on screen, removing Lead immunity, and causing them to take more damage from all sources while it lasts."
+      },
+      {
+        "tier": 5,
+        "name": "Glue Storm",
+        "cost": 16000,
+        "costs": {
+          "easy": 13600,
+          "medium": 16000,
+          "hard": 17280,
+          "impoppable": 19200
+        },
+        "description": "Glue Storm Ability: Pelts the whole screen with glue for 20 seconds."
+      }
+    ],
+    "bottom": [
+      {
+        "tier": 1,
+        "name": "Stickier Glue",
+        "cost": 280,
+        "costs": {
+          "easy": 240,
+          "medium": 280,
+          "hard": 300,
+          "impoppable": 335
+        },
+        "description": "Makes glue effect last much longer."
+      },
+      {
+        "tier": 2,
+        "name": "Stronger Glue",
+        "cost": 400,
+        "costs": {
+          "easy": 340,
+          "medium": 400,
+          "hard": 430,
+          "impoppable": 480
+        },
+        "description": "Slows down Bloons even more."
+      },
+      {
+        "tier": 3,
+        "name": "MOAB Glue",
+        "cost": 3600,
+        "costs": {
+          "easy": 3060,
+          "medium": 3600,
+          "hard": 3890,
+          "impoppable": 4320
+        },
+        "description": "Improved glue formula allows it to stick to MOAB-Class Bloons."
+      },
+      {
+        "tier": 4,
+        "name": "Relentless Glue",
+        "cost": 4000,
+        "costs": {
+          "easy": 3400,
+          "medium": 4000,
+          "hard": 4320,
+          "impoppable": 4800
+        },
+        "description": "When a glued Bloon is popped, nearby Bloons are stunned."
+      },
+      {
+        "tier": 5,
+        "name": "Super Glue",
+        "cost": 24000,
+        "costs": {
+          "easy": 20400,
+          "medium": 24000,
+          "hard": 25920,
+          "impoppable": 28800
+        },
+        "description": "Glue so strong it temporarily immobilizes all affected Bloons!"
+      }
+    ],
+    "paragon": null
+  },
+  "tower:heli-pilot": {
+    "top": [
+      {
+        "tier": 1,
+        "name": "Quad Darts",
+        "cost": 800,
+        "costs": {
+          "easy": 680,
+          "medium": 800,
+          "hard": 865,
+          "impoppable": 960
+        },
+        "description": "Shoots 4 darts per volley instead of 2."
+      },
+      {
+        "tier": 2,
+        "name": "Pursuit",
+        "cost": 500,
+        "costs": {
+          "easy": 425,
+          "medium": 500,
+          "hard": 540,
+          "impoppable": 600
+        },
+        "description": "A new targeting option enables Heli to seek and pursue the Bloons automatically."
+      },
+      {
+        "tier": 3,
+        "name": "Razor Rotors",
+        "cost": 1450,
+        "costs": {
+          "easy": 1235,
+          "medium": 1450,
+          "hard": 1565,
+          "impoppable": 1740
+        },
+        "description": "Razor Rotor blades rip up Bloons on contact, including Lead and Frozen Bloons."
+      },
+      {
+        "tier": 4,
+        "name": "Apache Dartship",
+        "cost": 20000,
+        "costs": {
+          "easy": 17000,
+          "medium": 20000,
+          "hard": 21600,
+          "impoppable": 24000
+        },
+        "description": "Adds a large missile array and powerful machine guns."
+      },
+      {
+        "tier": 5,
+        "name": "Apache Prime",
+        "cost": 45000,
+        "costs": {
+          "easy": 38250,
+          "medium": 45000,
+          "hard": 48600,
+          "impoppable": 54000
+        },
+        "description": "The Apache Prime leaves most Bloons wishing they'd never been inflated."
+      }
+    ],
+    "middle": [
+      {
+        "tier": 1,
+        "name": "Bigger Jets",
+        "cost": 300,
+        "costs": {
+          "easy": 255,
+          "medium": 300,
+          "hard": 325,
+          "impoppable": 360
+        },
+        "description": "Powerful jets make Heli move much faster."
+      },
+      {
+        "tier": 2,
+        "name": "IFR",
+        "cost": 600,
+        "costs": {
+          "easy": 510,
+          "medium": 600,
+          "hard": 650,
+          "impoppable": 720
+        },
+        "description": "Allows Heli Pilot to detect and shoot Camo Bloons."
+      },
+      {
+        "tier": 3,
+        "name": "Downdraft",
+        "cost": 3500,
+        "costs": {
+          "easy": 2975,
+          "medium": 3500,
+          "hard": 3780,
+          "impoppable": 4200
+        },
+        "description": "Blows Bloons away from the Heli, back toward the entrance."
+      },
+      {
+        "tier": 4,
+        "name": "Support Chinook",
+        "cost": 9500,
+        "costs": {
+          "easy": 8075,
+          "medium": 9500,
+          "hard": 10260,
+          "impoppable": 11400
+        },
+        "description": "Blows back many more Bloons and gains abilities: Drops lives and cash crates, and can pick up and redeploy most Monkey types."
+      },
+      {
+        "tier": 5,
+        "name": "Special Poperations",
+        "cost": 30000,
+        "costs": {
+          "easy": 25500,
+          "medium": 30000,
+          "hard": 32400,
+          "impoppable": 36000
+        },
+        "description": "Deploys a powerful special Monkey Marine with a machine gun."
+      }
+    ],
+    "bottom": [
+      {
+        "tier": 1,
+        "name": "Faster Darts",
+        "cost": 250,
+        "costs": {
+          "easy": 215,
+          "medium": 250,
+          "hard": 270,
+          "impoppable": 300
+        },
+        "description": "Darts are propelled much faster through the air."
+      },
+      {
+        "tier": 2,
+        "name": "Faster Firing",
+        "cost": 350,
+        "costs": {
+          "easy": 300,
+          "medium": 350,
+          "hard": 380,
+          "impoppable": 420
+        },
+        "description": "Faster attack speed for all Heli attacks."
+      },
+      {
+        "tier": 3,
+        "name": "MOAB Shove",
+        "cost": 3400,
+        "costs": {
+          "easy": 2890,
+          "medium": 3400,
+          "hard": 3670,
+          "impoppable": 4080
+        },
+        "description": "Can collide with and shove MOAB-class Bloons, reversing or slowing their movement. Shove is amplified by Bigger Jets and IFR upgrades."
+      },
+      {
+        "tier": 4,
+        "name": "Comanche Defense",
+        "cost": 8500,
+        "costs": {
+          "easy": 7225,
+          "medium": 8500,
+          "hard": 9180,
+          "impoppable": 10200
+        },
+        "description": "Automatically calls in mini Comanches when they're most needed."
+      },
+      {
+        "tier": 5,
+        "name": "Comanche Commander",
+        "cost": 35000,
+        "costs": {
+          "easy": 29750,
+          "medium": 35000,
+          "hard": 37800,
+          "impoppable": 42000
+        },
+        "description": "Upgraded weapons. Also automatically calls in 3 more Comanches. Permanently."
+      }
+    ],
+    "paragon": null
+  },
+  "tower:ice-monkey": {
+    "top": [
+      {
+        "tier": 1,
+        "name": "Permafrost",
+        "cost": 150,
+        "costs": {
+          "easy": 130,
+          "medium": 150,
+          "hard": 160,
+          "impoppable": 180
+        },
+        "description": "Bloons move slowly even after thawing out."
+      },
+      {
+        "tier": 2,
+        "name": "Cold Snap",
+        "cost": 350,
+        "costs": {
+          "easy": 300,
+          "medium": 350,
+          "hard": 380,
+          "impoppable": 420
+        },
+        "description": "Can freeze and pop Lead and Camo Bloons."
+      },
+      {
+        "tier": 3,
+        "name": "Ice Shards",
+        "cost": 1500,
+        "costs": {
+          "easy": 1275,
+          "medium": 1500,
+          "hard": 1620,
+          "impoppable": 1800
+        },
+        "description": "Removes Camo and Regrow properties when damaging Bloons. Razor sharp shards fly out when Frozen Bloons pop."
+      },
+      {
+        "tier": 4,
+        "name": "Embrittlement",
+        "cost": 2300,
+        "costs": {
+          "easy": 1955,
+          "medium": 2300,
+          "hard": 2485,
+          "impoppable": 2760
+        },
+        "description": "Can hit MOAB-class Bloons. All hit Bloons become brittle, taking extra damage while frozen, and losing Lead immunity for a short time."
+      },
+      {
+        "tier": 5,
+        "name": "Super Brittle",
+        "cost": 28000,
+        "costs": {
+          "easy": 23800,
+          "medium": 28000,
+          "hard": 30240,
+          "impoppable": 33600
+        },
+        "description": "Bloons take huge damage while frozen, while Ice Shards rip through Ceramic Bloons like paper!"
+      }
+    ],
+    "middle": [
+      {
+        "tier": 1,
+        "name": "Enhanced Freeze",
+        "cost": 200,
+        "costs": {
+          "easy": 170,
+          "medium": 200,
+          "hard": 215,
+          "impoppable": 240
+        },
+        "description": "Attacks faster and freezes for longer."
+      },
+      {
+        "tier": 2,
+        "name": "Deep Freeze",
+        "cost": 300,
+        "costs": {
+          "easy": 255,
+          "medium": 300,
+          "hard": 325,
+          "impoppable": 360
+        },
+        "description": "Increases pierce, freezes an extra layer and freeze lasts longer."
+      },
+      {
+        "tier": 3,
+        "name": "Arctic Wind",
+        "cost": 2750,
+        "costs": {
+          "easy": 2340,
+          "medium": 2750,
+          "hard": 2970,
+          "impoppable": 3300
+        },
+        "description": "Gains a super cold aura that slows Bloons and freezes water nearby."
+      },
+      {
+        "tier": 4,
+        "name": "Snowstorm",
+        "cost": 4750,
+        "costs": {
+          "easy": 4040,
+          "medium": 4750,
+          "hard": 5130,
+          "impoppable": 5700
+        },
+        "description": "Snowstorm Ability: Freezes all regular Bloons on screen, briefly freezes White, Zebra, and Camo, and slows MOAB-class."
+      },
+      {
+        "tier": 5,
+        "name": "Absolute Zero",
+        "cost": 21000,
+        "costs": {
+          "easy": 17850,
+          "medium": 21000,
+          "hard": 22680,
+          "impoppable": 25200
+        },
+        "description": "Each attack freezes all Bloons everywhere for a short time. Snowstorm freezes all Bloon types for even longer while greatly increasing attack speed of all Ice Monkeys for the duration."
+      }
+    ],
+    "bottom": [
+      {
+        "tier": 1,
+        "name": "Larger Radius",
+        "cost": 150,
+        "costs": {
+          "easy": 130,
+          "medium": 150,
+          "hard": 160,
+          "impoppable": 180
+        },
+        "description": "Larger freeze area."
+      },
+      {
+        "tier": 2,
+        "name": "Re-Freeze",
+        "cost": 200,
+        "costs": {
+          "easy": 170,
+          "medium": 200,
+          "hard": 215,
+          "impoppable": 240
+        },
+        "description": "Can re-freeze Bloons that are already frozen."
+      },
+      {
+        "tier": 3,
+        "name": "Cryo Cannon",
+        "cost": 1900,
+        "costs": {
+          "easy": 1615,
+          "medium": 1900,
+          "hard": 2050,
+          "impoppable": 2280
+        },
+        "description": "Rapidly shoots smaller ice bombs over longer range."
+      },
+      {
+        "tier": 4,
+        "name": "Icicles",
+        "cost": 2750,
+        "costs": {
+          "easy": 2340,
+          "medium": 2750,
+          "hard": 2970,
+          "impoppable": 3300
+        },
+        "description": "Does bonus damage to MOAB-Class Bloons. Frozen Bloons grow sharp icicles that can pop Bloons that touch them."
+      },
+      {
+        "tier": 5,
+        "name": "Icicle Impale",
+        "cost": 30000,
+        "costs": {
+          "easy": 25500,
+          "medium": 30000,
+          "hard": 32400,
+          "impoppable": 36000
+        },
+        "description": "Shoots huge icicle spikes that do huge damage to MOAB-Class Bloons and freezes them."
+      }
+    ],
+    "paragon": {
+      "name": "Herald of Everfrost",
+      "cost": 300000,
+      "costs": {
+        "easy": 255000,
+        "medium": 300000,
+        "hard": 324000,
+        "impoppable": 360000
+      },
+      "description": "As the eternal frost descends and cold reigns supreme, even the baddest of Bloons are helpless against its icy grasp."
+    }
+  },
+  "tower:mermonkey": {
+    "top": [
+      {
+        "tier": 1,
+        "name": "Trident Efficiency",
+        "cost": 150,
+        "costs": {
+          "easy": 130,
+          "medium": 150,
+          "hard": 160,
+          "impoppable": 180
+        },
+        "description": "Acclimation to local water density allows Mermonkey to attack faster with all attacks."
+      },
+      {
+        "tier": 2,
+        "name": "Trident Swiftness",
+        "cost": 250,
+        "costs": {
+          "easy": 215,
+          "medium": 250,
+          "hard": 270,
+          "impoppable": 300
+        },
+        "description": "Tridents are thrown faster and travel further."
+      },
+      {
+        "tier": 3,
+        "name": "Abyss Dweller",
+        "cost": 1800,
+        "costs": {
+          "easy": 1530,
+          "medium": 1800,
+          "hard": 1945,
+          "impoppable": 2160
+        },
+        "description": "The Abyssal Creature awakens, angrily lashing out at Bloons with powerful tentacles."
+      },
+      {
+        "tier": 4,
+        "name": "Abyssal Warrior",
+        "cost": 4200,
+        "costs": {
+          "easy": 3570,
+          "medium": 4200,
+          "hard": 4535,
+          "impoppable": 5040
+        },
+        "description": "Coats tridents in a thick ink that slows bloons. Abyssal creature grows in power, destroying most Bloons with ease."
+      },
+      {
+        "tier": 5,
+        "name": "Lord of the Abyss",
+        "cost": 23000,
+        "costs": {
+          "easy": 19550,
+          "medium": 23000,
+          "hard": 24840,
+          "impoppable": 27600
+        },
+        "description": "The fully unleashed wrath of the Abyssal Creature brings the power of the depths to the surface, annihilating most Bloons."
+      }
+    ],
+    "middle": [
+      {
+        "tier": 1,
+        "name": "Sharper Prongs",
+        "cost": 200,
+        "costs": {
+          "easy": 170,
+          "medium": 200,
+          "hard": 215,
+          "impoppable": 240
+        },
+        "description": "Can pop more Bloons with each attack."
+      },
+      {
+        "tier": 2,
+        "name": "Tidal Chill",
+        "cost": 225,
+        "costs": {
+          "easy": 190,
+          "medium": 225,
+          "hard": 245,
+          "impoppable": 270
+        },
+        "description": "Icy tridents are larger and can freeze Bloons."
+      },
+      {
+        "tier": 3,
+        "name": "Riptide Champion",
+        "cost": 2000,
+        "costs": {
+          "easy": 1700,
+          "medium": 2000,
+          "hard": 2160,
+          "impoppable": 2400
+        },
+        "description": "Mermonkey draws energy from the sea. Tridents can pop Lead Bloons, grow in power as they travel, and crash with devastating force."
+      },
+      {
+        "tier": 4,
+        "name": "Arctic Knight",
+        "cost": 8000,
+        "costs": {
+          "easy": 6800,
+          "medium": 8000,
+          "hard": 8640,
+          "impoppable": 9600
+        },
+        "description": "Tridents grow in power faster. Ice Jet ability: Launches a barrage of bouncing ice balls following target priority, or targeted point."
+      },
+      {
+        "tier": 5,
+        "name": "Popseidon",
+        "cost": 52000,
+        "costs": {
+          "easy": 44200,
+          "medium": 52000,
+          "hard": 56160,
+          "impoppable": 62400
+        },
+        "description": "Popseidon's Ice Jet ability draws such power that a rogue wave floods the map with supercooled water, freezing all Bloons and reclaiming the weak for the sea."
+      }
+    ],
+    "bottom": [
+      {
+        "tier": 1,
+        "name": "Echosense Precision",
+        "cost": 200,
+        "costs": {
+          "easy": 170,
+          "medium": 200,
+          "hard": 215,
+          "impoppable": 240
+        },
+        "description": "Tridents can detect Camo bloons and tridents seek their target."
+      },
+      {
+        "tier": 2,
+        "name": "Echosense Network",
+        "cost": 280,
+        "costs": {
+          "easy": 240,
+          "medium": 280,
+          "hard": 300,
+          "impoppable": 335
+        },
+        "description": "Increases range for all Echosense Mermonkeys. Stacks up to 10 times."
+      },
+      {
+        "tier": 3,
+        "name": "Alluring Melody",
+        "cost": 2000,
+        "costs": {
+          "easy": 1700,
+          "medium": 2000,
+          "hard": 2160,
+          "impoppable": 2400
+        },
+        "description": "Entrances non MOAB-Class Bloons with a hypnotic tune, magically detonating all damage over time effects, disrupting Bloon movement, and strips Camo."
+      },
+      {
+        "tier": 4,
+        "name": "Symphonic Resonance",
+        "cost": 7600,
+        "costs": {
+          "easy": 6460,
+          "medium": 7600,
+          "hard": 8210,
+          "impoppable": 9120
+        },
+        "description": "Hypnotic tune can affect low tier MOAB-Class Bloons. Can be set to echo from a nearby point."
+      },
+      {
+        "tier": 5,
+        "name": "The Final Harmonic",
+        "cost": 25000,
+        "costs": {
+          "easy": 21250,
+          "medium": 25000,
+          "hard": 27000,
+          "impoppable": 30000
+        },
+        "description": "This elder can echo its irresistible tune anywhere. While devastating to Bloons, the call inspires nearby Heroes with improved range and cooldowns, and Magic Monkeys extra pierce."
+      }
+    ],
+    "paragon": null
+  },
+  "tower:monkey-ace": {
+    "top": [
+      {
+        "tier": 1,
+        "name": "Rapid Fire",
+        "cost": 450,
+        "costs": {
+          "easy": 385,
+          "medium": 450,
+          "hard": 485,
+          "impoppable": 540
+        },
+        "description": "Shoots faster than normal."
+      },
+      {
+        "tier": 2,
+        "name": "Lots More Darts",
+        "cost": 550,
+        "costs": {
+          "easy": 470,
+          "medium": 550,
+          "hard": 595,
+          "impoppable": 660
+        },
+        "description": "Shoots 12 darts at a time."
+      },
+      {
+        "tier": 3,
+        "name": "Fighter Plane",
+        "cost": 1000,
+        "costs": {
+          "easy": 850,
+          "medium": 1000,
+          "hard": 1080,
+          "impoppable": 1200
+        },
+        "description": "Flies fast and launches anti-MOAB missiles."
+      },
+      {
+        "tier": 4,
+        "name": "Operation: Dart Storm",
+        "cost": 3300,
+        "costs": {
+          "easy": 2805,
+          "medium": 3300,
+          "hard": 3565,
+          "impoppable": 3960
+        },
+        "description": "Shoots 16 darts per volley, and twice as fast."
+      },
+      {
+        "tier": 5,
+        "name": "Sky Shredder",
+        "cost": 42500,
+        "costs": {
+          "easy": 36125,
+          "medium": 42500,
+          "hard": 45900,
+          "impoppable": 51000
+        },
+        "description": "The Bloons will wish they had never come."
+      }
+    ],
+    "middle": [
+      {
+        "tier": 1,
+        "name": "Exploding Pineapple",
+        "cost": 200,
+        "costs": {
+          "easy": 170,
+          "medium": 200,
+          "hard": 215,
+          "impoppable": 240
+        },
+        "description": "Drops pineapples to the ground that explode violently after a few seconds. Ace's explosive attacks are improved."
+      },
+      {
+        "tier": 2,
+        "name": "Spy Plane",
+        "cost": 350,
+        "costs": {
+          "easy": 300,
+          "medium": 350,
+          "hard": 380,
+          "impoppable": 420
+        },
+        "description": "Allows Monkey Ace to hit Camo Bloons and do more damage to them."
+      },
+      {
+        "tier": 3,
+        "name": "Bomber Ace",
+        "cost": 900,
+        "costs": {
+          "easy": 765,
+          "medium": 900,
+          "hard": 970,
+          "impoppable": 1080
+        },
+        "description": "Drops a line of bombs when crossing the Bloon track."
+      },
+      {
+        "tier": 4,
+        "name": "Ground Zero",
+        "cost": 16000,
+        "costs": {
+          "easy": 13600,
+          "medium": 16000,
+          "hard": 17280,
+          "impoppable": 19200
+        },
+        "description": "Bomb damage increased significantly. Ground Zero Ability: Drops a huge bomb that destroys most things on screen."
+      },
+      {
+        "tier": 5,
+        "name": "Tsar Bomba",
+        "cost": 26000,
+        "costs": {
+          "easy": 22100,
+          "medium": 26000,
+          "hard": 28080,
+          "impoppable": 31200
+        },
+        "description": "A very, very large bomb. Someone put a stop to this craziness!"
+      }
+    ],
+    "bottom": [
+      {
+        "tier": 1,
+        "name": "Sharper Darts",
+        "cost": 500,
+        "costs": {
+          "easy": 425,
+          "medium": 500,
+          "hard": 540,
+          "impoppable": 600
+        },
+        "description": "Darts can pop 8 Bloons each."
+      },
+      {
+        "tier": 2,
+        "name": "Centered Path",
+        "cost": 550,
+        "costs": {
+          "easy": 470,
+          "medium": 550,
+          "hard": 595,
+          "impoppable": 660
+        },
+        "description": "New central flight path for maximum map coverage."
+      },
+      {
+        "tier": 3,
+        "name": "Neva-Miss Targeting",
+        "cost": 2550,
+        "costs": {
+          "easy": 2170,
+          "medium": 2550,
+          "hard": 2755,
+          "impoppable": 3060
+        },
+        "description": "Darts automatically seek out and pop Bloons by themselves."
+      },
+      {
+        "tier": 4,
+        "name": "Spectre",
+        "cost": 23400,
+        "costs": {
+          "easy": 19890,
+          "medium": 23400,
+          "hard": 25270,
+          "impoppable": 28080
+        },
+        "description": "Rapidly fires darts and bombs, dominating most Bloon types easily."
+      },
+      {
+        "tier": 5,
+        "name": "Flying Fortress",
+        "cost": 90000,
+        "costs": {
+          "easy": 76500,
+          "medium": 90000,
+          "hard": 97200,
+          "impoppable": 108000
+        },
+        "description": "This is a BIG plane."
+      }
+    ],
+    "paragon": {
+      "name": "Goliath Doomship",
+      "cost": 900000,
+      "costs": {
+        "easy": 765000,
+        "medium": 900000,
+        "hard": 972000,
+        "impoppable": 1080000
+      },
+      "description": "A flying shadow of darkness spells Bloon obliteration."
+    }
+  },
+  "tower:monkey-buccaneer": {
+    "top": [
+      {
+        "tier": 1,
+        "name": "Faster Shooting",
+        "cost": 275,
+        "costs": {
+          "easy": 235,
+          "medium": 275,
+          "hard": 295,
+          "impoppable": 330
+        },
+        "description": "All weapons on board shoot faster."
+      },
+      {
+        "tier": 2,
+        "name": "Double Shot",
+        "cost": 325,
+        "costs": {
+          "easy": 275,
+          "medium": 325,
+          "hard": 350,
+          "impoppable": 390
+        },
+        "description": "Increases ship weapons fired."
+      },
+      {
+        "tier": 3,
+        "name": "Destroyer",
+        "cost": 3450,
+        "costs": {
+          "easy": 2935,
+          "medium": 3450,
+          "hard": 3725,
+          "impoppable": 4140
+        },
+        "description": "Attacks super duper fast!"
+      },
+      {
+        "tier": 4,
+        "name": "Aircraft Carrier",
+        "cost": 8000,
+        "costs": {
+          "easy": 6800,
+          "medium": 8000,
+          "hard": 8640,
+          "impoppable": 9600
+        },
+        "description": "Launches waves of fighter planes that strafe their targets and fire missiles at MOAB class Bloons."
+      },
+      {
+        "tier": 5,
+        "name": "Carrier Flagship",
+        "cost": 26000,
+        "costs": {
+          "easy": 22100,
+          "medium": 26000,
+          "hard": 28080,
+          "impoppable": 31200
+        },
+        "description": "Does extra damage. Can place other Monkeys on the upper decks of the ship and increases attack speed of all water based Monkeys and Monkey Aces."
+      }
+    ],
+    "middle": [
+      {
+        "tier": 1,
+        "name": "Grape Shot",
+        "cost": 550,
+        "costs": {
+          "easy": 470,
+          "medium": 550,
+          "hard": 595,
+          "impoppable": 660
+        },
+        "description": "Adds a spray of 5 sharpened grapes to the ship."
+      },
+      {
+        "tier": 2,
+        "name": "Hot Shot",
+        "cost": 500,
+        "costs": {
+          "easy": 425,
+          "medium": 500,
+          "hard": 540,
+          "impoppable": 600
+        },
+        "description": "Burning hot grape shot can pop Lead Bloons and set Bloons on fire."
+      },
+      {
+        "tier": 3,
+        "name": "Cannon Ship",
+        "cost": 900,
+        "costs": {
+          "easy": 765,
+          "medium": 900,
+          "hard": 970,
+          "impoppable": 1080
+        },
+        "description": "Adds a powerful cannon that shoots out powerful bombs."
+      },
+      {
+        "tier": 4,
+        "name": "Monkey Pirates",
+        "cost": 3900,
+        "costs": {
+          "easy": 3315,
+          "medium": 3900,
+          "hard": 4210,
+          "impoppable": 4680
+        },
+        "description": "Adds 2 cannons to the ship and attacks do more damage. MOAB Takedown Ability: harpoons a MOAB class Bloon and brings it down."
+      },
+      {
+        "tier": 5,
+        "name": "Pirate Lord",
+        "cost": 29000,
+        "costs": {
+          "easy": 24650,
+          "medium": 29000,
+          "hard": 31320,
+          "impoppable": 34800
+        },
+        "description": "Greatly improved power and can shoot many grappling hooks at once, plundering extra cash from each MOAB-class Bloon taken down."
+      }
+    ],
+    "bottom": [
+      {
+        "tier": 1,
+        "name": "Long Range",
+        "cost": 200,
+        "costs": {
+          "easy": 170,
+          "medium": 200,
+          "hard": 215,
+          "impoppable": 240
+        },
+        "description": "Much longer range, and projectiles fly faster and pierce more."
+      },
+      {
+        "tier": 2,
+        "name": "Crow's Nest",
+        "cost": 350,
+        "costs": {
+          "easy": 300,
+          "medium": 350,
+          "hard": 380,
+          "impoppable": 420
+        },
+        "description": "Allows the ship to hit Camo Bloons."
+      },
+      {
+        "tier": 3,
+        "name": "Merchantman",
+        "cost": 2400,
+        "costs": {
+          "easy": 2040,
+          "medium": 2400,
+          "hard": 2590,
+          "impoppable": 2880
+        },
+        "description": "Generates cash each round automatically, and deals more damage when over 10,000 saved cash."
+      },
+      {
+        "tier": 4,
+        "name": "Favored Trades",
+        "cost": 5500,
+        "costs": {
+          "easy": 4675,
+          "medium": 5500,
+          "hard": 5940,
+          "impoppable": 6600
+        },
+        "description": "Attacks faster and deals more damage when over 50,000 saved cash. Generates lots of money per round. Monkeys in radius have increased sell value."
+      },
+      {
+        "tier": 5,
+        "name": "Trade Empire",
+        "cost": 23000,
+        "costs": {
+          "easy": 19550,
+          "medium": 23000,
+          "hard": 24840,
+          "impoppable": 27600
+        },
+        "description": "Generates more cash per round. Grants up to 20 Merchantmen bonus damage and an income bonus that increases with every Merchantman owned up to 20 times."
+      }
+    ],
+    "paragon": {
+      "name": "Navarch of the Seas",
+      "cost": 550000,
+      "costs": {
+        "easy": 467500,
+        "medium": 550000,
+        "hard": 594000,
+        "impoppable": 660000
+      },
+      "description": "The greatest thing ever to float on water."
+    }
+  },
+  "tower:monkey-sub": {
+    "top": [
+      {
+        "tier": 1,
+        "name": "Longer Range",
+        "cost": 130,
+        "costs": {
+          "easy": 110,
+          "medium": 130,
+          "hard": 140,
+          "impoppable": 155
+        },
+        "description": "Increases attack range."
+      },
+      {
+        "tier": 2,
+        "name": "Advanced Intel",
+        "cost": 500,
+        "costs": {
+          "easy": 425,
+          "medium": 500,
+          "hard": 540,
+          "impoppable": 600
+        },
+        "description": "Allows long range targeting of Bloons in radius of your other towers."
+      },
+      {
+        "tier": 3,
+        "name": "Submerge and Support",
+        "cost": 700,
+        "costs": {
+          "easy": 595,
+          "medium": 700,
+          "hard": 755,
+          "impoppable": 840
+        },
+        "description": "Adds Submerge targeting option that permanently reveals Camo Bloons in its radius but does not attack while submerged."
+      },
+      {
+        "tier": 4,
+        "name": "Bloontonium Reactor",
+        "cost": 2400,
+        "costs": {
+          "easy": 2040,
+          "medium": 2400,
+          "hard": 2590,
+          "impoppable": 2880
+        },
+        "description": "Submerge to detect Camo, pop Bloons and reduce ability cooldowns of nearby water-based Monkeys by 15%."
+      },
+      {
+        "tier": 5,
+        "name": "Energizer",
+        "cost": 28000,
+        "costs": {
+          "easy": 23800,
+          "medium": 28000,
+          "hard": 30240,
+          "impoppable": 33600
+        },
+        "description": "Reduces ability cooldowns everywhere by 20% and by 40% for Water based Monkeys. While in radius, Heroes earn XP 50% faster."
+      }
+    ],
+    "middle": [
+      {
+        "tier": 1,
+        "name": "Barbed Darts",
+        "cost": 450,
+        "costs": {
+          "easy": 385,
+          "medium": 450,
+          "hard": 485,
+          "impoppable": 540
+        },
+        "description": "Sub's darts can pop an additional 3 Bloons. Enhances pierce of other weapons."
+      },
+      {
+        "tier": 2,
+        "name": "Heat-tipped Darts",
+        "cost": 300,
+        "costs": {
+          "easy": 255,
+          "medium": 300,
+          "hard": 325,
+          "impoppable": 360
+        },
+        "description": "Heat tipped darts allow the Monkey Sub to pop Frozen and Lead Bloons."
+      },
+      {
+        "tier": 3,
+        "name": "Ballistic Missile",
+        "cost": 1350,
+        "costs": {
+          "easy": 1150,
+          "medium": 1350,
+          "hard": 1460,
+          "impoppable": 1620
+        },
+        "description": "Fires missiles at targets within range. Missiles fly over walls and deal extra damage to MOABs and Ceramics."
+      },
+      {
+        "tier": 4,
+        "name": "First Strike Capability",
+        "cost": 13000,
+        "costs": {
+          "easy": 11050,
+          "medium": 13000,
+          "hard": 14040,
+          "impoppable": 15600
+        },
+        "description": "First Strike Ability: A devastating missile strike targeting the largest Bloon on screen, plus splash damage."
+      },
+      {
+        "tier": 5,
+        "name": "Pre-emptive Strike",
+        "cost": 29000,
+        "costs": {
+          "easy": 24650,
+          "medium": 29000,
+          "hard": 31320,
+          "impoppable": 34800
+        },
+        "description": "Automatically triggers a powerful missile attack whenever MOAB-Class Bloon spawns from the Bloon entrance."
+      }
+    ],
+    "bottom": [
+      {
+        "tier": 1,
+        "name": "Twin Guns",
+        "cost": 450,
+        "costs": {
+          "easy": 385,
+          "medium": 450,
+          "hard": 485,
+          "impoppable": 540
+        },
+        "description": "Added twin gun doubles attack speed, and enhances attack speed of other weapons."
+      },
+      {
+        "tier": 2,
+        "name": "Airburst Darts",
+        "cost": 1000,
+        "costs": {
+          "easy": 850,
+          "medium": 1000,
+          "hard": 1080,
+          "impoppable": 1200
+        },
+        "description": "Airburst darts split into 3 on impact for massive popping power."
+      },
+      {
+        "tier": 3,
+        "name": "Triple Guns",
+        "cost": 1100,
+        "costs": {
+          "easy": 935,
+          "medium": 1100,
+          "hard": 1190,
+          "impoppable": 1320
+        },
+        "description": "Adds a third gun for even faster firing."
+      },
+      {
+        "tier": 4,
+        "name": "Armor Piercing Darts",
+        "cost": 2500,
+        "costs": {
+          "easy": 2125,
+          "medium": 2500,
+          "hard": 2700,
+          "impoppable": 3000
+        },
+        "description": "Special AP darts gain increased damage and popping power, plus additional damage to Fortified and MOAB class Bloons."
+      },
+      {
+        "tier": 5,
+        "name": "Sub Commander",
+        "cost": 25000,
+        "costs": {
+          "easy": 21250,
+          "medium": 25000,
+          "hard": 27000,
+          "impoppable": 30000
+        },
+        "description": "Adds extra pierce and damage to Commander and all Subs in its radius."
+      }
+    ],
+    "paragon": {
+      "name": "Nautic Siege Core",
+      "cost": 400000,
+      "costs": {
+        "easy": 340000,
+        "medium": 400000,
+        "hard": 432000,
+        "impoppable": 480000
+      },
+      "description": "Unfathomable range, power, and synergies with other Monkey Towers and Heroes put all Bloons under assault."
+    }
+  },
+  "tower:monkey-village": {
+    "top": [
+      {
+        "tier": 1,
+        "name": "Bigger Radius",
+        "cost": 400,
+        "costs": {
+          "easy": 340,
+          "medium": 400,
+          "hard": 430,
+          "impoppable": 480
+        },
+        "description": "Increases influence radius of the Village."
+      },
+      {
+        "tier": 2,
+        "name": "Jungle Drums",
+        "cost": 1500,
+        "costs": {
+          "easy": 1275,
+          "medium": 1500,
+          "hard": 1620,
+          "impoppable": 1800
+        },
+        "description": "Increases attack speed of all Monkeys in the radius."
+      },
+      {
+        "tier": 3,
+        "name": "Primary Training",
+        "cost": 800,
+        "costs": {
+          "easy": 680,
+          "medium": 800,
+          "hard": 865,
+          "impoppable": 960
+        },
+        "description": "All Primary Monkeys in radius get more range, pierce and projectile speed."
+      },
+      {
+        "tier": 4,
+        "name": "Primary Mentoring",
+        "cost": 2500,
+        "costs": {
+          "easy": 2125,
+          "medium": 2500,
+          "hard": 2700,
+          "impoppable": 3000
+        },
+        "description": "All Primary Monkeys in radius get tier 1 upgrades for free, increased range and reduced ability cooldowns."
+      },
+      {
+        "tier": 5,
+        "name": "Primary Expertise",
+        "cost": 25000,
+        "costs": {
+          "easy": 21250,
+          "medium": 25000,
+          "hard": 27000,
+          "impoppable": 30000
+        },
+        "description": "Adds Mega Ballista attack, plus all Primary Monkeys in radius get more popping power, ability cooldowns reduced further and tier 1 and 2 upgrades for free."
+      }
+    ],
+    "middle": [
+      {
+        "tier": 1,
+        "name": "Grow Blocker",
+        "cost": 250,
+        "costs": {
+          "easy": 215,
+          "medium": 250,
+          "hard": 270,
+          "impoppable": 300
+        },
+        "description": "Prevents Regrow Bloons from working while in the radius of the Village."
+      },
+      {
+        "tier": 2,
+        "name": "Radar Scanner",
+        "cost": 2000,
+        "costs": {
+          "easy": 1700,
+          "medium": 2000,
+          "hard": 2160,
+          "impoppable": 2400
+        },
+        "description": "Allows all Monkeys in the radius to attack Camo Bloons."
+      },
+      {
+        "tier": 3,
+        "name": "Monkey Intelligence Bureau",
+        "cost": 7500,
+        "costs": {
+          "easy": 6375,
+          "medium": 7500,
+          "hard": 8100,
+          "impoppable": 9000
+        },
+        "description": "The Bureau grants special Bloon popping knowledge, allowing nearby Monkeys to pop all Bloon types."
+      },
+      {
+        "tier": 4,
+        "name": "Call to Arms",
+        "cost": 20000,
+        "costs": {
+          "easy": 17000,
+          "medium": 20000,
+          "hard": 21600,
+          "impoppable": 24000
+        },
+        "description": "Call to Arms Ability: Gives all Monkeys +50% attack speed and pops for a short time."
+      },
+      {
+        "tier": 5,
+        "name": "Homeland Defense",
+        "cost": 40000,
+        "costs": {
+          "easy": 34000,
+          "medium": 40000,
+          "hard": 43200,
+          "impoppable": 48000
+        },
+        "description": "Ability now increases attack speed and pops by 100% for all Monkeys for 20 seconds."
+      }
+    ],
+    "bottom": [
+      {
+        "tier": 1,
+        "name": "Monkey Business",
+        "cost": 500,
+        "costs": {
+          "easy": 425,
+          "medium": 500,
+          "hard": 540,
+          "impoppable": 600
+        },
+        "description": "Provides 10% discount to all Monkeys and upgrades tier 3 or less purchased in the radius of the Village."
+      },
+      {
+        "tier": 2,
+        "name": "Monkey Commerce",
+        "cost": 500,
+        "costs": {
+          "easy": 425,
+          "medium": 500,
+          "hard": 540,
+          "impoppable": 600
+        },
+        "description": "An additional 5% discount that can stack with up to 2 other Villages with this upgrade."
+      },
+      {
+        "tier": 3,
+        "name": "Monkey Town",
+        "cost": 10000,
+        "costs": {
+          "easy": 8500,
+          "medium": 10000,
+          "hard": 10800,
+          "impoppable": 12000
+        },
+        "description": "All Monkeys within the radius of the Monkey Town get extra cash per Bloon pop."
+      },
+      {
+        "tier": 4,
+        "name": "Monkey City",
+        "cost": 3000,
+        "costs": {
+          "easy": 2550,
+          "medium": 3000,
+          "hard": 3240,
+          "impoppable": 3600
+        },
+        "description": "Increases influence radius, cash generation in radius, and gives you a free Dart Monkey every round."
+      },
+      {
+        "tier": 5,
+        "name": "Monkeyopolis",
+        "cost": 5000,
+        "costs": {
+          "easy": 5000,
+          "medium": 5000,
+          "hard": 5000,
+          "impoppable": 5000
+        },
+        "description": "Absorbs all nearby Banana Farms and their income, freeing up space for new Monkeys."
+      }
+    ],
+    "paragon": null
+  },
+  "tower:mortar-monkey": {
+    "top": [
+      {
+        "tier": 1,
+        "name": "Bigger Blast",
+        "cost": 300,
+        "costs": {
+          "easy": 255,
+          "medium": 300,
+          "hard": 325,
+          "impoppable": 360
+        },
+        "description": "Bigger shells deliver a bigger blast radius."
+      },
+      {
+        "tier": 2,
+        "name": "Bloon Buster",
+        "cost": 500,
+        "costs": {
+          "easy": 425,
+          "medium": 500,
+          "hard": 540,
+          "impoppable": 600
+        },
+        "description": "Smash through 3 layers of Bloons at once!"
+      },
+      {
+        "tier": 3,
+        "name": "Shell Shock",
+        "cost": 825,
+        "costs": {
+          "easy": 700,
+          "medium": 825,
+          "hard": 890,
+          "impoppable": 990
+        },
+        "description": "Blast shockwave stuns Bloons at impact, pops bloons in a wider area, and increases Burny Stuff damage."
+      },
+      {
+        "tier": 4,
+        "name": "The Big One",
+        "cost": 7000,
+        "costs": {
+          "easy": 5950,
+          "medium": 7000,
+          "hard": 7560,
+          "impoppable": 8400
+        },
+        "description": "Devastating explosions pop 10 layers. Increases Burny Stuff damage further."
+      },
+      {
+        "tier": 5,
+        "name": "The Biggest One",
+        "cost": 36000,
+        "costs": {
+          "easy": 30600,
+          "medium": 36000,
+          "hard": 38880,
+          "impoppable": 43200
+        },
+        "description": "Blasts deeply through Bloons and layers over a huge area, plus powerful Burny Stuff damage."
+      }
+    ],
+    "middle": [
+      {
+        "tier": 1,
+        "name": "Faster Reload",
+        "cost": 400,
+        "costs": {
+          "easy": 340,
+          "medium": 400,
+          "hard": 430,
+          "impoppable": 480
+        },
+        "description": "Increases the attack speed of the Mortar."
+      },
+      {
+        "tier": 2,
+        "name": "Rapid Reload",
+        "cost": 500,
+        "costs": {
+          "easy": 425,
+          "medium": 500,
+          "hard": 540,
+          "impoppable": 600
+        },
+        "description": "Even faster reload."
+      },
+      {
+        "tier": 3,
+        "name": "Heavy Shells",
+        "cost": 900,
+        "costs": {
+          "easy": 765,
+          "medium": 900,
+          "hard": 970,
+          "impoppable": 1080
+        },
+        "description": "Heavy shells do extra damage to Ceramic, Lead, Fortified, MOABs, and stunned Bloons. Attacks faster and can also pop Black Bloons."
+      },
+      {
+        "tier": 4,
+        "name": "Artillery Battery",
+        "cost": 6500,
+        "costs": {
+          "easy": 5525,
+          "medium": 6500,
+          "hard": 7020,
+          "impoppable": 7800
+        },
+        "description": "Bombardment Ability: Unleashes a rapid fire attack in a slightly wider area. Upgrades to 3 barrels for incredibly fast attacks."
+      },
+      {
+        "tier": 5,
+        "name": "Pop and Awe",
+        "cost": 38000,
+        "costs": {
+          "easy": 32300,
+          "medium": 38000,
+          "hard": 41040,
+          "impoppable": 45600
+        },
+        "description": "Pop and Awe has permanent rapid attack speed. Pop and Awe Ability: rains explosions over the whole screen, damaging Bloons and stunning them periodically."
+      }
+    ],
+    "bottom": [
+      {
+        "tier": 1,
+        "name": "Increased Accuracy",
+        "cost": 200,
+        "costs": {
+          "easy": 170,
+          "medium": 200,
+          "hard": 215,
+          "impoppable": 240
+        },
+        "description": "Makes the shots more accurate, enough to hit Camo Bloons!"
+      },
+      {
+        "tier": 2,
+        "name": "Burny Stuff",
+        "cost": 400,
+        "costs": {
+          "easy": 340,
+          "medium": 400,
+          "hard": 430,
+          "impoppable": 480
+        },
+        "description": "Damaged Bloons are set ablaze momentarily with each hit."
+      },
+      {
+        "tier": 3,
+        "name": "Signal Flare",
+        "cost": 1100,
+        "costs": {
+          "easy": 935,
+          "medium": 1100,
+          "hard": 1190,
+          "impoppable": 1320
+        },
+        "description": "Camo Bloons popped by flares lose their camouflage permanently."
+      },
+      {
+        "tier": 4,
+        "name": "Shattering Shells",
+        "cost": 9500,
+        "costs": {
+          "easy": 8075,
+          "medium": 9500,
+          "hard": 10260,
+          "impoppable": 11400
+        },
+        "description": "Shattering shells strip special Bloon properties off all but the biggest bloons. Burny stuff melts through 5 layers with each shot and burns MOAB-class Bloons for extra damage."
+      },
+      {
+        "tier": 5,
+        "name": "Blooncineration",
+        "cost": 40000,
+        "costs": {
+          "easy": 34000,
+          "medium": 40000,
+          "hard": 43200,
+          "impoppable": 48000
+        },
+        "description": "Superhot burny stuff that incinerates MOAB-Class Bloons with ease."
+      }
+    ],
+    "paragon": null
+  },
+  "tower:ninja-monkey": {
+    "top": [
+      {
+        "tier": 1,
+        "name": "Ninja Discipline",
+        "cost": 350,
+        "costs": {
+          "easy": 300,
+          "medium": 350,
+          "hard": 380,
+          "impoppable": 420
+        },
+        "description": "Increases attack speed."
+      },
+      {
+        "tier": 2,
+        "name": "Sharp Shurikens",
+        "cost": 350,
+        "costs": {
+          "easy": 300,
+          "medium": 350,
+          "hard": 380,
+          "impoppable": 420
+        },
+        "description": "Shurikens can pop 4 Bloons each."
+      },
+      {
+        "tier": 3,
+        "name": "Double Shot",
+        "cost": 900,
+        "costs": {
+          "easy": 765,
+          "medium": 900,
+          "hard": 970,
+          "impoppable": 1080
+        },
+        "description": "Throws 2 shurikens at once."
+      },
+      {
+        "tier": 4,
+        "name": "Bloonjitsu",
+        "cost": 2750,
+        "costs": {
+          "easy": 2340,
+          "medium": 2750,
+          "hard": 2970,
+          "impoppable": 3300
+        },
+        "description": "Throws 5 shurikens at once!"
+      },
+      {
+        "tier": 5,
+        "name": "Grandmaster Ninja",
+        "cost": 35000,
+        "costs": {
+          "easy": 29750,
+          "medium": 35000,
+          "hard": 37800,
+          "impoppable": 42000
+        },
+        "description": "Throws incredibly fast, 8 shurikens per shot!"
+      }
+    ],
+    "middle": [
+      {
+        "tier": 1,
+        "name": "Distraction",
+        "cost": 250,
+        "costs": {
+          "easy": 215,
+          "medium": 250,
+          "hard": 270,
+          "impoppable": 300
+        },
+        "description": "Some Bloons will become distracted and move backwards."
+      },
+      {
+        "tier": 2,
+        "name": "Counter-Espionage",
+        "cost": 400,
+        "costs": {
+          "easy": 340,
+          "medium": 400,
+          "hard": 430,
+          "impoppable": 480
+        },
+        "description": "Ninja attacks can strip camo from Bloons they damage."
+      },
+      {
+        "tier": 3,
+        "name": "Shinobi Tactics",
+        "cost": 1200,
+        "costs": {
+          "easy": 1020,
+          "medium": 1200,
+          "hard": 1295,
+          "impoppable": 1440
+        },
+        "description": "Increases attack speed and pierce of nearby Ninjas. Stacks 20 times."
+      },
+      {
+        "tier": 4,
+        "name": "Bloon Sabotage",
+        "cost": 5200,
+        "costs": {
+          "easy": 4420,
+          "medium": 5200,
+          "hard": 5615,
+          "impoppable": 6240
+        },
+        "description": "Sabotage ability: Lasts 15 seconds. During the sabotage, all Bloons move at half speed."
+      },
+      {
+        "tier": 5,
+        "name": "Grand Saboteur",
+        "cost": 22000,
+        "costs": {
+          "easy": 18700,
+          "medium": 22000,
+          "hard": 23760,
+          "impoppable": 26400
+        },
+        "description": "Ability duration is longer and buffs Shinobi while active, and MOAB-Class Bloons spawn with less health during the sabotage."
+      }
+    ],
+    "bottom": [
+      {
+        "tier": 1,
+        "name": "Seeking Shuriken",
+        "cost": 300,
+        "costs": {
+          "easy": 255,
+          "medium": 300,
+          "hard": 325,
+          "impoppable": 360
+        },
+        "description": "Increases attack range and shurikens will seek out and pop Bloons automatically."
+      },
+      {
+        "tier": 2,
+        "name": "Caltrops",
+        "cost": 450,
+        "costs": {
+          "easy": 385,
+          "medium": 450,
+          "hard": 485,
+          "impoppable": 540
+        },
+        "description": "Throws out spiked caltrops onto the track nearby."
+      },
+      {
+        "tier": 3,
+        "name": "Flash Bomb",
+        "cost": 2250,
+        "costs": {
+          "easy": 1915,
+          "medium": 2250,
+          "hard": 2430,
+          "impoppable": 2700
+        },
+        "description": "Combination attack! Alternates flash bombs that stun many Bloons and shuriken deal increased damage to stunned targets."
+      },
+      {
+        "tier": 4,
+        "name": "Sticky Bomb",
+        "cost": 5000,
+        "costs": {
+          "easy": 4250,
+          "medium": 5000,
+          "hard": 5400,
+          "impoppable": 6000
+        },
+        "description": "Throws powerful timed charges at MOAB-Class Bloons."
+      },
+      {
+        "tier": 5,
+        "name": "Master Bomber",
+        "cost": 40000,
+        "costs": {
+          "easy": 34000,
+          "medium": 40000,
+          "hard": 43200,
+          "impoppable": 48000
+        },
+        "description": "One Monkey MOAB demolition machine."
+      }
+    ],
+    "paragon": {
+      "name": "Ascended Shadow",
+      "cost": 500000,
+      "costs": {
+        "easy": 425000,
+        "medium": 500000,
+        "hard": 540000,
+        "impoppable": 600000
+      },
+      "description": "The complete assassin package for dealing with any Bloon threat."
+    }
+  },
+  "tower:skywarden": {
+    "top": [
+      {
+        "tier": 1,
+        "name": "Aerial Attunement",
+        "cost": 140,
+        "costs": {
+          "easy": 120,
+          "medium": 140,
+          "hard": 150,
+          "impoppable": 165
+        },
+        "description": "Greatly increases own range, and the range for nearby Monkeys up to 1 tier higher, stacking up to 3 times."
+      },
+      {
+        "tier": 2,
+        "name": "Zephyr Sense",
+        "cost": 175,
+        "costs": {
+          "easy": 150,
+          "medium": 175,
+          "hard": 190,
+          "impoppable": 210
+        },
+        "description": "Can detect Camo Bloons, and can toggle long-range stance to attack slower with pinpoint accuracy over great distance."
+      },
+      {
+        "tier": 3,
+        "name": "Wind Weaver",
+        "cost": 1200,
+        "costs": {
+          "easy": 1020,
+          "medium": 1200,
+          "hard": 1295,
+          "impoppable": 1440
+        },
+        "description": "Wind Combo attack first causes Bloons to periodically be blown back, then produces extra arrows from the target, then pulls other Bloons backwards to the target."
+      },
+      {
+        "tier": 4,
+        "name": "Galesage",
+        "cost": 3000,
+        "costs": {
+          "easy": 2550,
+          "medium": 3000,
+          "hard": 3240,
+          "impoppable": 3600
+        },
+        "description": "Attacks in quick volleys and disables Camo from Bloons within radius."
+      },
+      {
+        "tier": 5,
+        "name": "Farwind Seer",
+        "cost": 19000,
+        "costs": {
+          "easy": 16150,
+          "medium": 19000,
+          "hard": 20520,
+          "impoppable": 22800
+        },
+        "description": "True mastery of the wind knows no bounds. The arrow's sting grows deadlier the further the air currents reach."
+      }
+    ],
+    "middle": [
+      {
+        "tier": 1,
+        "name": "Storm's Pulse",
+        "cost": 175,
+        "costs": {
+          "easy": 150,
+          "medium": 175,
+          "hard": 190,
+          "impoppable": 210
+        },
+        "description": "Arrows pulse with Energy, flying faster, and building even more attack speed from successfully hitting Bloons."
+      },
+      {
+        "tier": 2,
+        "name": "Thundering Arc",
+        "cost": 275,
+        "costs": {
+          "easy": 235,
+          "medium": 275,
+          "hard": 295,
+          "impoppable": 330
+        },
+        "description": "Arrows unleash a burst of plasma that grows in size over distance. Can fire over walls and be set to target a location."
+      },
+      {
+        "tier": 3,
+        "name": "Galvanic Conduit",
+        "cost": 2500,
+        "costs": {
+          "easy": 2125,
+          "medium": 2500,
+          "hard": 2700,
+          "impoppable": 3000
+        },
+        "description": "Lightning Combo attack charges hit Bloons to attract Energy and Plasma Projectiles, then to produce chain lightning when hit by Sharp or Shatter damage, then strikes the target with high damage stun."
+      },
+      {
+        "tier": 4,
+        "name": "Thunder's Decree",
+        "cost": 3500,
+        "costs": {
+          "easy": 2975,
+          "medium": 3500,
+          "hard": 3780,
+          "impoppable": 4200
+        },
+        "description": "Combo attacks can stun ZOMGs. Thunder Charge Ability: Electrically charges nearby Monkeys, granting them faster, ricocheting projectiles that can pop Frozen Bloons."
+      },
+      {
+        "tier": 5,
+        "name": "Stormwrath Archon",
+        "cost": 32000,
+        "costs": {
+          "easy": 27200,
+          "medium": 32000,
+          "hard": 34560,
+          "impoppable": 38400
+        },
+        "description": "Spent arrows serve as volatile conduits, lashing out in crackling fury when nearby Bloons are struck by Energy or Plasma. Thunder Charge weaves a lethal web of lightning between all conduits, obliterating anything caught in the crossfire."
+      }
+    ],
+    "bottom": [
+      {
+        "tier": 1,
+        "name": "Shatterpoint",
+        "cost": 150,
+        "costs": {
+          "easy": 130,
+          "medium": 150,
+          "hard": 160,
+          "impoppable": 180
+        },
+        "description": "Improved pierce and accuracy. Low tier Frozen Bloons are shattered instantly."
+      },
+      {
+        "tier": 2,
+        "name": "Icebore",
+        "cost": 250,
+        "costs": {
+          "easy": 215,
+          "medium": 250,
+          "hard": 270,
+          "impoppable": 300
+        },
+        "description": "Arrows of ice more easily pierce through and deal bonus damage to Frozen Bloons."
+      },
+      {
+        "tier": 3,
+        "name": "Coldchain",
+        "cost": 1500,
+        "costs": {
+          "easy": 1275,
+          "medium": 1500,
+          "hard": 1620,
+          "impoppable": 1800
+        },
+        "description": "Ice Combo attack first slows targets, then causes Bloons to slow other nearby Bloons, then will produce freezing shrapnel from the target."
+      },
+      {
+        "tier": 4,
+        "name": "Frozen Verdict",
+        "cost": 3900,
+        "costs": {
+          "easy": 3315,
+          "medium": 3900,
+          "hard": 4210,
+          "impoppable": 4680
+        },
+        "description": "Destroying a Frozen Bloon leaves volatile icesplosive remains on the track to slow Bloons and explode in an icy burst when they expire."
+      },
+      {
+        "tier": 5,
+        "name": "Winter's Mercy",
+        "cost": 20000,
+        "costs": {
+          "easy": 17000,
+          "medium": 20000,
+          "hard": 21600,
+          "impoppable": 24000
+        },
+        "description": "Winter's bite deepens in the presence of more frozen Bloons, drawing a brief surge of damage from shattered foes. Frozen MOABs burst in ruinous iceplosions."
+      }
+    ],
+    "paragon": null
+  },
+  "tower:sniper-monkey": {
+    "top": [
+      {
+        "tier": 1,
+        "name": "Full Metal Jacket",
+        "cost": 350,
+        "costs": {
+          "easy": 300,
+          "medium": 350,
+          "hard": 380,
+          "impoppable": 420
+        },
+        "description": "Shots pop through 4 layers of Bloon, and both bullets and shrapnel can pop Lead and Frozen Bloons."
+      },
+      {
+        "tier": 2,
+        "name": "Large Caliber",
+        "cost": 1300,
+        "costs": {
+          "easy": 1105,
+          "medium": 1300,
+          "hard": 1405,
+          "impoppable": 1560
+        },
+        "description": "Shots can pop through 7 layers of Bloon."
+      },
+      {
+        "tier": 3,
+        "name": "Deadly Precision",
+        "cost": 2200,
+        "costs": {
+          "easy": 1870,
+          "medium": 2200,
+          "hard": 2375,
+          "impoppable": 2640
+        },
+        "description": "20 damage per shot, plus bonus damage to ceramics."
+      },
+      {
+        "tier": 4,
+        "name": "Maim MOAB",
+        "cost": 6300,
+        "costs": {
+          "easy": 5355,
+          "medium": 6300,
+          "hard": 6805,
+          "impoppable": 7560
+        },
+        "description": "Deals much more damage and projectiles immobilize MOAB-Class Bloons for a short time."
+      },
+      {
+        "tier": 5,
+        "name": "Cripple MOAB",
+        "cost": 32000,
+        "costs": {
+          "easy": 27200,
+          "medium": 32000,
+          "hard": 34560,
+          "impoppable": 38400
+        },
+        "description": "Crippled MOABs are immobilized for longer and take extra damage from all other attacks."
+      }
+    ],
+    "middle": [
+      {
+        "tier": 1,
+        "name": "Night Vision Goggles",
+        "cost": 250,
+        "costs": {
+          "easy": 215,
+          "medium": 250,
+          "hard": 270,
+          "impoppable": 300
+        },
+        "description": "Allows Sniper to detect and do an additional 2 damage to Camo Bloons."
+      },
+      {
+        "tier": 2,
+        "name": "Shrapnel Shot",
+        "cost": 450,
+        "costs": {
+          "easy": 385,
+          "medium": 450,
+          "hard": 485,
+          "impoppable": 540
+        },
+        "description": "Damaged Bloons spray out a cone of sharp shrapnel."
+      },
+      {
+        "tier": 3,
+        "name": "Bouncing Bullet",
+        "cost": 2100,
+        "costs": {
+          "easy": 1785,
+          "medium": 2100,
+          "hard": 2270,
+          "impoppable": 2520
+        },
+        "description": "Shots bounce to new targets up to 2 times."
+      },
+      {
+        "tier": 4,
+        "name": "Supply Drop",
+        "cost": 7600,
+        "costs": {
+          "easy": 6460,
+          "medium": 7600,
+          "hard": 8210,
+          "impoppable": 9120
+        },
+        "description": "Supply Drop Ability: toggles either a crate full of cash, or a special ammo crate that grants improved shrapnel that can pop all Bloon types for the next few shots."
+      },
+      {
+        "tier": 5,
+        "name": "Elite Sniper",
+        "cost": 12000,
+        "costs": {
+          "easy": 10200,
+          "medium": 12000,
+          "hard": 12960,
+          "impoppable": 14400
+        },
+        "description": "Cash Supply Drop gives much more cash. Ammo Supply Drop buffs up to 2 other nearby Snipers. Grants Elite targeting prio and faster reload to all snipers."
+      }
+    ],
+    "bottom": [
+      {
+        "tier": 1,
+        "name": "Fast Firing",
+        "cost": 450,
+        "costs": {
+          "easy": 385,
+          "medium": 450,
+          "hard": 485,
+          "impoppable": 540
+        },
+        "description": "Shoots faster than normal."
+      },
+      {
+        "tier": 2,
+        "name": "Even Faster Firing",
+        "cost": 450,
+        "costs": {
+          "easy": 385,
+          "medium": 450,
+          "hard": 485,
+          "impoppable": 540
+        },
+        "description": "Shoots even faster!"
+      },
+      {
+        "tier": 3,
+        "name": "Semi-Automatic",
+        "cost": 2700,
+        "costs": {
+          "easy": 2295,
+          "medium": 2700,
+          "hard": 2915,
+          "impoppable": 3240
+        },
+        "description": "Attacks 3x as fast!"
+      },
+      {
+        "tier": 4,
+        "name": "Full Auto Rifle",
+        "cost": 4100,
+        "costs": {
+          "easy": 3485,
+          "medium": 4100,
+          "hard": 4430,
+          "impoppable": 4920
+        },
+        "description": "Fully automatic weapon with incredible popping power."
+      },
+      {
+        "tier": 5,
+        "name": "Elite Defender",
+        "cost": 14900,
+        "costs": {
+          "easy": 12665,
+          "medium": 14900,
+          "hard": 16090,
+          "impoppable": 17880
+        },
+        "description": "Fires super fast and does more damage to MOAB-class Bloons. Fires faster the further the Bloons are along the track. Gains 4x attack speed briefly on losing lives."
+      }
+    ],
+    "paragon": {
+      "name": "S.P.I.D.E.R. Monkey",
+      "cost": 800000,
+      "costs": {
+        "easy": 680000,
+        "medium": 800000,
+        "hard": 864000,
+        "impoppable": 960000
+      },
+      "description": "Simia ex umbris"
+    }
+  },
+  "tower:spike-factory": {
+    "top": [
+      {
+        "tier": 1,
+        "name": "Bigger Stacks",
+        "cost": 800,
+        "costs": {
+          "easy": 680,
+          "medium": 800,
+          "hard": 865,
+          "impoppable": 960
+        },
+        "description": "Creates larger piles of spikes per shot."
+      },
+      {
+        "tier": 2,
+        "name": "White Hot Spikes",
+        "cost": 600,
+        "costs": {
+          "easy": 510,
+          "medium": 600,
+          "hard": 650,
+          "impoppable": 720
+        },
+        "description": "Cuts through Lead Bloons and Frozen Bloons."
+      },
+      {
+        "tier": 3,
+        "name": "Spiked Balls",
+        "cost": 2300,
+        "costs": {
+          "easy": 1955,
+          "medium": 2300,
+          "hard": 2485,
+          "impoppable": 2760
+        },
+        "description": "Produces spiked balls that do extra damage to Ceramic and Fortified Bloons."
+      },
+      {
+        "tier": 4,
+        "name": "Spiked Mines",
+        "cost": 9500,
+        "costs": {
+          "easy": 8075,
+          "medium": 9500,
+          "hard": 10260,
+          "impoppable": 11400
+        },
+        "description": "Spiked mines explode violently when they lose all their spikes."
+      },
+      {
+        "tier": 5,
+        "name": "Super Mines",
+        "cost": 125000,
+        "costs": {
+          "easy": 106250,
+          "medium": 125000,
+          "hard": 135000,
+          "impoppable": 150000
+        },
+        "description": "Creates gigantic exploding spiked mines that can wipe out almost anything."
+      }
+    ],
+    "middle": [
+      {
+        "tier": 1,
+        "name": "Faster Production",
+        "cost": 600,
+        "costs": {
+          "easy": 510,
+          "medium": 600,
+          "hard": 650,
+          "impoppable": 720
+        },
+        "description": "Rapidly increases production rate."
+      },
+      {
+        "tier": 2,
+        "name": "Even Faster Production",
+        "cost": 800,
+        "costs": {
+          "easy": 680,
+          "medium": 800,
+          "hard": 865,
+          "impoppable": 960
+        },
+        "description": "Increases production rate even more."
+      },
+      {
+        "tier": 3,
+        "name": "MOAB SHREDR",
+        "cost": 2500,
+        "costs": {
+          "easy": 2125,
+          "medium": 2500,
+          "hard": 2700,
+          "impoppable": 3000
+        },
+        "description": "Super-Hard-Rending-Engine-Driven-Razors shred MOAB-Class Bloons."
+      },
+      {
+        "tier": 4,
+        "name": "Spike Storm",
+        "cost": 8000,
+        "costs": {
+          "easy": 6800,
+          "medium": 8000,
+          "hard": 8640,
+          "impoppable": 9600
+        },
+        "description": "Spike Storm ability: Shoots out a thick layer of spikes over the entire track."
+      },
+      {
+        "tier": 5,
+        "name": "Carpet of Spikes",
+        "cost": 45000,
+        "costs": {
+          "easy": 38250,
+          "medium": 45000,
+          "hard": 48600,
+          "impoppable": 54000
+        },
+        "description": "Regularly sets a carpet of spikes over the whole track."
+      }
+    ],
+    "bottom": [
+      {
+        "tier": 1,
+        "name": "Long Reach",
+        "cost": 150,
+        "costs": {
+          "easy": 130,
+          "medium": 150,
+          "hard": 160,
+          "impoppable": 180
+        },
+        "description": "Increases range for spike pile drops, plus piles last longer."
+      },
+      {
+        "tier": 2,
+        "name": "Smart Spikes",
+        "cost": 400,
+        "costs": {
+          "easy": 340,
+          "medium": 400,
+          "hard": 430,
+          "impoppable": 480
+        },
+        "description": "Spike Factory gains special targeting priority and accelerated production at the start of each round."
+      },
+      {
+        "tier": 3,
+        "name": "Long Life Spikes",
+        "cost": 1300,
+        "costs": {
+          "easy": 1105,
+          "medium": 1300,
+          "hard": 1405,
+          "impoppable": 1560
+        },
+        "description": "Spikes last much longer and can carry over one round."
+      },
+      {
+        "tier": 4,
+        "name": "Deadly Spikes",
+        "cost": 3600,
+        "costs": {
+          "easy": 3060,
+          "medium": 3600,
+          "hard": 3890,
+          "impoppable": 4320
+        },
+        "description": "Extra deadly spikes can pop through 3 layers per spike and last another round."
+      },
+      {
+        "tier": 5,
+        "name": "Perma-Spike",
+        "cost": 30000,
+        "costs": {
+          "easy": 25500,
+          "medium": 30000,
+          "hard": 32400,
+          "impoppable": 36000
+        },
+        "description": "High damage spikes become almost permanent."
+      }
+    ],
+    "paragon": {
+      "name": "Mega Massive Munitions Factory",
+      "cost": 750000,
+      "costs": {
+        "easy": 637500,
+        "medium": 750000,
+        "hard": 810000,
+        "impoppable": 900000
+      },
+      "description": "A factory of explosive spike Bloon annihilation."
+    }
+  },
+  "tower:super-monkey": {
+    "top": [
+      {
+        "tier": 1,
+        "name": "Laser Blasts",
+        "cost": 2000,
+        "costs": {
+          "easy": 1700,
+          "medium": 2000,
+          "hard": 2160,
+          "impoppable": 2400
+        },
+        "description": "Shoots powerful blasts of laser instead of darts."
+      },
+      {
+        "tier": 2,
+        "name": "Plasma Blasts",
+        "cost": 2500,
+        "costs": {
+          "easy": 2125,
+          "medium": 2500,
+          "hard": 2700,
+          "impoppable": 3000
+        },
+        "description": "Plasma vaporizes almost everything it touches."
+      },
+      {
+        "tier": 3,
+        "name": "Sun Avatar",
+        "cost": 20000,
+        "costs": {
+          "easy": 17000,
+          "medium": 20000,
+          "hard": 21600,
+          "impoppable": 24000
+        },
+        "description": "Channels power from the core of the Sun."
+      },
+      {
+        "tier": 4,
+        "name": "Sun Temple",
+        "cost": 100000,
+        "costs": {
+          "easy": 85000,
+          "medium": 100000,
+          "hard": 108000,
+          "impoppable": 120000
+        },
+        "description": "Tower sacrifices enhance and modify the Temple's attacks."
+      },
+      {
+        "tier": 5,
+        "name": "True Sun God",
+        "cost": 500000,
+        "costs": {
+          "easy": 425000,
+          "medium": 500000,
+          "hard": 540000,
+          "impoppable": 600000
+        },
+        "description": "Tremble before the AWESOME power of the TRUE Sun God!!"
+      }
+    ],
+    "middle": [
+      {
+        "tier": 1,
+        "name": "Super Range",
+        "cost": 1500,
+        "costs": {
+          "easy": 1275,
+          "medium": 1500,
+          "hard": 1620,
+          "impoppable": 1800
+        },
+        "description": "Super Monkeys need Super Range."
+      },
+      {
+        "tier": 2,
+        "name": "Epic Range",
+        "cost": 1900,
+        "costs": {
+          "easy": 1615,
+          "medium": 1900,
+          "hard": 2050,
+          "impoppable": 2280
+        },
+        "description": "Why settle for super when you can have EPIC?"
+      },
+      {
+        "tier": 3,
+        "name": "Robo Monkey",
+        "cost": 7500,
+        "costs": {
+          "easy": 6375,
+          "medium": 7500,
+          "hard": 8100,
+          "impoppable": 9000
+        },
+        "description": "Half Super Monkey, half killer robot of death. Shoots from 2 guns at once and can crit!"
+      },
+      {
+        "tier": 4,
+        "name": "Tech Terror",
+        "cost": 25000,
+        "costs": {
+          "easy": 21250,
+          "medium": 25000,
+          "hard": 27000,
+          "impoppable": 30000
+        },
+        "description": "Annihilation ability: Destroys most Bloons completely and utterly within blast radius."
+      },
+      {
+        "tier": 5,
+        "name": "The Anti-Bloon",
+        "cost": 70000,
+        "costs": {
+          "easy": 59500,
+          "medium": 70000,
+          "hard": 75600,
+          "impoppable": 84000
+        },
+        "description": "<Program Directive> <Eradicate Bloons> <INITIATE>"
+      }
+    ],
+    "bottom": [
+      {
+        "tier": 1,
+        "name": "Knockback",
+        "cost": 3000,
+        "costs": {
+          "easy": 2550,
+          "medium": 3000,
+          "hard": 3240,
+          "impoppable": 3600
+        },
+        "description": "Bloons get pushed backwards or slowed after each hit."
+      },
+      {
+        "tier": 2,
+        "name": "Ultravision",
+        "cost": 1200,
+        "costs": {
+          "easy": 1020,
+          "medium": 1200,
+          "hard": 1295,
+          "impoppable": 1440
+        },
+        "description": "Enables Super Monkey to shoot slightly further, see and do more damage to Camo Bloons."
+      },
+      {
+        "tier": 3,
+        "name": "Dark Knight",
+        "cost": 5600,
+        "costs": {
+          "easy": 4760,
+          "medium": 5600,
+          "hard": 6050,
+          "impoppable": 6720
+        },
+        "description": "Dark blades increase knockback and pierce and deal extra damage to MOAB-class Bloons. Gains Darkshift ability to shift to a nearby location."
+      },
+      {
+        "tier": 4,
+        "name": "Dark Champion",
+        "cost": 55555,
+        "costs": {
+          "easy": 47225,
+          "medium": 55555,
+          "hard": 60000,
+          "impoppable": 66665
+        },
+        "description": "Champion's dark blades excel at puncturing and ruining all Bloon types. Darkshift ability extends mapwide."
+      },
+      {
+        "tier": 5,
+        "name": "Legend of the Night",
+        "cost": 165650,
+        "costs": {
+          "easy": 140805,
+          "medium": 165650,
+          "hard": 178900,
+          "impoppable": 198780
+        },
+        "description": "We turn to him, when all hope is lost..."
+      }
+    ],
+    "paragon": null
+  },
+  "tower:tack-shooter": {
+    "top": [
+      {
+        "tier": 1,
+        "name": "Faster Shooting",
+        "cost": 150,
+        "costs": {
+          "easy": 130,
+          "medium": 150,
+          "hard": 160,
+          "impoppable": 180
+        },
+        "description": "Shoots tacks faster."
+      },
+      {
+        "tier": 2,
+        "name": "Even Faster Shooting",
+        "cost": 220,
+        "costs": {
+          "easy": 190,
+          "medium": 220,
+          "hard": 235,
+          "impoppable": 265
+        },
+        "description": "Shoots tacks even faster."
+      },
+      {
+        "tier": 3,
+        "name": "Hot Shots",
+        "cost": 600,
+        "costs": {
+          "easy": 510,
+          "medium": 600,
+          "hard": 650,
+          "impoppable": 720
+        },
+        "description": "Shoots superhot tacks that do extra damage and can pop Lead Bloons."
+      },
+      {
+        "tier": 4,
+        "name": "Ring of Fire",
+        "cost": 3500,
+        "costs": {
+          "easy": 2975,
+          "medium": 3500,
+          "hard": 3780,
+          "impoppable": 4200
+        },
+        "description": "Damages many more Bloons with a deadly ring of flame instead of tacks."
+      },
+      {
+        "tier": 5,
+        "name": "Inferno Ring",
+        "cost": 45500,
+        "costs": {
+          "easy": 38675,
+          "medium": 45500,
+          "hard": 49140,
+          "impoppable": 54600
+        },
+        "description": "Deadly inferno of flame roasts Bloons into oblivion."
+      }
+    ],
+    "middle": [
+      {
+        "tier": 1,
+        "name": "Long Range Tacks",
+        "cost": 100,
+        "costs": {
+          "easy": 85,
+          "medium": 100,
+          "hard": 110,
+          "impoppable": 120
+        },
+        "description": "Tacks fly out further than normal."
+      },
+      {
+        "tier": 2,
+        "name": "Super Range Tacks",
+        "cost": 225,
+        "costs": {
+          "easy": 190,
+          "medium": 225,
+          "hard": 245,
+          "impoppable": 270
+        },
+        "description": "Even longer range tacks that can pop more Bloons."
+      },
+      {
+        "tier": 3,
+        "name": "Blade Shooter",
+        "cost": 550,
+        "costs": {
+          "easy": 470,
+          "medium": 550,
+          "hard": 595,
+          "impoppable": 660
+        },
+        "description": "Switches tacks out for ultra-sharp, high pierce blades that can shatter frozen Bloons."
+      },
+      {
+        "tier": 4,
+        "name": "Blade Maelstrom",
+        "cost": 2700,
+        "costs": {
+          "easy": 2295,
+          "medium": 2700,
+          "hard": 2915,
+          "impoppable": 3240
+        },
+        "description": "Blade Maelstrom ability: Covers the area in a storm of blades."
+      },
+      {
+        "tier": 5,
+        "name": "Super Maelstrom",
+        "cost": 15000,
+        "costs": {
+          "easy": 12750,
+          "medium": 15000,
+          "hard": 16200,
+          "impoppable": 18000
+        },
+        "description": "Even more powerful Maelstrom ability and lasts longer."
+      }
+    ],
+    "bottom": [
+      {
+        "tier": 1,
+        "name": "More Tacks",
+        "cost": 150,
+        "costs": {
+          "easy": 130,
+          "medium": 150,
+          "hard": 160,
+          "impoppable": 180
+        },
+        "description": "Shoots 10 tacks instead of 8, plus increases Ring of Fire damage."
+      },
+      {
+        "tier": 2,
+        "name": "Even More Tacks",
+        "cost": 150,
+        "costs": {
+          "easy": 130,
+          "medium": 150,
+          "hard": 160,
+          "impoppable": 180
+        },
+        "description": "Shoots out 12 tacks per shot and increases Ring of Fire damage further."
+      },
+      {
+        "tier": 3,
+        "name": "Tack Sprayer",
+        "cost": 450,
+        "costs": {
+          "easy": 385,
+          "medium": 450,
+          "hard": 485,
+          "impoppable": 540
+        },
+        "description": "Sprays out 16 higher pierce tacks per volley."
+      },
+      {
+        "tier": 4,
+        "name": "Overdrive",
+        "cost": 3200,
+        "costs": {
+          "easy": 2720,
+          "medium": 3200,
+          "hard": 3455,
+          "impoppable": 3840
+        },
+        "description": "Shoots incredibly fast."
+      },
+      {
+        "tier": 5,
+        "name": "The Tack Zone",
+        "cost": 20000,
+        "costs": {
+          "easy": 17000,
+          "medium": 20000,
+          "hard": 21600,
+          "impoppable": 24000
+        },
+        "description": "Many, many tacks."
+      }
+    ],
+    "paragon": {
+      "name": "Crucible of Steel and Flame",
+      "cost": 200000,
+      "costs": {
+        "easy": 170000,
+        "medium": 200000,
+        "hard": 216000,
+        "impoppable": 240000
+      },
+      "description": "Spinning blades of Bloon immolation!"
+    }
+  },
+  "tower:wizard-monkey": {
+    "top": [
+      {
+        "tier": 1,
+        "name": "Guided Magic",
+        "cost": 175,
+        "costs": {
+          "easy": 150,
+          "medium": 175,
+          "hard": 190,
+          "impoppable": 210
+        },
+        "description": "Magic shots last longer and seek out the Bloons, even behind cover."
+      },
+      {
+        "tier": 2,
+        "name": "Arcane Blast",
+        "cost": 450,
+        "costs": {
+          "easy": 385,
+          "medium": 450,
+          "hard": 485,
+          "impoppable": 540
+        },
+        "description": "Bigger, more powerful magic blasts pop through 2 layers of Bloon."
+      },
+      {
+        "tier": 3,
+        "name": "Arcane Mastery",
+        "cost": 1450,
+        "costs": {
+          "easy": 1235,
+          "medium": 1450,
+          "hard": 1565,
+          "impoppable": 1740
+        },
+        "description": "Faster attacks with increased range, damage, and popping power."
+      },
+      {
+        "tier": 4,
+        "name": "Arcane Spike",
+        "cost": 10000,
+        "costs": {
+          "easy": 8500,
+          "medium": 10000,
+          "hard": 10800,
+          "impoppable": 12000
+        },
+        "description": "Faster firing magic does huge damage to most Bloon types, especially to MOABs."
+      },
+      {
+        "tier": 5,
+        "name": "Archmage",
+        "cost": 32000,
+        "costs": {
+          "easy": 27200,
+          "medium": 32000,
+          "hard": 34560,
+          "impoppable": 38400
+        },
+        "description": "A true master of magical wizardry. Attacks faster and does more damage to MOAB-class Bloons."
+      }
+    ],
+    "middle": [
+      {
+        "tier": 1,
+        "name": "Fireball",
+        "cost": 300,
+        "costs": {
+          "easy": 255,
+          "medium": 300,
+          "hard": 325,
+          "impoppable": 360
+        },
+        "description": "Every few seconds casts an explosive fireball spell."
+      },
+      {
+        "tier": 2,
+        "name": "Wall of Fire",
+        "cost": 800,
+        "costs": {
+          "easy": 680,
+          "medium": 800,
+          "hard": 865,
+          "impoppable": 960
+        },
+        "description": "Creates a super hot wall of fire across the track to roast the Bloons as they pass."
+      },
+      {
+        "tier": 3,
+        "name": "Dragon's Breath",
+        "cost": 3300,
+        "costs": {
+          "easy": 2805,
+          "medium": 3300,
+          "hard": 3565,
+          "impoppable": 3960
+        },
+        "description": "Spews endless flames at nearby Bloons and enhances Fireball and Wall of Fire."
+      },
+      {
+        "tier": 4,
+        "name": "Summon Phoenix",
+        "cost": 6000,
+        "costs": {
+          "easy": 5100,
+          "medium": 6000,
+          "hard": 6480,
+          "impoppable": 7200
+        },
+        "description": "Summon Phoenix ability: Powerful phoenix wreaks Bloon havoc for 20 seconds."
+      },
+      {
+        "tier": 5,
+        "name": "Wizard Lord Phoenix",
+        "cost": 50000,
+        "costs": {
+          "easy": 42500,
+          "medium": 50000,
+          "hard": 54000,
+          "impoppable": 60000
+        },
+        "description": "Wizard Lord becomes a master of the flame, turning into a super powerful Lava Phoenix for a short time."
+      }
+    ],
+    "bottom": [
+      {
+        "tier": 1,
+        "name": "Intense Magic",
+        "cost": 300,
+        "costs": {
+          "easy": 255,
+          "medium": 300,
+          "hard": 325,
+          "impoppable": 360
+        },
+        "description": "More powerful magic shots move faster and can pop more Bloons."
+      },
+      {
+        "tier": 2,
+        "name": "Monkey Sense",
+        "cost": 300,
+        "costs": {
+          "easy": 255,
+          "medium": 300,
+          "hard": 325,
+          "impoppable": 360
+        },
+        "description": "Increases range slightly and allows the Wizard to hit Camo Bloons."
+      },
+      {
+        "tier": 3,
+        "name": "Shimmer",
+        "cost": 1300,
+        "costs": {
+          "easy": 1105,
+          "medium": 1300,
+          "hard": 1405,
+          "impoppable": 1560
+        },
+        "description": "Gains a dark magic attack that periodically reveals location of all nearby Camo Bloons permanently."
+      },
+      {
+        "tier": 4,
+        "name": "Necromancer: Unpopped Army",
+        "cost": 3000,
+        "costs": {
+          "easy": 2550,
+          "medium": 3000,
+          "hard": 3240,
+          "impoppable": 3600
+        },
+        "description": "Reanimate recently popped enemies as servants that can destroy Bloons of any type."
+      },
+      {
+        "tier": 5,
+        "name": "Prince of Darkness",
+        "cost": 26500,
+        "costs": {
+          "easy": 22525,
+          "medium": 26500,
+          "hard": 28620,
+          "impoppable": 31800
+        },
+        "description": "Reanimate even more powerful Bloon servants to obliterate the enemy and enhances all other Necromancers."
+      }
+    ],
+    "paragon": {
+      "name": "Magus Perfectus",
+      "cost": 800000,
+      "costs": {
+        "easy": 680000,
+        "medium": 800000,
+        "hard": 864000,
+        "impoppable": 960000
+      },
+      "description": "Only the most perfect Wizard can channel the ancient powers of the beyond."
+    }
+  }
+}

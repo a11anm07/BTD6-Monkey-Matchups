@@ -17,6 +17,126 @@ function readJson(filename) {
   return JSON.parse(fs.readFileSync(fullPath, 'utf8'));
 }
 
+function readOptionalJson(filename, fallback) {
+  const fullPath = path.join(RESEARCH_DIR, filename);
+  if (!fs.existsSync(fullPath)) {
+    return fallback;
+  }
+  return JSON.parse(fs.readFileSync(fullPath, 'utf8'));
+}
+
+function normalizeUpgradeArray(rawList, towerId, pathName, errors) {
+  if (!Array.isArray(rawList)) {
+    if (rawList !== undefined) {
+      errors.push(`Tower ${towerId} upgrades.${pathName} must be an array`);
+    }
+    return [];
+  }
+  const normalized = [];
+  for (const item of rawList) {
+    if (!item || typeof item !== 'object') {
+      errors.push(`Tower ${towerId} upgrades.${pathName} contains invalid entry`);
+      continue;
+    }
+    const tier = Number(item.tier);
+    const cost = Number(item.cost);
+    const name = typeof item.name === 'string' ? item.name.trim() : '';
+    const description =
+      typeof item.description === 'string' ? item.description.trim() : '';
+    if (!Number.isInteger(tier) || tier < 1 || tier > 5) {
+      errors.push(`Tower ${towerId} upgrades.${pathName} has invalid tier: ${item.tier}`);
+      continue;
+    }
+    if (!name) {
+      errors.push(`Tower ${towerId} upgrades.${pathName} tier ${tier} missing name`);
+      continue;
+    }
+    if (!Number.isFinite(cost) || cost < 0) {
+      errors.push(
+        `Tower ${towerId} upgrades.${pathName} tier ${tier} has invalid cost: ${item.cost}`,
+      );
+      continue;
+    }
+    if (!description) {
+      errors.push(
+        `Tower ${towerId} upgrades.${pathName} tier ${tier} missing description`,
+      );
+      continue;
+    }
+    const entry = {
+      tier,
+      name,
+      cost: Math.round(cost),
+      description,
+    };
+    if (item.costs && typeof item.costs === 'object') {
+      const costs = {};
+      for (const key of ['easy', 'medium', 'hard', 'impoppable']) {
+        if (item.costs[key] !== undefined && item.costs[key] !== null) {
+          const val = Number(item.costs[key]);
+          if (Number.isFinite(val) && val >= 0) {
+            costs[key] = Math.round(val);
+          }
+        }
+      }
+      if (costs.medium !== undefined) {
+        entry.costs = costs;
+      }
+    }
+    normalized.push(entry);
+  }
+  return normalized.sort((a, b) => a.tier - b.tier);
+}
+
+function normalizeParagon(rawParagon, towerId, errors) {
+  if (rawParagon === null || rawParagon === undefined) {
+    return null;
+  }
+  if (typeof rawParagon !== 'object') {
+    errors.push(`Tower ${towerId} upgrades.paragon must be an object or null`);
+    return null;
+  }
+  const name = typeof rawParagon.name === 'string' ? rawParagon.name.trim() : '';
+  const description =
+    typeof rawParagon.description === 'string' ? rawParagon.description.trim() : '';
+  if (!name) {
+    errors.push(`Tower ${towerId} upgrades.paragon missing name`);
+    return null;
+  }
+  if (!description) {
+    errors.push(`Tower ${towerId} upgrades.paragon missing description`);
+    return null;
+  }
+  const cost =
+    rawParagon.cost === null || rawParagon.cost === undefined
+      ? null
+      : Number(rawParagon.cost);
+  if (cost !== null && (!Number.isFinite(cost) || cost < 0)) {
+    errors.push(`Tower ${towerId} upgrades.paragon has invalid cost: ${rawParagon.cost}`);
+    return null;
+  }
+  const result = {
+    name,
+    cost: cost === null ? null : Math.round(cost),
+    description,
+  };
+  if (rawParagon.costs && typeof rawParagon.costs === 'object') {
+    const costs = {};
+    for (const key of ['easy', 'medium', 'hard', 'impoppable']) {
+      if (rawParagon.costs[key] !== undefined && rawParagon.costs[key] !== null) {
+        const val = Number(rawParagon.costs[key]);
+        if (Number.isFinite(val) && val >= 0) {
+          costs[key] = Math.round(val);
+        }
+      }
+    }
+    if (costs.medium !== undefined) {
+      result.costs = costs;
+    }
+  }
+  return result;
+}
+
 function compareById(a, b) {
   return a.id < b.id ? -1 : a.id > b.id ? 1 : 0;
 }
@@ -32,9 +152,26 @@ function main() {
   const rawTowerSynergies = readJson('tower-synergies.json');
   const rawHeroSynergies = readJson('hero-synergies.json');
   const rawMkSynergies = readJson('mk-synergies.json');
+  const rawImages = readOptionalJson('images.json', {});
+  const rawTowerUpgrades = readOptionalJson('tower-upgrades.json', {});
+  const rawHeroLevels = readOptionalJson('hero-levels.json', {});
 
-  const towers = rawTowers.map((t) => ({ ...t, nodeType: 'tower' })).sort(compareById);
-  const heroes = rawHeroes.map((h) => ({ ...h, nodeType: 'hero' })).sort(compareById);
+  const towers = rawTowers
+    .map((t) => ({
+      ...t,
+      nodeType: 'tower',
+      imagePath: null,
+      upgrades: { top: [], middle: [], bottom: [], paragon: null },
+    }))
+    .sort(compareById);
+  const heroes = rawHeroes
+    .map((h) => ({
+      ...h,
+      nodeType: 'hero',
+      imagePath: null,
+      levels: [],
+    }))
+    .sort(compareById);
   const monkeyKnowledge = rawMks.map((m) => ({ ...m, nodeType: 'mk' })).sort(compareById);
 
   const errors = [];
@@ -80,6 +217,82 @@ function main() {
     if (!TOWER_CATEGORIES.includes(tower.category)) {
       errors.push(`Tower ${tower.id} has unknown category "${tower.category}"`);
     }
+  }
+
+  // Validate and attach images.json
+  for (const [entityId, imagePath] of Object.entries(rawImages)) {
+    const node = nodeById.get(entityId);
+    if (!node) {
+      errors.push(`images.json has unknown entity ID: ${entityId}`);
+      continue;
+    }
+    if (imagePath === null) {
+      continue;
+    }
+    if (typeof imagePath !== 'string' || !imagePath.startsWith('/images/')) {
+      errors.push(
+        `images.json entry for ${entityId} must be null or start with /images/: ${imagePath}`,
+      );
+      continue;
+    }
+    const diskPath = path.join(ROOT_DIR, 'public', imagePath.slice(1));
+    if (!fs.existsSync(diskPath)) {
+      errors.push(`images.json file missing on disk for ${entityId}: ${diskPath}`);
+      continue;
+    }
+    node.imagePath = imagePath;
+  }
+
+  // Validate and attach tower-upgrades.json
+  for (const [towerId, rawPaths] of Object.entries(rawTowerUpgrades)) {
+    const tower = nodeById.get(towerId);
+    if (!tower || tower.nodeType !== 'tower') {
+      errors.push(`tower-upgrades.json has invalid tower ID: ${towerId}`);
+      continue;
+    }
+    if (!rawPaths || typeof rawPaths !== 'object') {
+      errors.push(`tower-upgrades.json entry for ${towerId} must be an object`);
+      continue;
+    }
+    tower.upgrades = {
+      top: normalizeUpgradeArray(rawPaths.top, towerId, 'top', errors),
+      middle: normalizeUpgradeArray(rawPaths.middle, towerId, 'middle', errors),
+      bottom: normalizeUpgradeArray(rawPaths.bottom, towerId, 'bottom', errors),
+      paragon: normalizeParagon(rawPaths.paragon, towerId, errors),
+    };
+  }
+
+  // Validate and attach hero-levels.json
+  for (const [heroId, rawLevels] of Object.entries(rawHeroLevels)) {
+    const hero = nodeById.get(heroId);
+    if (!hero || hero.nodeType !== 'hero') {
+      errors.push(`hero-levels.json has invalid hero ID: ${heroId}`);
+      continue;
+    }
+    if (!Array.isArray(rawLevels)) {
+      errors.push(`hero-levels.json entry for ${heroId} must be an array`);
+      continue;
+    }
+    const normalizedLevels = [];
+    for (const item of rawLevels) {
+      if (!item || typeof item !== 'object') {
+        errors.push(`hero-levels.json entry for ${heroId} has invalid level item`);
+        continue;
+      }
+      const level = Number(item.level);
+      const description =
+        typeof item.description === 'string' ? item.description.trim() : '';
+      if (!Number.isInteger(level) || level < 1 || level > 20) {
+        errors.push(`Hero ${heroId} has invalid level number: ${item.level}`);
+        continue;
+      }
+      if (!description) {
+        errors.push(`Hero ${heroId} level ${level} missing description`);
+        continue;
+      }
+      normalizedLevels.push({ level, description });
+    }
+    hero.levels = normalizedLevels.sort((a, b) => a.level - b.level);
   }
 
   // 3. Validate and normalize curated synergies

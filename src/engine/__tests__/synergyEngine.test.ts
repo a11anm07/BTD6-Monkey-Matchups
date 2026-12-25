@@ -9,6 +9,7 @@ import {
   getAffectedEntitiesForMk,
   getApplicableMksForNode,
   getAutoRecommendedMkIds,
+  getEntityHubGraph,
   getNodeById,
   getNodeSynergies,
   synthesizeClassWideMkEdges,
@@ -372,6 +373,59 @@ describe('synergyEngine', () => {
 
       // Unknown IDs return null
       expect(findShortestSynergyPath('hero:adora', 'tower:nonexistent')).toBeNull();
+    });
+  });
+
+  describe('getEntityHubGraph', () => {
+    it('centers on entity and includes strictly incident edges with zero neighbor-to-neighbor chords', () => {
+      const hub = getEntityHubGraph('tower:dart-monkey');
+      expect(hub).not.toBeNull();
+      expect(hub!.centerNode.id).toBe('tower:dart-monkey');
+      expect(hub!.nodes[0].id).toBe('tower:dart-monkey');
+      expect(hub!.edges.length).toBeGreaterThan(0);
+
+      for (const edge of hub!.edges) {
+        expect(
+          edge.sourceId === 'tower:dart-monkey' ||
+            edge.targetId === 'tower:dart-monkey',
+        ).toBe(true);
+      }
+
+      const nodeTypes = new Set(
+        hub!.nodes.filter((n) => n.id !== 'tower:dart-monkey').map((n) => n.nodeType),
+      );
+      expect(nodeTypes.has('mk')).toBe(true);
+      expect(nodeTypes.has('tower')).toBe(true);
+      expect(hub!.directMkCount).toBeGreaterThan(0);
+    });
+
+    it('filters out MK nodes and non-CHIMPS edges in CHIMPS mode', () => {
+      const hub = getEntityHubGraph('hero:adora', { chimpsMode: true });
+      expect(hub).not.toBeNull();
+      expect(hub!.directMkCount).toBe(0);
+      expect(hub!.nodes.every((n) => n.nodeType !== 'mk')).toBe(true);
+      expect(hub!.edges.every((e) => e.chimpsLegal)).toBe(true);
+      expect(hub!.applicableClassAndGlobalMks).toHaveLength(0);
+    });
+
+    it('adds class-wide MK edges when includeClassWideMk is enabled', () => {
+      const base = getEntityHubGraph('tower:dart-monkey', {
+        includeClassWideMk: false,
+      })!;
+      const expanded = getEntityHubGraph('tower:dart-monkey', {
+        includeClassWideMk: true,
+      })!;
+      expect(expanded.classWideMkCount).toBeGreaterThan(0);
+      expect(expanded.edges.length).toBe(
+        base.edges.length + expanded.classWideMkCount,
+      );
+      expect(
+        expanded.edges.every(
+          (e) =>
+            e.sourceId === 'tower:dart-monkey' ||
+            e.targetId === 'tower:dart-monkey',
+        ),
+      ).toBe(true);
     });
   });
 });
