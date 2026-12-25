@@ -1,48 +1,253 @@
-import { DATASET } from './data';
+import { useCallback, useMemo, useState } from 'react';
+import { SYNERGY_BY_ID, getNodeById } from './data';
+import type { AnyNode } from './data/types';
+import {
+  DEFAULT_FILTER_STATE,
+  applyPreset,
+  filterGraph,
+  type GraphFilterState,
+  type GraphPreset,
+} from './engine/synergyEngine';
+import { FilterSidebar } from './components/FilterSidebar';
+import { InspectorDrawer } from './components/InspectorDrawer';
+import { SquadBuilder, type SquadState } from './components/SquadBuilder';
+import { SynergyGraph } from './components/SynergyGraph';
+import { SynergyMatrix } from './components/SynergyMatrix';
+import { TopBar, type ActiveView } from './components/TopBar';
+
+type SelectionState =
+  | { type: 'node'; id: string }
+  | { type: 'edge'; id: string }
+  | null;
 
 export default function App() {
-  const { meta } = DATASET;
+  const [activeView, setActiveView] = useState<ActiveView>('graph');
+  const [filterState, setFilterState] = useState<GraphFilterState>(
+    DEFAULT_FILTER_STATE,
+  );
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [selection, setSelection] = useState<SelectionState>(null);
+  const [centerRequest, setCenterRequest] = useState<{
+    nodeId: string;
+    nonce: number;
+  } | null>(null);
+  const [squad, setSquad] = useState<SquadState>({
+    heroId: null,
+    towerIds: [],
+    enabledMkIds: [],
+  });
+
+  const filteredGraph = useMemo(() => filterGraph(filterState), [filterState]);
+
+  const visibleCounts = useMemo(() => {
+    let towers = 0;
+    let heroes = 0;
+    let mks = 0;
+    for (const node of filteredGraph.nodes) {
+      if (node.nodeType === 'tower') towers += 1;
+      else if (node.nodeType === 'hero') heroes += 1;
+      else mks += 1;
+    }
+    return { towers, heroes, mks };
+  }, [filteredGraph.nodes]);
+
+  const handleToggleChimps = useCallback(() => {
+    setFilterState((prev) => {
+      const nextChimps = !prev.chimpsMode;
+      const nextFocus =
+        nextChimps && prev.focusNodeId?.startsWith('mk:')
+          ? null
+          : prev.focusNodeId;
+      return {
+        ...prev,
+        chimpsMode: nextChimps,
+        focusNodeId: nextFocus,
+      };
+    });
+
+    setSelection((prev) => {
+      if (!prev) return null;
+      const nextChimps = !filterState.chimpsMode;
+      if (!nextChimps) return prev;
+      if (prev.type === 'node' && prev.id.startsWith('mk:')) {
+        return null;
+      }
+      if (prev.type === 'edge') {
+        const edge = SYNERGY_BY_ID.get(prev.id);
+        if (
+          !edge ||
+          !edge.chimpsLegal ||
+          edge.sourceId.startsWith('mk:') ||
+          edge.targetId.startsWith('mk:')
+        ) {
+          return null;
+        }
+      }
+      return prev;
+    });
+  }, [filterState.chimpsMode]);
+
+  const handleApplyPreset = useCallback((preset: GraphPreset) => {
+    setFilterState((prev) => applyPreset(preset, prev));
+  }, []);
+
+  const handleResetFilters = useCallback(() => {
+    setFilterState((prev) => ({
+      ...DEFAULT_FILTER_STATE,
+      chimpsMode: prev.chimpsMode,
+    }));
+  }, []);
+
+  const handleSelectNodeFromSearch = useCallback(
+    (nodeId: string) => {
+      setSelection({ type: 'node', id: nodeId });
+      if (activeView === 'graph') {
+        setCenterRequest((prev) => ({
+          nodeId,
+          nonce: (prev?.nonce ?? 0) + 1,
+        }));
+      }
+    },
+    [activeView],
+  );
+
+  const handleSelectNode = useCallback((nodeId: string) => {
+    setSelection({ type: 'node', id: nodeId });
+  }, []);
+
+  const handleSelectEdge = useCallback((edgeId: string) => {
+    setSelection({ type: 'edge', id: edgeId });
+  }, []);
+
+  const handleIsolateNode = useCallback((nodeId: string, hopDepth: 1 | 2) => {
+    const node = getNodeById(nodeId);
+    if (!node) return;
+    setFilterState((prev) => ({
+      ...prev,
+      preset: 'all',
+      nodeTypes: ['tower', 'hero', 'mk'],
+      focusNodeId: nodeId,
+      hopDepth,
+    }));
+    setSelection({ type: 'node', id: nodeId });
+    setActiveView('graph');
+  }, []);
+
+  const handleToggleSquadEntity = useCallback((node: AnyNode) => {
+    setSquad((prev) => {
+      if (node.nodeType === 'hero') {
+        return {
+          ...prev,
+          heroId: prev.heroId === node.id ? null : node.id,
+        };
+      }
+      if (node.nodeType === 'tower') {
+        if (prev.towerIds.includes(node.id)) {
+          return {
+            ...prev,
+            towerIds: prev.towerIds.filter((id) => id !== node.id),
+          };
+        }
+        if (prev.towerIds.length >= 6) return prev;
+        return {
+          ...prev,
+          towerIds: [...prev.towerIds, node.id],
+        };
+      }
+      if (prev.enabledMkIds.includes(node.id)) {
+        return {
+          ...prev,
+          enabledMkIds: prev.enabledMkIds.filter((id) => id !== node.id),
+        };
+      }
+      return {
+        ...prev,
+        enabledMkIds: [...prev.enabledMkIds, node.id],
+      };
+    });
+  }, []);
+
+  const selectedNodeId = selection?.type === 'node' ? selection.id : null;
+  const selectedEdgeId = selection?.type === 'edge' ? selection.id : null;
 
   return (
-    <main className="min-h-screen bg-[#0B1120] text-slate-100 flex items-center justify-center p-6">
-      <section className="max-w-2xl w-full rounded-xl border border-slate-700/80 bg-[#111827] p-8 shadow-2xl">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-400">
-          Bloons TD 6 Compiled Synergy Dataset
-        </p>
-        <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-50">
-          BTD6 Synergy Atlas — v{meta.gameVersion}
-        </h1>
-        <p className="mt-2 text-sm text-slate-400">
-          Core data compiler and synergy engine initialized.
-        </p>
+    <div className="h-screen flex flex-col overflow-hidden bg-[#0B1120] text-slate-100">
+      <TopBar
+        activeView={activeView}
+        onViewChange={setActiveView}
+        chimpsMode={filterState.chimpsMode}
+        onToggleChimps={handleToggleChimps}
+        visibleEdgeCount={filteredGraph.edges.length}
+        visibleTowerCount={visibleCounts.towers}
+        visibleHeroCount={visibleCounts.heroes}
+        visibleMkCount={visibleCounts.mks}
+        onSelectNode={handleSelectNodeFromSearch}
+      />
 
-        <dl className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4">
-          <div className="rounded-lg border border-slate-700/70 bg-[#1E293B] p-4">
-            <dt className="text-xs text-slate-400">Towers</dt>
-            <dd className="mt-1 text-2xl font-semibold text-blue-400">
-              {meta.towerCount}
-            </dd>
-          </div>
-          <div className="rounded-lg border border-slate-700/70 bg-[#1E293B] p-4">
-            <dt className="text-xs text-slate-400">Heroes</dt>
-            <dd className="mt-1 text-2xl font-semibold text-rose-400">
-              {meta.heroCount}
-            </dd>
-          </div>
-          <div className="rounded-lg border border-slate-700/70 bg-[#1E293B] p-4">
-            <dt className="text-xs text-slate-400">Monkey Knowledge</dt>
-            <dd className="mt-1 text-2xl font-semibold text-cyan-400">
-              {meta.mkCount}
-            </dd>
-          </div>
-          <div className="rounded-lg border border-slate-700/70 bg-[#1E293B] p-4">
-            <dt className="text-xs text-slate-400">Synergies</dt>
-            <dd className="mt-1 text-2xl font-semibold text-emerald-400">
-              {meta.totalSynergyCount}
-            </dd>
-          </div>
-        </dl>
-      </section>
-    </main>
+      <div className="flex-1 min-h-0 flex overflow-hidden">
+        {activeView !== 'squad' && (
+          <FilterSidebar
+            collapsed={sidebarCollapsed}
+            onToggleCollapse={() => setSidebarCollapsed((c) => !c)}
+            filterState={filterState}
+            onApplyPreset={handleApplyPreset}
+            onUpdateFilters={setFilterState}
+            onResetFilters={handleResetFilters}
+            visibleNodeCount={filteredGraph.nodes.length}
+            visibleEdgeCount={filteredGraph.edges.length}
+          />
+        )}
+
+        <main className="flex-1 min-w-0 h-full flex overflow-hidden">
+          {activeView === 'graph' && (
+            <SynergyGraph
+              nodes={filteredGraph.nodes}
+              edges={filteredGraph.edges}
+              filterState={filterState}
+              selectedNodeId={selectedNodeId}
+              selectedEdgeId={selectedEdgeId}
+              centerRequest={centerRequest}
+              onSelectNode={handleSelectNode}
+              onSelectEdge={handleSelectEdge}
+              onClearSelection={() => setSelection(null)}
+              onResetFilters={handleResetFilters}
+            />
+          )}
+
+          {activeView === 'matrix' && (
+            <SynergyMatrix
+              filterState={filterState}
+              selectedEdgeId={selectedEdgeId}
+              onSelectEdge={handleSelectEdge}
+              onSelectNode={handleSelectNode}
+            />
+          )}
+
+          {activeView === 'squad' && (
+            <SquadBuilder
+              squad={squad}
+              chimpsMode={filterState.chimpsMode}
+              onChangeSquad={setSquad}
+              onSelectNode={handleSelectNode}
+              onSelectEdge={handleSelectEdge}
+            />
+          )}
+        </main>
+
+        <InspectorDrawer
+          selectedNodeId={selectedNodeId}
+          selectedEdgeId={selectedEdgeId}
+          chimpsMode={filterState.chimpsMode}
+          squadHeroId={squad.heroId}
+          squadTowerIds={squad.towerIds}
+          squadMkIds={squad.enabledMkIds}
+          onClose={() => setSelection(null)}
+          onSelectNode={handleSelectNode}
+          onSelectEdge={handleSelectEdge}
+          onIsolateNode={handleIsolateNode}
+          onToggleSquadEntity={handleToggleSquadEntity}
+        />
+      </div>
+    </div>
   );
 }
