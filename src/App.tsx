@@ -119,6 +119,10 @@ export default function App() {
     setSelection({ type: 'edge', id: edgeId });
   }, []);
 
+  const handleClearSelection = useCallback(() => {
+    setSelection(null);
+  }, []);
+
   const handleIsolateNode = useCallback((nodeId: string, hopDepth: 1 | 2) => {
     const node = getNodeById(nodeId);
     if (!node) return;
@@ -210,7 +214,7 @@ export default function App() {
               centerRequest={centerRequest}
               onSelectNode={handleSelectNode}
               onSelectEdge={handleSelectEdge}
-              onClearSelection={() => setSelection(null)}
+              onClearSelection={handleClearSelection}
               onResetFilters={handleResetFilters}
               onApplyPreset={handleApplyPreset}
               onToggleChimps={handleToggleChimps}
