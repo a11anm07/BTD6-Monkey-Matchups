@@ -178,4 +178,62 @@ describe('BTD6 Synergy Atlas UI Integration', () => {
     const coveredCount = checklist.querySelectorAll('[data-covered="true"]').length;
     expect(coveredCount).toBe(9);
   });
+
+  it('shows CHIMPS + MK-only preset banner with quick actions and keeps TopBar & Synergy Directory counts consistent', () => {
+    render(<App />);
+
+    // Activate Heroes ↔ MK preset
+    fireEvent.click(screen.getByRole('button', { name: /Heroes ↔ MK/i }));
+
+    // TopBar and Synergy Directory must report the exact same edge count (61)
+    const countsPill = screen.getByTestId('dataset-counts-pill');
+    expect(countsPill).toHaveTextContent('61 Synergies');
+
+    fireEvent.click(screen.getByRole('button', { name: /Synergy Matrix/i }));
+    const directoryCount = screen.getByTestId('directory-edge-count');
+    expect(directoryCount).toHaveTextContent('61');
+
+    // Return to Network Map and enable CHIMPS Mode while on Heroes ↔ MK
+    fireEvent.click(screen.getByRole('button', { name: /Network Map/i }));
+    fireEvent.click(screen.getByRole('button', { name: /CHIMPS Mode/i }));
+
+    const banner = screen.getByTestId('chimps-mk-preset-banner');
+    expect(banner).toBeInTheDocument();
+    expect(banner).toHaveTextContent(
+      /Monkey Knowledge is disabled in CHIMPS Mode/i,
+    );
+
+    // Quick-action switches cleanly to Heroes ↔ Monkeys
+    fireEvent.click(within(banner).getByRole('button', { name: /Heroes ↔ Monkeys/i }));
+    expect(screen.queryByTestId('chimps-mk-preset-banner')).not.toBeInTheDocument();
+    expect(screen.getByTestId('synergy-graph-canvas')).toHaveAttribute(
+      'data-preset',
+      'heroes-towers',
+    );
+  });
+
+  it('assigns explicit id and name attributes to form controls across views', () => {
+    const { container } = render(<App />);
+
+    const assertAllInputsHaveIdAndName = () => {
+      const inputs = container.querySelectorAll('input, select, textarea');
+      expect(inputs.length).toBeGreaterThan(0);
+      for (const el of inputs) {
+        expect(el.getAttribute('id')).toBeTruthy();
+        expect(el.getAttribute('name')).toBeTruthy();
+      }
+    };
+
+    // Network Map (TopBar search + FilterSidebar checkbox)
+    assertAllInputsHaveIdAndName();
+
+    // Synergy Matrix -> Synergy Directory search
+    fireEvent.click(screen.getByRole('button', { name: /Synergy Matrix/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Synergy Directory/i }));
+    assertAllInputsHaveIdAndName();
+
+    // Squad Builder (hero, monkey, MK search + MK checkboxes)
+    fireEvent.click(screen.getByRole('button', { name: /Squad Builder/i }));
+    assertAllInputsHaveIdAndName();
+  });
 });

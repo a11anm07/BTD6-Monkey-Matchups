@@ -108,6 +108,8 @@ function SearchableEntityPicker({
   const [open, setOpen] = useState(false);
   const [filter, setFilter] = useState('');
   const current = options.find((o) => o.id === valueId) ?? null;
+  const pickerSlug = label.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+  const inputId = `squad-picker-search-${pickerSlug}`;
 
   const filtered = useMemo(() => {
     const q = filter.trim().toLowerCase();
@@ -146,10 +148,13 @@ function SearchableEntityPicker({
         <div className="absolute left-0 right-0 top-full mt-1 rounded-lg border border-[#334155] bg-[#111827] shadow-2xl z-30 overflow-hidden">
           <div className="p-1.5 border-b border-[#334155]">
             <input
+              id={inputId}
+              name={inputId}
               type="text"
               value={filter}
               onChange={(e) => setFilter(e.target.value)}
               placeholder={`Search ${label.toLowerCase()}...`}
+              aria-label={`Search ${label.toLowerCase()}`}
               autoFocus
               className="w-full rounded border border-[#334155] bg-[#1E293B] px-2 py-1 text-xs text-slate-100 placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none"
             />
@@ -411,6 +416,8 @@ export function SquadBuilder({
           <div className="relative">
             <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
+              id="squad-hero-search"
+              name="squad-hero-search"
               type="text"
               value={heroSearch}
               onChange={(e) => setHeroSearch(e.target.value)}
@@ -505,6 +512,8 @@ export function SquadBuilder({
           <div className="relative">
             <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
+              id="squad-monkey-search"
+              name="squad-monkey-search"
               type="text"
               value={towerSearch}
               onChange={(e) => setTowerSearch(e.target.value)}
@@ -630,6 +639,8 @@ export function SquadBuilder({
             <div className="relative">
               <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
+                id="squad-mk-search"
+                name="squad-mk-search"
                 type="text"
                 disabled={chimpsMode}
                 value={mkSearch}
@@ -643,9 +654,11 @@ export function SquadBuilder({
             <div className="space-y-1 max-h-56 overflow-y-auto pr-0.5">
               {filteredMks.map((mk) => {
                 const checked = enabledMkSet.has(mk.id);
+                const checkboxId = `squad-mk-checkbox-${mk.id.replace(/[^a-zA-Z0-9_-]/g, '-')}`;
                 return (
                   <label
                     key={mk.id}
+                    htmlFor={checkboxId}
                     className={`flex items-start gap-2 rounded-md border px-2.5 py-1.5 text-xs transition-colors cursor-pointer ${
                       checked
                         ? 'border-cyan-500/55 bg-cyan-500/12 text-slate-100'
@@ -653,6 +666,8 @@ export function SquadBuilder({
                     }`}
                   >
                     <input
+                      id={checkboxId}
+                      name={checkboxId}
                       type="checkbox"
                       disabled={chimpsMode}
                       checked={checked}
@@ -717,8 +732,20 @@ export function SquadBuilder({
 
           {/* 9-Badge Coverage Checklist */}
           <div className="space-y-1.5">
-            <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
-              Squad Coverage Checklist
+            <div className="flex items-center justify-between gap-2">
+              <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+                Squad Coverage Checklist
+              </div>
+              <span
+                className={`text-[10px] font-semibold tabular-nums ${
+                  COVERAGE_KEYS.every((k) => analysis.coverage[k])
+                    ? 'text-emerald-300'
+                    : 'text-slate-400'
+                }`}
+              >
+                {COVERAGE_KEYS.filter((k) => analysis.coverage[k]).length} /{' '}
+                {COVERAGE_KEYS.length} Covered
+              </span>
             </div>
             <div
               data-testid="coverage-checklist"
@@ -732,19 +759,26 @@ export function SquadBuilder({
                     key={key}
                     data-coverage-key={key}
                     data-covered={covered ? 'true' : 'false'}
-                    title={`${meta.label}: ${meta.description}`}
+                    title={`${meta.label} (${covered ? 'Covered' : 'Not covered'}): ${meta.description}`}
                     className={`rounded-md border px-2 py-1.5 flex flex-col items-center justify-center gap-0.5 text-center transition-colors ${
                       covered
-                        ? 'border-emerald-500/60 bg-emerald-500/15 text-emerald-200'
-                        : 'border-[#334155] bg-[#0B1120]/70 text-slate-500'
+                        ? 'border-emerald-400/80 bg-emerald-500/25 text-emerald-50 shadow-[inset_0_1px_0_rgba(52,211,153,0.28)]'
+                        : 'border-dashed border-slate-700 bg-[#0B1120]/80 text-slate-500 opacity-65'
                     }`}
                   >
                     {covered ? (
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+                      <CheckCircle2
+                        className="w-3.5 h-3.5 text-emerald-300"
+                        strokeWidth={2.4}
+                      />
                     ) : (
                       <Circle className="w-3.5 h-3.5 text-slate-600" />
                     )}
-                    <span className="text-[10px] font-semibold leading-none">
+                    <span
+                      className={`text-[10px] leading-none ${
+                        covered ? 'font-bold text-emerald-50' : 'font-medium text-slate-500'
+                      }`}
+                    >
                       {meta.label}
                     </span>
                   </div>

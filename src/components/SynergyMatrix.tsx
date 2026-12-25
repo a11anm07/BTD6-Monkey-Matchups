@@ -21,6 +21,7 @@ import type {
   SynergyStrength,
 } from '../data/types';
 import {
+  filterGraph,
   synthesizeClassWideMkEdges,
   type GraphFilterState,
 } from '../engine/synergyEngine';
@@ -30,7 +31,7 @@ import {
   KindBadge,
   StrengthBadge,
 } from './EntityBadge';
-import { SYNERGY_STRENGTH_META } from './theme';
+import { PRESET_META, SYNERGY_STRENGTH_META } from './theme';
 
 interface SynergyMatrixProps {
   filterState: GraphFilterState;
@@ -88,47 +89,14 @@ export function SynergyMatrix({
     }
   }, [filterState.chimpsMode, axisPreset]);
 
-  // Base filtered edges honoring sidebar kinds, strengths, CHIMPS, and class-wide MK option
-  const filteredEdges = useMemo(() => {
-    const allowedKinds = new Set(filterState.synergyKinds);
-    const allowedStrengths = new Set(filterState.strengths);
-    const allowedCategories = new Set(filterState.towerCategories);
-    const allowedTrees = new Set(filterState.mkTrees);
-    const allowedTypes = new Set(
-      filterState.chimpsMode
-        ? filterState.nodeTypes.filter((t) => t !== 'mk')
-        : filterState.nodeTypes,
-    );
+  // Directory edges match filterGraph(filterState) so counts stay 100% consistent with TopBar & Sidebar
+  const filteredEdges = useMemo(
+    () => filterGraph(filterState).edges,
+    [filterState],
+  );
 
-    const pool =
-      filterState.includeClassWideMkEdges && !filterState.chimpsMode
-        ? [...SYNERGIES, ...synthesizeClassWideMkEdges(false)]
-        : [...SYNERGIES];
-
-    const isNodeAllowed = (node: AnyNode | undefined) => {
-      if (!node) return false;
-      if (filterState.chimpsMode && node.nodeType === 'mk') return false;
-      if (!allowedTypes.has(node.nodeType)) return false;
-      if (node.nodeType === 'tower' && !allowedCategories.has(node.category)) {
-        return false;
-      }
-      if (node.nodeType === 'mk' && !allowedTrees.has(node.tree)) {
-        return false;
-      }
-      return true;
-    };
-
-    return pool.filter((edge) => {
-      if (filterState.chimpsMode && (!edge.chimpsLegal || edge.sourceId.startsWith('mk:') || edge.targetId.startsWith('mk:'))) {
-        return false;
-      }
-      if (!allowedKinds.has(edge.kind)) return false;
-      if (!allowedStrengths.has(edge.strength)) return false;
-      const src = getNodeById(edge.sourceId);
-      const tgt = getNodeById(edge.targetId);
-      return isNodeAllowed(src) && isNodeAllowed(tgt);
-    });
-  }, [filterState]);
+  const activePresetLabel =
+    PRESET_META.find((p) => p.id === filterState.preset)?.label ?? 'All Entities';
 
   // Edges specifically for Cross-Matrix (filtering by kind/strength/CHIMPS, independent of preset nodeType restriction)
   const matrixEdgePool = useMemo(() => {
@@ -334,7 +302,11 @@ export function SynergyMatrix({
           >
             <ListFilter className="w-3.5 h-3.5" />
             <span>Synergy Directory</span>
-            <span className="rounded bg-[#0B1120] px-1.5 py-0.5 text-[10px] text-slate-300 tabular-nums">
+            <span
+              data-testid="directory-edge-count"
+              title={`Synergies matching the active "${activePresetLabel}" preset and sidebar filters`}
+              className="rounded bg-[#0B1120] px-1.5 py-0.5 text-[10px] text-slate-300 tabular-nums"
+            >
               {filteredEdges.length}
             </span>
           </button>
@@ -376,16 +348,28 @@ export function SynergyMatrix({
             )}
           </div>
         ) : (
-          <div className="relative w-72">
-            <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-            <input
-              type="text"
-              value={directoryQuery}
-              onChange={(e) => setDirectoryQuery(e.target.value)}
-              placeholder="Filter synergy title, entity, or mechanism..."
-              aria-label="Filter synergy directory"
-              className="w-full rounded-md border border-[#334155] bg-[#1E293B] pl-8 pr-3 py-1.5 text-xs text-slate-100 placeholder:text-slate-400 focus:border-cyan-400/70 focus:outline-none"
-            />
+          <div className="flex items-center gap-2">
+            {filterState.preset !== 'all' && (
+              <span
+                title={`Filtered by sidebar "${activePresetLabel}" preset`}
+                className="hidden md:inline-flex items-center rounded border border-cyan-500/35 bg-cyan-500/10 px-2 py-1 text-[11px] font-medium text-cyan-200 whitespace-nowrap"
+              >
+                Lens: {activePresetLabel}
+              </span>
+            )}
+            <div className="relative w-72">
+              <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                id="synergy-directory-search"
+                name="synergy-directory-search"
+                type="text"
+                value={directoryQuery}
+                onChange={(e) => setDirectoryQuery(e.target.value)}
+                placeholder="Filter synergy title, entity, or mechanism..."
+                aria-label="Filter synergy directory"
+                className="w-full rounded-md border border-[#334155] bg-[#1E293B] pl-8 pr-3 py-1.5 text-xs text-slate-100 placeholder:text-slate-400 focus:border-cyan-400/70 focus:outline-none"
+              />
+            </div>
           </div>
         )}
       </div>

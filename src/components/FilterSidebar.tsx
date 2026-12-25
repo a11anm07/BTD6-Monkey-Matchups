@@ -443,6 +443,7 @@ export function FilterSidebar({
             Graph Options
           </h2>
           <label
+            htmlFor="filter-class-wide-mk"
             className={`flex items-start justify-between gap-2 rounded-md border border-[#334155] bg-[#1E293B]/70 px-2.5 py-2 text-xs ${
               filterState.chimpsMode
                 ? 'opacity-45 cursor-not-allowed'
@@ -459,6 +460,8 @@ export function FilterSidebar({
               </p>
             </div>
             <input
+              id="filter-class-wide-mk"
+              name="includeClassWideMkEdges"
               type="checkbox"
               disabled={filterState.chimpsMode}
               checked={!filterState.chimpsMode && filterState.includeClassWideMkEdges}

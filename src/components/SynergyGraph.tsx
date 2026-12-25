@@ -7,6 +7,7 @@ import {
   Minus,
   Plus,
   RotateCcw,
+  ShieldAlert,
 } from 'lucide-react';
 import { MK_TREES, SYNERGY_KINDS, TOWER_CATEGORIES } from '../data';
 import type {
@@ -18,7 +19,7 @@ import type {
   TowerCategory,
   TowerNode,
 } from '../data/types';
-import type { GraphFilterState } from '../engine/synergyEngine';
+import type { GraphFilterState, GraphPreset } from '../engine/synergyEngine';
 import { EntityBadge, StrengthBadge } from './EntityBadge';
 import {
   formatCash,
@@ -27,6 +28,7 @@ import {
   getNodeTreeOrCategoryColor,
   MK_TREE_META,
   PALETTE,
+  PRESET_META,
   SYNERGY_KIND_META,
   SYNERGY_STRENGTH_META,
   TOWER_CATEGORY_META,
@@ -43,6 +45,8 @@ interface SynergyGraphProps {
   onSelectEdge: (edgeId: string) => void;
   onClearSelection: () => void;
   onResetFilters: () => void;
+  onApplyPreset: (preset: GraphPreset) => void;
+  onToggleChimps: () => void;
 }
 
 interface PositionedNode {
@@ -53,6 +57,7 @@ interface PositionedNode {
   radius: number;
   ring: 'center' | 'inner' | 'middle' | 'outer';
   markerRadius: number;
+  ringIndex: number;
 }
 
 interface GuideArc {
@@ -60,6 +65,7 @@ interface GuideArc {
   label: string;
   color: string;
   radius: number;
+  labelRadius: number;
   startAngle: number;
   endAngle: number;
   dashed?: boolean;
@@ -124,6 +130,7 @@ function placeOnArc(
       radius: r,
       ring,
       markerRadius,
+      ringIndex: i,
     });
   }
 }
@@ -155,6 +162,7 @@ function placeOnFullRing(
       radius: r,
       ring,
       markerRadius,
+      ringIndex: i,
     });
   }
 }
@@ -181,10 +189,10 @@ function placeMkGroupsProportional(
   if (activeTrees.length === 0) return;
 
   const totalCount = mks.length;
-  const gapDeg = activeTrees.length === 1 ? 0 : 6;
+  const gapDeg = activeTrees.length === 1 ? 0 : 8;
   const usableDeg = Math.max(120, 360 - gapDeg * activeTrees.length);
 
-  // Give each tree at least 16 deg so small groups don't bunch up
+  // Give each tree at least 18 deg so small groups don't bunch up
   const minSlice = Math.min(18, usableDeg / activeTrees.length);
   const extraPool = Math.max(0, usableDeg - minSlice * activeTrees.length);
 
@@ -192,8 +200,8 @@ function placeMkGroupsProportional(
   for (const tree of activeTrees) {
     const list = byTree.get(tree)!;
     const sliceDeg = minSlice + (list.length / totalCount) * extraPool;
-    const startDeg = cursor + 1.5;
-    const endDeg = cursor + sliceDeg - 1.5;
+    const startDeg = cursor + 2;
+    const endDeg = cursor + sliceDeg - 2;
 
     placeOnArc(
       list,
@@ -212,6 +220,7 @@ function placeMkGroupsProportional(
       label: MK_TREE_META[tree].label,
       color: MK_TREE_META[tree].hex,
       radius: guideRadius,
+      labelRadius: innerRadius - 30,
       startAngle: startDeg * DEG_TO_RAD,
       endAngle: endDeg * DEG_TO_RAD,
       dashed: true,
@@ -247,6 +256,7 @@ function placeTowerQuadrants(
       label: `${cat} Monkeys`,
       color: TOWER_CATEGORY_META[cat].hex,
       radius,
+      labelRadius: radius - 32,
       startAngle: startDeg * DEG_TO_RAD,
       endAngle: endDeg * DEG_TO_RAD,
       dashed: false,
@@ -282,6 +292,7 @@ function computeGraphLayout(
         radius: 0,
         ring: 'center',
         markerRadius: 17,
+        ringIndex: 0,
       });
 
       const directIds = new Set<string>();
@@ -314,6 +325,7 @@ function computeGraphLayout(
           label: '1-Hop Neighbors',
           color: '#38BDF8',
           radius: r1,
+          labelRadius: r1 - 38,
           startAngle: 0,
           endAngle: Math.PI * 2,
           dashed: true,
@@ -330,6 +342,7 @@ function computeGraphLayout(
           label: '2-Hop Neighbors',
           color: '#64748B',
           radius: stagger ? r2 + 37 : r2,
+          labelRadius: r2 - 42,
           startAngle: 0,
           endAngle: Math.PI * 2,
           dashed: true,
@@ -360,17 +373,19 @@ function computeGraphLayout(
         label: 'Heroes',
         color: PALETTE.hero,
         radius: 215,
+        labelRadius: 173,
         startAngle: 0,
         endAngle: Math.PI * 2,
         dashed: false,
         fullCircle: true,
       });
     }
-    const useStagger = mks.length > 34;
+    const heavyStagger = mks.length > 34;
+    const mildStagger = mks.length > 16;
     placeMkGroupsProportional(
       mks,
-      useStagger ? 440 : 455,
-      useStagger ? 535 : undefined,
+      heavyStagger ? 445 : 470,
+      heavyStagger ? 535 : mildStagger ? 520 : undefined,
       -90,
       positions,
       guides,
@@ -386,6 +401,7 @@ function computeGraphLayout(
         label: 'Heroes',
         color: PALETTE.hero,
         radius: 210,
+        labelRadius: 168,
         startAngle: 0,
         endAngle: Math.PI * 2,
         fullCircle: true,
@@ -417,9 +433,10 @@ function computeGraphLayout(
   if (filterState.preset === 'paragons') {
     const innerEntities: AnyNode[] = [...heroes, ...mks];
     if (innerEntities.length > 0) {
+      const innerR = Math.max(195, Math.min(255, 145 + innerEntities.length * 10));
       placeOnFullRing(
         innerEntities,
-        Math.max(185, Math.min(240, 140 + innerEntities.length * 10)),
+        innerR,
         -90,
         'inner',
         12,
@@ -429,7 +446,8 @@ function computeGraphLayout(
         id: 'paragon-support-ring',
         label: 'Paragon MK & Heroes',
         color: '#EAB308',
-        radius: Math.max(185, Math.min(240, 140 + innerEntities.length * 10)),
+        radius: innerR,
+        labelRadius: innerR - 38,
         startAngle: 0,
         endAngle: Math.PI * 2,
         dashed: true,
@@ -437,12 +455,14 @@ function computeGraphLayout(
       });
     }
     if (towers.length > 0) {
-      placeOnFullRing(towers, innerEntities.length > 0 ? 400 : 300, -90, 'middle', 14, positions);
+      const outerR = innerEntities.length > 0 ? 430 : 300;
+      placeOnFullRing(towers, outerR, -90, 'middle', 14, positions);
       guides.push({
         id: 'paragon-towers-ring',
         label: 'Paragon Monkeys',
         color: '#F59E0B',
-        radius: innerEntities.length > 0 ? 400 : 300,
+        radius: outerR,
+        labelRadius: outerR - 42,
         startAngle: 0,
         endAngle: Math.PI * 2,
         fullCircle: true,
@@ -463,6 +483,7 @@ function computeGraphLayout(
       label: 'Heroes',
       color: PALETTE.hero,
       radius: 250,
+      labelRadius: 208,
       startAngle: 0,
       endAngle: Math.PI * 2,
       fullCircle: true,
@@ -564,6 +585,8 @@ export function SynergyGraph({
   onSelectEdge,
   onClearSelection,
   onResetFilters,
+  onApplyPreset,
+  onToggleChimps,
 }: SynergyGraphProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [viewport, setViewport] = useState({ width: 1000, height: 700 });
@@ -804,6 +827,14 @@ export function SynergyGraph({
     ? layout.positions.get(hoveredNodeId)?.node ?? null
     : null;
 
+  const showChimpsMkBanner =
+    filterState.chimpsMode &&
+    edges.length === 0 &&
+    (filterState.preset === 'heroes-mk' || filterState.preset === 'towers-mk');
+
+  const activePresetLabel =
+    PRESET_META.find((p) => p.id === filterState.preset)?.label ?? 'All Entities';
+
   if (nodes.length === 0) {
     return (
       <div className="relative flex-1 h-full flex items-center justify-center bg-[#0B1120] p-6">
@@ -890,7 +921,32 @@ export function SynergyGraph({
               const midAngle = guide.fullCircle
                 ? -Math.PI / 2
                 : (guide.startAngle + guide.endAngle) / 2;
-              const labelPos = polar(guide.radius + (guide.fullCircle ? -18 : 28), midAngle);
+              const cosM = Math.cos(midAngle);
+              const sinM = Math.sin(midAngle);
+              const labelPos = polar(guide.labelRadius, midAngle);
+              const guideAnchor = guide.fullCircle
+                ? 'middle'
+                : cosM > 0.28
+                  ? 'end'
+                  : cosM < -0.28
+                    ? 'start'
+                    : 'middle';
+              const yOffset =
+                !guide.fullCircle && Math.abs(sinM) > 0.85
+                  ? sinM < 0
+                    ? 8
+                    : -8
+                  : 0;
+              const pillW = Math.max(58, guide.label.length * 7.4 + 18);
+              const pillH = 20;
+              const pillX =
+                guideAnchor === 'start'
+                  ? labelPos.x - 8
+                  : guideAnchor === 'end'
+                    ? labelPos.x - pillW + 8
+                    : labelPos.x - pillW / 2;
+              const pillY = labelPos.y + yOffset - pillH / 2;
+
               return (
                 <g key={guide.id}>
                   {guide.fullCircle ? (
@@ -914,14 +970,31 @@ export function SynergyGraph({
                       strokeDasharray={guide.dashed ? '6 5' : undefined}
                     />
                   )}
+                  <rect
+                    x={pillX}
+                    y={pillY}
+                    width={pillW}
+                    height={pillH}
+                    rx={5}
+                    fill="#0B1120"
+                    fillOpacity={0.88}
+                    stroke={guide.color}
+                    strokeOpacity={0.28}
+                    strokeWidth={1}
+                  />
                   <text
                     x={labelPos.x}
-                    y={labelPos.y}
+                    y={labelPos.y + yOffset}
                     fill={guide.color}
-                    fillOpacity={0.78}
-                    fontSize={12}
+                    fillOpacity={0.92}
+                    stroke="#0B1120"
+                    strokeWidth={4}
+                    strokeLinejoin="round"
+                    paintOrder="stroke"
+                    fontSize={11}
                     fontWeight={700}
-                    textAnchor="middle"
+                    textAnchor={guideAnchor}
+                    dominantBaseline="central"
                     letterSpacing="0.08em"
                     className="uppercase"
                   >
@@ -1029,26 +1102,41 @@ export function SynergyGraph({
                 isHovered ||
                 (highlightedNodeIds !== null && highlightedNodeIds.has(node.id));
 
-              // Radial outward label placement to prevent overlaps
+              // Radial outward label placement with pole divergence to prevent overlaps
               const isCenter = pos.ring === 'center';
-              const labelOffset = r + (node.nodeType === 'mk' ? 8 : 10);
-              const labelX = isCenter ? 0 : Math.cos(pos.angle) * labelOffset;
-              const labelY = isCenter ? r + 17 : Math.sin(pos.angle) * labelOffset;
               const cosA = Math.cos(pos.angle);
-              const textAnchor = isCenter
-                ? 'middle'
-                : cosA > 0.22
-                  ? 'start'
-                  : cosA < -0.22
-                    ? 'end'
-                    : 'middle';
-              const dominantBaseline = isCenter
-                ? 'hanging'
-                : Math.sin(pos.angle) > 0.65
-                  ? 'hanging'
-                  : Math.sin(pos.angle) < -0.65
-                    ? 'auto'
-                    : 'central';
+              const sinA = Math.sin(pos.angle);
+              const labelOffset = r + (node.nodeType === 'mk' ? 12 : 13);
+              const nearPole = !isCenter && Math.abs(sinA) > 0.78;
+
+              let labelX = 0;
+              let labelY = r + 18;
+              let textAnchor: 'start' | 'end' | 'middle' = 'middle';
+              let dominantBaseline: 'hanging' | 'auto' | 'central' = 'hanging';
+
+              if (!isCenter) {
+                if (nearPole) {
+                  if (Math.abs(cosA) < 0.04) {
+                    textAnchor = 'middle';
+                    labelX = 0;
+                    labelY = sinA < 0 ? -(r + 14) : r + 14;
+                    dominantBaseline = sinA < 0 ? 'auto' : 'hanging';
+                  } else {
+                    const poleDyBoost =
+                      pos.ring === 'outer' && pos.ringIndex % 2 === 1 ? 8 : 0;
+                    textAnchor = cosA >= 0 ? 'start' : 'end';
+                    labelX = cosA * labelOffset + (cosA >= 0 ? 5 : -5);
+                    labelY = sinA * (labelOffset + poleDyBoost);
+                    dominantBaseline = sinA < 0 ? 'auto' : 'hanging';
+                  }
+                } else {
+                  textAnchor =
+                    cosA > 0.18 ? 'start' : cosA < -0.18 ? 'end' : 'middle';
+                  labelX = cosA * labelOffset;
+                  labelY = sinA * labelOffset;
+                  dominantBaseline = 'central';
+                }
+              }
 
               return (
                 <g
@@ -1141,7 +1229,8 @@ export function SynergyGraph({
                             : '#E2E8F0'
                       }
                       stroke="#0B1120"
-                      strokeWidth={3.2}
+                      strokeWidth={3.5}
+                      strokeLinejoin="round"
                       paintOrder="stroke"
                       className="pointer-events-none"
                     >
@@ -1154,6 +1243,48 @@ export function SynergyGraph({
           </g>
         </g>
       </svg>
+
+      {/* Floating Banner Pill when CHIMPS Mode leaves MK-only preset with 0 edges */}
+      {showChimpsMkBanner && (
+        <div className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center p-4">
+          <div
+            data-testid="chimps-mk-preset-banner"
+            className="pointer-events-auto max-w-md w-full rounded-xl border border-amber-500/45 bg-[#111827]/95 backdrop-blur-md px-4 py-3.5 shadow-2xl text-center space-y-2.5"
+          >
+            <div className="inline-flex items-center justify-center gap-1.5 text-xs font-bold text-amber-200">
+              <ShieldAlert className="w-4 h-4 text-amber-400 shrink-0" />
+              <span>Monkey Knowledge is disabled in CHIMPS Mode</span>
+            </div>
+            <p className="text-[11px] text-slate-300 leading-relaxed">
+              The <span className="font-semibold text-slate-100">{activePresetLabel}</span>{' '}
+              lens has 0 active synergies while CHIMPS Mode hides Monkey Knowledge.
+            </p>
+            <div className="flex flex-wrap items-center justify-center gap-1.5 pt-0.5">
+              <button
+                type="button"
+                onClick={() => onApplyPreset('heroes-towers')}
+                className="rounded-md border border-cyan-500/55 bg-cyan-500/15 px-2.5 py-1 text-[11px] font-semibold text-cyan-100 hover:bg-cyan-500/25 transition-colors cursor-pointer"
+              >
+                Heroes ↔ Monkeys
+              </button>
+              <button
+                type="button"
+                onClick={() => onApplyPreset('all')}
+                className="rounded-md border border-[#334155] bg-[#1E293B] px-2.5 py-1 text-[11px] font-semibold text-slate-200 hover:border-slate-500 hover:text-white transition-colors cursor-pointer"
+              >
+                All Entities
+              </button>
+              <button
+                type="button"
+                onClick={onToggleChimps}
+                className="rounded-md border border-rose-500/50 bg-rose-500/15 px-2.5 py-1 text-[11px] font-semibold text-rose-200 hover:bg-rose-500/25 transition-colors cursor-pointer"
+              >
+                Turn Off CHIMPS
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Floating Node Hover Tooltip */}
       {hoveredNode && (

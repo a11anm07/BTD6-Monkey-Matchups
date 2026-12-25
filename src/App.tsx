@@ -174,6 +174,7 @@ export default function App() {
     <div className="h-screen flex flex-col overflow-hidden bg-[#0B1120] text-slate-100">
       <TopBar
         activeView={activeView}
+        activePreset={filterState.preset}
         onViewChange={setActiveView}
         chimpsMode={filterState.chimpsMode}
         onToggleChimps={handleToggleChimps}
@@ -211,6 +212,8 @@ export default function App() {
               onSelectEdge={handleSelectEdge}
               onClearSelection={() => setSelection(null)}
               onResetFilters={handleResetFilters}
+              onApplyPreset={handleApplyPreset}
+              onToggleChimps={handleToggleChimps}
             />
           )}
 

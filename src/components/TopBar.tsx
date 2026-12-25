@@ -10,13 +10,15 @@ import {
 } from 'lucide-react';
 import { ALL_NODES, DATASET } from '../data';
 import type { AnyNode } from '../data/types';
+import type { GraphPreset } from '../engine/synergyEngine';
 import { EntityGlyph } from './EntityBadge';
-import { getNodeBadgeClasses, getNodeCategoryLabel } from './theme';
+import { getNodeBadgeClasses, getNodeCategoryLabel, PRESET_META } from './theme';
 
 export type ActiveView = 'graph' | 'matrix' | 'squad';
 
 interface TopBarProps {
   activeView: ActiveView;
+  activePreset?: GraphPreset;
   onViewChange: (view: ActiveView) => void;
   chimpsMode: boolean;
   onToggleChimps: () => void;
@@ -53,6 +55,7 @@ function scoreMatch(node: AnyNode, query: string): number {
 
 export function TopBar({
   activeView,
+  activePreset = 'all',
   onViewChange,
   chimpsMode,
   onToggleChimps,
@@ -134,6 +137,8 @@ export function TopBar({
   };
 
   const mkDisplayCount = chimpsMode ? 0 : visibleMkCount;
+  const activePresetLabel =
+    PRESET_META.find((p) => p.id === activePreset)?.label ?? 'All Entities';
 
   const navItems: Array<{ id: ActiveView; label: string; icon: typeof Network }> = [
     { id: 'graph', label: 'Network Map', icon: Network },
@@ -182,6 +187,7 @@ export function TopBar({
 
         <div
           data-testid="dataset-counts-pill"
+          title={`Live counts for the active "${activePresetLabel}" preset and sidebar filters`}
           className="hidden xl:flex items-center gap-1.5 rounded-full border border-[#334155] bg-[#0B1120]/90 px-2.5 py-1 text-[11px] text-slate-300 whitespace-nowrap tabular-nums"
         >
           <span className="text-blue-300 font-medium">{visibleTowerCount} Monkeys</span>
@@ -202,6 +208,8 @@ export function TopBar({
           <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 pointer-events-none" />
           <input
             ref={inputRef}
+            id="atlas-global-search"
+            name="atlas-global-search"
             type="text"
             value={query}
             onChange={(e) => {
