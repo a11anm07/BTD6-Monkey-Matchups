@@ -1,0 +1,2189 @@
+[
+  {
+    "id": "syn:alchemist__tack-shooter__brew",
+    "sourceId": "tower:alchemist",
+    "targetId": "tower:tack-shooter",
+    "direction": "source-buffs-target",
+    "kind": "buff",
+    "strength": "S",
+    "title": "Stronger Stimulant / Permabrew on Tack Zone",
+    "mechanism": "Adds +1 damage, +3 pierce, +15% range, and -15% attack cooldown (~+17.6% attack speed), plus Acidic Mixture Dip Lead popping and +1 Ceramic/MOAB damage across dozens of tacks per volley.",
+    "sourceDetail": "3-x-x / 4-x-x / 5-x-x Alchemist (with 2-x-x AMD)",
+    "targetDetail": "x-x-4 Overdrive / x-x-5 The Tack Zone",
+    "chimpsLegal": true,
+    "tags": [
+      "flat-damage",
+      "multi-projectile",
+      "meta"
+    ]
+  },
+  {
+    "id": "syn:alchemist__ninja-monkey__brew",
+    "sourceId": "tower:alchemist",
+    "targetId": "tower:ninja-monkey",
+    "direction": "source-buffs-target",
+    "kind": "buff",
+    "strength": "S",
+    "title": "Alch-Buffed Bloonjitsu / Grandmaster Ninja",
+    "mechanism": "Stronger Stimulant/Permabrew grants +1 damage, +3 pierce, +15% range, and -15% cooldown to every shuriken (5-8 per volley), doubling base damage while AMD adds Lead/DDT coverage.",
+    "sourceDetail": "3-2-0 / 4-2-0 / 5-x-x Alchemist",
+    "targetDetail": "4-x-x Bloonjitsu / 5-x-x Grandmaster Ninja",
+    "chimpsLegal": true,
+    "tags": [
+      "flat-damage",
+      "multi-projectile",
+      "meta",
+      "early-mid"
+    ]
+  },
+  {
+    "id": "syn:alchemist__monkey-sub__brew",
+    "sourceId": "tower:alchemist",
+    "targetId": "tower:monkey-sub",
+    "direction": "source-buffs-target",
+    "kind": "buff",
+    "strength": "S",
+    "title": "Alch-Buffed Airburst / Sub Commander Army",
+    "mechanism": "Stronger Stimulant (+1 dmg, +3 pierce, +15% range, -15% cooldown) and AMD (Lead popping + Ceramic/MOAB bonus) multiply the dense airburst dart volleys of bottom-path Subs.",
+    "sourceDetail": "3-x-x / 4-x-x / 5-x-x Alchemist",
+    "targetDetail": "2-0-3+ Triple Guns / AP Darts / Sub Commander",
+    "chimpsLegal": true,
+    "tags": [
+      "flat-damage",
+      "multi-projectile",
+      "water"
+    ]
+  },
+  {
+    "id": "syn:alchemist__monkey-ace__brew",
+    "sourceId": "tower:alchemist",
+    "targetId": "tower:monkey-ace",
+    "direction": "source-buffs-target",
+    "kind": "buff",
+    "strength": "S",
+    "title": "Alch-Buffed Neva-Miss / Sky Shredder",
+    "mechanism": "Doubles base dart damage (+1) and adds +3 pierce and -15% cooldown on high-volume radial dart streams; AMD grants consistent Lead and DDT damage.",
+    "sourceDetail": "4-x-x Stronger Stimulant / 5-x-x Permanent Brew",
+    "targetDetail": "x-x-3 Neva-Miss / 5-x-x Sky Shredder",
+    "chimpsLegal": true,
+    "tags": [
+      "flat-damage",
+      "multi-projectile",
+      "global"
+    ]
+  },
+  {
+    "id": "syn:alchemist__spike-factory__amd-brew",
+    "sourceId": "tower:alchemist",
+    "targetId": "tower:spike-factory",
+    "direction": "source-buffs-target",
+    "kind": "buff",
+    "strength": "S",
+    "title": "AMD & Stronger Stimulant on Perma-Spike",
+    "mechanism": "Because Perma-Spike attacks slowly, AMD stays active nearly permanently to give Lead/DDT popping and +1 Ceramic/MOAB damage without buying Red Hot Spikes, freeing up the faster 0-2-5 crosspath.",
+    "sourceDetail": "2-0-0 / 4-0-1 / 5-x-x Alchemist",
+    "targetDetail": "0-2-5 Perma-Spike / 3-2-0 Spiked Balls",
+    "chimpsLegal": true,
+    "tags": [
+      "lead-grant",
+      "anti-ddt",
+      "meta"
+    ]
+  },
+  {
+    "id": "syn:alchemist__heli-pilot__brew",
+    "sourceId": "tower:alchemist",
+    "targetId": "tower:heli-pilot",
+    "direction": "source-buffs-target",
+    "kind": "buff",
+    "strength": "A",
+    "title": "Permabrew / Stimulant on Apache Prime & Comanche",
+    "mechanism": "Stronger Stimulant and Permanent Brew boost dart/rocket damage, pierce, and attack speed across Apache Prime and Comanche Commander (mini-Comanches benefit from AMD/Permabrew effects cleanly).",
+    "sourceDetail": "4-2-0 Stronger Stimulant / 5-x-x Permanent Brew",
+    "targetDetail": "5-0-2 Apache Prime / 2-0-5 Comanche Commander",
+    "chimpsLegal": true,
+    "tags": [
+      "flat-damage",
+      "global",
+      "late-game"
+    ]
+  },
+  {
+    "id": "syn:alchemist__desperado__brew",
+    "sourceId": "tower:alchemist",
+    "targetId": "tower:desperado",
+    "direction": "source-buffs-target",
+    "kind": "buff",
+    "strength": "A",
+    "title": "Alch-Buffed Burst Revolvers (The Blazing Sun)",
+    "mechanism": "Stronger Stimulant (+1 dmg, +15% range, -15% cooldown) amplifies Twin Sixes and The Blazing Sun's rapid 12-shot revolver bursts, while AMD grants early Lead popping for non-top-path Desperados.",
+    "sourceDetail": "3-x-x / 4-x-x / 5-x-x Alchemist",
+    "targetDetail": "x-x-x / 4-x-x Twin Sixes / 5-x-x The Blazing Sun",
+    "chimpsLegal": true,
+    "tags": [
+      "flat-damage",
+      "early-mid",
+      "burst"
+    ]
+  },
+  {
+    "id": "syn:alchemist__druid__total-transformation",
+    "sourceId": "tower:alchemist",
+    "targetId": "tower:druid",
+    "direction": "combo",
+    "kind": "combo",
+    "strength": "A",
+    "title": "Total Transformation + Poplust Druids of Wrath",
+    "mechanism": "Alchemist x-5-x transforms 5 nearby 0-1-3 Druids of Wrath into laser monsters for 20 seconds while preserving their Druid of Wrath and Poplust attack speed/pierce buffs, creating extreme burst DPS.",
+    "sourceDetail": "x-5-x Total Transformation",
+    "targetDetail": "5x 0-1-3 / 0-1-4 Poplust-buffed Druids",
+    "chimpsLegal": true,
+    "tags": [
+      "transform",
+      "burst",
+      "buff-retention"
+    ]
+  },
+  {
+    "id": "syn:alchemist__ninja-monkey__total-transformation",
+    "sourceId": "tower:alchemist",
+    "targetId": "tower:ninja-monkey",
+    "direction": "combo",
+    "kind": "combo",
+    "strength": "A",
+    "title": "Total Transformation + Shinobi-Stacked Ninjas",
+    "mechanism": "Transforming 5 Ninjas surrounded by Shinobi Tactics stacks carries over their huge attack speed and pierce multipliers onto Total Transformation's laser monsters.",
+    "sourceDetail": "x-5-x Total Transformation",
+    "targetDetail": "0-3-x Shinobi-stacked Ninja Monkeys",
+    "chimpsLegal": true,
+    "tags": [
+      "transform",
+      "buff-retention",
+      "burst"
+    ]
+  },
+  {
+    "id": "syn:alchemist__super-monkey__brew",
+    "sourceId": "tower:alchemist",
+    "targetId": "tower:super-monkey",
+    "direction": "source-buffs-target",
+    "kind": "buff",
+    "strength": "S",
+    "title": "Alch-Buffed Sun Avatar / Dark Champion",
+    "mechanism": "Permanent Brew or Stronger Stimulant (+1 dmg, +3 pierce, +15% range, -15% cooldown) doubles Sun Avatar's base damage across all 3 plasma beams per shot and helps overcome Purple/Lead gaps via AMD.",
+    "sourceDetail": "4-2-0 Stronger Stimulant / 5-x-x Permanent Brew",
+    "targetDetail": "3-x-x Sun Avatar / 2-0-3+ Dark Knight",
+    "chimpsLegal": true,
+    "tags": [
+      "flat-damage",
+      "multi-projectile",
+      "meta"
+    ]
+  },
+  {
+    "id": "syn:alchemist__dartling-gunner__brew",
+    "sourceId": "tower:alchemist",
+    "targetId": "tower:dartling-gunner",
+    "direction": "source-buffs-target",
+    "kind": "buff",
+    "strength": "A",
+    "title": "Alch-Buffed Buckshot / Bloon Exclusion Zone",
+    "mechanism": "Adds +1 flat damage and +3 pierce per pellet to 6-barrel BEZ volleys and grants AMD Lead/DDT popping when skipping Laser Shock/Plasma crosspaths.",
+    "sourceDetail": "4-x-x Stronger Stimulant / 5-x-x Permanent Brew",
+    "targetDetail": "x-x-4 BADS / x-x-5 Bloon Exclusion Zone",
+    "chimpsLegal": true,
+    "tags": [
+      "flat-damage",
+      "multi-projectile",
+      "lead-grant"
+    ]
+  },
+  {
+    "id": "syn:alchemist__bloonscrapper__bma-rage",
+    "sourceId": "tower:alchemist",
+    "targetId": "tower:bloonscrapper",
+    "direction": "source-buffs-target",
+    "kind": "combo",
+    "strength": "B",
+    "title": "Bloon Master Alchemist Feeds R.A.G.E.",
+    "mechanism": "BMA's shrink potions convert Bloons (up to ZOMGs) into Red Bloons; popping Red-colored layers anywhere on the map grants R.A.G.E. (x-x-4 Bloonscrapper) +5% move and shred speed stacks up to +100%.",
+    "sourceDetail": "x-x-5 Bloon Master Alchemist",
+    "targetDetail": "x-x-4 Red-Activated Grind Engine",
+    "chimpsLegal": true,
+    "tags": [
+      "newer-tower",
+      "combo",
+      "speed-stack"
+    ]
+  },
+  {
+    "id": "syn:monkey-village__tack-shooter__primary-expertise",
+    "sourceId": "tower:monkey-village",
+    "targetId": "tower:tack-shooter",
+    "direction": "source-buffs-target",
+    "kind": "buff",
+    "strength": "S",
+    "title": "Primary Training / Expertise on Tack Shooter",
+    "mechanism": "Primary Training (+1 pierce, +10% range, +25% projectile speed) through Primary Expertise (+3 pierce, free T1/T2 upgrades, -25% cooldowns) plus Jungle Drums and Radar Scanner turns Tack Zone into an all-bloon shredder.",
+    "sourceDetail": "3-2-0 / 4-2-0 / 5-2-0 Monkey Village",
+    "targetDetail": "x-x-5 The Tack Zone / 5-x-x Inferno Ring",
+    "chimpsLegal": true,
+    "tags": [
+      "primary-buff",
+      "meta",
+      "camo-grant"
+    ]
+  },
+  {
+    "id": "syn:monkey-village__bomb-shooter__primary-expertise",
+    "sourceId": "tower:monkey-village",
+    "targetId": "tower:bomb-shooter",
+    "direction": "source-buffs-target",
+    "kind": "buff",
+    "strength": "S",
+    "title": "Primary Expertise + Jungle Drums on Bomb Spam",
+    "mechanism": "Grants free T1/T2 upgrades for cheap Mauler/Cluster spam, +3 pierce, extra range, -25% ability cooldowns for MOAB Eliminator/Assassin, and Radar Scanner camo sight.",
+    "sourceDetail": "4-2-0 / 5-2-0 Monkey Village",
+    "targetDetail": "x-3-x MOAB Mauler / x-5-x MOAB Eliminator / x-x-4 Recursive Cluster",
+    "chimpsLegal": true,
+    "tags": [
+      "primary-buff",
+      "camo-grant",
+      "cooldown-reduction"
+    ]
+  },
+  {
+    "id": "syn:monkey-village__boomerang-monkey__primary-expertise",
+    "sourceId": "tower:monkey-village",
+    "targetId": "tower:boomerang-monkey",
+    "direction": "source-buffs-target",
+    "kind": "buff",
+    "strength": "S",
+    "title": "Primary Expertise on Boomerang Paths",
+    "mechanism": "Adds +3 pierce, +10% +5 range, +25% projectile speed, free T1/T2 upgrades, and -25% Turbo/Perma Charge ability cooldowns, plus Radar Scanner camo for MOAB Press.",
+    "sourceDetail": "3-2-0 / 4-2-0 / 5-2-0 Monkey Village",
+    "targetDetail": "x-5-x Perma Charge / x-x-4 MOAB Press / x-x-5 MOAB Domination",
+    "chimpsLegal": true,
+    "tags": [
+      "primary-buff",
+      "cooldown-reduction",
+      "camo-grant"
+    ]
+  },
+  {
+    "id": "syn:monkey-village__dart-monkey__primary-expertise",
+    "sourceId": "tower:monkey-village",
+    "targetId": "tower:dart-monkey",
+    "direction": "source-buffs-target",
+    "kind": "buff",
+    "strength": "A",
+    "title": "Primary Expertise + PMFC Army",
+    "mechanism": "Free Tier 1/2 upgrades dramatically cut setup costs for 19-Dart Plasma Monkey Fan Club armies, while -25% Primary cooldowns improve PMFC uptime and +3 pierce boosts every plasma shot.",
+    "sourceDetail": "4-x-x / 5-x-x Monkey Village",
+    "targetDetail": "x-5-x Plasma Monkey Fan Club & Dart Monkeys",
+    "chimpsLegal": true,
+    "tags": [
+      "primary-buff",
+      "cooldown-reduction",
+      "discount"
+    ]
+  },
+  {
+    "id": "syn:monkey-village__desperado__primary-expertise",
+    "sourceId": "tower:monkey-village",
+    "targetId": "tower:desperado",
+    "direction": "source-buffs-target",
+    "kind": "buff",
+    "strength": "A",
+    "title": "Primary Mentoring / Expertise on Desperado",
+    "mechanism": "Because Desperado is a Primary tower, Primary Expertise grants free T1/T2 upgrades, +3 pierce (helping rifle/shotgun paths), extra range, and -25% cooldown on Take Aim and Marked to Pop.",
+    "sourceDetail": "4-x-x / 5-x-x Monkey Village",
+    "targetDetail": "x-4-x Bounty Hunter / x-5-x Golden Justice / 5-x-x The Blazing Sun",
+    "chimpsLegal": true,
+    "tags": [
+      "newer-tower",
+      "primary-buff",
+      "cooldown-reduction"
+    ]
+  },
+  {
+    "id": "syn:monkey-village__banana-farm__monkeyopolis",
+    "sourceId": "tower:monkey-village",
+    "targetId": "tower:banana-farm",
+    "direction": "combo",
+    "kind": "economy",
+    "strength": "S",
+    "title": "Monkeyopolis Farm Sacrifice Engine",
+    "mechanism": "Monkeyopolis absorbs all Tier 4 or lower Banana Farms in range ($5,000 per farm absorbed), condensing massive income into a single footprint and pairing with Monkey City's +20% income aura.",
+    "sourceDetail": "x-x-5 Monkeyopolis (+ x-x-2 discounts)",
+    "targetDetail": "4-2-0 Banana Research Facilities",
+    "chimpsLegal": false,
+    "tags": [
+      "economy",
+      "boss-meta",
+      "space-saving"
+    ]
+  },
+  {
+    "id": "syn:monkey-village__engineer-monkey__monkey-city-trap",
+    "sourceId": "tower:monkey-village",
+    "targetId": "tower:engineer-monkey",
+    "direction": "source-buffs-target",
+    "kind": "economy",
+    "strength": "S",
+    "title": "Monkey Town & Monkey City + Bloon Trap",
+    "mechanism": "Monkey Town (+50% cash per pop, +60% with MK) and Monkey City (+20% trap collection income) stack together on Bloon Trap and XXXL Trap for huge mid-game cash generation.",
+    "sourceDetail": "x-x-3 Monkey Town / x-x-4 Monkey City",
+    "targetDetail": "x-x-4 Bloon Trap / x-x-5 XXXL Trap",
+    "chimpsLegal": false,
+    "tags": [
+      "economy",
+      "boss-meta"
+    ]
+  },
+  {
+    "id": "syn:monkey-village__super-monkey__mib-homeland",
+    "sourceId": "tower:monkey-village",
+    "targetId": "tower:super-monkey",
+    "direction": "source-buffs-target",
+    "kind": "buff",
+    "strength": "S",
+    "title": "MIB + Homeland Defense on Super Monkey",
+    "mechanism": "MIB lets Sun Avatar/Robo Monkey pop Purples and Leads with Normal-type damage; Call to Arms (+50%) and Homeland Defense (+100% atk speed & pierce for 20s) massively spike late-game DPS.",
+    "sourceDetail": "2-3-0 MIB / 2-5-0 Homeland Defense",
+    "targetDetail": "3-x-x Sun Avatar / x-5-x Anti-Bloon / 5-x-x True Sun God",
+    "chimpsLegal": true,
+    "tags": [
+      "mib",
+      "burst",
+      "late-game"
+    ]
+  },
+  {
+    "id": "syn:monkey-village__dartling-gunner__mib-homeland",
+    "sourceId": "tower:monkey-village",
+    "targetId": "tower:dartling-gunner",
+    "direction": "source-buffs-target",
+    "kind": "buff",
+    "strength": "S",
+    "title": "MIB + Jungle Drums / Homeland on Dartling",
+    "mechanism": "Jungle Drums (-15% cooldown) and Homeland Defense (+100% atk speed & pierce) elevate M.A.D, Ray of Doom, and BEZ; MIB allows BEZ and Laser/Plasma beams to damage Lead/Purple/DDTs cleanly.",
+    "sourceDetail": "2-3-0 MIB / 2-5-0 Homeland Defense",
+    "targetDetail": "5-x-x Ray of Doom / x-5-x M.A.D / x-x-5 BEZ",
+    "chimpsLegal": true,
+    "tags": [
+      "mib",
+      "boss-dps",
+      "burst"
+    ]
+  },
+  {
+    "id": "syn:monkey-village__beast-handler__mib-drums",
+    "sourceId": "tower:monkey-village",
+    "targetId": "tower:beast-handler",
+    "direction": "source-buffs-target",
+    "kind": "buff",
+    "strength": "A",
+    "title": "Jungle Drums & MIB on Beast Handler",
+    "mechanism": "Since Beast Handlers cannot take Alchemist brews, Jungle Drums, Radar Scanner, MIB, and Homeland Defense are the primary external multipliers for Velociraptor, T-Rex, Giganotosaurus, and Megalodon.",
+    "sourceDetail": "2-2-0 / 2-3-0 / 2-5-0 Monkey Village",
+    "targetDetail": "x-5-x Giganotosaurus / 5-x-x Megalodon / x-x-5 Pouākai",
+    "chimpsLegal": true,
+    "tags": [
+      "newer-tower",
+      "mib",
+      "camo-grant"
+    ]
+  },
+  {
+    "id": "syn:monkey-village__mortar-monkey__drums-homeland",
+    "sourceId": "tower:monkey-village",
+    "targetId": "tower:mortar-monkey",
+    "direction": "source-buffs-target",
+    "kind": "buff",
+    "strength": "A",
+    "title": "Jungle Drums + Homeland Defense on Mortar",
+    "mechanism": "Accelerates shell fire rate on The Biggest One, Pop and Awe, and Blooncineration while doubling pierce and attack speed during Homeland Defense spikes.",
+    "sourceDetail": "2-x-x Jungle Drums / 2-5-0 Homeland Defense",
+    "targetDetail": "5-x-x Biggest One / x-5-x Pop and Awe / x-x-5 Blooncineration",
+    "chimpsLegal": true,
+    "tags": [
+      "attack-speed",
+      "global",
+      "burst"
+    ]
+  },
+  {
+    "id": "syn:monkey-village__druid__mib-drums",
+    "sourceId": "tower:monkey-village",
+    "targetId": "tower:druid",
+    "direction": "source-buffs-target",
+    "kind": "buff",
+    "strength": "S",
+    "title": "MIB + Jungle Drums on Poplust Avatar of Wrath",
+    "mechanism": "Grants Camo detection, DDT/Lead popping (via MIB), and -15% attack cooldown to the entire 6-Druid Poplust cluster, ensuring Avatar of Wrath tears through Round 90-99 DDTs.",
+    "sourceDetail": "2-3-0 Monkey Village (MIB)",
+    "targetDetail": "x-x-5 Avatar of Wrath + 5x x-x-4 Poplust Druids",
+    "chimpsLegal": true,
+    "tags": [
+      "mib",
+      "meta",
+      "anti-ddt"
+    ]
+  },
+  {
+    "id": "syn:monkey-village__glue-gunner__primary-expertise",
+    "sourceId": "tower:monkey-village",
+    "targetId": "tower:glue-gunner",
+    "direction": "source-buffs-target",
+    "kind": "buff",
+    "strength": "A",
+    "title": "Primary Expertise + Radar on Glue Gunner",
+    "mechanism": "Radar Scanner lets Glue Storm/Super Glue target Camo and DDTs reliably, while Primary Expertise grants free T1/T2 upgrades, extra range/pierce, and -25% Glue Strike/Storm cooldowns.",
+    "sourceDetail": "4-2-0 / 5-2-0 Monkey Village",
+    "targetDetail": "x-5-x Glue Storm / x-x-5 Super Glue / 5-x-x Bloon Solver",
+    "chimpsLegal": true,
+    "tags": [
+      "primary-buff",
+      "camo-grant",
+      "cooldown-reduction"
+    ]
+  },
+  {
+    "id": "syn:monkey-village__ice-monkey__primary-expertise",
+    "sourceId": "tower:monkey-village",
+    "targetId": "tower:ice-monkey",
+    "direction": "source-buffs-target",
+    "kind": "buff",
+    "strength": "A",
+    "title": "Primary Expertise on Super Brittle / Absolute Zero",
+    "mechanism": "Free T1/T2 upgrades, larger radius for Embrittlement/Super Brittle coverage, Jungle Drums attack rate for permanent debuff uptime, and -25% Absolute Zero cooldowns.",
+    "sourceDetail": "4-2-0 / 5-2-0 Monkey Village",
+    "targetDetail": "5-x-x Super Brittle / x-5-x Absolute Zero / x-x-5 Icicle Impale",
+    "chimpsLegal": true,
+    "tags": [
+      "primary-buff",
+      "debuff-uptime",
+      "cooldown-reduction"
+    ]
+  },
+  {
+    "id": "syn:ice-monkey__tack-shooter__super-brittle",
+    "sourceId": "tower:ice-monkey",
+    "targetId": "tower:tack-shooter",
+    "direction": "source-buffs-target",
+    "kind": "debuff",
+    "strength": "S",
+    "title": "Embrittlement / Super Brittle + Tack Zone",
+    "mechanism": "Super Brittle adds +4 damage per hit from all sources for 3s (Embrittlement +1 for 2s) and strips Lead/Frozen immunities — multiplying Tack Zone's dense tack stream by 3-5x.",
+    "sourceDetail": "4-x-x Embrittlement / 5-x-x Super Brittle",
+    "targetDetail": "x-x-4 Overdrive / x-x-5 The Tack Zone",
+    "chimpsLegal": true,
+    "tags": [
+      "debuff",
+      "flat-damage",
+      "meta",
+      "boss-dps"
+    ]
+  },
+  {
+    "id": "syn:ice-monkey__ninja-monkey__super-brittle",
+    "sourceId": "tower:ice-monkey",
+    "targetId": "tower:ninja-monkey",
+    "direction": "source-buffs-target",
+    "kind": "debuff",
+    "strength": "S",
+    "title": "Super Brittle + Grandmaster Shinobi Army",
+    "mechanism": "Every shuriken from a 20-Shinobi Grandmaster Ninja gains +4 flat damage (+1 with Embrittlement), turning fast single-damage shurikens into elite boss and BAD killers.",
+    "sourceDetail": "4-x-x / 5-x-x Ice Monkey",
+    "targetDetail": "5-x-x Grandmaster Ninja",
+    "chimpsLegal": true,
+    "tags": [
+      "debuff",
+      "flat-damage",
+      "boss-dps"
+    ]
+  },
+  {
+    "id": "syn:ice-monkey__desperado__super-brittle",
+    "sourceId": "tower:ice-monkey",
+    "targetId": "tower:desperado",
+    "direction": "source-buffs-target",
+    "kind": "debuff",
+    "strength": "A",
+    "title": "Super Brittle + The Blazing Sun",
+    "mechanism": "Rapid 12-shot bursts from Twin Sixes and The Blazing Sun gain +4 flat damage per bullet from Super Brittle, melting T1/T2 bosses and MOABs.",
+    "sourceDetail": "5-x-x Super Brittle",
+    "targetDetail": "4-x-x Twin Sixes / 5-x-x The Blazing Sun",
+    "chimpsLegal": true,
+    "tags": [
+      "newer-tower",
+      "debuff",
+      "boss-dps"
+    ]
+  },
+  {
+    "id": "syn:ice-monkey__skywarden__winters-mercy",
+    "sourceId": "tower:ice-monkey",
+    "targetId": "tower:skywarden",
+    "direction": "source-buffs-target",
+    "kind": "combo",
+    "strength": "S",
+    "title": "Ice Monkey Feeds Winter's Mercy Scaling",
+    "mechanism": "Winter's Mercy deals +12 bonus arrow damage and +18 shrapnel damage to Frozen Bloons, plus +1 damage per 3 Frozen Bloons in range (max +8) and +1 damage per 3 Frozen Bloons popped; Ice Monkey keeps waves permanently frozen and triggers icesplosive remains.",
+    "sourceDetail": "3-x-x+ Ice / x-4-x Snowstorm / x-5-x Absolute Zero / x-x-5 Icicle Impale",
+    "targetDetail": "x-x-4 Frozen Verdict / x-x-5 Winter's Mercy",
+    "chimpsLegal": true,
+    "tags": [
+      "newer-tower",
+      "frozen-synergy",
+      "combo"
+    ]
+  },
+  {
+    "id": "syn:ice-monkey__super-monkey__water-platform",
+    "sourceId": "tower:ice-monkey",
+    "targetId": "tower:super-monkey",
+    "direction": "source-buffs-target",
+    "kind": "utility",
+    "strength": "S",
+    "title": "Arctic Wind Water-Placed Sun Temple / TSG",
+    "mechanism": "Placing a Super Monkey on an Arctic Wind / Absolute Zero / Herald of Everfrost ice platform over water flags the Temple/TSG/VTSG as a water tower, enabling Carrier Flagship and Navarch of the Seas attack speed buffs.",
+    "sourceDetail": "x-3-x Arctic Wind / x-5-x Absolute Zero",
+    "targetDetail": "4-x-x Sun Temple / 5-x-x True Sun God / VTSG",
+    "chimpsLegal": false,
+    "tags": [
+      "water-platform",
+      "freeplay",
+      "meta"
+    ]
+  },
+  {
+    "id": "syn:ice-monkey__ice-monkey__absolute-zero",
+    "sourceId": "tower:ice-monkey",
+    "targetId": "tower:ice-monkey",
+    "direction": "source-buffs-target",
+    "kind": "buff",
+    "strength": "B",
+    "title": "Absolute Zero Ice Monkey Speed Buff (Self)",
+    "mechanism": "Activating Absolute Zero freezes all Bloons globally (including MOABs) and significantly accelerates attack speed of all Ice Monkeys, maximizing Super Brittle and Icicle Impale uptime.",
+    "sourceDetail": "x-5-x Absolute Zero",
+    "targetDetail": "All Ice Monkeys (Super Brittle / Icicle Impale)",
+    "chimpsLegal": true,
+    "tags": [
+      "self-synergy",
+      "attack-speed",
+      "freeze"
+    ]
+  },
+  {
+    "id": "syn:glue-gunner__tack-shooter__glue-storm",
+    "sourceId": "tower:glue-gunner",
+    "targetId": "tower:tack-shooter",
+    "direction": "source-buffs-target",
+    "kind": "debuff",
+    "strength": "S",
+    "title": "Glue Strike / Glue Storm + Tack Zone",
+    "mechanism": "Glue Strike and Glue Storm globally coat Bloons so they take +2 damage from all sources and lose Lead/Frozen immunity, stacking with Super Brittle and Cripple MOAB for +11 total bonus damage per tack.",
+    "sourceDetail": "2-4-0 Glue Strike / 2-5-0 Glue Storm",
+    "targetDetail": "x-x-5 The Tack Zone",
+    "chimpsLegal": true,
+    "tags": [
+      "debuff",
+      "global",
+      "lead-strip",
+      "boss-dps"
+    ]
+  },
+  {
+    "id": "syn:glue-gunner__dartling-gunner__glue-storm",
+    "sourceId": "tower:glue-gunner",
+    "targetId": "tower:dartling-gunner",
+    "direction": "source-buffs-target",
+    "kind": "debuff",
+    "strength": "S",
+    "title": "Glue Storm + Bloon Exclusion Zone",
+    "mechanism": "Glue Storm's +2 global damage debuff and Lead-immunity strip solve BEZ's Lead/DDT weakness without MIB while adding huge flat damage to every buckshot pellet across the entire map.",
+    "sourceDetail": "2-5-0 Glue Storm",
+    "targetDetail": "x-x-5 Bloon Exclusion Zone",
+    "chimpsLegal": true,
+    "tags": [
+      "debuff",
+      "global",
+      "anti-ddt"
+    ]
+  },
+  {
+    "id": "syn:glue-gunner__spike-factory__super-glue",
+    "sourceId": "tower:glue-gunner",
+    "targetId": "tower:spike-factory",
+    "direction": "source-buffs-target",
+    "kind": "utility",
+    "strength": "S",
+    "title": "Relentless / Super Glue Stall + Perma-Spike",
+    "mechanism": "Super Glue immobilizes MOABs/DDTs/ZOMGs and Relentless stuns clumps on pop, buying massive time for Perma-Spike to accumulate huge end-of-track spike piles and reset round cooldowns.",
+    "sourceDetail": "x-x-4 Relentless Glue / x-x-5 Super Glue",
+    "targetDetail": "0-2-5 Perma-Spike",
+    "chimpsLegal": true,
+    "tags": [
+      "stall",
+      "anti-leak",
+      "meta"
+    ]
+  },
+  {
+    "id": "syn:glue-gunner__skywarden__glue-storm",
+    "sourceId": "tower:glue-gunner",
+    "targetId": "tower:skywarden",
+    "direction": "source-buffs-target",
+    "kind": "debuff",
+    "strength": "A",
+    "title": "Glue Storm + Skywarden Lightning / Combo",
+    "mechanism": "Glue Storm strips Lead/Frozen immunities and adds +2 damage to every arrow, chain lightning bolt, and shrapnel hit triggered by Skywarden's combos.",
+    "sourceDetail": "2-5-0 Glue Storm",
+    "targetDetail": "x-5-x Stormwrath Archon / x-x-5 Winter's Mercy",
+    "chimpsLegal": true,
+    "tags": [
+      "newer-tower",
+      "debuff",
+      "global"
+    ]
+  },
+  {
+    "id": "syn:sniper-monkey__monkey-ace__cripple-moab",
+    "sourceId": "tower:sniper-monkey",
+    "targetId": "tower:monkey-ace",
+    "direction": "source-buffs-target",
+    "kind": "debuff",
+    "strength": "S",
+    "title": "Cripple MOAB + Sky Shredder / Flying Fortress",
+    "mechanism": "Cripple MOAB immobilizes MOAB-class Bloons globally and adds +5 damage per hit from all sources, dramatically scaling Sky Shredder's darts and Flying Fortress's global barrages.",
+    "sourceDetail": "5-x-x Cripple MOAB",
+    "targetDetail": "5-x-x Sky Shredder / x-x-5 Flying Fortress",
+    "chimpsLegal": true,
+    "tags": [
+      "debuff",
+      "global",
+      "boss-dps"
+    ]
+  },
+  {
+    "id": "syn:sniper-monkey__beast-handler__cripple-moab",
+    "sourceId": "tower:sniper-monkey",
+    "targetId": "tower:beast-handler",
+    "direction": "source-buffs-target",
+    "kind": "debuff",
+    "strength": "A",
+    "title": "Cripple MOAB + Megalodon / Giganotosaurus",
+    "mechanism": "Immobilizes fast DDTs and BFBs globally so high-damage Beasts stay locked on target, while adding +5 flat damage per bite or thrash.",
+    "sourceDetail": "5-x-x Cripple MOAB",
+    "targetDetail": "5-x-x Megalodon / x-5-x Giganotosaurus",
+    "chimpsLegal": true,
+    "tags": [
+      "newer-tower",
+      "debuff",
+      "moab-stall"
+    ]
+  },
+  {
+    "id": "syn:sniper-monkey__sniper-monkey__elite-sniper",
+    "sourceId": "tower:sniper-monkey",
+    "targetId": "tower:sniper-monkey",
+    "direction": "source-buffs-target",
+    "kind": "buff",
+    "strength": "S",
+    "title": "Elite Sniper Reload & Ammo Supply Buff (Self)",
+    "mechanism": "Grants faster reload and Elite targeting priority to all Snipers globally, plus Ammo Supply Drop buffs to the 2 closest Shrapnel Snipers, elevating Cripple MOAB, Elite Defender, and Supply Drop farming.",
+    "sourceDetail": "x-5-x Elite Sniper",
+    "targetDetail": "All Sniper Monkeys (especially Shrapnel / Cripple / Defender)",
+    "chimpsLegal": true,
+    "tags": [
+      "self-synergy",
+      "global",
+      "attack-speed"
+    ]
+  },
+  {
+    "id": "syn:sniper-monkey__bomb-shooter__cripple-moab",
+    "sourceId": "tower:sniper-monkey",
+    "targetId": "tower:bomb-shooter",
+    "direction": "source-buffs-target",
+    "kind": "debuff",
+    "strength": "A",
+    "title": "Cripple MOAB + Recursive / Bomb Blitz Clusters",
+    "mechanism": "Adds +5 damage to every secondary cluster bomb and fragment from Recursive Cluster / Bomb Blitz against crippled MOAB-class targets.",
+    "sourceDetail": "5-x-x Cripple MOAB",
+    "targetDetail": "x-x-4 Recursive Cluster / x-x-5 Bomb Blitz",
+    "chimpsLegal": true,
+    "tags": [
+      "debuff",
+      "multi-projectile"
+    ]
+  },
+  {
+    "id": "syn:monkey-sub__monkey-village__energizer",
+    "sourceId": "tower:monkey-sub",
+    "targetId": "tower:monkey-village",
+    "direction": "source-buffs-target",
+    "kind": "utility",
+    "strength": "S",
+    "title": "Energizer + Homeland Defense Uptime",
+    "mechanism": "Energizer reduces all non-water ability cooldowns globally by 20%, shrinking Call to Arms and Homeland Defense downtime for near-continuous burst buffs in freeplay and bosses.",
+    "sourceDetail": "5-x-x Energizer (submerged)",
+    "targetDetail": "x-4-x Call to Arms / x-5-x Homeland Defense",
+    "chimpsLegal": true,
+    "tags": [
+      "cooldown-reduction",
+      "global",
+      "freeplay"
+    ]
+  },
+  {
+    "id": "syn:monkey-sub__engineer-monkey__energizer",
+    "sourceId": "tower:monkey-sub",
+    "targetId": "tower:engineer-monkey",
+    "direction": "source-buffs-target",
+    "kind": "utility",
+    "strength": "S",
+    "title": "Energizer + Overclock / Ultraboost Cooldowns",
+    "mechanism": "-20% global ability cooldown lets Overclock reach faster cycles and allows Ultraboost to stack permanent 10x buffs across multiple towers significantly faster.",
+    "sourceDetail": "5-x-x Energizer (submerged)",
+    "targetDetail": "x-4-x Overclock / x-5-x Ultraboost",
+    "chimpsLegal": true,
+    "tags": [
+      "cooldown-reduction",
+      "freeplay",
+      "boss-meta"
+    ]
+  },
+  {
+    "id": "syn:monkey-sub__glue-gunner__energizer",
+    "sourceId": "tower:monkey-sub",
+    "targetId": "tower:glue-gunner",
+    "direction": "source-buffs-target",
+    "kind": "utility",
+    "strength": "A",
+    "title": "Energizer + Glue Storm Near-Perma Uptime",
+    "mechanism": "Reduces Glue Storm's cooldown by 20% globally, letting its 20-second +2 damage debuff and Lead strip cover almost entire late-game and boss rounds.",
+    "sourceDetail": "5-x-x Energizer (submerged)",
+    "targetDetail": "x-4-x Glue Strike / x-5-x Glue Storm",
+    "chimpsLegal": true,
+    "tags": [
+      "cooldown-reduction",
+      "debuff-uptime"
+    ]
+  },
+  {
+    "id": "syn:monkey-sub__monkey-buccaneer__energizer",
+    "sourceId": "tower:monkey-sub",
+    "targetId": "tower:monkey-buccaneer",
+    "direction": "source-buffs-target",
+    "kind": "utility",
+    "strength": "S",
+    "title": "Energizer -40% Cooldown on Pirate Lord",
+    "mechanism": "Because Monkey Buccaneer is a water tower, placing it inside Energizer's range cuts Pirate Lord's MOAB-hook ability cooldown by 40% for massive extra cash and instakills.",
+    "sourceDetail": "5-x-x Energizer (submerged)",
+    "targetDetail": "x-4-x Monkey Pirates / x-5-x Pirate Lord",
+    "chimpsLegal": true,
+    "tags": [
+      "cooldown-reduction",
+      "water",
+      "economy"
+    ]
+  },
+  {
+    "id": "syn:monkey-sub__monkey-ace__energizer",
+    "sourceId": "tower:monkey-sub",
+    "targetId": "tower:monkey-ace",
+    "direction": "source-buffs-target",
+    "kind": "utility",
+    "strength": "A",
+    "title": "Energizer + Tsar Bomba Cooldown",
+    "mechanism": "Global -20% ability cooldown lets Ground Zero and Tsar Bomba clear dense ceramic/DDT rushes much more frequently.",
+    "sourceDetail": "5-x-x Energizer (submerged)",
+    "targetDetail": "x-4-x Ground Zero / x-5-x Tsar Bomba",
+    "chimpsLegal": true,
+    "tags": [
+      "cooldown-reduction",
+      "nuke"
+    ]
+  },
+  {
+    "id": "syn:monkey-sub__bomb-shooter__energizer",
+    "sourceId": "tower:monkey-sub",
+    "targetId": "tower:bomb-shooter",
+    "direction": "source-buffs-target",
+    "kind": "utility",
+    "strength": "A",
+    "title": "Energizer + MOAB Eliminator Spam",
+    "mechanism": "Global -20% ability cooldown turns MOAB Eliminator's already-short Assassinate cooldown into relentless rapid anti-BAD and boss bursts.",
+    "sourceDetail": "5-x-x Energizer (submerged)",
+    "targetDetail": "x-4-x MOAB Assassin / x-5-x MOAB Eliminator",
+    "chimpsLegal": true,
+    "tags": [
+      "cooldown-reduction",
+      "anti-bad"
+    ]
+  },
+  {
+    "id": "syn:monkey-sub__mermonkey__energizer",
+    "sourceId": "tower:monkey-sub",
+    "targetId": "tower:mermonkey",
+    "direction": "source-buffs-target",
+    "kind": "utility",
+    "strength": "A",
+    "title": "Energizer -40% Cooldown on Water Popseidon",
+    "mechanism": "When Mermonkey is placed in water inside Energizer's radius, it counts as a water tower and receives -40% ability cooldown for Ice Jet and Popseidon's global freeze wave.",
+    "sourceDetail": "5-x-x Energizer (submerged)",
+    "targetDetail": "x-4-x Arctic Knight / x-5-x Popseidon (water-placed)",
+    "chimpsLegal": true,
+    "tags": [
+      "newer-tower",
+      "cooldown-reduction",
+      "water"
+    ]
+  },
+  {
+    "id": "syn:monkey-sub__monkey-sub__sub-commander",
+    "sourceId": "tower:monkey-sub",
+    "targetId": "tower:monkey-sub",
+    "direction": "source-buffs-target",
+    "kind": "buff",
+    "strength": "S",
+    "title": "Sub Commander Army Aura (Self)",
+    "mechanism": "Doubles damage (including bonus damage) and grants +4 pierce to itself and all Monkey Subs in range (or map-wide with Sub Admiral MK).",
+    "sourceDetail": "x-x-5 Sub Commander",
+    "targetDetail": "2-0-3 / 2-0-4 AP Darts & x-4-x/x-5-x Subs",
+    "chimpsLegal": true,
+    "tags": [
+      "self-synergy",
+      "water",
+      "meta"
+    ]
+  },
+  {
+    "id": "syn:monkey-sub__dart-monkey__advanced-intel",
+    "sourceId": "tower:monkey-sub",
+    "targetId": "tower:dart-monkey",
+    "direction": "bidirectional",
+    "kind": "utility",
+    "strength": "A",
+    "title": "Dart Monkey Spotter for Advanced Intel Sub",
+    "mechanism": "Cheap 0-0-0 / 0-0-2 Dart Monkeys grant massive low-cost global sight and early Camo detection for 2-x-x Advanced Intel Subs across multi-lane maps.",
+    "sourceDetail": "2-x-x Advanced Intel Sub",
+    "targetDetail": "0-0-0 / 0-0-2 Dart Monkey",
+    "chimpsLegal": true,
+    "tags": [
+      "spotter",
+      "early-game",
+      "chimps-meta"
+    ]
+  },
+  {
+    "id": "syn:monkey-buccaneer__monkey-ace__carrier-flagship",
+    "sourceId": "tower:monkey-buccaneer",
+    "targetId": "tower:monkey-ace",
+    "direction": "source-buffs-target",
+    "kind": "buff",
+    "strength": "S",
+    "title": "Carrier Flagship Buffs All Monkey Aces",
+    "mechanism": "Grants -20% attack cooldown (+25% attack speed) globally to all non-Paragon Monkey Aces including Sky Shredder and Flying Fortress, plus hosts two land-tower decks.",
+    "sourceDetail": "5-x-x Carrier Flagship",
+    "targetDetail": "5-x-x Sky Shredder / x-x-5 Flying Fortress",
+    "chimpsLegal": true,
+    "tags": [
+      "global",
+      "attack-speed",
+      "meta"
+    ]
+  },
+  {
+    "id": "syn:monkey-buccaneer__monkey-sub__carrier-flagship",
+    "sourceId": "tower:monkey-buccaneer",
+    "targetId": "tower:monkey-sub",
+    "direction": "source-buffs-target",
+    "kind": "buff",
+    "strength": "S",
+    "title": "Carrier Flagship Water Tower Speed Buff",
+    "mechanism": "Grants -20% attack cooldown (+25% attack speed) globally to all water towers including Sub Commander, AP Darts armies, and Pre-emptive Strike.",
+    "sourceDetail": "5-x-x Carrier Flagship",
+    "targetDetail": "2-0-4 AP Darts / x-x-5 Sub Commander / x-5-x Pre-emptive",
+    "chimpsLegal": true,
+    "tags": [
+      "water",
+      "global",
+      "attack-speed"
+    ]
+  },
+  {
+    "id": "syn:monkey-buccaneer__super-monkey__carrier-flagship-water",
+    "sourceId": "tower:monkey-buccaneer",
+    "targetId": "tower:super-monkey",
+    "direction": "source-buffs-target",
+    "kind": "buff",
+    "strength": "S",
+    "title": "Carrier Flagship + Water-Placed Temple / TSG",
+    "mechanism": "A Sun Temple, True Sun God, or VTSG placed on water via an ice platform receives Carrier Flagship's -20% attack cooldown (+25% attack speed), massively multiplying ultra-late-game DPS.",
+    "sourceDetail": "5-x-x Carrier Flagship",
+    "targetDetail": "4-x-x Sun Temple / 5-x-x TSG / VTSG (on water)",
+    "chimpsLegal": false,
+    "tags": [
+      "freeplay",
+      "water",
+      "attack-speed"
+    ]
+  },
+  {
+    "id": "syn:monkey-buccaneer__mermonkey__carrier-flagship",
+    "sourceId": "tower:monkey-buccaneer",
+    "targetId": "tower:mermonkey",
+    "direction": "source-buffs-target",
+    "kind": "buff",
+    "strength": "A",
+    "title": "Carrier Flagship Speed Buff on Water Mermonkeys",
+    "mechanism": "Mermonkeys placed in water receive both their innate +30% range bonus and Carrier Flagship's global -20% attack cooldown (+25% attack speed), boosting Popseidon and Final Harmonic.",
+    "sourceDetail": "5-x-x Carrier Flagship",
+    "targetDetail": "Water-placed Mermonkeys (all paths)",
+    "chimpsLegal": true,
+    "tags": [
+      "newer-tower",
+      "water",
+      "attack-speed"
+    ]
+  },
+  {
+    "id": "syn:monkey-buccaneer__banana-farm__trade-empire-central-market",
+    "sourceId": "tower:banana-farm",
+    "targetId": "tower:monkey-buccaneer",
+    "direction": "bidirectional",
+    "kind": "economy",
+    "strength": "S",
+    "title": "Central Market + Trade Empire Merchantmen Fleet",
+    "mechanism": "Each Central Market (x-x-4 Banana Farm) boosts ALL Merchantmen, Favored Trades, and Trade Empire income by +10% additively (stacking up to +100% with 10 markets) while Trade Empire boosts up to 20 Merchantmen with scaling cash and damage.",
+    "sourceDetail": "x-x-4 Central Market Banana Farms",
+    "targetDetail": "x-x-3 Merchantman / x-x-4 Favored Trades / x-x-5 Trade Empire",
+    "chimpsLegal": false,
+    "tags": [
+      "economy",
+      "boss-meta",
+      "water"
+    ]
+  },
+  {
+    "id": "syn:monkey-buccaneer__monkey-buccaneer__trade-empire",
+    "sourceId": "tower:monkey-buccaneer",
+    "targetId": "tower:monkey-buccaneer",
+    "direction": "source-buffs-target",
+    "kind": "economy",
+    "strength": "S",
+    "title": "Trade Empire + 20 Merchantmen Fleet (Self)",
+    "mechanism": "Grants up to 20 Merchantmen/Favored Trades scaling end-of-round cash plus +1 damage, +1 Ceramic damage, and +1 MOAB-class damage; Favored Trades also stacks up to +12% sellback value (max 95%).",
+    "sourceDetail": "x-x-5 Trade Empire & x-x-4 Favored Trades",
+    "targetDetail": "x-x-3 Merchantmen / x-x-4 Favored Trades",
+    "chimpsLegal": false,
+    "tags": [
+      "self-synergy",
+      "economy",
+      "water"
+    ]
+  },
+  {
+    "id": "syn:engineer-monkey__banana-farm__overclock",
+    "sourceId": "tower:engineer-monkey",
+    "targetId": "tower:banana-farm",
+    "direction": "source-buffs-target",
+    "kind": "economy",
+    "strength": "S",
+    "title": "Overclock / Ultraboost on Banana Central & BRFs",
+    "mechanism": "Overclock boosts Banana Farm production by +66.67% (rounded up) while active, and Ultraboost adds up to 10 permanent -4% cooldown stacks (-40% total) for colossal boss-event farming.",
+    "sourceDetail": "x-4-x Overclock / x-5-x Ultraboost",
+    "targetDetail": "4-2-0 BRF / 5-2-0 Banana Central",
+    "chimpsLegal": false,
+    "tags": [
+      "economy",
+      "boss-meta",
+      "permanent-buff"
+    ]
+  },
+  {
+    "id": "syn:engineer-monkey__super-monkey__ultraboost",
+    "sourceId": "tower:engineer-monkey",
+    "targetId": "tower:super-monkey",
+    "direction": "source-buffs-target",
+    "kind": "buff",
+    "strength": "S",
+    "title": "Ultraboost + Overclock on TSG / VTSG",
+    "mechanism": "Stacks 10 permanent -4% cooldown reductions (+66.67% speed) on top of temporary Overclock (+66.67% speed), multiplying True Sun God / VTSG and Legend of the Night DPS.",
+    "sourceDetail": "x-4-x Overclock / x-5-x Ultraboost",
+    "targetDetail": "5-x-x True Sun God / VTSG / x-x-5 Legend of the Night",
+    "chimpsLegal": false,
+    "tags": [
+      "freeplay",
+      "permanent-buff",
+      "attack-speed"
+    ]
+  },
+  {
+    "id": "syn:engineer-monkey__dartling-gunner__overclock",
+    "sourceId": "tower:engineer-monkey",
+    "targetId": "tower:dartling-gunner",
+    "direction": "source-buffs-target",
+    "kind": "buff",
+    "strength": "S",
+    "title": "Overclock / Ultraboost on M.A.D / Ray of Doom / BEZ",
+    "mechanism": "Delivers +66.67% attack speed (up to ~2.78x stacked with 10x Ultraboost) on expensive single-carry Tier 5 Dartlings, maximizing return per dollar spent.",
+    "sourceDetail": "x-4-x Overclock / x-5-x Ultraboost",
+    "targetDetail": "5-x-x Ray of Doom / x-5-x M.A.D / x-x-5 BEZ",
+    "chimpsLegal": true,
+    "tags": [
+      "attack-speed",
+      "boss-dps",
+      "single-carry"
+    ]
+  },
+  {
+    "id": "syn:engineer-monkey__spike-factory__overclock",
+    "sourceId": "tower:engineer-monkey",
+    "targetId": "tower:spike-factory",
+    "direction": "source-buffs-target",
+    "kind": "buff",
+    "strength": "S",
+    "title": "Overclock / Ultraboost on Perma-Spike & Super Mines",
+    "mechanism": "Boosts spike deployment rate by +66.67% during Overclock (and permanently with Ultraboost stacks), accelerating Super Mines bursts and Perma-Spike rebuilding.",
+    "sourceDetail": "x-4-x Overclock / x-5-x Ultraboost",
+    "targetDetail": "0-2-5 Perma-Spike / 5-x-x Super Mines",
+    "chimpsLegal": true,
+    "tags": [
+      "attack-speed",
+      "anti-leak",
+      "late-game"
+    ]
+  },
+  {
+    "id": "syn:engineer-monkey__beast-handler__overclock",
+    "sourceId": "tower:engineer-monkey",
+    "targetId": "tower:beast-handler",
+    "direction": "source-buffs-target",
+    "kind": "buff",
+    "strength": "S",
+    "title": "Overclock on Max-Power Beasts (Orca / T-Rex / Giga)",
+    "mechanism": "Because Beasts cannot receive Alchemist brews, Overclock's +66.67% attack speed is one of the strongest direct multipliers available for merged Orca, Megalodon, T-Rex, and Giganotosaurus.",
+    "sourceDetail": "x-4-x Overclock / x-5-x Ultraboost",
+    "targetDetail": "x-4-x T-Rex / x-5-x Giganotosaurus / 4-x-x Orca / 5-x-x Megalodon",
+    "chimpsLegal": true,
+    "tags": [
+      "newer-tower",
+      "attack-speed",
+      "chimps-meta"
+    ]
+  },
+  {
+    "id": "syn:engineer-monkey__monkey-village__overclock-range",
+    "sourceId": "tower:engineer-monkey",
+    "targetId": "tower:monkey-village",
+    "direction": "source-buffs-target",
+    "kind": "utility",
+    "strength": "A",
+    "title": "Overclock / Ultraboost Range Buff on Village",
+    "mechanism": "Overclock grants Monkey Village +10% range (and boosts Primary Expertise ballista speed); 10x Ultraboost stacks permanently grant +15% range, expanding Monkeyopolis farm sacrifices and buff auras.",
+    "sourceDetail": "x-4-x Overclock / x-5-x Ultraboost",
+    "targetDetail": "5-x-x Primary Expertise / x-x-5 Monkeyopolis",
+    "chimpsLegal": false,
+    "tags": [
+      "range-buff",
+      "economy",
+      "permanent-buff"
+    ]
+  },
+  {
+    "id": "syn:engineer-monkey__monkey-sub__overclock-reactor",
+    "sourceId": "tower:engineer-monkey",
+    "targetId": "tower:monkey-sub",
+    "direction": "source-buffs-target",
+    "kind": "buff",
+    "strength": "B",
+    "title": "Overclock Speeds Up Reactor & Energizer Radiation",
+    "mechanism": "On Bloontonium Reactor and Energizer, Overclock cuts radiation tick intervals by 40%, making submerged damage and decamo tick ~66.7% faster.",
+    "sourceDetail": "x-4-x Overclock",
+    "targetDetail": "4-x-x Bloontonium Reactor / 5-x-x Energizer",
+    "chimpsLegal": true,
+    "tags": [
+      "water",
+      "attack-speed",
+      "cleanup"
+    ]
+  },
+  {
+    "id": "syn:engineer-monkey__bloonscrapper__overclock",
+    "sourceId": "tower:engineer-monkey",
+    "targetId": "tower:bloonscrapper",
+    "direction": "source-buffs-target",
+    "kind": "buff",
+    "strength": "A",
+    "title": "Overclock on Omni-Scrapper / R.I.O.T.",
+    "mechanism": "Boosts shredding rate and sawblade tick speed by +66.67% on Bloonscrapper Tier 5s, dramatically increasing sustained MOAB shredding and crowd control.",
+    "sourceDetail": "x-4-x Overclock / x-5-x Ultraboost",
+    "targetDetail": "5-x-x Omni-Scrapper / x-x-5 R.I.O.T.",
+    "chimpsLegal": true,
+    "tags": [
+      "newer-tower",
+      "attack-speed"
+    ]
+  },
+  {
+    "id": "syn:mermonkey__monkey-sub__lord-of-the-abyss",
+    "sourceId": "tower:mermonkey",
+    "targetId": "tower:monkey-sub",
+    "direction": "source-buffs-target",
+    "kind": "utility",
+    "strength": "S",
+    "title": "Lord of the Abyss Water-on-Land for Subs",
+    "mechanism": "Converts nearby land into amphibious land+water within a 32-unit radius, letting Monkey Subs (Energizer, Sub Commander, AP Darts) be placed on dry land maps with zero natural water.",
+    "sourceDetail": "5-x-x Lord of the Abyss",
+    "targetDetail": "Any Monkey Sub (Energizer / Sub Commander)",
+    "chimpsLegal": true,
+    "tags": [
+      "newer-tower",
+      "water-on-land",
+      "map-unlock"
+    ]
+  },
+  {
+    "id": "syn:mermonkey__monkey-buccaneer__lord-of-the-abyss",
+    "sourceId": "tower:mermonkey",
+    "targetId": "tower:monkey-buccaneer",
+    "direction": "source-buffs-target",
+    "kind": "utility",
+    "strength": "S",
+    "title": "Lord of the Abyss Enables Buccaneers on Land Maps",
+    "mechanism": "Creates a 32-unit water pool on land so players can deploy Carrier Flagship, Pirate Lord, Favored Trades, or Navarch of the Seas sacrifices on waterless maps.",
+    "sourceDetail": "5-x-x Lord of the Abyss",
+    "targetDetail": "Carrier Flagship / Pirate Lord / Trade Empire",
+    "chimpsLegal": true,
+    "tags": [
+      "newer-tower",
+      "water-on-land",
+      "map-unlock"
+    ]
+  },
+  {
+    "id": "syn:mermonkey__glue-gunner__dot-detonation",
+    "sourceId": "tower:mermonkey",
+    "targetId": "tower:glue-gunner",
+    "direction": "combo",
+    "kind": "combo",
+    "strength": "S",
+    "title": "Alluring Melody / Final Harmonic Detonates Glue DoT",
+    "mechanism": "Mermonkey bottom-path trance (x-3-x+) instantly detonates all remaining damage-over-time ticks (up to 50 / 125+ dmg) on entranced Bloons, pairing explosively with Corrosive Glue and The Bloon Solver.",
+    "sourceDetail": "x-3-x Alluring Melody / x-4-x Symphonic Resonance / x-5-x Final Harmonic",
+    "targetDetail": "5-x-x The Bloon Solver / 3-x-x+ Corrosive Glue",
+    "chimpsLegal": true,
+    "tags": [
+      "newer-tower",
+      "dot-detonate",
+      "stall",
+      "combo"
+    ]
+  },
+  {
+    "id": "syn:mermonkey__mortar-monkey__dot-detonation",
+    "sourceId": "tower:mermonkey",
+    "targetId": "tower:mortar-monkey",
+    "direction": "combo",
+    "kind": "combo",
+    "strength": "S",
+    "title": "Final Harmonic Detonates Blooncineration Burn DoT",
+    "mechanism": "Mermonkey's hypnotic tune stalls Bloons and detonates Blooncineration's massive Burny Stuff damage-over-time stacks instantly, evaporating fortified MOABs and Ceramics.",
+    "sourceDetail": "x-4-x Symphonic Resonance / x-5-x The Final Harmonic",
+    "targetDetail": "x-x-5 Blooncineration / x-x-2 Burny Stuff",
+    "chimpsLegal": true,
+    "tags": [
+      "newer-tower",
+      "dot-detonate",
+      "combo"
+    ]
+  },
+  {
+    "id": "syn:mermonkey__boomerang-monkey__dot-detonation",
+    "sourceId": "tower:mermonkey",
+    "targetId": "tower:boomerang-monkey",
+    "direction": "combo",
+    "kind": "combo",
+    "strength": "A",
+    "title": "Symphonic Resonance Detonates Glaive Lord Shred",
+    "mechanism": "Trancing Bloons and MOABs near Glaive Lord holds them inside its orbiting glaives while instantly detonating the glaive tear damage-over-time debuff.",
+    "sourceDetail": "x-4-x Symphonic Resonance / x-5-x The Final Harmonic",
+    "targetDetail": "5-x-x Glaive Lord",
+    "chimpsLegal": true,
+    "tags": [
+      "newer-tower",
+      "dot-detonate",
+      "stall"
+    ]
+  },
+  {
+    "id": "syn:mermonkey__super-monkey__final-harmonic-pierce",
+    "sourceId": "tower:mermonkey",
+    "targetId": "tower:super-monkey",
+    "direction": "source-buffs-target",
+    "kind": "buff",
+    "strength": "A",
+    "title": "The Final Harmonic +3 Pierce on Magic Towers (Super)",
+    "mechanism": "Grants +3 flat pierce to all Magic towers within Mermonkey's or its echo totem's range, significantly expanding Sun Avatar's crowd clearing (base 6 pierce -> 9).",
+    "sourceDetail": "x-5-x The Final Harmonic",
+    "targetDetail": "3-x-x Sun Avatar / x-x-4 Dark Champion",
+    "chimpsLegal": true,
+    "tags": [
+      "newer-tower",
+      "pierce-buff",
+      "magic"
+    ]
+  },
+  {
+    "id": "syn:mermonkey__wizard-monkey__final-harmonic-pierce",
+    "sourceId": "tower:mermonkey",
+    "targetId": "tower:wizard-monkey",
+    "direction": "source-buffs-target",
+    "kind": "buff",
+    "strength": "A",
+    "title": "The Final Harmonic +3 Pierce on Wizard",
+    "mechanism": "Adds +3 pierce to nearby Magic towers (boosting Dragon's Breath, Arcane Mastery, and Archmage bolts), while trance stalls Bloons over Wall of Fire.",
+    "sourceDetail": "x-5-x The Final Harmonic",
+    "targetDetail": "x-3-x Dragon's Breath / 5-x-x Archmage / x-5-x WLP",
+    "chimpsLegal": true,
+    "tags": [
+      "newer-tower",
+      "pierce-buff",
+      "magic"
+    ]
+  },
+  {
+    "id": "syn:mermonkey__druid__final-harmonic-pierce",
+    "sourceId": "tower:mermonkey",
+    "targetId": "tower:druid",
+    "direction": "source-buffs-target",
+    "kind": "buff",
+    "strength": "A",
+    "title": "The Final Harmonic +3 Pierce on Avatar of Wrath",
+    "mechanism": "Flat +3 pierce is a huge multiplier on Avatar of Wrath's rapid multi-thorn shots (base 3 pierce doubled+ by Poplust), boosting dense late-game round cleanup.",
+    "sourceDetail": "x-5-x The Final Harmonic",
+    "targetDetail": "x-x-5 Avatar of Wrath / x-x-4 Poplust",
+    "chimpsLegal": true,
+    "tags": [
+      "newer-tower",
+      "pierce-buff",
+      "magic"
+    ]
+  },
+  {
+    "id": "syn:mermonkey__skywarden__popseidon-freeze",
+    "sourceId": "tower:mermonkey",
+    "targetId": "tower:skywarden",
+    "direction": "source-buffs-target",
+    "kind": "combo",
+    "strength": "S",
+    "title": "Popseidon Global Freeze Fuels Winter's Mercy",
+    "mechanism": "Popseidon's Ice Jet rogue wave floods the entire map with supercooled water, freezing all Bloons globally to max out Winter's Mercy's +8 Frozen-in-range damage bonus, +12/+18 Frozen hits, and icesplosive remains.",
+    "sourceDetail": "x-5-x Popseidon",
+    "targetDetail": "x-x-4 Frozen Verdict / x-x-5 Winter's Mercy",
+    "chimpsLegal": true,
+    "tags": [
+      "newer-tower",
+      "frozen-synergy",
+      "global"
+    ]
+  },
+  {
+    "id": "syn:mermonkey__spike-factory__abyss-dweller-mk",
+    "sourceId": "tower:mermonkey",
+    "targetId": "tower:spike-factory",
+    "direction": "source-buffs-target",
+    "kind": "mk-upgrade",
+    "strength": "B",
+    "title": "Abyss Dweller + Coral Sharpening MK on Spactory",
+    "mechanism": "With the Coral Sharpening Monkey Knowledge enabled, Abyss Dweller (3-x-x+) grants +10% pierce to all towers in its range, giving Spike Factory free extra spikes per pile (e.g., +1 on 1-0-0).",
+    "sourceDetail": "3-x-x+ Mermonkey (Coral Sharpening MK)",
+    "targetDetail": "Any Spike Factory (especially 3-x-x / 0-2-5)",
+    "chimpsLegal": false,
+    "tags": [
+      "newer-tower",
+      "monkey-knowledge",
+      "pierce-buff"
+    ]
+  },
+  {
+    "id": "syn:mermonkey__mermonkey__echosense-network",
+    "sourceId": "tower:mermonkey",
+    "targetId": "tower:mermonkey",
+    "direction": "source-buffs-target",
+    "kind": "buff",
+    "strength": "A",
+    "title": "Echosense Network 10-Stack Range Aura (Self)",
+    "mechanism": "Each x-x-2+ Mermonkey grants +7.5% range (plus +3% projectile size with Make A Splash MK) to all x-x-2+ Mermonkeys, stacking additively up to 10x (+75% range).",
+    "sourceDetail": "x-x-2+ Echosense Network Mermonkeys",
+    "targetDetail": "x-x-2+ Mermonkeys (all crosspaths)",
+    "chimpsLegal": true,
+    "tags": [
+      "newer-tower",
+      "self-synergy",
+      "range-buff"
+    ]
+  },
+  {
+    "id": "syn:skywarden__super-monkey__galvanic-plasma",
+    "sourceId": "tower:skywarden",
+    "targetId": "tower:super-monkey",
+    "direction": "combo",
+    "kind": "combo",
+    "strength": "S",
+    "title": "Galvanic Conduit Attracts Super Monkey Plasma",
+    "mechanism": "Lightning Combo (x-3-x+) marks Bloons to attract Energy and Plasma projectiles within 30 units (and Stormwrath Archon's spent arrows lash out with lightning when nearby Bloons are hit by Energy/Plasma), creating intense synergy with Plasma Blasts and Sun Avatar.",
+    "sourceDetail": "x-3-x Galvanic Conduit / x-5-x Stormwrath Archon",
+    "targetDetail": "2-x-x Plasma Blasts / 3-x-x Sun Avatar / TSG",
+    "chimpsLegal": true,
+    "tags": [
+      "newer-tower",
+      "combo",
+      "plasma-magnet"
+    ]
+  },
+  {
+    "id": "syn:skywarden__wizard-monkey__galvanic-energy",
+    "sourceId": "tower:skywarden",
+    "targetId": "tower:wizard-monkey",
+    "direction": "combo",
+    "kind": "combo",
+    "strength": "A",
+    "title": "Galvanic Conduit Attracts Wizard Energy Bolts",
+    "mechanism": "Wizard's Energy/Plasma attacks (Arcane Mastery, Arcane Spike, Archmage) curve directly into Lightning-marked Bloons and trigger Stormwrath Archon's volatile conduit lightning bursts.",
+    "sourceDetail": "x-3-x Galvanic Conduit / x-5-x Stormwrath Archon",
+    "targetDetail": "3-x-x Arcane Mastery / 4-x-x Arcane Spike / 5-x-x Archmage",
+    "chimpsLegal": true,
+    "tags": [
+      "newer-tower",
+      "combo",
+      "plasma-magnet"
+    ]
+  },
+  {
+    "id": "syn:skywarden__dartling-gunner__galvanic-plasma",
+    "sourceId": "tower:skywarden",
+    "targetId": "tower:dartling-gunner",
+    "direction": "combo",
+    "kind": "combo",
+    "strength": "A",
+    "title": "Stormwrath Archon + Plasma Accelerator / Ray of Doom",
+    "mechanism": "Plasma hits from top-path Dartling Gunner trigger Stormwrath Archon's spent arrow conduits to lash out in crackling AoE lightning around marked Bloons.",
+    "sourceDetail": "x-5-x Stormwrath Archon",
+    "targetDetail": "4-x-x Plasma Accelerator / 5-x-x Ray of Doom",
+    "chimpsLegal": true,
+    "tags": [
+      "newer-tower",
+      "combo",
+      "plasma-trigger"
+    ]
+  },
+  {
+    "id": "syn:skywarden__tack-shooter__galvanic-sharp",
+    "sourceId": "tower:skywarden",
+    "targetId": "tower:tack-shooter",
+    "direction": "combo",
+    "kind": "combo",
+    "strength": "S",
+    "title": "Galvanic Conduit + Tack Zone Chain Lightning",
+    "mechanism": "Marked Bloons struck by Sharp or Shatter damage (like Tack Zone's dense tack volleys) discharge chain lightning automatically, turning rapid low-damage hits into electric AoE clears.",
+    "sourceDetail": "x-3-x Galvanic Conduit / x-4-x Thunder's Decree",
+    "targetDetail": "x-x-4 Overdrive / x-x-5 The Tack Zone",
+    "chimpsLegal": true,
+    "tags": [
+      "newer-tower",
+      "combo",
+      "chain-lightning"
+    ]
+  },
+  {
+    "id": "syn:skywarden__ninja-monkey__galvanic-sharp",
+    "sourceId": "tower:skywarden",
+    "targetId": "tower:ninja-monkey",
+    "direction": "combo",
+    "kind": "combo",
+    "strength": "A",
+    "title": "Galvanic Conduit + Grandmaster Ninja Shurikens",
+    "mechanism": "High-rate Sharp shurikens from Bloonjitsu / Grandmaster Ninja rapidly proc Lightning Combo chain lightning on marked Bloons, while Thunder Charge adds ricochets and Frozen popping.",
+    "sourceDetail": "x-3-x Galvanic Conduit / x-4-x Thunder's Decree",
+    "targetDetail": "4-x-x Bloonjitsu / 5-x-x Grandmaster Ninja",
+    "chimpsLegal": true,
+    "tags": [
+      "newer-tower",
+      "combo",
+      "chain-lightning"
+    ]
+  },
+  {
+    "id": "syn:skywarden__desperado__thunder-charge-aerial",
+    "sourceId": "tower:skywarden",
+    "targetId": "tower:desperado",
+    "direction": "source-buffs-target",
+    "kind": "buff",
+    "strength": "A",
+    "title": "Aerial Attunement & Thunder Charge on Desperado",
+    "mechanism": "Aerial Attunement grants up to +9 range (3 stacks), while Thunder Charge grants nearby Monkeys +200 projectile speed, Frozen popping, and projectiles that ricochet twice.",
+    "sourceDetail": "1-x-x Aerial Attunement / x-4-x Thunder's Decree",
+    "targetDetail": "x-x-5 The Desert Phantom / 5-x-x The Blazing Sun",
+    "chimpsLegal": true,
+    "tags": [
+      "newer-tower",
+      "range-buff",
+      "ricochet"
+    ]
+  },
+  {
+    "id": "syn:skywarden__monkey-village__aerial-range",
+    "sourceId": "tower:skywarden",
+    "targetId": "tower:monkey-village",
+    "direction": "source-buffs-target",
+    "kind": "buff",
+    "strength": "A",
+    "title": "Aerial Attunement Range Stacks on Village",
+    "mechanism": "Up to three Tier 1+ Skywardens (with a Tier 4+ Skywarden unlocking buffs for Tier 5 towers) grant +9 flat range to Monkey Village, expanding buff coverage and Monkeyopolis farm reach.",
+    "sourceDetail": "3x 1-x-x+ Skywarden (Tier 4+ for T5 Village)",
+    "targetDetail": "Monkey Village (all paths)",
+    "chimpsLegal": true,
+    "tags": [
+      "newer-tower",
+      "range-buff",
+      "utility"
+    ]
+  },
+  {
+    "id": "syn:skywarden__skywarden__combo-stacking",
+    "sourceId": "tower:skywarden",
+    "targetId": "tower:skywarden",
+    "direction": "bidirectional",
+    "kind": "combo",
+    "strength": "S",
+    "title": "Triple Same-Path Skywarden Combo Chain (Self)",
+    "mechanism": "Each Skywarden Tier 3+ path advances a 3-hit mark shared across Skywardens of the same path; grouping 3 Wind Weavers, 3 Galvanic Conduits/Thunder's Decrees, or 3 Coldchains keeps pull, stun (up to ZOMGs), or freeze shrapnel procs active continuously.",
+    "sourceDetail": "3x 3+-x-x / x-3+-x / x-x-3+ Skywardens",
+    "targetDetail": "Matching-path Skywardens",
+    "chimpsLegal": true,
+    "tags": [
+      "newer-tower",
+      "self-synergy",
+      "combo",
+      "stun"
+    ]
+  },
+  {
+    "id": "syn:skywarden__dart-monkey__pmfc-conduit",
+    "sourceId": "tower:skywarden",
+    "targetId": "tower:dart-monkey",
+    "direction": "combo",
+    "kind": "combo",
+    "strength": "A",
+    "title": "Stormwrath Archon + Plasma Monkey Fan Club",
+    "mechanism": "When PMFC transforms up to 19 Dart Monkeys into Plasma-firing monkeys, every plasma beam bends toward Galvanic Conduit marks and triggers Stormwrath Archon's conduit lightning strikes.",
+    "sourceDetail": "x-3-x Galvanic Conduit / x-5-x Stormwrath Archon",
+    "targetDetail": "x-5-x Plasma Monkey Fan Club Army",
+    "chimpsLegal": true,
+    "tags": [
+      "newer-tower",
+      "combo",
+      "plasma-magnet"
+    ]
+  },
+  {
+    "id": "syn:desperado__monkey-sub__take-aim-intel",
+    "sourceId": "tower:desperado",
+    "targetId": "tower:monkey-sub",
+    "direction": "bidirectional",
+    "kind": "utility",
+    "strength": "S",
+    "title": "Desperado Eagle Eye / Take Aim + Advanced Intel Sub",
+    "mechanism": "Desperado's huge base range and cheap $150 Eagle Eye Camo upgrade make it an elite early Advanced Intel spotter; Take Aim (+25% range, -50% spread, Camo, + Black/White/Purple pop at T4+) further expands Sub sightlines.",
+    "sourceDetail": "x-1-x Eagle Eye / x-3-x Deadeye / x-4-x Bounty Hunter",
+    "targetDetail": "2-x-x Advanced Intel Monkey Sub",
+    "chimpsLegal": true,
+    "tags": [
+      "newer-tower",
+      "spotter",
+      "camo-grant",
+      "range-buff"
+    ]
+  },
+  {
+    "id": "syn:desperado__dartling-gunner__take-aim",
+    "sourceId": "tower:desperado",
+    "targetId": "tower:dartling-gunner",
+    "direction": "source-buffs-target",
+    "kind": "buff",
+    "strength": "S",
+    "title": "Take Aim Tightens BEZ / Buckshot Spread",
+    "mechanism": "Deadeye/Bounty Hunter's Take Aim reduces projectile spread by 50%, adds +25% range, grants Camo detection, and (at T4+) lets the target pop Black, White, and Purple Bloons — transforming BEZ into a laser-tight shredder.",
+    "sourceDetail": "x-3-x Deadeye / x-4-x Bounty Hunter / x-5-x Golden Justice",
+    "targetDetail": "x-x-4 BADS / x-x-5 Bloon Exclusion Zone / 3-x-x Laser Cannon",
+    "chimpsLegal": true,
+    "tags": [
+      "newer-tower",
+      "accuracy",
+      "camo-grant",
+      "immunity-bypass"
+    ]
+  },
+  {
+    "id": "syn:desperado__tack-shooter__take-aim",
+    "sourceId": "tower:desperado",
+    "targetId": "tower:tack-shooter",
+    "direction": "source-buffs-target",
+    "kind": "buff",
+    "strength": "A",
+    "title": "Take Aim Grants Tack Zone Range & Camo",
+    "mechanism": "Adds +25% range and temporary Camo detection (plus Black/White/Purple bypass at T4+), covering Tack Zone's biggest blind spots on DDTs and spread-out maps.",
+    "sourceDetail": "x-3-x Deadeye / x-4-x Bounty Hunter",
+    "targetDetail": "x-x-5 The Tack Zone / 5-x-x Inferno Ring",
+    "chimpsLegal": true,
+    "tags": [
+      "newer-tower",
+      "range-buff",
+      "camo-grant"
+    ]
+  },
+  {
+    "id": "syn:desperado__desperado__bounty-hunter-mark",
+    "sourceId": "tower:desperado",
+    "targetId": "tower:desperado",
+    "direction": "source-buffs-target",
+    "kind": "debuff",
+    "strength": "S",
+    "title": "Bounty Hunter 2x Damage & Cash Marks (Self)",
+    "mechanism": "Bounty Hunter and Golden Justice mark Bloons so ALL Desperados deal double damage to them, gain a Marked targeting priority toggle, and earn double cash when popped — drastically boosting The Blazing Sun and Desert Phantom.",
+    "sourceDetail": "x-4-x Bounty Hunter / x-5-x Golden Justice",
+    "targetDetail": "5-x-x The Blazing Sun / x-x-5 The Desert Phantom",
+    "chimpsLegal": true,
+    "tags": [
+      "newer-tower",
+      "self-synergy",
+      "debuff",
+      "economy"
+    ]
+  },
+  {
+    "id": "syn:desperado__wizard-monkey__take-aim-purple",
+    "sourceId": "tower:desperado",
+    "targetId": "tower:wizard-monkey",
+    "direction": "source-buffs-target",
+    "kind": "buff",
+    "strength": "B",
+    "title": "Bounty Hunter Take Aim Lets Wizards Pop Purples",
+    "mechanism": "At Tier 4+ (Bounty Hunter), Take Aim adds Black, White, and Purple popping plus +25% range and -50% spread, letting Arcane Mastery/Dragon's Breath bypass Purple rounds without an MIB.",
+    "sourceDetail": "x-4-x Bounty Hunter / x-5-x Golden Justice",
+    "targetDetail": "3-x-x+ Wizard / x-3-x Dragon's Breath",
+    "chimpsLegal": true,
+    "tags": [
+      "newer-tower",
+      "immunity-bypass",
+      "range-buff"
+    ]
+  },
+  {
+    "id": "syn:desperado__mortar-monkey__take-aim-accuracy",
+    "sourceId": "tower:desperado",
+    "targetId": "tower:mortar-monkey",
+    "direction": "source-buffs-target",
+    "kind": "buff",
+    "strength": "B",
+    "title": "Take Aim Tightens Mortar Deviation & Grants Camo",
+    "mechanism": "Halving projectile spread improves landing accuracy for Blooncineration and The Biggest One while providing Black-popping bypass via Bounty Hunter's upgraded Take Aim.",
+    "sourceDetail": "x-3-x Deadeye / x-4-x Bounty Hunter",
+    "targetDetail": "5-x-x The Biggest One / x-x-5 Blooncineration",
+    "chimpsLegal": true,
+    "tags": [
+      "newer-tower",
+      "accuracy",
+      "immunity-bypass"
+    ]
+  },
+  {
+    "id": "syn:bloonscrapper__spike-factory__stall-permaspike",
+    "sourceId": "tower:bloonscrapper",
+    "targetId": "tower:spike-factory",
+    "direction": "source-buffs-target",
+    "kind": "utility",
+    "strength": "S",
+    "title": "Bloonscrapper Suction Stall + Perma-Spike",
+    "mechanism": "Base Bloonscrapper sucks and slows Ceramics away from the main defense to stall out round ends, allowing Perma-Spike to build maximum spike stockpiles and reset ability cooldowns (explicitly highlighted on Bloons Wiki).",
+    "sourceDetail": "0-0-0 / 1-0-2 / 2-0-2 Bloonscrapper",
+    "targetDetail": "0-2-5 Perma-Spike",
+    "chimpsLegal": true,
+    "tags": [
+      "newer-tower",
+      "stall",
+      "anti-leak"
+    ]
+  },
+  {
+    "id": "syn:bloonscrapper__bomb-shooter__deproperty",
+    "sourceId": "tower:bloonscrapper",
+    "targetId": "tower:bomb-shooter",
+    "direction": "source-buffs-target",
+    "kind": "utility",
+    "strength": "A",
+    "title": "Scrap Chomper Strips Camo & Regrow for Bomb Shooter",
+    "mechanism": "Scrap Chomper (x-3-x+) removes Camo, Lead, and Regrow properties while slowing Bloons and generating scrap cash, patching Bomb Shooter's Camo blind spot without a Village.",
+    "sourceDetail": "x-3-x Scrap Chomper / x-4-x Scrap Belcher / x-5-x Molten Maw",
+    "targetDetail": "x-x-4 Recursive Cluster / x-4-x MOAB Assassin",
+    "chimpsLegal": true,
+    "tags": [
+      "newer-tower",
+      "decamo",
+      "deproperty",
+      "economy"
+    ]
+  },
+  {
+    "id": "syn:bloonscrapper__mortar-monkey__suction-clump",
+    "sourceId": "tower:bloonscrapper",
+    "targetId": "tower:mortar-monkey",
+    "direction": "combo",
+    "kind": "combo",
+    "strength": "A",
+    "title": "Bloonscrapper Clump & Molten Maw Slag + Mortar",
+    "mechanism": "Suction pulls scattered Bloons into a tight cluster in front of the barrel while Molten Maw/Omni-Scrapper slows MOAB-class Bloons, maximizing splash efficiency of The Biggest One and Blooncineration.",
+    "sourceDetail": "3+-x-x Omni-Scrapper / x-5-x Molten Maw",
+    "targetDetail": "5-x-x The Biggest One / x-x-5 Blooncineration",
+    "chimpsLegal": true,
+    "tags": [
+      "newer-tower",
+      "stall",
+      "clumping"
+    ]
+  },
+  {
+    "id": "syn:bloonscrapper__monkey-village__support-aura",
+    "sourceId": "tower:monkey-village",
+    "targetId": "tower:bloonscrapper",
+    "direction": "source-buffs-target",
+    "kind": "buff",
+    "strength": "A",
+    "title": "Jungle Drums, Radar & Homeland on Bloonscrapper",
+    "mechanism": "Radar Scanner lets Omni-Scrapper and Super Warp Funnel suck in DDTs (alongside Lead damage via MIB/Molten), while Jungle Drums and Homeland accelerate shred rates and slow uptime.",
+    "sourceDetail": "2-3-0 MIB / 2-5-0 Homeland Defense",
+    "targetDetail": "4-x-x Super Warp Funnel / 5-x-x Omni-Scrapper / x-x-5 R.I.O.T.",
+    "chimpsLegal": true,
+    "tags": [
+      "newer-tower",
+      "camo-grant",
+      "mib",
+      "attack-speed"
+    ]
+  },
+  {
+    "id": "syn:bloonscrapper__tack-shooter__deproperty-clump",
+    "sourceId": "tower:bloonscrapper",
+    "targetId": "tower:tack-shooter",
+    "direction": "combo",
+    "kind": "combo",
+    "strength": "A",
+    "title": "Scrap Chomper Strips Camo/Lead & Holds Bloons for Tack",
+    "mechanism": "Holding and slowing Bloons with Camo/Lead stripped right inside Tack Shooter's short radius lets Overdrive, Tack Zone, and Ring of Fire hit every layer without external camo support.",
+    "sourceDetail": "x-3-x Scrap Chomper / x-5-x Molten Maw",
+    "targetDetail": "4-x-x Ring of Fire / x-x-5 The Tack Zone",
+    "chimpsLegal": true,
+    "tags": [
+      "newer-tower",
+      "decamo",
+      "stall"
+    ]
+  },
+  {
+    "id": "syn:beast-handler__beast-handler__merging",
+    "sourceId": "tower:beast-handler",
+    "targetId": "tower:beast-handler",
+    "direction": "bidirectional",
+    "kind": "combo",
+    "strength": "S",
+    "title": "Beast Handler Power Merging (Self)",
+    "mechanism": "Multiple Beast Handlers merge into a single top/middle/bottom path Beast (required to unlock Megalodon, Giganotosaurus, and Pouākai), multiplying damage, pierce, grab size (up to ZOMGs/BADs), and attack speed.",
+    "sourceDetail": "Supporting Beast Handlers (T1–T4)",
+    "targetDetail": "5-x-x Megalodon / x-5-x Giganotosaurus / x-x-5 Pouākai",
+    "chimpsLegal": true,
+    "tags": [
+      "newer-tower",
+      "self-synergy",
+      "merging",
+      "meta"
+    ]
+  },
+  {
+    "id": "syn:beast-handler__spike-factory__pouakai-stall",
+    "sourceId": "tower:beast-handler",
+    "targetId": "tower:spike-factory",
+    "direction": "source-buffs-target",
+    "kind": "utility",
+    "strength": "S",
+    "title": "Giant Condor / Pouākai Control + Perma-Spike",
+    "mechanism": "Giant Condor and Pouākai drag Bloons, BFBs, DDTs, and ZOMGs back toward the start or onto a single lane, condensing multi-lane pressure so one Perma-Spike handles all leaks cleanly.",
+    "sourceDetail": "x-x-4 Giant Condor / x-x-5 Pouākai",
+    "targetDetail": "0-2-5 Perma-Spike",
+    "chimpsLegal": true,
+    "tags": [
+      "newer-tower",
+      "stall",
+      "lane-control",
+      "chimps-meta"
+    ]
+  },
+  {
+    "id": "syn:beast-handler__glue-gunner__giga-debuff",
+    "sourceId": "tower:beast-handler",
+    "targetId": "tower:glue-gunner",
+    "direction": "combo",
+    "kind": "debuff",
+    "strength": "A",
+    "title": "Glue Strike/Storm Debuff + High-Tier Beasts",
+    "mechanism": "Glue Storm's Lead-immunity strip and +2 global damage apply cleanly to Beasts (which cannot receive Alchemist brews), letting Velociraptor/T-Rex/Giganotosaurus damage DDTs and bosses harder.",
+    "sourceDetail": "2-5-0 Glue Storm",
+    "targetDetail": "x-4-x T-Rex / x-5-x Giganotosaurus / 5-x-x Megalodon",
+    "chimpsLegal": true,
+    "tags": [
+      "newer-tower",
+      "debuff",
+      "anti-ddt"
+    ]
+  },
+  {
+    "id": "syn:ninja-monkey__ninja-monkey__shinobi-stack",
+    "sourceId": "tower:ninja-monkey",
+    "targetId": "tower:ninja-monkey",
+    "direction": "source-buffs-target",
+    "kind": "buff",
+    "strength": "S",
+    "title": "20x Shinobi Tactics + Grandmaster / Master Bomber (Self)",
+    "mechanism": "Each x-3-x Shinobi grants -8% attack cooldown (multiplicative) and +8% pierce (additive) up to 20 stacks (~5.3x attack speed, 2.6x pierce); Grand Saboteur adds +10 range to all Shinobis while active.",
+    "sourceDetail": "20x x-3-x Shinobi Tactics + x-5-x Grand Saboteur",
+    "targetDetail": "5-x-x Grandmaster Ninja / x-x-5 Master Bomber",
+    "chimpsLegal": true,
+    "tags": [
+      "self-synergy",
+      "meta",
+      "attack-speed"
+    ]
+  },
+  {
+    "id": "syn:druid__druid__poplust-stack",
+    "sourceId": "tower:druid",
+    "targetId": "tower:druid",
+    "direction": "source-buffs-target",
+    "kind": "buff",
+    "strength": "S",
+    "title": "5x Poplust Army + Avatar of Wrath (Self)",
+    "mechanism": "Each x-x-4 Poplust grants +15% attack speed and +15% pierce additively to other Druids in range, stacking 5 times (+75% speed and pierce) on Avatar of Wrath and fellow Poplusts.",
+    "sourceDetail": "5x x-x-4 Poplust Druids",
+    "targetDetail": "x-x-5 Avatar of Wrath / 4-x-x Ball Lightning",
+    "chimpsLegal": true,
+    "tags": [
+      "self-synergy",
+      "meta",
+      "attack-speed"
+    ]
+  },
+  {
+    "id": "syn:dart-monkey__dart-monkey__pmfc",
+    "sourceId": "tower:dart-monkey",
+    "targetId": "tower:dart-monkey",
+    "direction": "source-buffs-target",
+    "kind": "buff",
+    "strength": "S",
+    "title": "Plasma Monkey Fan Club Transformation (Self)",
+    "mechanism": "Transforms up to 19 nearby Dart Monkeys (preferring cheap 0-2-2 / 2-2-0 crosspaths) into Plasma-blasting Super-tier attackers with +1 damage, +3 pierce, and +100% attack speed for 15 seconds.",
+    "sourceDetail": "x-5-x Plasma Monkey Fan Club",
+    "targetDetail": "19x Dart Monkeys (x-2-2 / 2-2-x)",
+    "chimpsLegal": true,
+    "tags": [
+      "self-synergy",
+      "burst",
+      "transform"
+    ]
+  },
+  {
+    "id": "syn:wizard-monkey__wizard-monkey__pod-necro",
+    "sourceId": "tower:wizard-monkey",
+    "targetId": "tower:wizard-monkey",
+    "direction": "source-buffs-target",
+    "kind": "buff",
+    "strength": "B",
+    "title": "Prince of Darkness Buffs Necromancers (Self)",
+    "mechanism": "Prince of Darkness grants +3 damage to all Undead Bloons spawned by every x-x-4 Necromancer on the map, including itself.",
+    "sourceDetail": "x-x-5 Prince of Darkness",
+    "targetDetail": "x-x-4 Necromancer: Unpopped Army",
+    "chimpsLegal": true,
+    "tags": [
+      "self-synergy",
+      "summon",
+      "flat-damage"
+    ]
+  },
+  {
+    "id": "syn:banana-farm__banana-farm__banana-central",
+    "sourceId": "tower:banana-farm",
+    "targetId": "tower:banana-farm",
+    "direction": "source-buffs-target",
+    "kind": "economy",
+    "strength": "S",
+    "title": "Banana Central +25% BRF Fleet Buff (Self)",
+    "mechanism": "Banana Central buffs every 4-x-x Banana Research Facility on the entire map with +25% income, forming the backbone of Boss Event and ultra-late-game economies.",
+    "sourceDetail": "5-2-0 Banana Central",
+    "targetDetail": "All 4-2-0 Banana Research Facilities",
+    "chimpsLegal": false,
+    "tags": [
+      "self-synergy",
+      "economy",
+      "boss-meta"
+    ]
+  },
+  {
+    "id": "syn:heli-pilot__alchemist__chinook-permabrew",
+    "sourceId": "tower:heli-pilot",
+    "targetId": "tower:alchemist",
+    "direction": "source-buffs-target",
+    "kind": "utility",
+    "strength": "S",
+    "title": "Support Chinook Permanent Brew Taxi",
+    "mechanism": "Support Chinook's Redeploy ability moves a 5-x-x Permanent Brew Alchemist across the entire map so every single non-Paragon tower permanently drinks AMD + Stronger Stimulant.",
+    "sourceDetail": "x-4-x Support Chinook / x-5-x Special Poperations",
+    "targetDetail": "5-x-x Permanent Brew",
+    "chimpsLegal": true,
+    "tags": [
+      "relocation",
+      "freeplay",
+      "meta"
+    ]
+  },
+  {
+    "id": "syn:heli-pilot__super-monkey__door-gunner",
+    "sourceId": "tower:heli-pilot",
+    "targetId": "tower:super-monkey",
+    "direction": "combo",
+    "kind": "mk-upgrade",
+    "strength": "A",
+    "title": "Special Poperations Door Gunner MK + Dark Champion",
+    "mechanism": "With Door Gunner Monkey Knowledge, Special Poperations carries any Tier 4 or lower non-Temple tower (such as Dark Champion, Tech Terror, or Embrittlement) around the entire map for global coverage.",
+    "sourceDetail": "x-5-x Special Poperations (Door Gunner MK)",
+    "targetDetail": "x-x-4 Dark Champion / x-4-x Tech Terror",
+    "chimpsLegal": false,
+    "tags": [
+      "monkey-knowledge",
+      "relocation",
+      "global"
+    ]
+  },
+  {
+    "id": "syn:heli-pilot__engineer-monkey__door-gunner-sentry",
+    "sourceId": "tower:heli-pilot",
+    "targetId": "tower:engineer-monkey",
+    "direction": "combo",
+    "kind": "mk-upgrade",
+    "strength": "A",
+    "title": "Door Gunner MK Carries Master Builder Sentry Paragon",
+    "mechanism": "Verified on Bloons Wiki Paragon mechanics: Special Poperations with Door Gunner MK can pick up and reposition the Master Builder's Sentry Paragons across the map.",
+    "sourceDetail": "x-5-x Special Poperations (Door Gunner MK)",
+    "targetDetail": "Master Builder's Sentry Paragons",
+    "chimpsLegal": false,
+    "tags": [
+      "monkey-knowledge",
+      "paragon",
+      "relocation"
+    ]
+  },
+  {
+    "id": "syn:super-monkey__banana-farm__support-temple-aura",
+    "sourceId": "tower:super-monkey",
+    "targetId": "tower:banana-farm",
+    "direction": "source-buffs-target",
+    "kind": "economy",
+    "strength": "S",
+    "title": "Sun Temple / TSG Support Aura Boosts Farming",
+    "mechanism": "Max ($50,001+) Support sacrifices on Sun Temple and True Sun God stack separately to provide up to +40% tower/upgrade discounts (50% with tiered Temples), +50% pop cash, and $10,000 end-of-round cash while discounting farm expansion.",
+    "sourceDetail": "4-x-x Sun Temple / 5-x-x TSG (Support sacrifice)",
+    "targetDetail": "Banana Farms & Nearby Towers",
+    "chimpsLegal": false,
+    "tags": [
+      "freeplay",
+      "economy",
+      "discount"
+    ]
+  },
+  {
+    "id": "syn:super-monkey__dartling-gunner__tsg-support-aura",
+    "sourceId": "tower:super-monkey",
+    "targetId": "tower:dartling-gunner",
+    "direction": "source-buffs-target",
+    "kind": "buff",
+    "strength": "S",
+    "title": "Sun Temple + TSG Double Support Aura on DPS",
+    "mechanism": "Stacked max Support sacrifices from Sun Temple and TSG independently grant -19% cooldown (~+23% speed), +3 pierce, +20% range, and +2 damage each (stacking twice on VTSG/TSG), supercharging Tier 5 Dartlings and Tack Shooters.",
+    "sourceDetail": "4-x-x Sun Temple + 5-x-x True Sun God (Support)",
+    "targetDetail": "5-x-x Ray of Doom / x-5-x M.A.D / x-x-5 BEZ",
+    "chimpsLegal": false,
+    "tags": [
+      "freeplay",
+      "support-aura",
+      "flat-damage"
+    ]
+  },
+  {
+    "id": "syn:boomerang-monkey__dart-monkey__glaive-dominus",
+    "sourceId": "tower:boomerang-monkey",
+    "targetId": "tower:dart-monkey",
+    "direction": "source-buffs-target",
+    "kind": "paragon",
+    "strength": "S",
+    "title": "Glaive Dominus Global Primary Paragon Buff",
+    "mechanism": "All other Primary Monkeys globally — including Paragons (Apex Plasma Master, Crucible of Steel and Flame, Ballistic Obliteration Missile Bunker, Herald of Everfrost) — gain 0.9x attack cooldown (+11.11% attack speed).",
+    "sourceDetail": "Glaive Dominus (Boomerang Paragon)",
+    "targetDetail": "Apex Plasma Master & All Primary Towers/Paragons",
+    "chimpsLegal": false,
+    "tags": [
+      "paragon",
+      "global",
+      "primary-buff"
+    ]
+  },
+  {
+    "id": "syn:boomerang-monkey__tack-shooter__glaive-dominus",
+    "sourceId": "tower:boomerang-monkey",
+    "targetId": "tower:tack-shooter",
+    "direction": "source-buffs-target",
+    "kind": "paragon",
+    "strength": "S",
+    "title": "Glaive Dominus Speeds Up Crucible of Steel and Flame",
+    "mechanism": "Grants Crucible of Steel and Flame (and regular Tack Shooters) a permanent map-wide 0.9x cooldown multiplier (+11.11% attack speed), accelerating its blade storms.",
+    "sourceDetail": "Glaive Dominus (Boomerang Paragon)",
+    "targetDetail": "Crucible of Steel and Flame (Tack Paragon)",
+    "chimpsLegal": false,
+    "tags": [
+      "paragon",
+      "global",
+      "primary-buff"
+    ]
+  },
+  {
+    "id": "syn:ninja-monkey__tack-shooter__ascended-shadow",
+    "sourceId": "tower:ninja-monkey",
+    "targetId": "tower:tack-shooter",
+    "direction": "source-buffs-target",
+    "kind": "paragon",
+    "strength": "S",
+    "title": "Ascended Shadow Global Camo for Paragons & Tacks",
+    "mechanism": "Ascended Shadow grants Radar-Scanner-equivalent Camo detection to EVERY tower on screen including Paragons that lack innate Camo like Crucible of Steel and Flame (and Paragon recipients ignore Phayze's Radar Jam).",
+    "sourceDetail": "Ascended Shadow (Ninja Paragon)",
+    "targetDetail": "Crucible of Steel and Flame & All Towers/Paragons",
+    "chimpsLegal": false,
+    "tags": [
+      "paragon",
+      "global",
+      "camo-grant"
+    ]
+  },
+  {
+    "id": "syn:ninja-monkey__bomb-shooter__ascended-shadow",
+    "sourceId": "tower:ninja-monkey",
+    "targetId": "tower:bomb-shooter",
+    "direction": "source-buffs-target",
+    "kind": "paragon",
+    "strength": "S",
+    "title": "Ascended Shadow Camo Enables Bomb Paragon",
+    "mechanism": "Grants global Camo detection to Bomb Shooters and Ballistic Obliteration Missile Bunker, enabling main attacks to track Camo Bloons and DDTs without external villages.",
+    "sourceDetail": "Ascended Shadow (Ninja Paragon)",
+    "targetDetail": "Ballistic Obliteration Missile Bunker & Bomb Shooters",
+    "chimpsLegal": false,
+    "tags": [
+      "paragon",
+      "global",
+      "camo-grant"
+    ]
+  },
+  {
+    "id": "syn:monkey-buccaneer__monkey-ace__navarch-aura",
+    "sourceId": "tower:monkey-buccaneer",
+    "targetId": "tower:monkey-ace",
+    "direction": "source-buffs-target",
+    "kind": "paragon",
+    "strength": "S",
+    "title": "Navarch of the Seas Buffs Goliath Doomship",
+    "mechanism": "All water towers and Monkey Aces — INCLUDING Paragons (Goliath Doomship, Nautic Siege Core, water-placed Herald of Everfrost) — gain 15% reduced attack cooldown (~+17.6% attack speed). Does not stack with Carrier Flagship on non-Paragons.",
+    "sourceDetail": "Navarch of the Seas (Buccaneer Paragon)",
+    "targetDetail": "Goliath Doomship (Ace Paragon) & All Aces",
+    "chimpsLegal": false,
+    "tags": [
+      "paragon",
+      "global",
+      "attack-speed"
+    ]
+  },
+  {
+    "id": "syn:monkey-buccaneer__monkey-sub__navarch-aura",
+    "sourceId": "tower:monkey-buccaneer",
+    "targetId": "tower:monkey-sub",
+    "direction": "source-buffs-target",
+    "kind": "paragon",
+    "strength": "S",
+    "title": "Navarch of the Seas Buffs Nautic Siege Core",
+    "mechanism": "Grants Nautic Siege Core and all other Monkey Subs -15% attack cooldown (~+17.6% attack speed), multiplying both unsubmerged cannon DPS and submerged synergy value.",
+    "sourceDetail": "Navarch of the Seas (Buccaneer Paragon)",
+    "targetDetail": "Nautic Siege Core (Sub Paragon) & All Subs",
+    "chimpsLegal": false,
+    "tags": [
+      "paragon",
+      "water",
+      "attack-speed"
+    ]
+  },
+  {
+    "id": "syn:engineer-monkey__monkey-ace__master-builder-glove",
+    "sourceId": "tower:engineer-monkey",
+    "targetId": "tower:monkey-ace",
+    "direction": "source-buffs-target",
+    "kind": "paragon",
+    "strength": "S",
+    "title": "Master Builder Power Glove Overclocks Paragons",
+    "mechanism": "Master Builder's Power Glove is the ONLY Overclock-type ability that can buff other Paragons (+66.67% attack speed for 15s on Paragons, 60s on regular towers + 30-unit AoE aura), massively amplifying Goliath Doomship and Boss-killing Paragons.",
+    "sourceDetail": "Master Builder (Engineer Paragon)",
+    "targetDetail": "Goliath Doomship & Other Paragons",
+    "chimpsLegal": false,
+    "tags": [
+      "paragon",
+      "overclock",
+      "boss-meta"
+    ]
+  },
+  {
+    "id": "syn:engineer-monkey__skywarden__master-builder-conduit",
+    "sourceId": "tower:engineer-monkey",
+    "targetId": "tower:skywarden",
+    "direction": "combo",
+    "kind": "paragon",
+    "strength": "A",
+    "title": "Galvanic Conduit Attracts Master Builder Sentry Plasma",
+    "mechanism": "Verified on Bloons Wiki Paragon page: Galvanic Conduit, Thunder's Decree, and Stormwrath Archon combo marks attract plasma projectiles fired by Master Builder's Sentry Paragons.",
+    "sourceDetail": "x-3-x+ Skywarden (Lightning Combo)",
+    "targetDetail": "Master Builder's Sentry Paragons",
+    "chimpsLegal": false,
+    "tags": [
+      "newer-tower",
+      "paragon",
+      "plasma-magnet"
+    ]
+  },
+  {
+    "id": "syn:monkey-sub__monkey-buccaneer__nautic-siege-core",
+    "sourceId": "tower:monkey-sub",
+    "targetId": "tower:monkey-buccaneer",
+    "direction": "source-buffs-target",
+    "kind": "paragon",
+    "strength": "S",
+    "title": "Nautic Siege Core Cooldown Aura (Global / Water / Paragon)",
+    "mechanism": "While submerged, reduces ability cooldowns by 20% globally (non-Paragons), 50% total for water non-Paragons in range (e.g., Pirate Lord, Popseidon), and 10% for Paragons in range (e.g., Navarch hook ability), plus x7 dmg/x3 pierce to nearby Subs.",
+    "sourceDetail": "Nautic Siege Core (Sub Paragon, submerged)",
+    "targetDetail": "Navarch of the Seas, Pirate Lord, & Nearby Paragons/Subs",
+    "chimpsLegal": false,
+    "tags": [
+      "paragon",
+      "cooldown-reduction",
+      "water"
+    ]
+  },
+  {
+    "id": "syn:ice-monkey__mermonkey__herald-everfrost-popseidon",
+    "sourceId": "tower:ice-monkey",
+    "targetId": "tower:mermonkey",
+    "direction": "source-buffs-target",
+    "kind": "paragon",
+    "strength": "S",
+    "title": "Herald of Everfrost +48 Cold/Frigid Debuff + Popseidon",
+    "mechanism": "Herald of Everfrost's Snowstorm Roar applies global ice platforms, strips Lead/Frozen/Camo/Regrow, and inflicts +8 damage from all attacks (+40 extra = +48 total for Cold, Frigid, and Glacier damage) — explicitly cited on Bloons Wiki as having strong synergy with Popseidon's Frigid wave and ice balls.",
+    "sourceDetail": "Herald of Everfrost (Ice Paragon)",
+    "targetDetail": "x-5-x Popseidon (and all towers)",
+    "chimpsLegal": false,
+    "tags": [
+      "newer-tower",
+      "paragon",
+      "debuff",
+      "water-platform"
+    ]
+  },
+  {
+    "id": "syn:sniper-monkey__sniper-monkey__spider-monkey",
+    "sourceId": "tower:sniper-monkey",
+    "targetId": "tower:sniper-monkey",
+    "direction": "source-buffs-target",
+    "kind": "paragon",
+    "strength": "S",
+    "title": "S.P.I.D.E.R. Monkey Pin Debuff & Ammo Swap (Self)",
+    "mechanism": "Marks its current target for +5 damage from all sources (stacking with Cripple MOAB for +10 total!), gives all Snipers a LoS-ignoring Camo shared target option, and Ammo Swap buffs the 5 closest Shrapnel Snipers for 12s.",
+    "sourceDetail": "S.P.I.D.E.R. Monkey (Sniper Paragon, v57.0)",
+    "targetDetail": "Cripple MOAB & Shrapnel Snipers (+ all DPS)",
+    "chimpsLegal": false,
+    "tags": [
+      "paragon",
+      "self-synergy",
+      "debuff",
+      "global"
+    ]
+  },
+  {
+    "id": "syn:druid__banana-farm__root-of-all-nature",
+    "sourceId": "tower:druid",
+    "targetId": "tower:banana-farm",
+    "direction": "source-buffs-target",
+    "kind": "paragon",
+    "strength": "B",
+    "title": "Root of all Nature Primordial Wrath Income Tradeoff",
+    "mechanism": "Root of all Nature (Druid Paragon, v54.0) blocks Regrow globally and scales damage with saved cash; note the critical anti-synergy that switching to Wrathful mode pauses Banana Farm income generation while active.",
+    "sourceDetail": "Root of all Nature (Druid Paragon)",
+    "targetDetail": "Banana Farms",
+    "chimpsLegal": false,
+    "tags": [
+      "paragon",
+      "caveat",
+      "economy",
+      "boss-meta"
+    ]
+  },
+  {
+    "id": "syn:wizard-monkey__ninja-monkey__magus-ascended",
+    "sourceId": "tower:wizard-monkey",
+    "targetId": "tower:ninja-monkey",
+    "direction": "bidirectional",
+    "kind": "paragon",
+    "strength": "A",
+    "title": "Magus Perfectus + Ascended Shadow Camo/Wall of Fire",
+    "mechanism": "Magus Perfectus's spawned Walls of Fire lack innate Camo detection; Ascended Shadow's global Camo aura fills the gap while Magus's Arcane Metamorphosis melts weakened MOAB-class Bloons from Grand Saboteur / Sticky Bombs.",
+    "sourceDetail": "Magus Perfectus (Wizard Paragon)",
+    "targetDetail": "Ascended Shadow (Ninja Paragon)",
+    "chimpsLegal": false,
+    "tags": [
+      "paragon",
+      "camo-grant",
+      "boss-meta"
+    ]
+  },
+  {
+    "id": "syn:spike-factory__boomerang-monkey__mmmf-boss",
+    "sourceId": "tower:spike-factory",
+    "targetId": "tower:boomerang-monkey",
+    "direction": "bidirectional",
+    "kind": "paragon",
+    "strength": "A",
+    "title": "Mega Massive Munitions Factory + Glaive Dominus Stall",
+    "mechanism": "Glaive Dominus pushes back and stalls MOABs/DDTs while MMMF carpets the track with high-damage explosive spike piles, giving extreme boss-phase coverage and anti-leak insurance.",
+    "sourceDetail": "Mega Massive Munitions Factory (Spactory Paragon)",
+    "targetDetail": "Glaive Dominus (Boomerang Paragon)",
+    "chimpsLegal": false,
+    "tags": [
+      "paragon",
+      "stall",
+      "boss-meta"
+    ]
+  }
+]

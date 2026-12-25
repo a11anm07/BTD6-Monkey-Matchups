@@ -1,0 +1,734 @@
+[
+  {
+    "id": "hero:quincy",
+    "name": "Quincy",
+    "baseCost": 540,
+    "xpSpeed": "1x",
+    "placement": "land",
+    "roles": [
+      "early-game",
+      "dps",
+      "anti-moab"
+    ],
+    "coverage": {
+      "camo": true,
+      "lead": true,
+      "purple": true,
+      "ddt": false,
+      "moab": true,
+      "economy": false,
+      "buff": false,
+      "debuff": false,
+      "cooldown": false
+    },
+    "synergyHighlights": [
+      {
+        "level": 5,
+        "effect": "Gains innate Camo detection for early-game stability"
+      },
+      {
+        "level": 6,
+        "effect": "Fires dual ricocheting arrows (triple at Lv. 19), scaling strongly with flat damage and speed buffs"
+      },
+      {
+        "level": 7,
+        "effect": "Every 3rd shot (every 2nd at Lv. 17) explodes for Lead-popping AoE"
+      }
+    ],
+    "summary": "Low-cost generalist archer with fast-scaling ricocheting Sharp arrows, innate Camo at Lv. 5, and exploding arrows at Lv. 7. Relies on external buffs like AMD or MIB to damage DDTs.",
+    "wikiUrl": "https://www.bloonswiki.com/Quincy_(BTD6)"
+  },
+  {
+    "id": "hero:gwendolin",
+    "name": "Gwendolin",
+    "baseCost": 725,
+    "xpSpeed": "1x",
+    "placement": "land",
+    "roles": [
+      "damage-buffer",
+      "lead-popping",
+      "aoe-dps"
+    ],
+    "coverage": {
+      "camo": false,
+      "lead": true,
+      "purple": true,
+      "ddt": false,
+      "moab": true,
+      "economy": false,
+      "buff": true,
+      "debuff": false,
+      "cooldown": false
+    },
+    "synergyHighlights": [
+      {
+        "level": 4,
+        "effect": "Heat It Up grants nearby towers +1 pierce plus Lead and Frozen popping (and +1 dmg / +2 Lead dmg at Lv. 17)"
+      },
+      {
+        "level": 5,
+        "effect": "Pyrotechnics Expert grants global -10% attack cooldown and +10% projectile radius to Ring of Fire+, Signal Flare+, and Dragon's Breath+ (20% at Lv. 18)"
+      },
+      {
+        "level": 10,
+        "effect": "Firestorm hits all Bloons on screen and applies Heat It Up globally"
+      }
+    ],
+    "summary": "Pyromaniac DPS and support Hero whose Heat It Up passive empowers nearby towers with pierce, Lead/Frozen popping, and late-game bonus damage. Globally buffs fire-based Tack, Wizard, and Mortar upgrades starting at Lv. 5.",
+    "wikiUrl": "https://www.bloonswiki.com/Gwendolin_(BTD6)"
+  },
+  {
+    "id": "hero:striker-jones",
+    "name": "Striker Jones",
+    "baseCost": 700,
+    "xpSpeed": "1x",
+    "placement": "land",
+    "roles": [
+      "explosive-buffer",
+      "stun-control",
+      "cooldown-reset"
+    ],
+    "coverage": {
+      "camo": false,
+      "lead": true,
+      "purple": true,
+      "ddt": false,
+      "moab": true,
+      "economy": false,
+      "buff": true,
+      "debuff": true,
+      "cooldown": true
+    },
+    "synergyHighlights": [
+      {
+        "level": 4,
+        "effect": "Globally reduces Bomb Shooter and Mortar Monkey attack cooldowns by 10% (19% total at Lv. 18)"
+      },
+      {
+        "level": 5,
+        "effect": "Gives all explosives a 50% chance to ignore Black, Zebra, and DDT explosion immunity (100% at Lv. 19)"
+      },
+      {
+        "level": 8,
+        "effect": "Passively grants +5% range and +25% pierce to all towers in his range"
+      },
+      {
+        "level": 10,
+        "effect": "Artillery Command resets Bomb Shooter and Mortar Monkey ability cooldowns (and doubles their damage and pierce for 10s at Lv. 20)"
+      }
+    ],
+    "summary": "Artillery specialist who globally empowers Bomb Shooters and Mortar Monkeys with faster attacks, Black-immunity bypass, Target Focus, and Artillery Command resets. Grants nearby towers a strong +25% pierce aura at Lv. 8.",
+    "wikiUrl": "https://www.bloonswiki.com/Striker_Jones_(BTD6)"
+  },
+  {
+    "id": "hero:obyn-greenfoot",
+    "name": "Obyn Greenfoot",
+    "baseCost": 650,
+    "xpSpeed": "1x",
+    "placement": "land",
+    "roles": [
+      "magic-buffer",
+      "druid-buffer",
+      "control"
+    ],
+    "coverage": {
+      "camo": false,
+      "lead": true,
+      "purple": false,
+      "ddt": false,
+      "moab": true,
+      "economy": true,
+      "buff": true,
+      "debuff": true,
+      "cooldown": true
+    },
+    "synergyHighlights": [
+      {
+        "level": 2,
+        "effect": "Nature's Wrath grants +1 pierce to Druids and Skywardens in range; Lv. 5 adds +40%/+35% range to Druid of the Jungle+ / Wind Weaver+ and +50% direct income; Lv. 8 grants them Camo"
+      },
+      {
+        "level": 9,
+        "effect": "Reduces Druid of the Storm+ tornado cooldown by 15% (+20% size) and boosts Galvanic Conduit+ Skywarden blast radius by +20%"
+      },
+      {
+        "level": 11,
+        "effect": "Nature's Clarity grants +5 range and +2 pierce to all Magic Monkeys in range; Lv. 12 cuts Magic Monkey ability cooldowns by 5% globally"
+      },
+      {
+        "level": 18,
+        "effect": "Druid of Wrath+ start each round at max speed stacks; Coldchain Skywardens shatter up to Zebra/Lead"
+      }
+    ],
+    "summary": "Magic-focused support Hero whose Nature's Wrath and Nature's Clarity auras supercharge Druids, Skywardens, and Magic Monkeys with pierce, range, Camo, income, and cooldown reduction. Also slows lanes with Nature's Ward Totems and farms bonus cash via Wall of Trees.",
+    "wikiUrl": "https://www.bloonswiki.com/Obyn_Greenfoot_(BTD6)"
+  },
+  {
+    "id": "hero:captain-churchill",
+    "name": "Captain Churchill",
+    "baseCost": 2000,
+    "xpSpeed": "1.71x",
+    "placement": "land",
+    "roles": [
+      "heavy-dps",
+      "anti-moab",
+      "carry"
+    ],
+    "coverage": {
+      "camo": true,
+      "lead": true,
+      "purple": true,
+      "ddt": true,
+      "moab": true,
+      "economy": false,
+      "buff": false,
+      "debuff": false,
+      "cooldown": false
+    },
+    "synergyHighlights": [
+      {
+        "level": 3,
+        "effect": "Armor Piercing Shells converts shells and machine gun to Normal damage with +2 extra explosions and bonus Ceramic/MOAB damage"
+      },
+      {
+        "level": 6,
+        "effect": "Gains innate Camo detection for both main shells and rapid machine gun"
+      },
+      {
+        "level": 15,
+        "effect": "Deals stacking bonus damage to Lead, Fortified, Camo, and stunned Bloons (+4 shell / +2 MG; +4 MG at Lv. 18)"
+      }
+    ],
+    "summary": "Expensive, slow-leveling (1.71x) tank Hero who fires multi-exploding shells plus a rapid single-target machine gun. Excels as a straight-line carry when paired with Energizer, stunners, and attack-speed buffs.",
+    "wikiUrl": "https://www.bloonswiki.com/Captain_Churchill_(BTD6)"
+  },
+  {
+    "id": "hero:benjamin",
+    "name": "Benjamin",
+    "baseCost": 1200,
+    "xpSpeed": "1.5x",
+    "placement": "land",
+    "roles": [
+      "economy",
+      "bank-buffer",
+      "support"
+    ],
+    "coverage": {
+      "camo": false,
+      "lead": false,
+      "purple": false,
+      "ddt": false,
+      "moab": false,
+      "economy": true,
+      "buff": true,
+      "debuff": true,
+      "cooldown": false
+    },
+    "synergyHighlights": [
+      {
+        "level": 3,
+        "effect": "Biohack buffs up to 4 closest attacking towers for +1 dmg for 6s (6 towers/+2 at Lv. 13, +3 at Lv. 19) with 2s downtime"
+      },
+      {
+        "level": 5,
+        "effect": "Bank Hack increases Monkey Bank, IMF Loan, and Monkey-Nomics round generation by +5% (+12% at Lv. 9)"
+      },
+      {
+        "level": 10,
+        "effect": "Syphon Funding downgrades newly spawned Bloons up to ZOMGs (DDTs at Lv. 18) for 2x pop cash (3x at Lv. 20)"
+      }
+    ],
+    "summary": "Pure economy and utility Hero who generates cash per round, boosts Monkey Bank output, heals lives, and downgrades tough rushes with Syphon Funding. Deals no direct damage, though Bloon Trojan can reduce cash-per-pop from Monkey Town and Bloon Traps.",
+    "wikiUrl": "https://www.bloonswiki.com/Benjamin_(BTD6)"
+  },
+  {
+    "id": "hero:ezili",
+    "name": "Ezili",
+    "baseCost": 550,
+    "xpSpeed": "1.425x",
+    "placement": "land",
+    "roles": [
+      "anti-bad",
+      "necromancer-buffer",
+      "debuffer"
+    ],
+    "coverage": {
+      "camo": true,
+      "lead": true,
+      "purple": true,
+      "ddt": true,
+      "moab": true,
+      "economy": false,
+      "buff": true,
+      "debuff": true,
+      "cooldown": false
+    },
+    "synergyHighlights": [
+      {
+        "level": 3,
+        "effect": "Heartstopper strips Regrow, Purple, and Glass immunities globally for 10s (15s at Lv. 12)"
+      },
+      {
+        "level": 7,
+        "effect": "Sacrificial Totem grants Camo, +1 pierce, +20% range, 0.85x CD, and +25% proj speed (extra +1 pierce & 0.95x CD for Wizards)"
+      },
+      {
+        "level": 11,
+        "effect": "Sacrificial Totem increases Necromancer and Prince of Darkness Undead Bloon pierce by +50%"
+      },
+      {
+        "level": 20,
+        "effect": "MOAB Hex can target BADs and deals 5% max HP + 1/s while preventing children from spawning"
+      }
+    ],
+    "summary": "Anti-blimp and curse specialist with innate Camo and Lead popping, property stripping, and the iconic Lv. 20 MOAB Hex that melts BADs cleanly. Her Sacrificial Totem supercharges Wizards and Necromancer armies.",
+    "wikiUrl": "https://www.bloonswiki.com/Ezili_(BTD6)"
+  },
+  {
+    "id": "hero:pat-fusty",
+    "name": "Pat Fusty",
+    "baseCost": 800,
+    "xpSpeed": "1.425x",
+    "placement": "land-or-water",
+    "roles": [
+      "damage-buffer",
+      "stall-control",
+      "anti-moab"
+    ],
+    "coverage": {
+      "camo": false,
+      "lead": true,
+      "purple": true,
+      "ddt": false,
+      "moab": true,
+      "economy": false,
+      "buff": true,
+      "debuff": true,
+      "cooldown": false
+    },
+    "synergyHighlights": [
+      {
+        "level": 3,
+        "effect": "Rallying Roar grants +1 damage to all towers in range for 8s (+2 at Lv. 9, +3 for 10s at Lv. 14)"
+      },
+      {
+        "level": 6,
+        "effect": "Slams briefly stun regular Bloons (and non-BAD MOAB-Class Bloons at Lv. 14)"
+      },
+      {
+        "level": 10,
+        "effect": "Big Squeeze crushes the strongest non-BAD blimp and strips Fortification from its children (4 blimps at Lv. 20)"
+      }
+    ],
+    "summary": "Amphibious brawler Hero placeable on land or water who stalls rushes with knockback/stuns and crushes blimps with Big Squeeze. His Rallying Roar flat-damage buff massively multiplies fast, multi-projectile towers.",
+    "wikiUrl": "https://www.bloonswiki.com/Pat_Fusty_(BTD6)"
+  },
+  {
+    "id": "hero:adora",
+    "name": "Adora",
+    "baseCost": 1000,
+    "xpSpeed": "1.71x",
+    "placement": "land",
+    "roles": [
+      "temple-buffer",
+      "heavy-dps",
+      "freeplay-carry"
+    ],
+    "coverage": {
+      "camo": false,
+      "lead": true,
+      "purple": true,
+      "ddt": false,
+      "moab": true,
+      "economy": false,
+      "buff": true,
+      "debuff": false,
+      "cooldown": false
+    },
+    "synergyHighlights": [
+      {
+        "level": 3,
+        "effect": "The Long Arm of Light doubles range/pierce and grants Normal damage to pop Purples"
+      },
+      {
+        "level": 7,
+        "effect": "Blood Sacrifice converts tower cash into 4x XP and buffs Sun Avatars, Sun Temples, and True Sun Gods (+25% range/-25% CD cap at $1,500; +50%/-50% for 60s at Lv. 20/$4,000)"
+      },
+      {
+        "level": 10,
+        "effect": "Ball of Light orbits Adora with infinite-range lasers that accept AMD and Berserker Brew"
+      }
+    ],
+    "summary": "Slow-leveling (1.71x) high-DPS Hero who scales into late-game and Freeplay dominantly via Blood Sacrifice. Sacrificing towers accelerates her XP and grants massive attack-speed and range buffs to Sun Avatars, Temples, and TSG/VTSG.",
+    "wikiUrl": "https://www.bloonswiki.com/Adora_(BTD6)"
+  },
+  {
+    "id": "hero:admiral-brickell",
+    "name": "Admiral Brickell",
+    "baseCost": 900,
+    "xpSpeed": "1.425x",
+    "placement": "water",
+    "roles": [
+      "water-buffer",
+      "burst-dps",
+      "anti-moab"
+    ],
+    "coverage": {
+      "camo": true,
+      "lead": true,
+      "purple": true,
+      "ddt": true,
+      "moab": true,
+      "economy": false,
+      "buff": true,
+      "debuff": true,
+      "cooldown": false
+    },
+    "synergyHighlights": [
+      {
+        "level": 3,
+        "effect": "Naval Tactics grants ~51.5% attack speed (+100% at Lv. 16) to Subs and Buccaneers; Lv. 5 adds +1 pierce & Normal; Lv. 8 extends to amphibious water towers & grants Camo; Lv. 19 is global"
+      },
+      {
+        "level": 4,
+        "effect": "Passively grants +1 pierce to all non-Paragon towers placed in water within range"
+      },
+      {
+        "level": 10,
+        "effect": "Mega Mine drops a 4,000-damage Normal explosion with a 5s stun anywhere on water"
+      }
+    ],
+    "summary": "Purely water-based commander Hero deploying homing sea mines and the powerhouse Naval Tactics buff. Elevates Monkey Subs, Buccaneers, and water-placed Ice Monkeys/Mermonkeys, especially alongside Energizer.",
+    "wikiUrl": "https://www.bloonswiki.com/Admiral_Brickell_(BTD6)"
+  },
+  {
+    "id": "hero:etienne",
+    "name": "Etienne",
+    "baseCost": 650,
+    "xpSpeed": "1x",
+    "placement": "land",
+    "roles": [
+      "global-camo",
+      "range-buffer",
+      "aoe-dps"
+    ],
+    "coverage": {
+      "camo": true,
+      "lead": true,
+      "purple": true,
+      "ddt": true,
+      "moab": true,
+      "economy": false,
+      "buff": true,
+      "debuff": false,
+      "cooldown": false
+    },
+    "synergyHighlights": [
+      {
+        "level": 2,
+        "effect": "Passively grants +10% range to nearby towers (+20% at Lv. 16)"
+      },
+      {
+        "level": 8,
+        "effect": "UAV grants global Radar Scanner Camo detection to every tower on the map"
+      },
+      {
+        "level": 10,
+        "effect": "UCAV unleashes homing missiles across the map (becomes permanent at Lv. 20; ability gives Normal damage for DDTs)"
+      }
+    ],
+    "summary": "Drone-commanding support Hero whose Lv. 8 UAV provides permanent global Camo detection, freeing towers from Radar Scanner villages and suboptimal Camo crosspaths. Adds a +10%/+20% range aura and global UCAV DPS.",
+    "wikiUrl": "https://www.bloonswiki.com/Etienne_(BTD6)"
+  },
+  {
+    "id": "hero:sauda",
+    "name": "Sauda",
+    "baseCost": 600,
+    "xpSpeed": "1.425x",
+    "placement": "land",
+    "roles": [
+      "early-game",
+      "cleanup",
+      "debuff-punisher"
+    ],
+    "coverage": {
+      "camo": true,
+      "lead": true,
+      "purple": true,
+      "ddt": true,
+      "moab": true,
+      "economy": false,
+      "buff": false,
+      "debuff": true,
+      "cooldown": false
+    },
+    "synergyHighlights": [
+      {
+        "level": 7,
+        "effect": "Switches to Shatter damage and deals +2 (+20 vs MOAB-Class) bonus damage to stunned Bloons (+3/+21 at Lv. 13 with Normal damage)"
+      },
+      {
+        "level": 9,
+        "effect": "Applies Bloon Bleed DOT on every sword slash"
+      },
+      {
+        "level": 11,
+        "effect": "Deals +2 (+10 vs MOAB-Class) bonus damage to slowed/mutator Bloons (+3/+11 at Lv. 17)"
+      }
+    ],
+    "summary": "Cheap, ultra-fast melee Hero with innate Camo and devastating early-game curve control. Scales explosively with stunners and slowers thanks to bonus damage against stunned, slowed, and debuffed Bloons.",
+    "wikiUrl": "https://www.bloonswiki.com/Sauda_(BTD6)"
+  },
+  {
+    "id": "hero:psi",
+    "name": "Psi",
+    "baseCost": 1000,
+    "xpSpeed": "1.5x",
+    "placement": "land",
+    "roles": [
+      "global-dps",
+      "cleanup",
+      "stall-control"
+    ],
+    "coverage": {
+      "camo": true,
+      "lead": true,
+      "purple": true,
+      "ddt": true,
+      "moab": true,
+      "economy": false,
+      "buff": false,
+      "debuff": true,
+      "cooldown": false
+    },
+    "synergyHighlights": [
+      {
+        "level": 6,
+        "effect": "Targets Lead Bloons (Ceramics Lv. 7, Purples Lv. 11, MOABs Lv. 14, BFBs Lv. 16, DDTs/ZOMGs Lv. 20)"
+      },
+      {
+        "level": 9,
+        "effect": "Split the Mind lets Psi target 2 Bloons simultaneously (3 at Lv. 17)"
+      },
+      {
+        "level": 10,
+        "effect": "Psionic Scream vibrates half the screen and blows back the other half (all vibrated at Lv. 20)"
+      }
+    ],
+    "summary": "Global-range, obstacle-ignoring psionic Hero who deletes Bloons cleanly without spawning children. Reaches huge late-game value against dense rounds and DDTs once boosted to Lv. 20, especially with Energizer.",
+    "wikiUrl": "https://www.bloonswiki.com/Psi_(BTD6)"
+  },
+  {
+    "id": "hero:geraldo",
+    "name": "Geraldo",
+    "baseCost": 750,
+    "xpSpeed": "1x",
+    "placement": "land",
+    "roles": [
+      "shop-support",
+      "paragon-buffer",
+      "economy",
+      "utility"
+    ],
+    "coverage": {
+      "camo": true,
+      "lead": true,
+      "purple": true,
+      "ddt": true,
+      "moab": true,
+      "economy": true,
+      "buff": true,
+      "debuff": true,
+      "cooldown": true
+    },
+    "synergyHighlights": [
+      {
+        "level": 2,
+        "effect": "Rare Quincy Action Figure compounds sell value every round; Fertilizer (Lv. 9) grants Banana Farms +20% cash for 4 rounds"
+      },
+      {
+        "level": 5,
+        "effect": "Sharpening Stone gives Sharp towers +1 pierce (+2 at Lv. 15); Worn Hero's Cape (Lv. 6) turns a Tier <=2 Dart Monkey into a Tier-3-capped Super Monkey"
+      },
+      {
+        "level": 11,
+        "effect": "Rejuv Potion resets all non-Paragon tower and Hero ability cooldowns and restores 50 lives"
+      },
+      {
+        "level": 20,
+        "effect": "Unlocks Paragon Power Totem (+2,000 Paragon Power each) and fully restocks the entire shop once per game"
+      }
+    ],
+    "summary": "Versatile shopkeeper Hero with no Activated Abilities, instead offering cash-bought consumables for farming, buffing, stalling, cooldown resets, and Paragon degrees. Excels in Boss Events, Least Tiers, and flexible strategies.",
+    "wikiUrl": "https://www.bloonswiki.com/Geraldo_(BTD6)"
+  },
+  {
+    "id": "hero:corvus",
+    "name": "Corvus",
+    "baseCost": 1325,
+    "xpSpeed": "1.425x",
+    "placement": "land",
+    "roles": [
+      "spellcaster",
+      "mid-game-carry",
+      "economy"
+    ],
+    "coverage": {
+      "camo": true,
+      "lead": true,
+      "purple": true,
+      "ddt": true,
+      "moab": true,
+      "economy": true,
+      "buff": false,
+      "debuff": true,
+      "cooldown": false
+    },
+    "synergyHighlights": [
+      {
+        "level": 1,
+        "effect": "Haunt strips Regrow and Purple and grants +1 dmg (+2 at Lv. 17) from energy, plasma, fire, and frigid damage; Nourishment converts Mana directly into Cash ($0.5/$2/$8 per Mana)"
+      },
+      {
+        "level": 4,
+        "effect": "Soul Barrier creates Mana lives that can trigger life-loss passives (e.g. Nomad, Elite Defender)"
+      },
+      {
+        "level": 10,
+        "effect": "Dark Ritual aura (accepts Berserker Brew) generates Mana; Lv. 12 siphons 10% of nearby Necromancer/PoD/Magus Perfectus Graveyards into Mana"
+      }
+    ],
+    "summary": "High-skill spellcasting Hero commanding a global Spirit sub-tower and a 16-spell Mana Spellbook. Because his Spirit is a sub-tower, it ignores Alchemist/Overclock/Jungle Drums attack-speed buffs, but interacts uniquely with Graveyards, Abyss Dweller pierce, and Soul Barrier life-loss triggers.",
+    "wikiUrl": "https://www.bloonswiki.com/Corvus_(BTD6)"
+  },
+  {
+    "id": "hero:rosalia",
+    "name": "Rosalia",
+    "baseCost": 875,
+    "xpSpeed": "1.425x",
+    "placement": "land",
+    "roles": [
+      "tinker-buffer",
+      "discount-support",
+      "anti-moab"
+    ],
+    "coverage": {
+      "camo": false,
+      "lead": true,
+      "purple": true,
+      "ddt": false,
+      "moab": true,
+      "economy": true,
+      "buff": true,
+      "debuff": true,
+      "cooldown": false
+    },
+    "synergyHighlights": [
+      {
+        "level": 4,
+        "effect": "Tinker Targets (Tack, Sub, Ace, Heli, Spike Factory, Bloonscrapper) gain +1 pierce in workshop range"
+      },
+      {
+        "level": 6,
+        "effect": "All Tinker Targets get 10% upgrade discounts; Aces, Helis, and All-Terrain Vac+ Bloonscrappers gain +20% flight speed"
+      },
+      {
+        "level": 11,
+        "effect": "Spark of Brilliance grants +5% attack/flight speed per $5,000 spent on Tinker Targets (cap 10 stacks; 20 stacks at Lv. 17)"
+      },
+      {
+        "level": 17,
+        "effect": "Adds Tech Terror, The Anti-Bloon, and Tier 4+ Dartling Gunners to Tinker Targets; Lv. 20 Repurposed Parts discounts Tier 5 Tinker Targets up to 30% total"
+      }
+    ],
+    "summary": "Jetpack-flying tinkerer Hero whose wide workshop discounts and buffs mechanical Tinker Targets (Tack, Sub, Ace, Heli, Spike Factory, Bloonscrapper, plus late-game Anti-Bloon and T4+ Dartlings). Note per live wiki (v58.1) that her Lv. 16 -15% Tinker Target cooldown reduction is currently bugged/unimplemented.",
+    "wikiUrl": "https://www.bloonswiki.com/Rosalia_(BTD6)"
+  },
+  {
+    "id": "hero:silas",
+    "name": "Silas",
+    "baseCost": 850,
+    "xpSpeed": "1.5x",
+    "placement": "land-or-water",
+    "roles": [
+      "ice-buffer",
+      "stall-control",
+      "water-platform"
+    ],
+    "coverage": {
+      "camo": true,
+      "lead": true,
+      "purple": true,
+      "ddt": true,
+      "moab": true,
+      "economy": true,
+      "buff": true,
+      "debuff": true,
+      "cooldown": false
+    },
+    "synergyHighlights": [
+      {
+        "level": 2,
+        "effect": "Nearby Ice Monkeys spawn orbiting Ice Fragments on attack (up to 9 on T3+ at Lv. 17); Lv. 6 lets Silas shoot through any Ice Monkey's range"
+      },
+      {
+        "level": 5,
+        "effect": "Global +50% freeze duration (+150% at Lv. 20) on all freezing towers and 50% White/Zebra ice-immunity strip (100% at Lv. 13)"
+      },
+      {
+        "level": 8,
+        "effect": "Global +5 range to Ice Monkeys, +10% range to Coldchain+ Skywardens, and +5% XP/round per T3+ Ice or Coldchain+ (cap +50%)"
+      },
+      {
+        "level": 13,
+        "effect": "15% discount on Tier 5 Ice Monkeys and allows buying a second copy of an Ice Monkey Tier 5"
+      }
+    ],
+    "summary": "Amphibious Ice Shaper Hero (introduced v50.0) with innate Camo, an Arctic Wind water-platform aura, and Rime-based ricocheting ice orbs. Transforms Ice Monkeys, Coldchain Skywardens, and freezing towers across the map with extra fragments, freeze duration, White-immunity removal, range, discounts, and an extra Tier 5 Ice Monkey.",
+    "wikiUrl": "https://www.bloonswiki.com/Silas_(BTD6)"
+  },
+  {
+    "id": "hero:dan-d-monke",
+    "name": "Dan D'Monke",
+    "baseCost": 650,
+    "xpSpeed": "1.425x",
+    "placement": "land",
+    "roles": [
+      "stance-switcher",
+      "damage-buffer",
+      "reposition-utility",
+      "blowback-buffer"
+    ],
+    "coverage": {
+      "camo": true,
+      "lead": true,
+      "purple": true,
+      "ddt": true,
+      "moab": true,
+      "economy": false,
+      "buff": true,
+      "debuff": true,
+      "cooldown": true
+    },
+    "synergyHighlights": [
+      {
+        "level": 3,
+        "effect": "Transformation swaps between supportive Dan D'Monke and Camo/Lead-popping Normal-damage Masqued Macaque"
+      },
+      {
+        "level": 7,
+        "effect": "Reposition (Dan) teleports almost any tower or himself instantly; Volant Strike (Macaque) leaps and stuns"
+      },
+      {
+        "level": 10,
+        "effect": "Rabble Rouser (Dan) grants 1.5x multiplicative damage (-17% speed), stun immunity, and triggers passive life-loss abilities (Bomb Blitz, Elite Defender, Nomad)"
+      },
+      {
+        "level": 15,
+        "effect": "Global +40% minimum and maximum blowback distance for all towers on the map"
+      }
+    ],
+    "summary": "Dual-form courtly swordsman Hero (introduced v55.0) who swaps between supportive Dan D'Monke and high-damage Masqued Macaque, immune to Boss/map debuffs. Provides instant tower Reposition, global +40% blowback distance, leak protection, and on-demand life-loss ability triggers via Rabble Rouser.",
+    "wikiUrl": "https://www.bloonswiki.com/Dan_D'Monke_(BTD6)"
+  }
+]

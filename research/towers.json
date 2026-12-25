@@ -1,0 +1,1217 @@
+[
+  {
+    "id": "tower:dart-monkey",
+    "name": "Dart Monkey",
+    "category": "Primary",
+    "baseCost": 200,
+    "placement": "land",
+    "paragonName": "Apex Plasma Master",
+    "roles": [
+      "early-game",
+      "dps",
+      "crit",
+      "paragon",
+      "cheap-spotter"
+    ],
+    "coverage": {
+      "camo": true,
+      "lead": true,
+      "purple": true,
+      "ddt": true,
+      "moab": true,
+      "economy": false,
+      "buff": true,
+      "debuff": false,
+      "cooldown": false
+    },
+    "keyPaths": [
+      {
+        "path": "top",
+        "tier5": "Ultra-Juggernaut",
+        "summary": "Obstacle-bouncing ceramic, fortified, and lead crusher"
+      },
+      {
+        "path": "middle",
+        "tier5": "Plasma Monkey Fan Club",
+        "summary": "Transforms up to 19 nearby Dart Monkeys into plasma-firing monkeys"
+      },
+      {
+        "path": "bottom",
+        "tier5": "Crossbow Master",
+        "summary": "Long-range fast-attacking high-crit camo DPS"
+      }
+    ],
+    "summary": "Low-cost foundational Primary tower with strong early-game value, versatile crosspaths, and the affordable Apex Plasma Master Paragon.",
+    "wikiUrl": "https://www.bloonswiki.com/Dart_Monkey_(BTD6)"
+  },
+  {
+    "id": "tower:boomerang-monkey",
+    "name": "Boomerang Monkey",
+    "category": "Primary",
+    "baseCost": 315,
+    "placement": "land",
+    "paragonName": "Glaive Dominus",
+    "roles": [
+      "cleanup",
+      "crowd-control",
+      "stall",
+      "dps",
+      "paragon"
+    ],
+    "coverage": {
+      "camo": true,
+      "lead": true,
+      "purple": true,
+      "ddt": true,
+      "moab": true,
+      "economy": false,
+      "buff": true,
+      "debuff": false,
+      "cooldown": false
+    },
+    "keyPaths": [
+      {
+        "path": "top",
+        "tier5": "Glaive Lord",
+        "summary": "Orbiting glaives that shred Bloons (including Camo) and tear MOAB-class Bloons"
+      },
+      {
+        "path": "middle",
+        "tier5": "Perma Charge",
+        "summary": "Permanently rapid boomerang throws with a high-damage activated burst"
+      },
+      {
+        "path": "bottom",
+        "tier5": "MOAB Domination",
+        "summary": "Frequent explosive knockback kylies that stall and damage MOAB-class Bloons"
+      }
+    ],
+    "summary": "Curved-path Primary tower excelling at grouped cleanup, MOAB knockback, and the Glaive Dominus Paragon that buffs all other Primary Monkeys globally.",
+    "wikiUrl": "https://www.bloonswiki.com/Boomerang_Monkey_(BTD6)"
+  },
+  {
+    "id": "tower:bomb-shooter",
+    "name": "Bomb Shooter",
+    "category": "Primary",
+    "baseCost": 375,
+    "placement": "land",
+    "paragonName": "Ballistic Obliteration Missile Bunker",
+    "roles": [
+      "splash",
+      "lead",
+      "moab-dps",
+      "stun",
+      "paragon"
+    ],
+    "coverage": {
+      "camo": false,
+      "lead": true,
+      "purple": true,
+      "ddt": false,
+      "moab": true,
+      "economy": false,
+      "buff": false,
+      "debuff": false,
+      "cooldown": false
+    },
+    "keyPaths": [
+      {
+        "path": "top",
+        "tier5": "Bloon Crush",
+        "summary": "Massive shattering explosions that stun both regular and MOAB-class Bloons"
+      },
+      {
+        "path": "middle",
+        "tier5": "MOAB Eliminator",
+        "summary": "Heavy anti-MOAB missiles with a short-cooldown high-damage Assassinate ability"
+      },
+      {
+        "path": "bottom",
+        "tier5": "Bomb Blitz",
+        "summary": "High-damage recursive cluster bombs plus a passive leak-triggered Bomb Storm"
+      }
+    ],
+    "summary": "Explosive Primary tower specialized in Lead popping, grouped Bloon control, MOAB elimination, and stun locking, paired with the Ballistic Obliteration Missile Bunker Paragon.",
+    "wikiUrl": "https://www.bloonswiki.com/Bomb_Shooter_(BTD6)"
+  },
+  {
+    "id": "tower:tack-shooter",
+    "name": "Tack Shooter",
+    "category": "Primary",
+    "baseCost": 260,
+    "placement": "land",
+    "paragonName": "Crucible of Steel and Flame",
+    "roles": [
+      "multi-projectile",
+      "dps",
+      "cleanup",
+      "boss-dps",
+      "paragon"
+    ],
+    "coverage": {
+      "camo": false,
+      "lead": true,
+      "purple": true,
+      "ddt": false,
+      "moab": true,
+      "economy": false,
+      "buff": false,
+      "debuff": false,
+      "cooldown": false
+    },
+    "keyPaths": [
+      {
+        "path": "top",
+        "tier5": "Inferno Ring",
+        "summary": "Close-range ring of fire plus a homing high-damage flaming meteor"
+      },
+      {
+        "path": "middle",
+        "tier5": "Super Maelstrom",
+        "summary": "Longer-lasting radial blade burst ability for dense Bloon cleanup"
+      },
+      {
+        "path": "bottom",
+        "tier5": "The Tack Zone",
+        "summary": "High-volume tack spray that scales explosively with flat damage buffs and debuffs"
+      }
+    ],
+    "summary": "Radial short-range Primary tower whose high projectile count makes it the premier beneficiary of Alchemist brews, debuffs, and Primary Village buffs.",
+    "wikiUrl": "https://www.bloonswiki.com/Tack_Shooter_(BTD6)"
+  },
+  {
+    "id": "tower:ice-monkey",
+    "name": "Ice Monkey",
+    "category": "Primary",
+    "baseCost": 400,
+    "placement": "land-or-water",
+    "paragonName": "Herald of Everfrost",
+    "roles": [
+      "debuff",
+      "stall",
+      "water-platform",
+      "moab-stall",
+      "paragon"
+    ],
+    "coverage": {
+      "camo": true,
+      "lead": true,
+      "purple": true,
+      "ddt": true,
+      "moab": true,
+      "economy": false,
+      "buff": true,
+      "debuff": true,
+      "cooldown": false
+    },
+    "keyPaths": [
+      {
+        "path": "top",
+        "tier5": "Super Brittle",
+        "summary": "Removes Lead and Frozen immunities and inflicts +4 damage taken from all sources"
+      },
+      {
+        "path": "middle",
+        "tier5": "Absolute Zero",
+        "summary": "Map-wide freeze ability that boosts Ice Monkey attack speed; creates water platforms"
+      },
+      {
+        "path": "bottom",
+        "tier5": "Icicle Impale",
+        "summary": "Long-range anti-MOAB and DDT icicles that heavily slow and damage blimps"
+      }
+    ],
+    "summary": "Amphibious Primary support tower offering water platforms, powerful damage-amplification debuffs, and BAD-slowing utility through Herald of Everfrost.",
+    "wikiUrl": "https://www.bloonswiki.com/Ice_Monkey_(BTD6)"
+  },
+  {
+    "id": "tower:glue-gunner",
+    "name": "Glue Gunner",
+    "category": "Primary",
+    "baseCost": 225,
+    "placement": "land",
+    "paragonName": null,
+    "roles": [
+      "slow",
+      "debuff",
+      "stall",
+      "cleanup"
+    ],
+    "coverage": {
+      "camo": false,
+      "lead": true,
+      "purple": true,
+      "ddt": false,
+      "moab": true,
+      "economy": false,
+      "buff": false,
+      "debuff": true,
+      "cooldown": false
+    },
+    "keyPaths": [
+      {
+        "path": "top",
+        "tier5": "The Bloon Solver",
+        "summary": "High-DPS corrosive glue that melts dense Ceramics and Super Ceramics"
+      },
+      {
+        "path": "middle",
+        "tier5": "Glue Storm",
+        "summary": "Global 20-second glue rain granting +2 damage taken and stripping Lead/Frozen immunity"
+      },
+      {
+        "path": "bottom",
+        "tier5": "Super Glue",
+        "summary": "Temporarily immobilizes MOABs, BFBs, ZOMGs, and DDTs with heavy crowd control"
+      }
+    ],
+    "summary": "Low-cost Primary crowd-control tower specializing in global vulnerability debuffs, Ceramic melting, and MOAB-class stalling.",
+    "wikiUrl": "https://www.bloonswiki.com/Glue_Gunner_(BTD6)"
+  },
+  {
+    "id": "tower:desperado",
+    "name": "Desperado",
+    "category": "Primary",
+    "baseCost": 300,
+    "placement": "land",
+    "paragonName": null,
+    "roles": [
+      "early-game",
+      "dps",
+      "crit",
+      "buff",
+      "debuff",
+      "economy",
+      "spotter"
+    ],
+    "coverage": {
+      "camo": true,
+      "lead": true,
+      "purple": true,
+      "ddt": true,
+      "moab": true,
+      "economy": true,
+      "buff": true,
+      "debuff": true,
+      "cooldown": false
+    },
+    "keyPaths": [
+      {
+        "path": "top",
+        "tier5": "The Blazing Sun",
+        "summary": "Twin-revolver burst DPS that ramps into fire-damage-over-time bursts"
+      },
+      {
+        "path": "middle",
+        "tier5": "Golden Justice",
+        "summary": "Infinite-pierce longarm rifle, 2x damage/cash marks, and Take Aim support buff"
+      },
+      {
+        "path": "bottom",
+        "tier5": "The Desert Phantom",
+        "summary": "Close-range knockback shotgun with shrapnel and life-loss survivability mechanics"
+      }
+    ],
+    "summary": "Versatile Primary gunslinger (v49.0) combining early-game burst pistols, Take Aim targeting/immunity buffs, Bounty Hunter 2x marks, and shotgun knockback.",
+    "wikiUrl": "https://www.bloonswiki.com/Desperado_(BTD6)"
+  },
+  {
+    "id": "tower:sniper-monkey",
+    "name": "Sniper Monkey",
+    "category": "Military",
+    "baseCost": 350,
+    "placement": "land",
+    "paragonName": "S.P.I.D.E.R. Monkey",
+    "roles": [
+      "global",
+      "debuff",
+      "economy",
+      "single-target",
+      "paragon"
+    ],
+    "coverage": {
+      "camo": true,
+      "lead": true,
+      "purple": true,
+      "ddt": true,
+      "moab": true,
+      "economy": true,
+      "buff": true,
+      "debuff": true,
+      "cooldown": false
+    },
+    "keyPaths": [
+      {
+        "path": "top",
+        "tier5": "Cripple MOAB",
+        "summary": "Immobilizes MOAB-class Bloons and applies +5 damage taken from all sources"
+      },
+      {
+        "path": "middle",
+        "tier5": "Elite Sniper",
+        "summary": "Buffs Sniper reload/targeting, drops $3,000 cash crates, and supplies Ammo buffs"
+      },
+      {
+        "path": "bottom",
+        "tier5": "Elite Defender",
+        "summary": "Rapid-fire global DPS that scales with track progress and triggers on life loss"
+      }
+    ],
+    "summary": "Infinite-range Military tower delivering global Cripple MOAB debuffs, cash/ammo supply drops, fast single-target damage, and the S.P.I.D.E.R. Monkey Paragon.",
+    "wikiUrl": "https://www.bloonswiki.com/Sniper_Monkey_(BTD6)"
+  },
+  {
+    "id": "tower:monkey-sub",
+    "name": "Monkey Sub",
+    "category": "Military",
+    "baseCost": 325,
+    "placement": "water",
+    "paragonName": "Nautic Siege Core",
+    "roles": [
+      "global",
+      "cooldown-reduction",
+      "decamo",
+      "dps",
+      "paragon"
+    ],
+    "coverage": {
+      "camo": true,
+      "lead": true,
+      "purple": true,
+      "ddt": true,
+      "moab": true,
+      "economy": false,
+      "buff": true,
+      "debuff": false,
+      "cooldown": true
+    },
+    "keyPaths": [
+      {
+        "path": "top",
+        "tier5": "Energizer",
+        "summary": "Reduces ability cooldowns by 20% globally (40% for water towers in range) and boosts Hero XP"
+      },
+      {
+        "path": "middle",
+        "tier5": "Pre-emptive Strike",
+        "summary": "Auto-fires high-damage missiles at spawning MOAB-class Bloons plus First Strike burst"
+      },
+      {
+        "path": "bottom",
+        "tier5": "Sub Commander",
+        "summary": "Doubles damage and adds +4 pierce to itself and all Monkey Subs in range"
+      }
+    ],
+    "summary": "Water-based Military staple providing Advanced Intel map-wide sight, reliable decamo, Energizer cooldown reduction, and the Nautic Siege Core Paragon.",
+    "wikiUrl": "https://www.bloonswiki.com/Monkey_Sub_(BTD6)"
+  },
+  {
+    "id": "tower:monkey-buccaneer",
+    "name": "Monkey Buccaneer",
+    "category": "Military",
+    "baseCost": 400,
+    "placement": "water",
+    "paragonName": "Navarch of the Seas",
+    "roles": [
+      "economy",
+      "buff",
+      "platform",
+      "moab-instakill",
+      "paragon"
+    ],
+    "coverage": {
+      "camo": true,
+      "lead": true,
+      "purple": true,
+      "ddt": true,
+      "moab": true,
+      "economy": true,
+      "buff": true,
+      "debuff": false,
+      "cooldown": false
+    },
+    "keyPaths": [
+      {
+        "path": "top",
+        "tier5": "Carrier Flagship",
+        "summary": "Hosts 2 land-tower decks and gives all water towers and Monkey Aces -20% cooldown"
+      },
+      {
+        "path": "middle",
+        "tier5": "Pirate Lord",
+        "summary": "Grapples and instakills multiple MOAB-class Bloons for bonus cash"
+      },
+      {
+        "path": "bottom",
+        "tier5": "Trade Empire",
+        "summary": "Buffs up to 20 Merchantmen/Favored Trades with scaling income and bonus damage"
+      }
+    ],
+    "summary": "Powerful water Military tower driving water-based economies (Merchantmen + Central Market), buffing Aces and water towers, and forming Navarch of the Seas.",
+    "wikiUrl": "https://www.bloonswiki.com/Monkey_Buccaneer_(BTD6)"
+  },
+  {
+    "id": "tower:monkey-ace",
+    "name": "Monkey Ace",
+    "category": "Military",
+    "baseCost": 800,
+    "placement": "land",
+    "paragonName": "Goliath Doomship",
+    "roles": [
+      "global",
+      "dps",
+      "multi-projectile",
+      "nuke",
+      "paragon"
+    ],
+    "coverage": {
+      "camo": true,
+      "lead": true,
+      "purple": true,
+      "ddt": true,
+      "moab": true,
+      "economy": false,
+      "buff": false,
+      "debuff": false,
+      "cooldown": false
+    },
+    "keyPaths": [
+      {
+        "path": "top",
+        "tier5": "Sky Shredder",
+        "summary": "Rapid radial dart storms and anti-MOAB missiles scaling strongly with buffs"
+      },
+      {
+        "path": "middle",
+        "tier5": "Tsar Bomba",
+        "summary": "Screen-clearing high-damage stun bomb with strong ability cooldown synergy"
+      },
+      {
+        "path": "bottom",
+        "tier5": "Flying Fortress",
+        "summary": "Massive homing dart-and-bomb barrage for late-game global DPS"
+      }
+    ],
+    "summary": "Global-coverage Military aircraft excelling at high projectile DPS, screen-wide Tsar Bomba nukes, and the boss-melting Goliath Doomship Paragon.",
+    "wikiUrl": "https://www.bloonswiki.com/Monkey_Ace_(BTD6)"
+  },
+  {
+    "id": "tower:heli-pilot",
+    "name": "Heli Pilot",
+    "category": "Military",
+    "baseCost": 1500,
+    "placement": "land",
+    "paragonName": null,
+    "roles": [
+      "global",
+      "dps",
+      "relocation",
+      "stall",
+      "economy"
+    ],
+    "coverage": {
+      "camo": true,
+      "lead": true,
+      "purple": true,
+      "ddt": true,
+      "moab": true,
+      "economy": true,
+      "buff": false,
+      "debuff": false,
+      "cooldown": false
+    },
+    "keyPaths": [
+      {
+        "path": "top",
+        "tier5": "Apache Prime",
+        "summary": "Versatile high-DPS plasma, laser, and missile gunship"
+      },
+      {
+        "path": "middle",
+        "tier5": "Special Poperations",
+        "summary": "Deploys a Monkey Marine, drops cash/lives crates, and repositions towers"
+      },
+      {
+        "path": "bottom",
+        "tier5": "Comanche Commander",
+        "summary": "Summons 3 permanent mini-Comanches with MOAB shove knockback"
+      }
+    ],
+    "summary": "Map-wide Military air support providing strong chase DPS, MOAB Shove stalling, and Support Chinook tower repositioning (including Door Gunner MK).",
+    "wikiUrl": "https://www.bloonswiki.com/Heli_Pilot_(BTD6)"
+  },
+  {
+    "id": "tower:mortar-monkey",
+    "name": "Mortar Monkey",
+    "category": "Military",
+    "baseCost": 600,
+    "placement": "land",
+    "paragonName": null,
+    "roles": [
+      "global",
+      "deproperty",
+      "stun",
+      "dot",
+      "cleanup"
+    ],
+    "coverage": {
+      "camo": true,
+      "lead": true,
+      "purple": true,
+      "ddt": true,
+      "moab": true,
+      "economy": false,
+      "buff": false,
+      "debuff": true,
+      "cooldown": false
+    },
+    "keyPaths": [
+      {
+        "path": "top",
+        "tier5": "The Biggest One",
+        "summary": "Huge high-damage blast radius that obliterates dense Ceramics and rounds"
+      },
+      {
+        "path": "middle",
+        "tier5": "Pop and Awe",
+        "summary": "Rapid shells with bonus stunned-Bloon damage and a global stunning barrage"
+      },
+      {
+        "path": "bottom",
+        "tier5": "Blooncineration",
+        "summary": "Strips Camo, Regrow, and Fortified properties while applying heavy burn DoT"
+      }
+    ],
+    "summary": "Targeted artillery Military tower that ignores line-of-sight blockers, strips Bloon properties with Signal Flare/Shattering Shells, and applies strong DoTs.",
+    "wikiUrl": "https://www.bloonswiki.com/Mortar_Monkey_(BTD6)"
+  },
+  {
+    "id": "tower:dartling-gunner",
+    "name": "Dartling Gunner",
+    "category": "Military",
+    "baseCost": 850,
+    "placement": "land",
+    "paragonName": null,
+    "roles": [
+      "global",
+      "dps",
+      "moab-dps",
+      "multi-projectile"
+    ],
+    "coverage": {
+      "camo": true,
+      "lead": true,
+      "purple": true,
+      "ddt": true,
+      "moab": true,
+      "economy": false,
+      "buff": false,
+      "debuff": false,
+      "cooldown": false
+    },
+    "keyPaths": [
+      {
+        "path": "top",
+        "tier5": "Ray of Doom",
+        "summary": "Continuous infinite-range plasma beam that pierces massive Bloon waves"
+      },
+      {
+        "path": "middle",
+        "tier5": "M.A.D",
+        "summary": "Extreme MOAB-class anti-blimp missiles paired with Rocket Storm"
+      },
+      {
+        "path": "bottom",
+        "tier5": "Bloon Exclusion Zone",
+        "summary": "Six-barrel buckshot storm that multiplies flat damage buffs and debuffs"
+      }
+    ],
+    "summary": "Manually aimed or locked Military firepower offering premier MOAB melting (M.A.D), piercing plasma beams (Ray of Doom), and multi-projectile BEZ DPS.",
+    "wikiUrl": "https://www.bloonswiki.com/Dartling_Gunner_(BTD6)"
+  },
+  {
+    "id": "tower:wizard-monkey",
+    "name": "Wizard Monkey",
+    "category": "Magic",
+    "baseCost": 250,
+    "placement": "land",
+    "paragonName": "Magus Perfectus",
+    "roles": [
+      "decamo",
+      "dps",
+      "cleanup",
+      "summon",
+      "paragon"
+    ],
+    "coverage": {
+      "camo": true,
+      "lead": true,
+      "purple": true,
+      "ddt": true,
+      "moab": true,
+      "economy": false,
+      "buff": true,
+      "debuff": false,
+      "cooldown": false
+    },
+    "keyPaths": [
+      {
+        "path": "top",
+        "tier5": "Archmage",
+        "summary": "Rapid high-MOAB-damage magic bolts combined with Dragon's Breath and Shimmer"
+      },
+      {
+        "path": "middle",
+        "tier5": "Wizard Lord Phoenix",
+        "summary": "Permanent phoenix plus an activated Lava Phoenix transformation"
+      },
+      {
+        "path": "bottom",
+        "tier5": "Prince of Darkness",
+        "summary": "Decamo shimmer, reanimated MOAB/BFB minions, and +3 damage to Necromancers"
+      }
+    ],
+    "summary": "Flexible Magic tower featuring cheap early Wall of Fire cleanup, reliable Shimmer decamo, Necromancer synergy, and the Magus Perfectus Paragon.",
+    "wikiUrl": "https://www.bloonswiki.com/Wizard_Monkey_(BTD6)"
+  },
+  {
+    "id": "tower:super-monkey",
+    "name": "Super Monkey",
+    "category": "Magic",
+    "baseCost": 2500,
+    "placement": "land",
+    "paragonName": null,
+    "roles": [
+      "late-game",
+      "dps",
+      "buff",
+      "boss-dps",
+      "economy"
+    ],
+    "coverage": {
+      "camo": true,
+      "lead": true,
+      "purple": true,
+      "ddt": true,
+      "moab": true,
+      "economy": true,
+      "buff": true,
+      "debuff": false,
+      "cooldown": false
+    },
+    "keyPaths": [
+      {
+        "path": "top",
+        "tier5": "True Sun God",
+        "summary": "Sacrifice-fueled apex tower (and VTSG) radiating massive Support buffs and DPS"
+      },
+      {
+        "path": "middle",
+        "tier5": "The Anti-Bloon",
+        "summary": "High-pierce dual plasma cannons with a devastating Tech Terror nuke ability"
+      },
+      {
+        "path": "bottom",
+        "tier5": "Legend of the Night",
+        "summary": "Darkshift teleporter with high crit DPS and a passive leak-prevention black hole"
+      }
+    ],
+    "summary": "Premier high-cost Magic powerhouse whose Sun Temple, True Sun God, and VTSG forms anchor ultra-late-game freeplay via stacked sacrifices and support auras.",
+    "wikiUrl": "https://www.bloonswiki.com/Super_Monkey_(BTD6)"
+  },
+  {
+    "id": "tower:ninja-monkey",
+    "name": "Ninja Monkey",
+    "category": "Magic",
+    "baseCost": 400,
+    "placement": "land",
+    "paragonName": "Ascended Shadow",
+    "roles": [
+      "early-game",
+      "camo",
+      "dps",
+      "stall",
+      "boss-dps",
+      "paragon"
+    ],
+    "coverage": {
+      "camo": true,
+      "lead": true,
+      "purple": true,
+      "ddt": true,
+      "moab": true,
+      "economy": false,
+      "buff": true,
+      "debuff": true,
+      "cooldown": false
+    },
+    "keyPaths": [
+      {
+        "path": "top",
+        "tier5": "Grandmaster Ninja",
+        "summary": "8-shuriken volleys scaling into extreme DPS with Shinobi Tactics stacks"
+      },
+      {
+        "path": "middle",
+        "tier5": "Grand Saboteur",
+        "summary": "Global slow, spawns MOAB-class Bloons at 75% HP, and boosts Shinobi range"
+      },
+      {
+        "path": "bottom",
+        "tier5": "Master Bomber",
+        "summary": "High-damage sticky bombs and stun flash bombs for MOAB-class targets"
+      }
+    ],
+    "summary": "Innate-camo Magic tower famous for 20-stack Shinobi Tactics armies, Grand Saboteur HP cuts, and Ascended Shadow's global Camo detection aura.",
+    "wikiUrl": "https://www.bloonswiki.com/Ninja_Monkey_(BTD6)"
+  },
+  {
+    "id": "tower:alchemist",
+    "name": "Alchemist",
+    "category": "Magic",
+    "baseCost": 550,
+    "placement": "land",
+    "paragonName": null,
+    "roles": [
+      "buff",
+      "lead",
+      "economy",
+      "transform",
+      "support"
+    ],
+    "coverage": {
+      "camo": false,
+      "lead": true,
+      "purple": true,
+      "ddt": true,
+      "moab": true,
+      "economy": true,
+      "buff": true,
+      "debuff": false,
+      "cooldown": false
+    },
+    "keyPaths": [
+      {
+        "path": "top",
+        "tier5": "Permanent Brew",
+        "summary": "Applies permanent AMD, +1 damage, +3 pierce, +15% range, and -15% cooldown"
+      },
+      {
+        "path": "middle",
+        "tier5": "Total Transformation",
+        "summary": "Transforms 5 nearby Monkeys into laser monsters while preserving their buffs"
+      },
+      {
+        "path": "bottom",
+        "tier5": "Bloon Master Alchemist",
+        "summary": "Shrinks non-BAD Bloons to Reds; lower tiers generate Lead/Rubber to Gold cash"
+      }
+    ],
+    "summary": "Defining Magic support tower whose Acidic Mixture Dip, Berserker Brew, Stronger Stimulant, and Permanent Brew elevate almost every multi-projectile tower in BTD6.",
+    "wikiUrl": "https://www.bloonswiki.com/Alchemist_(BTD6)"
+  },
+  {
+    "id": "tower:druid",
+    "name": "Druid",
+    "category": "Magic",
+    "baseCost": 400,
+    "placement": "land",
+    "paragonName": "Root of all Nature",
+    "roles": [
+      "dps",
+      "cleanup",
+      "stall",
+      "economy",
+      "paragon"
+    ],
+    "coverage": {
+      "camo": true,
+      "lead": true,
+      "purple": true,
+      "ddt": true,
+      "moab": true,
+      "economy": true,
+      "buff": true,
+      "debuff": false,
+      "cooldown": false
+    },
+    "keyPaths": [
+      {
+        "path": "top",
+        "tier5": "Monarch of Storms",
+        "summary": "Superstorm tornadoes that blow back and damage Bloons including DDTs and ZOMGs"
+      },
+      {
+        "path": "middle",
+        "tier5": "Spirit of the Forest",
+        "summary": "Map-wide damaging vines with Ceramic bonus, end-of-round cash, and lives"
+      },
+      {
+        "path": "bottom",
+        "tier5": "Avatar of Wrath",
+        "summary": "Scales massive damage with on-screen RBE and stacks up to 5 Poplust buffs"
+      }
+    ],
+    "summary": "Synergy-driven Magic tower combining Poplust-stacked Avatar of Wrath squads, global Spirit of the Forest vines, and the Root of all Nature Paragon.",
+    "wikiUrl": "https://www.bloonswiki.com/Druid_(BTD6)"
+  },
+  {
+    "id": "tower:mermonkey",
+    "name": "Mermonkey",
+    "category": "Magic",
+    "baseCost": 300,
+    "placement": "land-or-water",
+    "paragonName": null,
+    "roles": [
+      "buff",
+      "water-on-land",
+      "stall",
+      "decamo",
+      "dot-detonate"
+    ],
+    "coverage": {
+      "camo": true,
+      "lead": true,
+      "purple": true,
+      "ddt": true,
+      "moab": true,
+      "economy": false,
+      "buff": true,
+      "debuff": true,
+      "cooldown": true
+    },
+    "keyPaths": [
+      {
+        "path": "top",
+        "tier5": "Lord of the Abyss",
+        "summary": "Converts nearby land into water (32-unit radius) and unleashes Abyssal tentacles"
+      },
+      {
+        "path": "middle",
+        "tier5": "Popseidon",
+        "summary": "Map-wide Frigid rogue wave and bouncing ice jets that freeze Bloons"
+      },
+      {
+        "path": "bottom",
+        "tier5": "The Final Harmonic",
+        "summary": "Stalls/detonates DoTs, decamos, and grants +3 pierce to Magic & buffs to Heroes"
+      }
+    ],
+    "summary": "Amphibious Magic support/DPS tower (v44.0) offering water-on-land placement, DoT detonation, Hero cooldown/Magic pierce auras, and global Frigid freezes.",
+    "wikiUrl": "https://www.bloonswiki.com/Mermonkey_(BTD6)"
+  },
+  {
+    "id": "tower:skywarden",
+    "name": "Skywarden",
+    "category": "Magic",
+    "baseCost": 205,
+    "placement": "land",
+    "paragonName": null,
+    "roles": [
+      "early-game",
+      "buff",
+      "combo",
+      "stall",
+      "decamo",
+      "stun"
+    ],
+    "coverage": {
+      "camo": true,
+      "lead": true,
+      "purple": true,
+      "ddt": true,
+      "moab": true,
+      "economy": false,
+      "buff": true,
+      "debuff": true,
+      "cooldown": false
+    },
+    "keyPaths": [
+      {
+        "path": "top",
+        "tier5": "Farwind Seer",
+        "summary": "Wind combo blowback, Camo-disabling aura, and range-scaling arrow damage"
+      },
+      {
+        "path": "middle",
+        "tier5": "Stormwrath Archon",
+        "summary": "Lightning combo attracting Energy/Plasma projectiles plus Thunder Charge ricochet buff"
+      },
+      {
+        "path": "bottom",
+        "tier5": "Winter's Mercy",
+        "summary": "Ice combo with icesplosives scaling sharply from nearby and popped Frozen Bloons"
+      }
+    ],
+    "summary": "Combo-focused Magic archer (v56.0) built around cross-tower synergies: Aerial Attunement range buffs, Lightning conduits for Energy/Plasma/Sharp hits, Thunder Charge ricochets, and Frozen scaling.",
+    "wikiUrl": "https://www.bloonswiki.com/Skywarden_(BTD6)"
+  },
+  {
+    "id": "tower:banana-farm",
+    "name": "Banana Farm",
+    "category": "Support",
+    "baseCost": 1250,
+    "placement": "land",
+    "paragonName": null,
+    "roles": [
+      "economy",
+      "buff"
+    ],
+    "coverage": {
+      "camo": false,
+      "lead": false,
+      "purple": false,
+      "ddt": false,
+      "moab": false,
+      "economy": true,
+      "buff": true,
+      "debuff": false,
+      "cooldown": false
+    },
+    "keyPaths": [
+      {
+        "path": "top",
+        "tier5": "Banana Central",
+        "summary": "Massive crate income plus +25% income buff to all Banana Research Facilities"
+      },
+      {
+        "path": "middle",
+        "tier5": "Monkey-Nomics",
+        "summary": "Interest bank with a $10,000 zero-debt cash grant ability"
+      },
+      {
+        "path": "bottom",
+        "tier5": "Monkey Wall Street",
+        "summary": "Huge auto-collected income, lives per round, and collects nearby farm income"
+      }
+    ],
+    "summary": "Primary Support income engine fueling Paragons, Temples, and Boss defenses, with Central Market boosting all Merchantmen and Monkeyopolis sacrifices.",
+    "wikiUrl": "https://www.bloonswiki.com/Banana_Farm_(BTD6)"
+  },
+  {
+    "id": "tower:spike-factory",
+    "name": "Spike Factory",
+    "category": "Support",
+    "baseCost": 1000,
+    "placement": "land",
+    "paragonName": "Mega Massive Munitions Factory",
+    "roles": [
+      "cleanup",
+      "anti-leak",
+      "boss-dps",
+      "moab-dps",
+      "paragon"
+    ],
+    "coverage": {
+      "camo": true,
+      "lead": true,
+      "purple": true,
+      "ddt": true,
+      "moab": true,
+      "economy": false,
+      "buff": false,
+      "debuff": false,
+      "cooldown": false
+    },
+    "keyPaths": [
+      {
+        "path": "top",
+        "tier5": "Super Mines",
+        "summary": "Devastating high-damage exploding mines that shred everything"
+      },
+      {
+        "path": "middle",
+        "tier5": "Carpet of Spikes",
+        "summary": "Periodic map-wide anti-MOAB spike storms covering every lane"
+      },
+      {
+        "path": "bottom",
+        "tier5": "Perma-Spike",
+        "summary": "Ultra-durable high-damage spikes that anchor stalls and catch leaks"
+      }
+    ],
+    "summary": "Reliable track-trap Support tower whose spikes pop Camo natively, excel with stalling and flat-damage buffs, and culminate in the Mega Massive Munitions Factory Paragon.",
+    "wikiUrl": "https://www.bloonswiki.com/Spike_Factory_(BTD6)"
+  },
+  {
+    "id": "tower:monkey-village",
+    "name": "Monkey Village",
+    "category": "Support",
+    "baseCost": 1200,
+    "placement": "land",
+    "paragonName": null,
+    "roles": [
+      "buff",
+      "camo-grant",
+      "mib",
+      "economy",
+      "discount",
+      "cooldown-reduction"
+    ],
+    "coverage": {
+      "camo": true,
+      "lead": true,
+      "purple": true,
+      "ddt": true,
+      "moab": true,
+      "economy": true,
+      "buff": true,
+      "debuff": false,
+      "cooldown": true
+    },
+    "keyPaths": [
+      {
+        "path": "top",
+        "tier5": "Primary Expertise",
+        "summary": "Free T1/T2 Primary upgrades, +3 pierce, -25% Primary cooldowns, and Mega Ballista"
+      },
+      {
+        "path": "middle",
+        "tier5": "Homeland Defense",
+        "summary": "Global +100% attack speed and pierce ability plus Radar Scanner and MIB aura"
+      },
+      {
+        "path": "bottom",
+        "tier5": "Monkeyopolis",
+        "summary": "Discounts, +50% pop cash, +20% income, free Dart Monkeys, and absorbs Banana Farms"
+      }
+    ],
+    "summary": "Core Support multiplier offering Jungle Drums, Radar Scanner, MIB immunity bypass, Homeland Defense, Primary Expertise, discounts, and Monkeyopolis farming.",
+    "wikiUrl": "https://www.bloonswiki.com/Monkey_Village_(BTD6)"
+  },
+  {
+    "id": "tower:engineer-monkey",
+    "name": "Engineer Monkey",
+    "category": "Support",
+    "baseCost": 350,
+    "placement": "land",
+    "paragonName": "Master Builder",
+    "roles": [
+      "buff",
+      "economy",
+      "decamo",
+      "dps",
+      "paragon"
+    ],
+    "coverage": {
+      "camo": true,
+      "lead": true,
+      "purple": true,
+      "ddt": true,
+      "moab": true,
+      "economy": true,
+      "buff": true,
+      "debuff": false,
+      "cooldown": false
+    },
+    "keyPaths": [
+      {
+        "path": "top",
+        "tier5": "Sentry Champion",
+        "summary": "Deploys high-DPS exploding plasma sentries scaling strongly with buffs"
+      },
+      {
+        "path": "middle",
+        "tier5": "Ultraboost",
+        "summary": "Grants +66.67% temporary and up to +40% permanent cooldown reduction (+15% Village range)"
+      },
+      {
+        "path": "bottom",
+        "tier5": "XXXL Trap",
+        "summary": "Captures up to ZOMGs/DDTs and generates lucrative bonus cash per trap"
+      }
+    ],
+    "summary": "High-impact Support tower featuring Overclock/Ultraboost, Bloon Trap farming, Cleansing Foam decamo, and the Master Builder Paragon that can Overclock other Paragons.",
+    "wikiUrl": "https://www.bloonswiki.com/Engineer_Monkey_(BTD6)"
+  },
+  {
+    "id": "tower:beast-handler",
+    "name": "Beast Handler",
+    "category": "Support",
+    "baseCost": 250,
+    "placement": "land",
+    "paragonName": null,
+    "roles": [
+      "dps",
+      "stall",
+      "moab-dps",
+      "crowd-control",
+      "early-game"
+    ],
+    "coverage": {
+      "camo": true,
+      "lead": true,
+      "purple": true,
+      "ddt": true,
+      "moab": true,
+      "economy": false,
+      "buff": false,
+      "debuff": false,
+      "cooldown": false
+    },
+    "keyPaths": [
+      {
+        "path": "top",
+        "tier5": "Megalodon",
+        "summary": "Merged water beast that shreds and drags down MOAB-class Bloons including BADs"
+      },
+      {
+        "path": "middle",
+        "tier5": "Giganotosaurus",
+        "summary": "Colossal land dinosaur with huge raw bite DPS and a global Stomp stun ability"
+      },
+      {
+        "path": "bottom",
+        "tier5": "Pouākai",
+        "summary": "Giant air bird that detects Camo and carries back waves of Bloons and ZOMGs"
+      }
+    ],
+    "summary": "Merge-driven Support tower (v36.0) whose aquatic, land, and aerial beasts cannot receive Alchemist buffs but scale fiercely through merging, Village/MIB, Overclock, and debuffs.",
+    "wikiUrl": "https://www.bloonswiki.com/Beast_Handler_(BTD6)"
+  },
+  {
+    "id": "tower:bloonscrapper",
+    "name": "Bloonscrapper",
+    "category": "Support",
+    "baseCost": 850,
+    "placement": "land",
+    "paragonName": null,
+    "roles": [
+      "stall",
+      "deproperty",
+      "economy",
+      "crowd-control",
+      "moab-stall"
+    ],
+    "coverage": {
+      "camo": true,
+      "lead": true,
+      "purple": true,
+      "ddt": true,
+      "moab": true,
+      "economy": true,
+      "buff": false,
+      "debuff": false,
+      "cooldown": false
+    },
+    "keyPaths": [
+      {
+        "path": "top",
+        "tier5": "Omni-Scrapper",
+        "summary": "Xenotech funnel sucking in up to 3 blimps (including ZOMGs) while shredding small Bloons"
+      },
+      {
+        "path": "middle",
+        "tier5": "Molten Maw",
+        "summary": "Strips Camo/Lead/Regrow into cash-converting scrap and launches slowing slag bombs"
+      },
+      {
+        "path": "bottom",
+        "tier5": "Roving Instrument Of Termination",
+        "summary": "Map-roaming flying sawblade that ignores line of sight and pushes back MOABs"
+      }
+    ],
+    "summary": "Modern Bloonchipper-style Support tower (v58.0) specializing in suction stalling, Camo/Lead/Regrow stripping for scrap cash, and the flying R.I.O.T. sawblade.",
+    "wikiUrl": "https://www.bloonswiki.com/Bloonscrapper_(BTD6)"
+  }
+]

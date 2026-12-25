@@ -1,0 +1,1887 @@
+[
+  {
+    "id": "syn:quincy__alchemist__brew-amd",
+    "sourceId": "hero:quincy",
+    "targetId": "tower:alchemist",
+    "direction": "bidirectional",
+    "kind": "buff",
+    "strength": "A",
+    "title": "Quincy + Alchemist Brew & AMD",
+    "mechanism": "Acidic Mixture Dip covers Quincy's inability to damage Lead/DDTs on his Sharp arrows, while Berserker Brew / Stronger Stimulant multiply his dual (Lv. 6) and triple (Lv. 19) ricocheting arrows and Rapid Shot (Lv. 3).",
+    "sourceDetail": "Quincy Lv. 3 / Lv. 6 / Lv. 19",
+    "targetDetail": "2-x-x AMD / 3-x-x Berserker Brew / 4-x-x Stronger Stimulant",
+    "chimpsLegal": true,
+    "tags": [
+      "buff",
+      "ddt-coverage",
+      "early-game"
+    ]
+  },
+  {
+    "id": "syn:quincy__monkey-village__mib-drums",
+    "sourceId": "hero:quincy",
+    "targetId": "tower:monkey-village",
+    "direction": "source-buffs-target",
+    "kind": "utility",
+    "strength": "B",
+    "title": "Quincy + Monkey Village (MIB & Drums)",
+    "mechanism": "Because Quincy cannot pop DDTs at any level without support (Sharp arrows bounce off Lead; Lv. 7 explosions bounce off Black), x-3-x MIB enables full DDT popping while x-2-x/2-x-x Jungle Drums scales his fast late-game arrows.",
+    "sourceDetail": "Quincy Lv. 11\u201320",
+    "targetDetail": "2-3-0 Jungle Drums + MIB",
+    "chimpsLegal": true,
+    "tags": [
+      "mib",
+      "ddt-coverage",
+      "attack-speed"
+    ]
+  },
+  {
+    "id": "syn:quincy__ice-monkey__brittle-arrows",
+    "sourceId": "hero:quincy",
+    "targetId": "tower:ice-monkey",
+    "direction": "combo",
+    "kind": "debuff",
+    "strength": "A",
+    "title": "Quincy + Embrittlement / Super Brittle",
+    "mechanism": "Embrittlement (4-x-x) and Super Brittle (5-x-x) strip Frozen/Lead immunities so Quincy's Sharp arrows can damage affected Bloons and DDTs while adding flat +1/+4 damage to every arrow of his Lv. 19 triple-shot Rapid Shot.",
+    "sourceDetail": "Quincy Lv. 6 / Lv. 19 + Rapid Shot",
+    "targetDetail": "4-x-x Embrittlement / 5-x-x Super Brittle",
+    "chimpsLegal": true,
+    "tags": [
+      "debuff",
+      "flat-damage",
+      "ddt-coverage"
+    ]
+  },
+  {
+    "id": "syn:quincy__skywarden__galvanic-conduit",
+    "sourceId": "hero:quincy",
+    "targetId": "tower:skywarden",
+    "direction": "combo",
+    "kind": "combo",
+    "strength": "A",
+    "title": "Quincy + Galvanic Conduit Skywarden",
+    "mechanism": "Middle-path Skywarden (x-3-x Galvanic Conduit / x-4-x Thunder's Decree) causes allied Sharp and Shatter projectiles to trigger lightning arcs. Quincy's rapid ricocheting Sharp arrows repeatedly proc these arcs.",
+    "sourceDetail": "Quincy Lv. 6 / Lv. 11 / Lv. 19",
+    "targetDetail": "x-3-x Galvanic Conduit / x-4-x Thunder's Decree",
+    "chimpsLegal": true,
+    "tags": [
+      "sharp",
+      "lightning-proc",
+      "multi-projectile"
+    ]
+  },
+  {
+    "id": "syn:gwendolin__tack-shooter__pyro-heat",
+    "sourceId": "hero:gwendolin",
+    "targetId": "tower:tack-shooter",
+    "direction": "source-buffs-target",
+    "kind": "buff",
+    "strength": "S",
+    "title": "Gwendolin + Tack Shooter (Pyrotechnics & Heat It Up)",
+    "mechanism": "Lv. 5 Pyrotechnics Expert globally grants -10% attack cooldown and +10% projectile radius (-20% / +20% at Lv. 18) to Ring of Fire and Inferno Ring (excluding Paragon), while Lv. 4/17 Heat It Up adds +1 pierce, Lead/Frozen popping, and bonus damage to Overdrive/Tack Zone.",
+    "sourceDetail": "Gwendolin Lv. 4 / Lv. 5 / Lv. 17 / Lv. 18",
+    "targetDetail": "4-x-x Ring of Fire / 5-x-x Inferno Ring / x-x-4 Overdrive / x-x-5 Tack Zone",
+    "chimpsLegal": true,
+    "tags": [
+      "pyrotechnics",
+      "pierce",
+      "attack-speed",
+      "lead"
+    ]
+  },
+  {
+    "id": "syn:gwendolin__wizard-monkey__pyro-dragons-breath",
+    "sourceId": "hero:gwendolin",
+    "targetId": "tower:wizard-monkey",
+    "direction": "source-buffs-target",
+    "kind": "buff",
+    "strength": "S",
+    "title": "Gwendolin + Wizard Monkey (Dragon's Breath+)",
+    "mechanism": "Lv. 5 Pyrotechnics Expert globally reduces attack cooldown and increases projectile radius by 10% (20% at Lv. 18) for Dragon's Breath and higher middle-path Wizards (excluding Magus Perfectus), stacking cleanly with Heat It Up.",
+    "sourceDetail": "Gwendolin Lv. 5 / Lv. 17 / Lv. 18",
+    "targetDetail": "x-3-x Dragon's Breath / x-4-x Summon Phoenix / x-5-x Wizard Lord Phoenix",
+    "chimpsLegal": true,
+    "tags": [
+      "pyrotechnics",
+      "attack-speed",
+      "fire"
+    ]
+  },
+  {
+    "id": "syn:gwendolin__mortar-monkey__pyro-signal-flare",
+    "sourceId": "hero:gwendolin",
+    "targetId": "tower:mortar-monkey",
+    "direction": "source-buffs-target",
+    "kind": "buff",
+    "strength": "A",
+    "title": "Gwendolin + Mortar Monkey (Signal Flare+)",
+    "mechanism": "Lv. 5 Pyrotechnics Expert grants global -10% attack cooldown and +10% projectile radius (-20% / +20% at Lv. 18) to Signal Flare, Shattering Shells, and Blooncineration, boosting both decamo reliability and burn coverage.",
+    "sourceDetail": "Gwendolin Lv. 5 / Lv. 18",
+    "targetDetail": "x-x-3 Signal Flare / x-x-4 Shattering Shells / x-x-5 Blooncineration",
+    "chimpsLegal": true,
+    "tags": [
+      "pyrotechnics",
+      "decamo",
+      "blast-radius"
+    ]
+  },
+  {
+    "id": "syn:gwendolin__ice-monkey__heat-lead-frozen",
+    "sourceId": "hero:gwendolin",
+    "targetId": "tower:ice-monkey",
+    "direction": "bidirectional",
+    "kind": "combo",
+    "strength": "A",
+    "title": "Gwendolin Heat It Up + Ice Monkey",
+    "mechanism": "Heat It Up (Lv. 4) grants nearby towers Frozen and Lead popping, preventing Ice Monkeys from stalling your defense against early Frozen/Lead layers. Meanwhile, Embrittlement/Super Brittle debuffs amplify Gwendolin's fast flames and Firestorm.",
+    "sourceDetail": "Gwendolin Lv. 4 / Lv. 10 / Lv. 17",
+    "targetDetail": "4-x-x Embrittlement / 5-x-x Super Brittle / x-x-4 Icicles",
+    "chimpsLegal": true,
+    "tags": [
+      "frozen-popping",
+      "lead",
+      "debuff"
+    ]
+  },
+  {
+    "id": "syn:gwendolin__glue-gunner__heat-stall",
+    "sourceId": "hero:gwendolin",
+    "targetId": "tower:glue-gunner",
+    "direction": "combo",
+    "kind": "debuff",
+    "strength": "A",
+    "title": "Gwendolin + Glue Storm / MOAB Glue",
+    "mechanism": "Glue Strike/Storm (x-4-x/x-5-x) removes Lead immunities and adds +2 damage taken to all glued Bloons, multiplying Gwendolin's rapid flames, Cocktail of Fire ticks, and Firestorm damage over time while keeping Bloons inside Heat It Up range.",
+    "sourceDetail": "Gwendolin Lv. 3 / Lv. 4 / Lv. 10 / Lv. 17",
+    "targetDetail": "x-4-x Glue Strike / x-5-x Glue Storm / x-x-3 MOAB Glue",
+    "chimpsLegal": true,
+    "tags": [
+      "debuff",
+      "stall",
+      "dot"
+    ]
+  },
+  {
+    "id": "syn:gwendolin__super-monkey__heat-it-up",
+    "sourceId": "hero:gwendolin",
+    "targetId": "tower:super-monkey",
+    "direction": "source-buffs-target",
+    "kind": "buff",
+    "strength": "A",
+    "title": "Gwendolin Heat It Up + Sun Avatar / Robo Monkey",
+    "mechanism": "Heat It Up (Lv. 4/17) and global Firestorm (Lv. 10) grant Sun Avatars and Robo Monkeys +1 pierce, Frozen/Lead popping (saving on plasma/MIB), and +1 base / +2 Lead damage at Lv. 17+.",
+    "sourceDetail": "Gwendolin Lv. 4 / Lv. 10 / Lv. 17",
+    "targetDetail": "3-x-x Sun Avatar / x-3-x Robo Monkey",
+    "chimpsLegal": true,
+    "tags": [
+      "pierce",
+      "lead",
+      "bonus-damage"
+    ]
+  },
+  {
+    "id": "syn:striker-jones__bomb-shooter__core-synergy",
+    "sourceId": "hero:striker-jones",
+    "targetId": "tower:bomb-shooter",
+    "direction": "source-buffs-target",
+    "kind": "buff",
+    "strength": "S",
+    "title": "Striker Jones + Bomb Shooter",
+    "mechanism": "Globally grants -10% attack cooldown at Lv. 4 (-19% total at Lv. 18), 50%/100% Black/Zebra/DDT immunity bypass at Lv. 5/19, +25% pierce & +5% range in range at Lv. 8, Artillery Command resets on MOAB Assassin/Eliminator/Bomb Blitz/Ballistic Obliteration Missile Bunker at Lv. 10, and 2x damage & pierce for 10s at Lv. 20.",
+    "sourceDetail": "Striker Jones Lv. 4 / Lv. 5 / Lv. 8 / Lv. 10 / Lv. 18\u201320",
+    "targetDetail": "x-3-x MOAB Mauler / x-4-x Assassin / x-5-x Eliminator / x-x-4 Recursive / x-x-5 Bomb Blitz / 5-x-x Bloon Crush",
+    "chimpsLegal": true,
+    "tags": [
+      "bomb",
+      "black-pop",
+      "cooldown-reset",
+      "pierce"
+    ]
+  },
+  {
+    "id": "syn:striker-jones__mortar-monkey__core-synergy",
+    "sourceId": "hero:striker-jones",
+    "targetId": "tower:mortar-monkey",
+    "direction": "source-buffs-target",
+    "kind": "buff",
+    "strength": "S",
+    "title": "Striker Jones + Mortar Monkey",
+    "mechanism": "Globally grants -10%/-19% attack cooldown (Lv. 4/18), 50%/100% Black/Zebra/DDT immunity bypass (Lv. 5/19), Target Focus Follow Touch with -30% spread for 15s (Lv. 7), Artillery Command resets on Artillery Battery/Pop and Awe (Lv. 10), and 2x dmg/pierce at Lv. 20.",
+    "sourceDetail": "Striker Jones Lv. 4 / Lv. 5 / Lv. 7 / Lv. 10 / Lv. 18\u201320",
+    "targetDetail": "x-4-x Artillery Battery / x-5-x Pop and Awe / 5-x-x The Biggest One / x-x-5 Blooncineration",
+    "chimpsLegal": true,
+    "tags": [
+      "mortar",
+      "black-pop",
+      "target-focus",
+      "cooldown-reset"
+    ]
+  },
+  {
+    "id": "syn:striker-jones__spike-factory__lvl8-pierce",
+    "sourceId": "hero:striker-jones",
+    "targetId": "tower:spike-factory",
+    "direction": "source-buffs-target",
+    "kind": "buff",
+    "strength": "A",
+    "title": "Striker Jones Lv. 8 Pierce Aura + Spike Factory",
+    "mechanism": "Striker Jones's Lv. 8 aura applies +25% pierce and +5% range to EVERY tower in his range\u2014not just explosives. On high-pierce Spike Factories (Spiked Balls, Spiked Mines, Perma-Spike), this yields a large effective DPS/tanking boost.",
+    "sourceDetail": "Striker Jones Lv. 8",
+    "targetDetail": "3-x-x Spiked Balls / 4-x-x Spiked Mines / x-x-5 Perma-Spike",
+    "chimpsLegal": true,
+    "tags": [
+      "pierce",
+      "range",
+      "spike-factory"
+    ]
+  },
+  {
+    "id": "syn:striker-jones__monkey-village__camo-primary",
+    "sourceId": "hero:striker-jones",
+    "targetId": "tower:monkey-village",
+    "direction": "combo",
+    "kind": "utility",
+    "strength": "A",
+    "title": "Striker Jones + Primary Mentoring Village",
+    "mechanism": "Striker Jones lacks innate Camo detection, so x-2-0 Radar Scanner covers him and Bomb Shooters simultaneously while 4-x-x/5-x-x Primary Mentoring/Expertise heavily boosts clustered Bomb Shooters alongside Striker's Lv. 4/8/10/18 buffs.",
+    "sourceDetail": "Striker Jones Lv. 4 / Lv. 8 / Lv. 10",
+    "targetDetail": "4-2-0 Primary Mentoring / 5-2-0 Primary Expertise",
+    "chimpsLegal": true,
+    "tags": [
+      "camo",
+      "primary-buff",
+      "bomb"
+    ]
+  },
+  {
+    "id": "syn:striker-jones__monkey-sub__energizer",
+    "sourceId": "tower:monkey-sub",
+    "targetId": "hero:striker-jones",
+    "direction": "source-buffs-target",
+    "kind": "buff",
+    "strength": "B",
+    "title": "Energizer + Striker Jones",
+    "mechanism": "Energizer (5-x-x) grants +50% XP in range to push Striker toward Lv. 18 (-19% CD), Lv. 19 (100% Black pop), and Lv. 20 (2x Bomb/Mortar dmg & pierce), while globally cutting Artillery Command, MOAB Eliminator, and Pop and Awe cooldowns by 20%.",
+    "sourceDetail": "5-x-x Energizer",
+    "targetDetail": "Striker Jones Lv. 10 / Lv. 18\u201320",
+    "chimpsLegal": true,
+    "tags": [
+      "xp",
+      "cooldown",
+      "energizer"
+    ]
+  },
+  {
+    "id": "syn:obyn-greenfoot__druid__wrath-buff",
+    "sourceId": "hero:obyn-greenfoot",
+    "targetId": "tower:druid",
+    "direction": "source-buffs-target",
+    "kind": "buff",
+    "strength": "S",
+    "title": "Obyn Nature's Wrath + Druids",
+    "mechanism": "Lv. 2 grants +1 pierce; Lv. 5 adds +40% range to Druid of the Jungle+ and +50% direct income (Jungle's Bounty / Spirit of the Forest); Lv. 8 grants Camo detection; Lv. 9 cuts Druid of the Storm+ tornado CD by 15% (+20% size); Lv. 11/12 adds +5 range, +2 more pierce (+3 total), and -5% ability CD; Lv. 18 starts Druid of Wrath+ at max 200-damage speed stacks.",
+    "sourceDetail": "Obyn Greenfoot Lv. 2 / Lv. 5 / Lv. 8 / Lv. 9 / Lv. 11 / Lv. 12 / Lv. 18",
+    "targetDetail": "x-4-x Jungle's Bounty / x-5-x Spirit of the Forest / 3+-x-x Storm / x-x-4 Poplust / x-x-5 Avatar of Wrath",
+    "chimpsLegal": true,
+    "tags": [
+      "druid",
+      "pierce",
+      "camo",
+      "income",
+      "magic-buffer"
+    ]
+  },
+  {
+    "id": "syn:obyn-greenfoot__skywarden__nature-wrath",
+    "sourceId": "hero:obyn-greenfoot",
+    "targetId": "tower:skywarden",
+    "direction": "source-buffs-target",
+    "kind": "buff",
+    "strength": "S",
+    "title": "Obyn Nature's Wrath + Skywarden",
+    "mechanism": "Per live Bloons Wiki, Nature's Wrath explicitly buffs Skywardens too: Lv. 2 +1 pierce; Lv. 5 +35% range (Wind Weaver+) & +50% direct income; Lv. 8 Camo detection; Lv. 9 +20% blast radius (Galvanic Conduit+); Lv. 11/12 stacks +5 range/+2 pierce (+3 total) & -5% CD; Lv. 18 lets Coldchain Skywardens shatter up to Zebra/Lead.",
+    "sourceDetail": "Obyn Greenfoot Lv. 2 / Lv. 5 / Lv. 8 / Lv. 9 / Lv. 11 / Lv. 12 / Lv. 18",
+    "targetDetail": "3+-x-x Wind Weaver+ / x-3+-x Galvanic Conduit+ / x-x-3+ Coldchain+",
+    "chimpsLegal": true,
+    "tags": [
+      "skywarden",
+      "pierce",
+      "camo",
+      "magic-buffer"
+    ]
+  },
+  {
+    "id": "syn:obyn-greenfoot__super-monkey__natures-clarity",
+    "sourceId": "hero:obyn-greenfoot",
+    "targetId": "tower:super-monkey",
+    "direction": "source-buffs-target",
+    "kind": "buff",
+    "strength": "A",
+    "title": "Obyn Nature's Clarity + Super Monkey",
+    "mechanism": "Lv. 11 Nature's Clarity grants +5 range and +2 pierce to all Magic Monkeys in range, and Lv. 12 cuts ability cooldowns by 5% globally\u2014notably strong on high-volume Sun Avatars, Dark Knights, and Tech Terrors.",
+    "sourceDetail": "Obyn Greenfoot Lv. 11 / Lv. 12",
+    "targetDetail": "3-x-x Sun Avatar / x-4-x Tech Terror / x-x-3 Dark Knight",
+    "chimpsLegal": true,
+    "tags": [
+      "magic-buffer",
+      "pierce",
+      "range",
+      "cooldown"
+    ]
+  },
+  {
+    "id": "syn:obyn-greenfoot__mermonkey__mutual-magic",
+    "sourceId": "hero:obyn-greenfoot",
+    "targetId": "tower:mermonkey",
+    "direction": "bidirectional",
+    "kind": "buff",
+    "strength": "S",
+    "title": "Obyn + Mermonkey (Final Harmonic)",
+    "mechanism": "Obyn Lv. 11/12 gives Mermonkeys +5 range, +2 pierce, and -5% ability CDs. In return, The Final Harmonic (x-x-5 Mermonkey) grants Magic towers +3 pierce and Heroes +15% range and -15% Activated Ability cooldowns (more Wall of Trees!).",
+    "sourceDetail": "Obyn Greenfoot Lv. 11 / Lv. 12 / Lv. 20",
+    "targetDetail": "x-x-5 The Final Harmonic / 4+-x-x Abyssal",
+    "chimpsLegal": true,
+    "tags": [
+      "magic-buffer",
+      "pierce",
+      "cooldown",
+      "hero-buffer"
+    ]
+  },
+  {
+    "id": "syn:obyn-greenfoot__ninja-monkey__natures-clarity",
+    "sourceId": "hero:obyn-greenfoot",
+    "targetId": "tower:ninja-monkey",
+    "direction": "source-buffs-target",
+    "kind": "buff",
+    "strength": "A",
+    "title": "Obyn Nature's Clarity + Ninja Monkey",
+    "mechanism": "Nature's Clarity (Lv. 11) gives nearby Bloonjitsus and Grandmaster Ninjas +2 pierce and +5 range, while Lv. 12 globally reduces Bloon Sabotage, Grand Sabotage, and Sticky Bomb cooldowns by 5%.",
+    "sourceDetail": "Obyn Greenfoot Lv. 11 / Lv. 12",
+    "targetDetail": "4-x-x Bloonjitsu / 5-x-x Grandmaster Ninja / x-4-x Bloon Sabotage",
+    "chimpsLegal": true,
+    "tags": [
+      "magic-buffer",
+      "pierce",
+      "cooldown"
+    ]
+  },
+  {
+    "id": "syn:obyn-greenfoot__wizard-monkey__natures-clarity",
+    "sourceId": "hero:obyn-greenfoot",
+    "targetId": "tower:wizard-monkey",
+    "direction": "source-buffs-target",
+    "kind": "buff",
+    "strength": "A",
+    "title": "Obyn Nature's Clarity + Wizard Monkey",
+    "mechanism": "Grants +5 range and +2 pierce at Lv. 11 to nearby Wizards (strong on Dragon's Breath, Arcane Spike, and Archmage) plus Lv. 12's global -5% ability cooldown on Summon Phoenix and Wizard Lord Phoenix.",
+    "sourceDetail": "Obyn Greenfoot Lv. 11 / Lv. 12",
+    "targetDetail": "4-x-x Arcane Spike / 5-x-x Archmage / x-4-x Summon Phoenix / x-5-x WLP",
+    "chimpsLegal": true,
+    "tags": [
+      "magic-buffer",
+      "pierce",
+      "cooldown"
+    ]
+  },
+  {
+    "id": "syn:captain-churchill__monkey-sub__energizer",
+    "sourceId": "tower:monkey-sub",
+    "targetId": "hero:captain-churchill",
+    "direction": "source-buffs-target",
+    "kind": "buff",
+    "strength": "S",
+    "title": "Energizer + Captain Churchill",
+    "mechanism": "Churchill has the slowest Hero XP curve (1.71x) alongside Adora. Energizer (5-x-x) grants +50% XP in range and -20% global cooldowns on Armor Piercing Shells (Lv. 3) and MOAB Barrage (Lv. 10), unlocking critical late-game levels before R100.",
+    "sourceDetail": "5-x-x Energizer",
+    "targetDetail": "Captain Churchill Lv. 10 / Lv. 15\u201320",
+    "chimpsLegal": true,
+    "tags": [
+      "xp",
+      "cooldown",
+      "energizer"
+    ]
+  },
+  {
+    "id": "syn:captain-churchill__alchemist__brew",
+    "sourceId": "hero:captain-churchill",
+    "targetId": "tower:alchemist",
+    "direction": "bidirectional",
+    "kind": "buff",
+    "strength": "S",
+    "title": "Stronger Stimulant + Captain Churchill",
+    "mechanism": "Churchill's multi-exploding main shells (up to 7 explosions per shot at Lv. 19) and rapid 0.1s machine gun get huge uptime and value from Berserker Brew / Stronger Stimulant / Permabrew, scaling both damage and explosion pierce.",
+    "sourceDetail": "Captain Churchill Lv. 5\u201320",
+    "targetDetail": "4-2-0 Stronger Stimulant / 5-x-x Permanent Brew",
+    "chimpsLegal": true,
+    "tags": [
+      "buff",
+      "carry",
+      "multi-hit"
+    ]
+  },
+  {
+    "id": "syn:captain-churchill__monkey-village__speed-buff",
+    "sourceId": "hero:captain-churchill",
+    "targetId": "tower:monkey-village",
+    "direction": "combo",
+    "kind": "buff",
+    "strength": "S",
+    "title": "Jungle Drums / Homeland + Captain Churchill",
+    "mechanism": "Churchill scales steeply with attack speed and lacks Camo until Lv. 6. Jungle Drums (2-x-x), Radar Scanner (x-2-x) for early Camo, and Call to Arms/Homeland Defense (x-4-x/x-5-x) turn him into a standalone late-game carry on straight lanes.",
+    "sourceDetail": "Captain Churchill Lv. 1\u201320",
+    "targetDetail": "2-2-0 Village / x-4-x Call to Arms / x-5-x Homeland Defense",
+    "chimpsLegal": true,
+    "tags": [
+      "attack-speed",
+      "camo",
+      "carry"
+    ]
+  },
+  {
+    "id": "syn:captain-churchill__engineer-monkey__overclock",
+    "sourceId": "hero:captain-churchill",
+    "targetId": "tower:engineer-monkey",
+    "direction": "combo",
+    "kind": "buff",
+    "strength": "S",
+    "title": "Overclock / Ultraboost + Captain Churchill",
+    "mechanism": "Overclock (x-4-x) and Ultraboost (x-5-x) dramatically accelerate Churchill's slow base tank cannon and rapid machine gun, creating one of the strongest single-hero CHIMPS carries.",
+    "sourceDetail": "Captain Churchill Lv. 7\u201320",
+    "targetDetail": "x-4-x Overclock / x-5-x Ultraboost",
+    "chimpsLegal": true,
+    "tags": [
+      "attack-speed",
+      "overclock",
+      "carry"
+    ]
+  },
+  {
+    "id": "syn:captain-churchill__bomb-shooter__stun-bonus",
+    "sourceId": "hero:captain-churchill",
+    "targetId": "tower:bomb-shooter",
+    "direction": "combo",
+    "kind": "debuff",
+    "strength": "A",
+    "title": "Churchill Lv. 15+ Stun Bonus + Bloon Crush / MOAB Press",
+    "mechanism": "At Lv. 15+, Churchill's shells deal +4 bonus damage (machine gun +2, rising to +4 at Lv. 18) to stunned Bloons, stacking with Lead, Fortified, and Camo bonuses (up to +16 shell / +8 MG on stunned Camo Fortified Leads). Bloon Crush keeps blimps continuously stunned.",
+    "sourceDetail": "Captain Churchill Lv. 15 / Lv. 18",
+    "targetDetail": "5-x-x Bloon Crush / 4-x-x Bloon Impact",
+    "chimpsLegal": true,
+    "tags": [
+      "stun",
+      "bonus-damage",
+      "combo"
+    ]
+  },
+  {
+    "id": "syn:benjamin__banana-farm__bank-hack",
+    "sourceId": "hero:benjamin",
+    "targetId": "tower:banana-farm",
+    "direction": "source-buffs-target",
+    "kind": "economy",
+    "strength": "S",
+    "title": "Benjamin Bank Hack + Monkey Banks",
+    "mechanism": "Bank Hack (Lv. 5) increases round-generated income of all Monkey Banks, IMF Loans, and Monkey-Nomics by +5% (+12% at Lv. 9). It does not affect the 15% end-of-round interest, only the generated bananas.",
+    "sourceDetail": "Benjamin Lv. 5 / Lv. 9",
+    "targetDetail": "x-3-x Monkey Bank / x-4-x IMF Loan / x-5-x Monkey-Nomics",
+    "chimpsLegal": false,
+    "tags": [
+      "economy",
+      "bank",
+      "farming"
+    ]
+  },
+  {
+    "id": "syn:benjamin__monkey-village__farming-caveat",
+    "sourceId": "hero:benjamin",
+    "targetId": "tower:monkey-village",
+    "direction": "combo",
+    "kind": "economy",
+    "strength": "A",
+    "title": "Benjamin + Monkeyopolis (Note: Trojan Caveat)",
+    "mechanism": "Benjamin's early cash snowballs into faster Farms and Monkeyopolis (x-x-5). However, Bloons Wiki notes his Lv. 7 Bloon Trojan actually loses cash on affected Bloons when combined with cash-per-pop boosts like Monkey Town (x-x-3).",
+    "sourceDetail": "Benjamin Lv. 1\u20136 (Lv. 7 Trojan caveat)",
+    "targetDetail": "x-x-5 Monkeyopolis / x-x-3 Monkey Town",
+    "chimpsLegal": false,
+    "tags": [
+      "economy",
+      "farming",
+      "anti-synergy-note"
+    ]
+  },
+  {
+    "id": "syn:benjamin__monkey-buccaneer__eco-snowball",
+    "sourceId": "hero:benjamin",
+    "targetId": "tower:monkey-buccaneer",
+    "direction": "combo",
+    "kind": "economy",
+    "strength": "A",
+    "title": "Benjamin + Merchantman / Trade Empire",
+    "mechanism": "Benjamin's early round cash ($90\u2013$250+) and Skimming ($1/$2 per spawned Bloon at Lv. 6/12) accelerate early Merchantmen into Favored Trades and Trade Empire without needing to spend cash on defense, plus Syphon Funding eases dense R40/R60/R80 waves.",
+    "sourceDetail": "Benjamin Lv. 1 / Lv. 6 / Lv. 10",
+    "targetDetail": "x-x-3 Merchantman / x-x-4 Favored Trades / x-x-5 Trade Empire",
+    "chimpsLegal": false,
+    "tags": [
+      "economy",
+      "farming",
+      "water"
+    ]
+  },
+  {
+    "id": "syn:benjamin__spike-factory__biohack",
+    "sourceId": "hero:benjamin",
+    "targetId": "tower:spike-factory",
+    "direction": "source-buffs-target",
+    "kind": "buff",
+    "strength": "B",
+    "title": "Benjamin Biohack + Perma-Spike / Spike Storm",
+    "mechanism": "Biohack (Lv. 3) gives up to 4 closest towers +1 damage for 6s (6 towers/+2 for 8s at Lv. 13, +3 for 9s at Lv. 19) with a 2s downtime. Placing Benjamin near a Perma-Spike or timing it with Spike Storm maximizes extra spike damage safely.",
+    "sourceDetail": "Benjamin Lv. 3 / Lv. 13 / Lv. 19",
+    "targetDetail": "x-4-x Spike Storm / x-x-5 Perma-Spike",
+    "chimpsLegal": false,
+    "tags": [
+      "buff",
+      "biohack",
+      "damage"
+    ]
+  },
+  {
+    "id": "syn:benjamin__sniper-monkey__eco-biohack",
+    "sourceId": "hero:benjamin",
+    "targetId": "tower:sniper-monkey",
+    "direction": "combo",
+    "kind": "economy",
+    "strength": "A",
+    "title": "Benjamin + Supply Drop / Elite Sniper",
+    "mechanism": "Supply Drop / Elite Sniper farming pairs cleanly with Benjamin's passive income and Syphon Funding (Lv. 10) to double/triple pop income on downgraded waves, while Biohack boosts fast-firing x-x-4/x-x-5 Snipers.",
+    "sourceDetail": "Benjamin Lv. 3 / Lv. 10 / Lv. 20",
+    "targetDetail": "x-4-x Supply Drop / x-5-x Elite Sniper / x-x-5 Elite Defender",
+    "chimpsLegal": false,
+    "tags": [
+      "economy",
+      "biohack",
+      "farming"
+    ]
+  },
+  {
+    "id": "syn:ezili__wizard-monkey__totem-pod",
+    "sourceId": "hero:ezili",
+    "targetId": "tower:wizard-monkey",
+    "direction": "source-buffs-target",
+    "kind": "buff",
+    "strength": "S",
+    "title": "Ezili Sacrificial Totem + Necromancer / Prince of Darkness",
+    "mechanism": "Sacrificial Totem (Lv. 7) grants all towers Camo, +1 pierce, +20% range, 0.85x CD, and +25% proj speed\u2014and gives Wizards an extra +1 pierce and 0.95x CD (0.8075x total, +23.8% speed). At Lv. 11, it also increases Undead Bloon pierce by +50% globally.",
+    "sourceDetail": "Ezili Lv. 7 / Lv. 11 / Lv. 16",
+    "targetDetail": "x-x-4 Necromancer / x-x-5 Prince of Darkness",
+    "chimpsLegal": false,
+    "tags": [
+      "wizard",
+      "necromancer",
+      "pierce",
+      "attack-speed"
+    ]
+  },
+  {
+    "id": "syn:ezili__monkey-sub__energizer",
+    "sourceId": "tower:monkey-sub",
+    "targetId": "hero:ezili",
+    "direction": "source-buffs-target",
+    "kind": "buff",
+    "strength": "S",
+    "title": "Energizer + Ezili (Lv. 20 MOAB Hex)",
+    "mechanism": "Energizer (5-x-x) provides +50% XP in range to unlock Lv. 20 BAD-destroying MOAB Hex much earlier, while globally reducing MOAB Hex, Heartstopper, and Sacrificial Totem cooldowns by 20%.",
+    "sourceDetail": "5-x-x Energizer",
+    "targetDetail": "Ezili Lv. 7 / Lv. 10 / Lv. 20",
+    "chimpsLegal": true,
+    "tags": [
+      "xp",
+      "cooldown",
+      "anti-bad",
+      "energizer"
+    ]
+  },
+  {
+    "id": "syn:ezili__mermonkey__double-totem",
+    "sourceId": "tower:mermonkey",
+    "targetId": "hero:ezili",
+    "direction": "source-buffs-target",
+    "kind": "buff",
+    "strength": "S",
+    "title": "The Final Harmonic + Ezili Double Totem",
+    "mechanism": "Per Bloons Wiki, combining The Final Harmonic (x-x-5 Mermonkey, -15% Hero ability CD and +15% Hero range) with Energizer reduces Ezili's Sacrificial Totem cooldown enough to keep TWO totems active simultaneously (especially at Lv. 16 when totems last 60s).",
+    "sourceDetail": "x-x-5 The Final Harmonic",
+    "targetDetail": "Ezili Lv. 7 / Lv. 10 / Lv. 16",
+    "chimpsLegal": false,
+    "tags": [
+      "cooldown",
+      "hero-buffer",
+      "totem"
+    ]
+  },
+  {
+    "id": "syn:ezili__super-monkey__heartstopper-totem",
+    "sourceId": "hero:ezili",
+    "targetId": "tower:super-monkey",
+    "direction": "source-buffs-target",
+    "kind": "buff",
+    "strength": "A",
+    "title": "Ezili Heartstopper & Totem + Sun Avatar",
+    "mechanism": "Heartstopper (Lv. 3) strips Purple immunity globally so Plasma-based Super Monkeys can shred Purple rushes, while Sacrificial Totem (Lv. 7) supplies Camo, +1 pierce, +20% range, 0.85x CD, and +25% proj speed to non-Camo Sun Avatars.",
+    "sourceDetail": "Ezili Lv. 3 / Lv. 7 / Lv. 12 / Lv. 16",
+    "targetDetail": "3-x-x Sun Avatar / 4-x-x Sun Temple",
+    "chimpsLegal": false,
+    "tags": [
+      "purple-strip",
+      "camo",
+      "attack-speed"
+    ]
+  },
+  {
+    "id": "syn:ezili__monkey-sub__nautic-siege-core",
+    "sourceId": "tower:monkey-sub",
+    "targetId": "hero:ezili",
+    "direction": "source-buffs-target",
+    "kind": "paragon",
+    "strength": "S",
+    "title": "Nautic Siege Core + Ezili (Freeplay)",
+    "mechanism": "Submerged Nautic Siege Core grants nearby Heroes x5 round XP, x6 base damage, x3 pierce (with +30% cooldown), and reduces Ezili's MOAB Hex cooldown by 20% (50% total if placed on water via Lord of the Abyss).",
+    "sourceDetail": "Monkey Sub Paragon (Nautic Siege Core)",
+    "targetDetail": "Ezili Lv. 20 MOAB Hex",
+    "chimpsLegal": false,
+    "tags": [
+      "paragon",
+      "freeplay",
+      "anti-bad",
+      "cooldown"
+    ]
+  },
+  {
+    "id": "syn:pat-fusty__tack-shooter__rallying-roar",
+    "sourceId": "hero:pat-fusty",
+    "targetId": "tower:tack-shooter",
+    "direction": "source-buffs-target",
+    "kind": "buff",
+    "strength": "S",
+    "title": "Pat Fusty Rallying Roar + Tack Zone",
+    "mechanism": "Rallying Roar grants +1/+2/+3 flat damage (Lv. 3/9/14) to every tack fired by Overdrive and The Tack Zone\u2014effectively multiplying Tack Zone's DPS massively because it fires 32 low-damage tacks per volley.",
+    "sourceDetail": "Pat Fusty Lv. 3 / Lv. 9 / Lv. 14",
+    "targetDetail": "x-x-4 Overdrive / x-x-5 The Tack Zone",
+    "chimpsLegal": true,
+    "tags": [
+      "flat-damage",
+      "multi-projectile",
+      "rallying-roar"
+    ]
+  },
+  {
+    "id": "syn:pat-fusty__ninja-monkey__rallying-roar",
+    "sourceId": "hero:pat-fusty",
+    "targetId": "tower:ninja-monkey",
+    "direction": "source-buffs-target",
+    "kind": "buff",
+    "strength": "S",
+    "title": "Pat Fusty Rallying Roar + Grandmaster Ninja",
+    "mechanism": "A Shinobi-buffed Grandmaster Ninja fires 8 shurikens at blistering speed; Pat's +1/+2/+3 Rallying Roar flat damage buff turns it into a devastating burst DPS engine against dense late-game rounds and BADs.",
+    "sourceDetail": "Pat Fusty Lv. 3 / Lv. 9 / Lv. 14",
+    "targetDetail": "5-x-x Grandmaster Ninja + x-3-x Shinobi Tactics",
+    "chimpsLegal": true,
+    "tags": [
+      "flat-damage",
+      "multi-projectile",
+      "rallying-roar"
+    ]
+  },
+  {
+    "id": "syn:pat-fusty__super-monkey__rallying-roar",
+    "sourceId": "hero:pat-fusty",
+    "targetId": "tower:super-monkey",
+    "direction": "source-buffs-target",
+    "kind": "buff",
+    "strength": "S",
+    "title": "Pat Fusty Rallying Roar + Sun Avatar",
+    "mechanism": "Sun Avatar fires 3 plasma beams rapidly at low base damage; Rallying Roar (Lv. 3/9/14) adds +1/+2/+3 flat damage per beam, multiplying its damage output substantially during tough waves.",
+    "sourceDetail": "Pat Fusty Lv. 3 / Lv. 9 / Lv. 14",
+    "targetDetail": "3-x-x Sun Avatar",
+    "chimpsLegal": true,
+    "tags": [
+      "flat-damage",
+      "multi-projectile",
+      "rallying-roar"
+    ]
+  },
+  {
+    "id": "syn:pat-fusty__ice-monkey__brittle-roar",
+    "sourceId": "hero:pat-fusty",
+    "targetId": "tower:ice-monkey",
+    "direction": "combo",
+    "kind": "debuff",
+    "strength": "S",
+    "title": "Pat Fusty + Embrittlement / Super Brittle",
+    "mechanism": "Stacks flat +damage from Super Brittle (+4) or Embrittlement (+1) with Pat's Rallying Roar (+3 at Lv. 14) on multi-projectile carries, while Pat's knocks/stuns hold Bloons inside the Ice Monkey's debuff radius.",
+    "sourceDetail": "Pat Fusty Lv. 3 / Lv. 9 / Lv. 14",
+    "targetDetail": "4-x-x Embrittlement / 5-x-x Super Brittle",
+    "chimpsLegal": true,
+    "tags": [
+      "flat-damage",
+      "debuff",
+      "stall"
+    ]
+  },
+  {
+    "id": "syn:pat-fusty__mermonkey__water-ink",
+    "sourceId": "hero:pat-fusty",
+    "targetId": "tower:mermonkey",
+    "direction": "combo",
+    "kind": "utility",
+    "strength": "A",
+    "title": "Pat Fusty + Mermonkey (Water & Stall)",
+    "mechanism": "Pat can be placed on water next to Mermonkeys (and on Lord of the Abyss ink platforms), while The Final Harmonic's trance stalls Bloons in Pat's short melee range and lowers Rallying Roar/Big Squeeze cooldowns by 15%.",
+    "sourceDetail": "Pat Fusty Lv. 1 / Lv. 3 / Lv. 10",
+    "targetDetail": "5-x-x Lord of the Abyss / x-x-5 The Final Harmonic",
+    "chimpsLegal": true,
+    "tags": [
+      "water",
+      "cooldown",
+      "stall"
+    ]
+  },
+  {
+    "id": "syn:pat-fusty__monkey-sub__water-energizer",
+    "sourceId": "tower:monkey-sub",
+    "targetId": "hero:pat-fusty",
+    "direction": "source-buffs-target",
+    "kind": "buff",
+    "strength": "A",
+    "title": "Energizer + Pat Fusty (Water Placement)",
+    "mechanism": "Because Pat Fusty can be placed directly in water, he receives Energizer's enhanced -40% water-tower ability cooldown reduction (instead of -20%), letting him spam Rallying Roar and Big Squeeze far more often.",
+    "sourceDetail": "5-x-x Energizer",
+    "targetDetail": "Pat Fusty (placed on water) Lv. 3 / Lv. 10 / Lv. 14",
+    "chimpsLegal": true,
+    "tags": [
+      "water",
+      "cooldown",
+      "xp",
+      "energizer"
+    ]
+  },
+  {
+    "id": "syn:adora__super-monkey__blood-sacrifice",
+    "sourceId": "hero:adora",
+    "targetId": "tower:super-monkey",
+    "direction": "source-buffs-target",
+    "kind": "buff",
+    "strength": "S",
+    "title": "Adora Blood Sacrifice + Sun Avatar / Temple / TSG",
+    "mechanism": "Blood Sacrifice (Lv. 7) buffs Adora plus all Sun Avatars, Sun Temples, and True Sun Gods in range (+10% range / -10% CD + 1% per $100 sacrificed, capping at +25%/-25% at $1,500 for 10s; at Lv. 20, caps at +50% range / -50% CD [2x speed] for 60s at $4,000). At Lv. 20 she also transforms with a TSG/VTSG.",
+    "sourceDetail": "Adora Lv. 7 / Lv. 20 Blood Sacrifice",
+    "targetDetail": "3-x-x Sun Avatar / 4-x-x Sun Temple / 5-x-x True Sun God / VTSG",
+    "chimpsLegal": true,
+    "tags": [
+      "temple",
+      "vtsg",
+      "attack-speed",
+      "freeplay"
+    ]
+  },
+  {
+    "id": "syn:adora__monkey-sub__energizer",
+    "sourceId": "tower:monkey-sub",
+    "targetId": "hero:adora",
+    "direction": "source-buffs-target",
+    "kind": "buff",
+    "strength": "S",
+    "title": "Energizer + Adora (Sacrifice XP)",
+    "mechanism": "Adora has the slowest XP curve (1.71x). Energizer (5-x-x) explicitly boosts XP earned from BOTH end-of-round AND Blood Sacrifice (4x cash spent -> 6x cash spent in XP!), plus reduces all three of her ability cooldowns by 20%.",
+    "sourceDetail": "5-x-x Energizer",
+    "targetDetail": "Adora Lv. 7 Blood Sacrifice / Lv. 20",
+    "chimpsLegal": true,
+    "tags": [
+      "xp",
+      "cooldown",
+      "sacrifice",
+      "energizer"
+    ]
+  },
+  {
+    "id": "syn:adora__monkey-sub__nautic-siege-core",
+    "sourceId": "tower:monkey-sub",
+    "targetId": "hero:adora",
+    "direction": "source-buffs-target",
+    "kind": "paragon",
+    "strength": "S",
+    "title": "Nautic Siege Core + Adora (Freeplay)",
+    "mechanism": "Explicitly noted on Energizer's Bloons Wiki page for Freeplay Adora: submerged Nautic Siege Core replaces Energizer for the final setup, granting Adora x5 XP, x6 base damage, x3 pierce (+30% cooldown), and cooldown reduction.",
+    "sourceDetail": "Monkey Sub Paragon (Nautic Siege Core)",
+    "targetDetail": "Adora Lv. 20 VTSG setup",
+    "chimpsLegal": false,
+    "tags": [
+      "paragon",
+      "freeplay",
+      "xp",
+      "damage"
+    ]
+  },
+  {
+    "id": "syn:adora__alchemist__brew-ball-of-light",
+    "sourceId": "hero:adora",
+    "targetId": "tower:alchemist",
+    "direction": "bidirectional",
+    "kind": "buff",
+    "strength": "A",
+    "title": "Alchemist Brew + Adora & Ball of Light",
+    "mechanism": "Acidic Mixture Dip and Berserker Brew affect both Adora's multi-bolt Divine Bolts AND her Lv. 10 Ball of Light orbiting laser (confirmed on Bloons Wiki), giving Ball of Light massive extra DPS.",
+    "sourceDetail": "Adora Lv. 1\u201320 / Lv. 10 Ball of Light",
+    "targetDetail": "2-x-x AMD / 3-x-x Berserker Brew / 4-x-x Stronger Stimulant",
+    "chimpsLegal": true,
+    "tags": [
+      "buff",
+      "ball-of-light",
+      "damage"
+    ]
+  },
+  {
+    "id": "syn:adora__monkey-village__camo-drums",
+    "sourceId": "hero:adora",
+    "targetId": "tower:monkey-village",
+    "direction": "combo",
+    "kind": "utility",
+    "strength": "A",
+    "title": "Monkey Village + Adora (Camo & Speed)",
+    "mechanism": "Adora has zero innate Camo detection at any level, making x-2-0 Radar Scanner essential alongside Jungle Drums (2-x-x) and Call to Arms/Homeland to scale her multi-bolt Divine Bolts and Blood-Sacrificed Sun Avatars.",
+    "sourceDetail": "Adora Lv. 1\u201320",
+    "targetDetail": "2-2-0 Village / x-4-x Call to Arms / x-5-x Homeland Defense",
+    "chimpsLegal": true,
+    "tags": [
+      "camo",
+      "attack-speed",
+      "sun-avatar"
+    ]
+  },
+  {
+    "id": "syn:adora__engineer-monkey__overclock",
+    "sourceId": "hero:adora",
+    "targetId": "tower:engineer-monkey",
+    "direction": "combo",
+    "kind": "buff",
+    "strength": "A",
+    "title": "Overclock / Ultraboost + Adora",
+    "mechanism": "Overclock (x-4-x) and Ultraboost (x-5-x) dramatically speed up Adora's Divine Bolt attack rate (note per Bloons Wiki: Overclock does NOT affect Ball of Light).",
+    "sourceDetail": "Adora Lv. 7\u201320 Divine Bolts",
+    "targetDetail": "x-4-x Overclock / x-5-x Ultraboost",
+    "chimpsLegal": true,
+    "tags": [
+      "overclock",
+      "attack-speed"
+    ]
+  },
+  {
+    "id": "syn:admiral-brickell__monkey-sub__naval-tactics",
+    "sourceId": "hero:admiral-brickell",
+    "targetId": "tower:monkey-sub",
+    "direction": "source-buffs-target",
+    "kind": "buff",
+    "strength": "S",
+    "title": "Brickell Naval Tactics + Monkey Sub Army",
+    "mechanism": "Lv. 4 passively grants +1 pierce to all water towers in range. Naval Tactics (Lv. 3) gives Monkey Subs ~51.5% attack speed (+100% at Lv. 16), plus +1 pierce & Normal damage (Lv. 5), Camo (Lv. 8), +1 damage (Lv. 14), and global range (Lv. 19)\u2014massively multiplying Sub Commander fleets.",
+    "sourceDetail": "Admiral Brickell Lv. 3 / Lv. 4 / Lv. 5 / Lv. 8 / Lv. 14 / Lv. 16 / Lv. 19",
+    "targetDetail": "x-x-4 Armor Piercing Darts / x-x-5 Sub Commander / 2-0-x Advanced Intel",
+    "chimpsLegal": true,
+    "tags": [
+      "water",
+      "naval-tactics",
+      "attack-speed",
+      "pierce"
+    ]
+  },
+  {
+    "id": "syn:admiral-brickell__monkey-sub__energizer",
+    "sourceId": "tower:monkey-sub",
+    "targetId": "hero:admiral-brickell",
+    "direction": "source-buffs-target",
+    "kind": "buff",
+    "strength": "S",
+    "title": "Energizer + Admiral Brickell",
+    "mechanism": "Explicitly highlighted on Energizer's Bloons Wiki page: Brickell is purely water-based, so Energizer cuts Naval Tactics, Blast Chain, and Mega Mine cooldowns by 40% (instead of 20%) while giving +50% XP in range toward Lv. 16 (+100% speed) and Lv. 19 (global Naval Tactics).",
+    "sourceDetail": "5-x-x Energizer",
+    "targetDetail": "Admiral Brickell Lv. 3 / Lv. 7 / Lv. 10 / Lv. 16 / Lv. 19",
+    "chimpsLegal": true,
+    "tags": [
+      "water",
+      "cooldown",
+      "xp",
+      "energizer"
+    ]
+  },
+  {
+    "id": "syn:admiral-brickell__monkey-buccaneer__naval-tactics",
+    "sourceId": "hero:admiral-brickell",
+    "targetId": "tower:monkey-buccaneer",
+    "direction": "source-buffs-target",
+    "kind": "buff",
+    "strength": "S",
+    "title": "Brickell Naval Tactics + Monkey Buccaneer",
+    "mechanism": "Monkey Buccaneers receive both Brickell's Lv. 4 +1 pierce aura and full Naval Tactics scaling (attack speed, Normal damage, Camo, +1 damage), turning Carrier Flagship, Aircraft Carrier, and Monkey Pirates into burst powerhouses.",
+    "sourceDetail": "Admiral Brickell Lv. 3 / Lv. 4 / Lv. 5 / Lv. 8 / Lv. 14 / Lv. 16 / Lv. 19",
+    "targetDetail": "4-x-x Aircraft Carrier / 5-x-x Carrier Flagship / x-4-x Monkey Pirates",
+    "chimpsLegal": true,
+    "tags": [
+      "water",
+      "naval-tactics",
+      "attack-speed",
+      "pierce"
+    ]
+  },
+  {
+    "id": "syn:admiral-brickell__mermonkey__naval-tactics-ink",
+    "sourceId": "hero:admiral-brickell",
+    "targetId": "tower:mermonkey",
+    "direction": "bidirectional",
+    "kind": "buff",
+    "strength": "S",
+    "title": "Brickell + Mermonkey (Naval Tactics & Ink Platform)",
+    "mechanism": "Starting at Lv. 8, Naval Tactics expands to amphibious towers placed on water\u2014including Mermonkeys\u2014granting them speed, Normal damage, pierce, Camo, and damage. In return, Lord of the Abyss (5-x-x) lets Brickell and Mega Mines deploy on land ink platforms.",
+    "sourceDetail": "Admiral Brickell Lv. 4 / Lv. 8 / Lv. 10 / Lv. 14 / Lv. 16",
+    "targetDetail": "5-x-x Lord of the Abyss / x-4-x Arctic Knight / x-5-x Popseidon",
+    "chimpsLegal": true,
+    "tags": [
+      "water",
+      "amphibious",
+      "naval-tactics"
+    ]
+  },
+  {
+    "id": "syn:admiral-brickell__ice-monkey__water-platform",
+    "sourceId": "hero:admiral-brickell",
+    "targetId": "tower:ice-monkey",
+    "direction": "bidirectional",
+    "kind": "buff",
+    "strength": "A",
+    "title": "Brickell Lv. 8+ + Water-Placed Ice Monkey",
+    "mechanism": "Ice Monkeys placed on water gain Brickell's Lv. 4 +1 pierce and Lv. 8+ Naval Tactics buff (speed, Normal damage, Camo, +1 dmg), while Arctic Wind's ice platform lets support land towers (Alchemist, Village, Super) sit next to Brickell.",
+    "sourceDetail": "Admiral Brickell Lv. 4 / Lv. 8 / Lv. 14 / Lv. 16",
+    "targetDetail": "x-3-x Arctic Wind / x-4-x Snowstorm / x-5-x Absolute Zero",
+    "chimpsLegal": true,
+    "tags": [
+      "water",
+      "amphibious",
+      "platform"
+    ]
+  },
+  {
+    "id": "syn:admiral-brickell__monkey-sub__nautic-siege-core",
+    "sourceId": "tower:monkey-sub",
+    "targetId": "hero:admiral-brickell",
+    "direction": "source-buffs-target",
+    "kind": "paragon",
+    "strength": "S",
+    "title": "Nautic Siege Core + Admiral Brickell",
+    "mechanism": "Submerged Nautic Siege Core grants water-placed Brickell 50% total ability cooldown reduction on Naval Tactics and Mega Mines (per Bloons Wiki: 20% global + 30% water-in-range), x6 base damage, x3 pierce (+30% CD), and x5 XP.",
+    "sourceDetail": "Monkey Sub Paragon (Nautic Siege Core)",
+    "targetDetail": "Admiral Brickell Lv. 3 / Lv. 10 / Lv. 19",
+    "chimpsLegal": false,
+    "tags": [
+      "paragon",
+      "water",
+      "cooldown",
+      "damage"
+    ]
+  },
+  {
+    "id": "syn:etienne__tack-shooter__global-camo",
+    "sourceId": "hero:etienne",
+    "targetId": "tower:tack-shooter",
+    "direction": "source-buffs-target",
+    "kind": "utility",
+    "strength": "S",
+    "title": "Etienne UAV Global Camo + Tack Shooter",
+    "mechanism": "Tack Shooters have zero native Camo detection. Etienne's Lv. 8 UAV grants permanent global Radar Scanner, letting Inferno Ring and Tack Zone skip x-2-0 Village taxes on multi-lane maps, plus Lv. 2/16 grants +10%/+20% range.",
+    "sourceDetail": "Etienne Lv. 2 / Lv. 8 / Lv. 16",
+    "targetDetail": "5-x-x Inferno Ring / x-5-x Super Maelstrom / x-x-5 Tack Zone",
+    "chimpsLegal": true,
+    "tags": [
+      "global-camo",
+      "range",
+      "village-save"
+    ]
+  },
+  {
+    "id": "syn:etienne__boomerang-monkey__global-camo",
+    "sourceId": "hero:etienne",
+    "targetId": "tower:boomerang-monkey",
+    "direction": "source-buffs-target",
+    "kind": "utility",
+    "strength": "A",
+    "title": "Etienne UAV Global Camo + Boomerang Monkey",
+    "mechanism": "Boomerang Monkeys have no native Camo upgrades. Etienne's Lv. 8 UAV gives Glaive Lord, Perma Charge, and MOAB Domination full DDT/Camo detection while Lv. 2/16 adds +10%/+20% range.",
+    "sourceDetail": "Etienne Lv. 2 / Lv. 8 / Lv. 16",
+    "targetDetail": "5-x-x Glaive Lord / x-5-x Perma Charge / x-x-5 MOAB Domination",
+    "chimpsLegal": true,
+    "tags": [
+      "global-camo",
+      "range",
+      "ddt-coverage"
+    ]
+  },
+  {
+    "id": "syn:etienne__bomb-shooter__global-camo",
+    "sourceId": "hero:etienne",
+    "targetId": "tower:bomb-shooter",
+    "direction": "source-buffs-target",
+    "kind": "utility",
+    "strength": "A",
+    "title": "Etienne UAV Global Camo + Bomb Shooter",
+    "mechanism": "Bomb Shooters lack Camo detection entirely. Etienne's Lv. 8 UAV lets Bloon Crush, MOAB Eliminator, and Bomb Blitz target Camo Bloons and DDTs (with Black popping/MIB) across the entire map.",
+    "sourceDetail": "Etienne Lv. 2 / Lv. 8 / Lv. 16",
+    "targetDetail": "5-x-x Bloon Crush / x-5-x MOAB Eliminator / x-x-5 Bomb Blitz",
+    "chimpsLegal": true,
+    "tags": [
+      "global-camo",
+      "range"
+    ]
+  },
+  {
+    "id": "syn:etienne__glue-gunner__global-camo",
+    "sourceId": "hero:etienne",
+    "targetId": "tower:glue-gunner",
+    "direction": "source-buffs-target",
+    "kind": "utility",
+    "strength": "S",
+    "title": "Etienne UAV Global Camo + Glue Gunner",
+    "mechanism": "Except for Glue Strike/Storm ability, Glue Gunners cannot hit Camo Bloons without external detection. Etienne's Lv. 8 UAV lets MOAB Glue, Relentless Glue, Super Glue, and Bloon Solver catch and slow DDTs anywhere on the map.",
+    "sourceDetail": "Etienne Lv. 8 / Lv. 16",
+    "targetDetail": "5-x-x The Bloon Solver / x-x-3 MOAB Glue / x-x-5 Super Glue",
+    "chimpsLegal": true,
+    "tags": [
+      "global-camo",
+      "ddt-coverage",
+      "stall"
+    ]
+  },
+  {
+    "id": "syn:etienne__alchemist__global-camo",
+    "sourceId": "hero:etienne",
+    "targetId": "tower:alchemist",
+    "direction": "source-buffs-target",
+    "kind": "utility",
+    "strength": "A",
+    "title": "Etienne UAV Global Camo + Alchemist",
+    "mechanism": "Alchemists have no Camo upgrades; Etienne's Lv. 8 UAV lets Unstable Concoction, Rubber to Gold, and Bloon Master Alchemist affect Camo Bloons and DDTs without needing a Village.",
+    "sourceDetail": "Etienne Lv. 8",
+    "targetDetail": "x-3-x Unstable Concoction / x-x-4 Rubber to Gold / x-x-5 BMA",
+    "chimpsLegal": true,
+    "tags": [
+      "global-camo",
+      "utility"
+    ]
+  },
+  {
+    "id": "syn:etienne__heli-pilot__global-camo",
+    "sourceId": "hero:etienne",
+    "targetId": "tower:heli-pilot",
+    "direction": "source-buffs-target",
+    "kind": "utility",
+    "strength": "A",
+    "title": "Etienne UAV Global Camo + Heli Pilot / Non-Camo Crosspath",
+    "mechanism": "Lv. 8 UAV frees Heli Pilots from buying x-2-x IFR for Camo detection, letting Apache Prime (5-0-2), Comanche Commander (2-0-5), and Downdraft (0-3-2) choose stronger damage/speed crosspaths.",
+    "sourceDetail": "Etienne Lv. 8",
+    "targetDetail": "5-0-2 Apache Prime / 2-0-5 Comanche Commander / 0-3-2 Downdraft",
+    "chimpsLegal": true,
+    "tags": [
+      "global-camo",
+      "crosspath-unlock"
+    ]
+  },
+  {
+    "id": "syn:sauda__glue-gunner__slowed-bonus",
+    "sourceId": "hero:sauda",
+    "targetId": "tower:glue-gunner",
+    "direction": "combo",
+    "kind": "debuff",
+    "strength": "S",
+    "title": "Sauda Lv. 11/17 Slow Bonus + Glue Gunner",
+    "mechanism": "Starting at Lv. 11, Sauda deals +2 bonus damage (+10 vs MOAB-Class) to slowed/mutator Bloons, rising to +3 (+11 vs MOAB-Class) at Lv. 17. Glue Gunners (MOAB Glue, Relentless Glue, Super Glue, Glue Storm) permanently activate this multiplier while holding Bloons in her melee range.",
+    "sourceDetail": "Sauda Lv. 11 / Lv. 17",
+    "targetDetail": "x-x-3 MOAB Glue / x-x-4 Relentless Glue / x-4-x Glue Strike / x-5-x Glue Storm",
+    "chimpsLegal": true,
+    "tags": [
+      "slow",
+      "bonus-damage",
+      "debuff"
+    ]
+  },
+  {
+    "id": "syn:sauda__bomb-shooter__stun-bonus",
+    "sourceId": "hero:sauda",
+    "targetId": "tower:bomb-shooter",
+    "direction": "combo",
+    "kind": "debuff",
+    "strength": "S",
+    "title": "Sauda Lv. 7/13 Stun Bonus + Bloon Impact / Crush",
+    "mechanism": "Starting at Lv. 7, Sauda deals +2 bonus damage (+20 vs MOAB-Class!) to stunned Bloons, rising to +3 (+21 vs MOAB-Class) at Lv. 13 with Normal damage. Bloon Impact and Bloon Crush repeatedly trigger this huge damage spike.",
+    "sourceDetail": "Sauda Lv. 7 / Lv. 13",
+    "targetDetail": "4-x-x Bloon Impact / 5-x-x Bloon Crush",
+    "chimpsLegal": true,
+    "tags": [
+      "stun",
+      "bonus-damage",
+      "anti-moab"
+    ]
+  },
+  {
+    "id": "syn:sauda__ice-monkey__frozen-brittle",
+    "sourceId": "hero:sauda",
+    "targetId": "tower:ice-monkey",
+    "direction": "combo",
+    "kind": "debuff",
+    "strength": "S",
+    "title": "Sauda + Ice Monkey (Slow/Debuff & Frozen Pop)",
+    "mechanism": "At Lv. 7+ (Shatter) and Lv. 13+ (Normal), Sauda pops Frozen Bloons effortlessly while Embrittlement/Super Brittle and Icicle Impale apply slows and mutators that trigger Sauda's Lv. 11/17 bonus damage (+2/+3, +10/+11 vs MOAB-Class).",
+    "sourceDetail": "Sauda Lv. 7 / Lv. 11 / Lv. 13 / Lv. 17",
+    "targetDetail": "4-x-x Embrittlement / 5-x-x Super Brittle / x-x-5 Icicle Impale",
+    "chimpsLegal": true,
+    "tags": [
+      "slow",
+      "debuff",
+      "bonus-damage"
+    ]
+  },
+  {
+    "id": "syn:sauda__alchemist__brew-amd",
+    "sourceId": "hero:sauda",
+    "targetId": "tower:alchemist",
+    "direction": "bidirectional",
+    "kind": "buff",
+    "strength": "S",
+    "title": "Sauda + Alchemist (AMD & Stronger Stimulant)",
+    "mechanism": "Sauda attacks extremely fast (0.45s -> 0.1s at Lv. 18) but lacks Lead popping until Lv. 13. AMD covers R28/R30/R59 Leads early, and Berserker Brew / Stronger Stimulant scale her fast melee slashes massively.",
+    "sourceDetail": "Sauda Lv. 1\u201318",
+    "targetDetail": "2-x-x AMD / 3-x-x Berserker Brew / 4-x-x Stronger Stimulant",
+    "chimpsLegal": true,
+    "tags": [
+      "buff",
+      "lead",
+      "attack-speed"
+    ]
+  },
+  {
+    "id": "syn:sauda__boomerang-monkey__moab-press-stun",
+    "sourceId": "hero:sauda",
+    "targetId": "tower:boomerang-monkey",
+    "direction": "combo",
+    "kind": "combo",
+    "strength": "A",
+    "title": "Sauda + MOAB Press / MOAB Domination",
+    "mechanism": "MOAB Press knockback and MOAB Domination explosions keep MOAB-Class Bloons pinned inside Sauda's short melee range while triggering her bonus damage against stunned/slowed Bloons.",
+    "sourceDetail": "Sauda Lv. 7 / Lv. 11 / Lv. 13 / Lv. 17",
+    "targetDetail": "x-x-4 MOAB Press / x-x-5 MOAB Domination",
+    "chimpsLegal": true,
+    "tags": [
+      "knockback",
+      "stall",
+      "bonus-damage"
+    ]
+  },
+  {
+    "id": "syn:psi__monkey-sub__energizer",
+    "sourceId": "tower:monkey-sub",
+    "targetId": "hero:psi",
+    "direction": "source-buffs-target",
+    "kind": "buff",
+    "strength": "S",
+    "title": "Energizer + Psi (Early Lv. 20 Scream)",
+    "mechanism": "Explicitly named on Energizer's Bloons Wiki page: Psi levels slowly (1.5x), and Energizer's +50% XP in range pushes Psi to Lv. 20\u2014unlocking ZOMG/DDT targeting and full-screen Psionic Scream\u2014while cutting Scream cooldown by 20%.",
+    "sourceDetail": "5-x-x Energizer",
+    "targetDetail": "Psi Lv. 10 / Lv. 16 / Lv. 20",
+    "chimpsLegal": true,
+    "tags": [
+      "xp",
+      "cooldown",
+      "energizer",
+      "ddt-coverage"
+    ]
+  },
+  {
+    "id": "syn:psi__sniper-monkey__maim-stall",
+    "sourceId": "hero:psi",
+    "targetId": "tower:sniper-monkey",
+    "direction": "combo",
+    "kind": "combo",
+    "strength": "A",
+    "title": "Psi + Maim / Cripple MOAB Sniper",
+    "mechanism": "Psi's psionic vibrations need time to pop high-HP blimps and cannot target BADs. Maim MOAB (4-x-x) and Cripple MOAB (5-x-x) stall blimps across the map while Psi cleanly deletes dense ZOMG/BFB/MOAB insides.",
+    "sourceDetail": "Psi Lv. 14 / Lv. 16 / Lv. 20",
+    "targetDetail": "4-x-x Maim MOAB / 5-x-x Cripple MOAB",
+    "chimpsLegal": true,
+    "tags": [
+      "stall",
+      "global",
+      "anti-moab"
+    ]
+  },
+  {
+    "id": "syn:psi__glue-gunner__stall-cleanup",
+    "sourceId": "hero:psi",
+    "targetId": "tower:glue-gunner",
+    "direction": "combo",
+    "kind": "combo",
+    "strength": "A",
+    "title": "Psi + MOAB Glue / Super Glue",
+    "mechanism": "MOAB Glue and Super Glue slow rushes while Psi's Split the Mind (Lv. 9/17) and Psionic Scream (Lv. 10/20) systematically erase the stalled blimps with zero child spawns.",
+    "sourceDetail": "Psi Lv. 9 / Lv. 10 / Lv. 17 / Lv. 20",
+    "targetDetail": "x-x-3 MOAB Glue / x-x-5 Super Glue",
+    "chimpsLegal": true,
+    "tags": [
+      "stall",
+      "cleanup",
+      "global"
+    ]
+  },
+  {
+    "id": "syn:psi__ice-monkey__impale-stall",
+    "sourceId": "hero:psi",
+    "targetId": "tower:ice-monkey",
+    "direction": "combo",
+    "kind": "combo",
+    "strength": "A",
+    "title": "Psi + Icicle Impale / Embrittlement",
+    "mechanism": "Embrittlement removes Lead immunity (even letting low-level Psi target Leads if stripped!), while Icicle Impale and Absolute Zero hold DDTs and dense MOAB waves for Psi's vibrations and Psionic Scream.",
+    "sourceDetail": "Psi Lv. 1\u201320",
+    "targetDetail": "4-x-x Embrittlement / x-5-x Absolute Zero / x-x-5 Icicle Impale",
+    "chimpsLegal": true,
+    "tags": [
+      "stall",
+      "immunity-strip",
+      "ddt-coverage"
+    ]
+  },
+  {
+    "id": "syn:psi__monkey-village__mib-early-lead-purple",
+    "sourceId": "hero:psi",
+    "targetId": "tower:monkey-village",
+    "direction": "combo",
+    "kind": "utility",
+    "strength": "B",
+    "title": "Psi + Monkey Intelligence Bureau",
+    "mechanism": "Confirmed on Bloons Wiki: granting Psi MIB (x-3-x) allows them to target Lead Bloons before Lv. 6 and Purple Bloons before Lv. 11 (though Psi cannot accept Acidic Mixture Dip).",
+    "sourceDetail": "Psi Lv. 1\u201310",
+    "targetDetail": "x-3-x Monkey Intelligence Bureau",
+    "chimpsLegal": true,
+    "tags": [
+      "mib",
+      "lead",
+      "purple-strip"
+    ]
+  },
+  {
+    "id": "syn:geraldo__dart-monkey__worn-heros-cape",
+    "sourceId": "hero:geraldo",
+    "targetId": "tower:dart-monkey",
+    "direction": "source-buffs-target",
+    "kind": "utility",
+    "strength": "S",
+    "title": "Geraldo Worn Hero's Cape (Dart -> Super Monkey)",
+    "mechanism": "Worn Hero's Cape (Lv. 6) converts any Tier <=2 Dart Monkey into an unupgraded Super Monkey capped at Tier 3\u2014keeping the Dart Monkey's tiny footprint for tight spots like Sun Avatar/Dark Knight clusters (note: Dart/Primary-only buffs are removed on conversion).",
+    "sourceDetail": "Geraldo Lv. 6 Worn Hero's Cape",
+    "targetDetail": "Tier <=2 Dart Monkey -> Tier <=3 Super Monkey",
+    "chimpsLegal": true,
+    "tags": [
+      "cape",
+      "footprint",
+      "sun-avatar"
+    ]
+  },
+  {
+    "id": "syn:geraldo__banana-farm__fertilizer",
+    "sourceId": "hero:geraldo",
+    "targetId": "tower:banana-farm",
+    "direction": "source-buffs-target",
+    "kind": "economy",
+    "strength": "S",
+    "title": "Geraldo Fertilizer & Rare Quincy Action Figure + Farm",
+    "mechanism": "Fertilizer (Lv. 9) boosts a targeted Banana Farm's cash production by +20% for 4 rounds (best on Banana Research Facility, Banana Central, and Monkey Wall Street end-of-round cash; does not affect abilities or Bank interest). Selling an early Rare Quincy Action Figure (Lv. 2) jumpstarts Farms.",
+    "sourceDetail": "Geraldo Lv. 2 Action Figure / Lv. 9 Fertilizer",
+    "targetDetail": "4-x-x Banana Research Facility / 5-x-x Banana Central / x-x-5 Monkey Wall Street",
+    "chimpsLegal": false,
+    "tags": [
+      "economy",
+      "farming",
+      "fertilizer",
+      "nft"
+    ]
+  },
+  {
+    "id": "syn:geraldo__sniper-monkey__pickles-fire-camo",
+    "sourceId": "hero:geraldo",
+    "targetId": "tower:sniper-monkey",
+    "direction": "source-buffs-target",
+    "kind": "buff",
+    "strength": "S",
+    "title": "Geraldo Pickles / Camo Potion / Gerry's Fire + Sniper",
+    "mechanism": "Middle-path Snipers (Bouncing Bullet / Supply Drop / Elite Sniper) excel with Jar of Pickles (+1 dmg / +1 Fortified at Lv. 16+, at -25% speed), See Invisibility Potion (Camo, +20% range Lv. 14, +1 Camo dmg Lv. 19), and Gerry's Fire (Lv. 8). Note: Sharpening Stone no longer boosts Bouncing Bullet's max bounces.",
+    "sourceDetail": "Geraldo Lv. 1 Pickles / Lv. 3 Camo / Lv. 8 Gerry's Fire / Lv. 16",
+    "targetDetail": "x-3-x Bouncing Bullet / x-4-x Supply Drop / x-5-x Elite Sniper",
+    "chimpsLegal": true,
+    "tags": [
+      "pickles",
+      "camo",
+      "gerrys-fire",
+      "sniper"
+    ]
+  },
+  {
+    "id": "syn:geraldo__tack-shooter__sharpening-pickles",
+    "sourceId": "hero:geraldo",
+    "targetId": "tower:tack-shooter",
+    "direction": "source-buffs-target",
+    "kind": "buff",
+    "strength": "S",
+    "title": "Geraldo Sharpening Stone & Pickles + Tack Zone",
+    "mechanism": "Sharpening Stone (Lv. 5/15) gives +1/+2 pierce to Sharp-damage Tack Shooters (Overdrive, Tack Zone, Blade Maelstrom), and Jar of Pickles (Lv. 1/16) adds +1 dmg (+1 Fortified at Lv. 16) to every tack in the volley.",
+    "sourceDetail": "Geraldo Lv. 1 Pickles / Lv. 5 & Lv. 15 Sharpening Stone",
+    "targetDetail": "x-x-4 Overdrive / x-x-5 Tack Zone / x-4-x Blade Maelstrom",
+    "chimpsLegal": true,
+    "tags": [
+      "sharpening-stone",
+      "pickles",
+      "pierce",
+      "sharp"
+    ]
+  },
+  {
+    "id": "syn:geraldo__ninja-monkey__sharpening-pickles",
+    "sourceId": "hero:geraldo",
+    "targetId": "tower:ninja-monkey",
+    "direction": "source-buffs-target",
+    "kind": "buff",
+    "strength": "A",
+    "title": "Geraldo Sharpening Stone & Pickles + Ninja",
+    "mechanism": "First-path Ninjas (Bloonjitsu / Grandmaster Ninja) deal Sharp damage with massive projectile counts, gaining strong DPS scaling from Sharpening Stone (+1/+2 pierce) and Jar of Pickles (+1 dmg, +1 Fortified at Lv. 16).",
+    "sourceDetail": "Geraldo Lv. 1 / Lv. 5 / Lv. 15 / Lv. 16",
+    "targetDetail": "4-x-x Bloonjitsu / 5-x-x Grandmaster Ninja",
+    "chimpsLegal": true,
+    "tags": [
+      "sharpening-stone",
+      "pickles",
+      "pierce"
+    ]
+  },
+  {
+    "id": "syn:geraldo__monkey-ace__paragon-power-totem",
+    "sourceId": "hero:geraldo",
+    "targetId": "tower:monkey-ace",
+    "direction": "source-buffs-target",
+    "kind": "paragon",
+    "strength": "S",
+    "title": "Geraldo Paragon Power Totems + Paragons",
+    "mechanism": "Paragon Power Totems (Lv. 20) sacrifice themselves when any Paragon is created to add 2,000 Paragon Power each\u2014making Degree 100 solo Paragons possible (most cost-effective on high-cost Paragons like Goliath Doomship above $260k).",
+    "sourceDetail": "Geraldo Lv. 20 Paragon Power Totem",
+    "targetDetail": "Monkey Ace Paragon (Goliath Doomship) & all expensive Paragons",
+    "chimpsLegal": false,
+    "tags": [
+      "paragon",
+      "boss",
+      "degree-100"
+    ]
+  },
+  {
+    "id": "syn:geraldo__monkey-village__rejuv-homeland",
+    "sourceId": "hero:geraldo",
+    "targetId": "tower:monkey-village",
+    "direction": "source-buffs-target",
+    "kind": "utility",
+    "strength": "S",
+    "title": "Geraldo Rejuv Potion + Homeland / Key Abilities",
+    "mechanism": "Rejuv Potion (Lv. 11) instantly resets ALL non-Paragon Activated and Passive Ability cooldowns on screen (such as Homeland Defense, Bloon Sabotage, Absolute Zero, or Spike Storm) and restores up to 50 lives.",
+    "sourceDetail": "Geraldo Lv. 11 Rejuv Potion",
+    "targetDetail": "x-5-x Homeland Defense / x-4-x Call to Arms",
+    "chimpsLegal": true,
+    "tags": [
+      "cooldown-reset",
+      "rejuv-potion",
+      "boss"
+    ]
+  },
+  {
+    "id": "syn:corvus__wizard-monkey__dark-ritual-graveyard",
+    "sourceId": "hero:corvus",
+    "targetId": "tower:wizard-monkey",
+    "direction": "bidirectional",
+    "kind": "combo",
+    "strength": "S",
+    "title": "Corvus Lv. 12 Dark Ritual + Necromancer / PoD Graveyards",
+    "mechanism": "Starting at Lv. 12, Corvus's Dark Ritual (Lv. 10) siphons 10% of the Graveyard points from nearby Necromancer, Prince of Darkness, or Magus Perfectus towers and converts them directly into Mana (does not stack across multiple Graveyards; Necromancer takes priority).",
+    "sourceDetail": "Corvus Lv. 10 / Lv. 12 Dark Ritual",
+    "targetDetail": "x-x-4 Necromancer / x-x-5 Prince of Darkness / Magus Perfectus",
+    "chimpsLegal": true,
+    "tags": [
+      "mana",
+      "graveyard",
+      "wizard"
+    ]
+  },
+  {
+    "id": "syn:corvus__mermonkey__abyss-pierce-spirit",
+    "sourceId": "tower:mermonkey",
+    "targetId": "hero:corvus",
+    "direction": "source-buffs-target",
+    "kind": "buff",
+    "strength": "A",
+    "title": "Abyss Dweller + Corvus Spirit Pierce",
+    "mechanism": "Corvus's Spirit is a sub-tower immune to Alchemist/Overclock/Jungle Drums speed buffs, BUT Bloons Wiki explicitly confirms it CAN receive the pierce bonus from Abyss Dweller (3-x-x+ Mermonkey) as well as Radar Scanner and Monkey Town.",
+    "sourceDetail": "3-x-x Abyss Dweller / 4-x-x / 5-x-x Lord of the Abyss",
+    "targetDetail": "Corvus Spirit sub-tower",
+    "chimpsLegal": true,
+    "tags": [
+      "sub-tower",
+      "pierce",
+      "spirit"
+    ]
+  },
+  {
+    "id": "syn:corvus__alchemist__dark-ritual-brew",
+    "sourceId": "tower:alchemist",
+    "targetId": "hero:corvus",
+    "direction": "source-buffs-target",
+    "kind": "buff",
+    "strength": "B",
+    "title": "Berserker Brew + Corvus Dark Ritual (Not Spirit)",
+    "mechanism": "Confirmed on Bloons Wiki: while Alchemist Brews do NOT buff Corvus's Spirit sub-tower, Berserker Brew DOES affect his Lv. 10 Dark Ritual aura\u2014boosting its Plasma damage and resulting Mana generation.",
+    "sourceDetail": "3-x-x Berserker Brew / 4-x-x Stronger Stimulant",
+    "targetDetail": "Corvus Lv. 10 Dark Ritual",
+    "chimpsLegal": true,
+    "tags": [
+      "dark-ritual",
+      "mana",
+      "buff"
+    ]
+  },
+  {
+    "id": "syn:corvus__desperado__soul-barrier-nomad",
+    "sourceId": "hero:corvus",
+    "targetId": "tower:desperado",
+    "direction": "combo",
+    "kind": "combo",
+    "strength": "A",
+    "title": "Corvus Soul Barrier + Nomad Desperado",
+    "mechanism": "Per Bloons Wiki's Corvus update history, Soul Barrier (Lv. 4) Mana lives now allow life-loss effects to trigger when consumed\u2014letting bottom-path Nomad (x-x-2+) Desperado gain its range/attack-speed proc without losing real lives.",
+    "sourceDetail": "Corvus Lv. 4 Soul Barrier",
+    "targetDetail": "x-x-2 Nomad / x-x-3 Enforcer / x-x-4 Avenger / x-x-5 Desert Phantom",
+    "chimpsLegal": true,
+    "tags": [
+      "life-loss-trigger",
+      "soul-barrier",
+      "desperado"
+    ]
+  },
+  {
+    "id": "syn:corvus__spike-factory__cleanup-net",
+    "sourceId": "hero:corvus",
+    "targetId": "tower:spike-factory",
+    "direction": "combo",
+    "kind": "utility",
+    "strength": "S",
+    "title": "Corvus + Perma-Spike / Spiked Mines Cleanup",
+    "mechanism": "Explicitly recommended on Corvus's Bloons Wiki strategy section: because Corvus relies on spell micromanagement and falls off after mid-game (since Nourishment now gives Cash instead of XP), Perma-Spike or Spiked Mines provide a reliable safety net.",
+    "sourceDetail": "Corvus Lv. 1\u201320",
+    "targetDetail": "4-x-x Spiked Mines / x-x-5 Perma-Spike",
+    "chimpsLegal": true,
+    "tags": [
+      "cleanup",
+      "safety-net",
+      "chimps"
+    ]
+  },
+  {
+    "id": "syn:rosalia__tack-shooter__tinker-target",
+    "sourceId": "hero:rosalia",
+    "targetId": "tower:tack-shooter",
+    "direction": "source-buffs-target",
+    "kind": "buff",
+    "strength": "S",
+    "title": "Rosalia Tinker Target + Tack Shooter",
+    "mechanism": "In workshop range: Lv. 4 grants +1 pierce (huge on Overdrive/Tack Zone); Lv. 6 gives 10% upgrade discounts; Lv. 11/17 grants Spark of Brilliance stacks per $5k spent; Lv. 20 Repurposed Parts discounts Tier 5s up to 30% total (note v58.1 bug: Lv. 16 -15% CD reduction is currently unimplemented).",
+    "sourceDetail": "Rosalia Lv. 4 / Lv. 6 / Lv. 11 / Lv. 17 / Lv. 20",
+    "targetDetail": "x-x-4 Overdrive / x-x-5 Tack Zone / 5-x-x Inferno Ring / x-5-x Super Maelstrom",
+    "chimpsLegal": true,
+    "tags": [
+      "tinker-target",
+      "pierce",
+      "discount"
+    ]
+  },
+  {
+    "id": "syn:rosalia__monkey-sub__tinker-energizer",
+    "sourceId": "hero:rosalia",
+    "targetId": "tower:monkey-sub",
+    "direction": "bidirectional",
+    "kind": "buff",
+    "strength": "S",
+    "title": "Rosalia Tinker Target + Monkey Sub (Energizer)",
+    "mechanism": "Monkey Subs receive +1 pierce (Lv. 4), 10% discount (Lv. 6), and up to 30% Tier 5 discount (Lv. 20). Discounting Energizer (5-x-x) lets Rosalia level up fast enough to hit Lv. 20 Repurposed Parts and boosts her own ability uptime.",
+    "sourceDetail": "Rosalia Lv. 4 / Lv. 6 / Lv. 11 / Lv. 20",
+    "targetDetail": "5-x-x Energizer / x-x-5 Sub Commander",
+    "chimpsLegal": true,
+    "tags": [
+      "tinker-target",
+      "discount",
+      "xp",
+      "energizer"
+    ]
+  },
+  {
+    "id": "syn:rosalia__monkey-ace__tinker-flying-fortress",
+    "sourceId": "hero:rosalia",
+    "targetId": "tower:monkey-ace",
+    "direction": "source-buffs-target",
+    "kind": "buff",
+    "strength": "S",
+    "title": "Rosalia Tinker Target + Monkey Ace",
+    "mechanism": "Monkey Aces gain +1 pierce (Lv. 4), 10% discount (Lv. 6, up to 30% on Tier 5 at Lv. 20), and +20% flight speed (Lv. 6, useful on Wingmonkey). Per Bloons Wiki, her discount makes expensive Flying Fortress saveups viable in CHIMPS.",
+    "sourceDetail": "Rosalia Lv. 4 / Lv. 6 / Lv. 11 / Lv. 20",
+    "targetDetail": "x-4-x Ground Zero / x-5-x Tsar Bomba / x-x-4 Spectre / x-x-5 Flying Fortress",
+    "chimpsLegal": true,
+    "tags": [
+      "tinker-target",
+      "discount",
+      "flight-speed",
+      "chimps"
+    ]
+  },
+  {
+    "id": "syn:rosalia__heli-pilot__tinker-flight",
+    "sourceId": "hero:rosalia",
+    "targetId": "tower:heli-pilot",
+    "direction": "source-buffs-target",
+    "kind": "buff",
+    "strength": "S",
+    "title": "Rosalia Tinker Target + Heli Pilot",
+    "mechanism": "Heli Pilots get +1 pierce (Lv. 4), 10% upgrade discount (Lv. 6, up to 30% T5 at Lv. 20), and +20% flight speed (Lv. 6), alleviating multi-lane travel delays while accelerating Apache Prime and Support Chinook saveups.",
+    "sourceDetail": "Rosalia Lv. 4 / Lv. 6 / Lv. 11 / Lv. 20",
+    "targetDetail": "5-x-x Apache Prime / x-4-x Support Chinook / x-x-5 Comanche Commander",
+    "chimpsLegal": true,
+    "tags": [
+      "tinker-target",
+      "discount",
+      "flight-speed"
+    ]
+  },
+  {
+    "id": "syn:rosalia__spike-factory__tinker-discount",
+    "sourceId": "hero:rosalia",
+    "targetId": "tower:spike-factory",
+    "direction": "source-buffs-target",
+    "kind": "buff",
+    "strength": "A",
+    "title": "Rosalia Tinker Target + Spike Factory",
+    "mechanism": "Spike Factories gain +1 pierce (Lv. 4) to boost DPS on MOAB SHREDR and tanking on Long Life Spikes, plus 10% discount (Lv. 6, up to 30% T5 at Lv. 20) to save into Carpet of Spikes, Super Mines, or Perma-Spike.",
+    "sourceDetail": "Rosalia Lv. 4 / Lv. 6 / Lv. 11 / Lv. 20",
+    "targetDetail": "x-3-x MOAB SHREDR / x-5-x Carpet of Spikes / x-x-3+ Long Life / x-x-5 Perma-Spike",
+    "chimpsLegal": true,
+    "tags": [
+      "tinker-target",
+      "pierce",
+      "discount"
+    ]
+  },
+  {
+    "id": "syn:rosalia__bloonscrapper__tinker-vac",
+    "sourceId": "hero:rosalia",
+    "targetId": "tower:bloonscrapper",
+    "direction": "source-buffs-target",
+    "kind": "buff",
+    "strength": "S",
+    "title": "Rosalia Tinker Target + Bloonscrapper",
+    "mechanism": "Bloonscrappers are full Tinker Targets: Lv. 4 adds +1 suction pierce, Lv. 6 gives 10% discount plus +20% flight speed to bottom-path All-Terrain Vac (x-x-3) and higher, and Lv. 20 discounts Tier 5s up to 30% total\u2014directly accelerating Roving Instrument Of Termination.",
+    "sourceDetail": "Rosalia Lv. 4 / Lv. 6 / Lv. 11 / Lv. 20",
+    "targetDetail": "x-x-3 All-Terrain Vac / x-x-4 Red-Activated Grind Engine / x-x-5 Roving Instrument Of Termination",
+    "chimpsLegal": true,
+    "tags": [
+      "tinker-target",
+      "bloonscrapper",
+      "discount",
+      "flight-speed"
+    ]
+  },
+  {
+    "id": "syn:rosalia__super-monkey__tinker-anti-bloon",
+    "sourceId": "hero:rosalia",
+    "targetId": "tower:super-monkey",
+    "direction": "source-buffs-target",
+    "kind": "buff",
+    "strength": "A",
+    "title": "Rosalia Lv. 17 Tinker Target + Tech Terror / Anti-Bloon",
+    "mechanism": "At Lv. 17, Rosalia adds Tech Terror (x-4-x) and The Anti-Bloon (x-5-x) to Tinker Targets (granting +1 pierce, 10% discount, up to 30% T5 discount at Lv. 20, and Spark of Brilliance stacks). Tier 4+ Dartling Gunners also join at Lv. 17.",
+    "sourceDetail": "Rosalia Lv. 17 / Lv. 20",
+    "targetDetail": "x-4-x Tech Terror / x-5-x The Anti-Bloon",
+    "chimpsLegal": true,
+    "tags": [
+      "tinker-target",
+      "discount",
+      "late-game"
+    ]
+  },
+  {
+    "id": "syn:rosalia__dartling-gunner__tinker-t4",
+    "sourceId": "hero:rosalia",
+    "targetId": "tower:dartling-gunner",
+    "direction": "source-buffs-target",
+    "kind": "buff",
+    "strength": "A",
+    "title": "Rosalia Lv. 17 Tinker Target + Tier 4+ Dartling Gunners",
+    "mechanism": "At Lv. 17, Tier 4 and Tier 5 Dartling Gunners become Tinker Targets in workshop range, receiving +1 pierce, 10% discount (up to 30% on Tier 5s at Lv. 20), and contributing to Spark of Brilliance's expanded 20-stack cap (+100% speed).",
+    "sourceDetail": "Rosalia Lv. 17 / Lv. 20",
+    "targetDetail": "4+-x-x Plasma Accelerator / Ray of Doom / x-4+-x Rocket Storm / MAD / x-x-4+ BADS / BEZ",
+    "chimpsLegal": true,
+    "tags": [
+      "tinker-target",
+      "discount",
+      "late-game"
+    ]
+  },
+  {
+    "id": "syn:silas__ice-monkey__core-synergy",
+    "sourceId": "hero:silas",
+    "targetId": "tower:ice-monkey",
+    "direction": "bidirectional",
+    "kind": "buff",
+    "strength": "S",
+    "title": "Silas + Ice Monkey (Fragments, Freeze, Extra T5)",
+    "mechanism": "Deep flagship synergy: Lv. 2/9/14/16/17/19 nearby Ice Monkeys spawn orbiting Ice Fragments (up to 9 on T3+); Lv. 5/20 global +50%/+150% freeze duration & 50%/100% White/Zebra immunity strip (Lv. 13); Lv. 6 Silas attacks through ANY Ice Monkey's range; Lv. 7 Frozen Cascade blasts from up to 9 nearest Ice/Coldchain towers; Lv. 8 global +5 range & +5% XP/round per T3+ Ice (cap +50%); Lv. 13 15% T5 discount and permits a 2nd copy of a Tier 5 Ice Monkey (e.g. double Super Brittle).",
+    "sourceDetail": "Silas Lv. 2 / Lv. 5 / Lv. 6 / Lv. 7 / Lv. 8 / Lv. 13 / Lv. 14\u201320",
+    "targetDetail": "5-x-x Super Brittle / x-5-x Absolute Zero / x-x-4 Icicles / x-x-5 Icicle Impale",
+    "chimpsLegal": true,
+    "tags": [
+      "ice",
+      "freeze",
+      "white-strip",
+      "extra-t5",
+      "discount",
+      "xp"
+    ]
+  },
+  {
+    "id": "syn:silas__skywarden__coldchain-synergy",
+    "sourceId": "hero:silas",
+    "targetId": "tower:skywarden",
+    "direction": "bidirectional",
+    "kind": "buff",
+    "strength": "S",
+    "title": "Silas + Coldchain Skywarden",
+    "mechanism": "Per live Bloons Wiki: Coldchain (x-x-3+) Skywardens receive Silas's Lv. 5/20 freeze duration (+50%/+150%), Lv. 5/13 White/Zebra immunity strip, Lv. 7 Frozen Cascade ice blasts, Lv. 8 global +10% range boost, AND count toward Silas's Lv. 8 +5% bonus XP/round (cap +50%). Rime also adds +1/+5 damage to Cold/Frigid/Shatter/Glacier attacks.",
+    "sourceDetail": "Silas Lv. 5 / Lv. 7 / Lv. 8 / Lv. 13 / Lv. 18 / Lv. 20",
+    "targetDetail": "x-x-3 Coldchain / x-x-4 Frozen Verdict / x-x-5 Winter's Mercy",
+    "chimpsLegal": true,
+    "tags": [
+      "skywarden",
+      "coldchain",
+      "freeze",
+      "range",
+      "xp"
+    ]
+  },
+  {
+    "id": "syn:silas__mermonkey__freeze-duration",
+    "sourceId": "hero:silas",
+    "targetId": "tower:mermonkey",
+    "direction": "source-buffs-target",
+    "kind": "buff",
+    "strength": "A",
+    "title": "Silas Freeze Buff + Middle-Path Mermonkey",
+    "mechanism": "Confirmed on Silas's Bloons Wiki page: his Lv. 5/20 global freeze-duration buff (+50% / +150%) and White/Zebra immunity strip apply directly to Tidal Chill (x-2-x), Riptide Champion (x-3-x), Arctic Knight (x-4-x), and Popseidon (x-5-x). Rime also boosts Frigid/Glacier/Cold damage by +1 (+5 at Lv. 18).",
+    "sourceDetail": "Silas Lv. 5 / Lv. 13 / Lv. 18 / Lv. 20",
+    "targetDetail": "x-2-x Tidal Chill / x-3-x Riptide Champion / x-4-x Arctic Knight / x-5-x Popseidon",
+    "chimpsLegal": true,
+    "tags": [
+      "freeze",
+      "mermonkey",
+      "rime",
+      "white-strip"
+    ]
+  },
+  {
+    "id": "syn:silas__druid__ball-lightning-freeze",
+    "sourceId": "hero:silas",
+    "targetId": "tower:druid",
+    "direction": "source-buffs-target",
+    "kind": "buff",
+    "strength": "A",
+    "title": "Silas Freeze Buff + Ball Lightning / Monarch of Storms",
+    "mechanism": "Confirmed on Silas's Bloons Wiki page: his Lv. 5/20 global freeze duration buff (+50% / +150%) and White/Zebra immunity strip extend to Ball Lightning (4-x-x) and Monarch of Storms (5-x-x) freeze attacks.",
+    "sourceDetail": "Silas Lv. 5 / Lv. 13 / Lv. 20",
+    "targetDetail": "4-x-x Ball Lightning / 5-x-x Monarch of Storms",
+    "chimpsLegal": true,
+    "tags": [
+      "freeze",
+      "druid",
+      "stall"
+    ]
+  },
+  {
+    "id": "syn:silas__engineer-monkey__cold-sentries",
+    "sourceId": "hero:silas",
+    "targetId": "tower:engineer-monkey",
+    "direction": "source-buffs-target",
+    "kind": "buff",
+    "strength": "B",
+    "title": "Silas Freeze Buff + Sentry Expert Cold Sentries",
+    "mechanism": "Confirmed on Silas's Bloons Wiki page: his Lv. 5/20 global +50%/+150% freeze duration buff applies directly to the Cold Sentries spawned by Sentry Expert (4-x-x Engineer Monkey), plus Rime adds bonus ice damage.",
+    "sourceDetail": "Silas Lv. 5 / Lv. 13 / Lv. 20",
+    "targetDetail": "4-x-x Sentry Expert (Cold Sentries)",
+    "chimpsLegal": true,
+    "tags": [
+      "freeze",
+      "sentries",
+      "stall"
+    ]
+  },
+  {
+    "id": "syn:silas__spike-factory__bad-coverage",
+    "sourceId": "hero:silas",
+    "targetId": "tower:spike-factory",
+    "direction": "combo",
+    "kind": "utility",
+    "strength": "S",
+    "title": "Silas + Carpet of Spikes (BAD Coverage)",
+    "mechanism": "Silas and Ice Monkeys dominate Ceramics and DDTs, but Rime, Ice Walls, and Frozen Burial cannot affect BADs. Bloons Wiki explicitly recommends pairing Silas with high single-target BAD killers like Carpet of Spikes (or First Strike / MOAB Eliminator).",
+    "sourceDetail": "Silas Lv. 1\u201320",
+    "targetDetail": "x-5-x Carpet of Spikes",
+    "chimpsLegal": true,
+    "tags": [
+      "anti-bad",
+      "combo",
+      "chimps"
+    ]
+  },
+  {
+    "id": "syn:dan-d-monke__sniper-monkey__rabble-elite-defender",
+    "sourceId": "hero:dan-d-monke",
+    "targetId": "tower:sniper-monkey",
+    "direction": "source-buffs-target",
+    "kind": "combo",
+    "strength": "S",
+    "title": "Dan D'Monke Rabble Rouser + Elite Defender",
+    "mechanism": "Rabble Rouser (Dan D'Monke Lv. 10) triggers passive life-loss abilities on demand\u2014even in CHIMPS! Elite Defender (x-x-5) immediately gains its 4x attack speed Retaliation proc AND multiplicative 1.5x damage (at -17% attack speed) plus stun immunity for 10s.",
+    "sourceDetail": "Dan D'Monke Lv. 10 / Lv. 17 Rabble Rouser",
+    "targetDetail": "x-x-5 Elite Defender",
+    "chimpsLegal": true,
+    "tags": [
+      "life-loss-trigger",
+      "rabble-rouser",
+      "multiplicative-damage",
+      "chimps"
+    ]
+  },
+  {
+    "id": "syn:dan-d-monke__bomb-shooter__rabble-bomb-blitz",
+    "sourceId": "hero:dan-d-monke",
+    "targetId": "tower:bomb-shooter",
+    "direction": "source-buffs-target",
+    "kind": "combo",
+    "strength": "S",
+    "title": "Dan D'Monke Rabble Rouser + Bomb Blitz",
+    "mechanism": "Rabble Rouser (Lv. 10) activates Bomb Blitz's (x-x-5) screen-clearing Bomb Storm passive ability on demand without leaking a life, turning Bomb Blitz into an active nuke even in CHIMPS while granting 1.5x multiplicative damage.",
+    "sourceDetail": "Dan D'Monke Lv. 10 / Lv. 17 Rabble Rouser",
+    "targetDetail": "x-x-5 Bomb Blitz",
+    "chimpsLegal": true,
+    "tags": [
+      "life-loss-trigger",
+      "rabble-rouser",
+      "nuke",
+      "chimps"
+    ]
+  },
+  {
+    "id": "syn:dan-d-monke__desperado__rabble-nomad",
+    "sourceId": "hero:dan-d-monke",
+    "targetId": "tower:desperado",
+    "direction": "source-buffs-target",
+    "kind": "combo",
+    "strength": "S",
+    "title": "Dan D'Monke Rabble Rouser + Nomad Desperado",
+    "mechanism": "Explicitly highlighted on Dan D'Monke's Bloons Wiki page: Rabble Rouser (Lv. 10) triggers Nomad (x-x-2+) Desperado's life-loss range and attack-speed passive safely on CHIMPS, while multiplying its high-damage shots by 1.5x.",
+    "sourceDetail": "Dan D'Monke Lv. 10 / Lv. 17 Rabble Rouser",
+    "targetDetail": "x-x-2 Nomad / x-x-3 Enforcer / x-x-4 Avenger / x-x-5 The Desert Phantom",
+    "chimpsLegal": true,
+    "tags": [
+      "life-loss-trigger",
+      "rabble-rouser",
+      "desperado",
+      "chimps"
+    ]
+  },
+  {
+    "id": "syn:dan-d-monke__heli-pilot__reposition-downdraft",
+    "sourceId": "hero:dan-d-monke",
+    "targetId": "tower:heli-pilot",
+    "direction": "bidirectional",
+    "kind": "utility",
+    "strength": "A",
+    "title": "Dan D'Monke Reposition & Blowback Buff + Heli Pilot",
+    "mechanism": "Dan D'Monke's Lv. 7 Reposition acts as an instant, free substitute for Support Chinook (x-4-x) repositioning (note: cannot move landing pads/heavy units/Beast Handlers/Paragons), while Lv. 15's global +40% blowback distance empowers Downdraft (x-3-x).",
+    "sourceDetail": "Dan D'Monke Lv. 7 Reposition / Lv. 15 Blowback Buff",
+    "targetDetail": "x-3-x Downdraft / x-4-x Support Chinook",
+    "chimpsLegal": true,
+    "tags": [
+      "reposition",
+      "blowback",
+      "utility"
+    ]
+  },
+  {
+    "id": "syn:dan-d-monke__ninja-monkey__blowback-distraction",
+    "sourceId": "hero:dan-d-monke",
+    "targetId": "tower:ninja-monkey",
+    "direction": "source-buffs-target",
+    "kind": "buff",
+    "strength": "A",
+    "title": "Dan D'Monke Lv. 15 Blowback Buff + Distraction Ninja",
+    "mechanism": "Starting at Lv. 15, both Dan D'Monke and The Masqued Macaque globally increase the minimum and maximum blowback distance of ALL towers on the map by +40%\u2014greatly boosting Distraction (x-x-1+) Ninjas.",
+    "sourceDetail": "Dan D'Monke Lv. 15 Blowback Buff",
+    "targetDetail": "x-x-1 Distraction / x-3-1 Shinobi Distraction",
+    "chimpsLegal": true,
+    "tags": [
+      "blowback",
+      "stall",
+      "distraction"
+    ]
+  },
+  {
+    "id": "syn:dan-d-monke__druid__blowback-tornado",
+    "sourceId": "hero:dan-d-monke",
+    "targetId": "tower:druid",
+    "direction": "source-buffs-target",
+    "kind": "buff",
+    "strength": "A",
+    "title": "Dan D'Monke Lv. 15 Blowback Buff + Druid of the Storm / Monarch of Storms",
+    "mechanism": "Dan D'Monke's Lv. 15 global +40% blowback distance buff enhances wind/distraction pushback across the map, magnifying Druid of the Storm (3-x-x), Ball Lightning (4-x-x), and Monarch of Storms (5-x-x) knockback control.",
+    "sourceDetail": "Dan D'Monke Lv. 15 Blowback Buff",
+    "targetDetail": "3-x-x Druid of the Storm / 4-x-x Ball Lightning / 5-x-x Monarch of Storms",
+    "chimpsLegal": true,
+    "tags": [
+      "blowback",
+      "stall",
+      "wind"
+    ]
+  },
+  {
+    "id": "syn:dan-d-monke__tack-shooter__reposition-rabble",
+    "sourceId": "hero:dan-d-monke",
+    "targetId": "tower:tack-shooter",
+    "direction": "source-buffs-target",
+    "kind": "buff",
+    "strength": "B",
+    "title": "Dan D'Monke Reposition & Rabble Rouser + Inferno Ring",
+    "mechanism": "Lv. 7 Reposition moves short-range Tack Shooters or early-game win conditions between active lanes on multi-lane maps, while Lv. 10 Rabble Rouser's multiplicative 1.5x damage buff (at -17% speed) strongly favors high-base-damage attacks like Inferno Ring's meteor.",
+    "sourceDetail": "Dan D'Monke Lv. 7 / Lv. 10 / Lv. 17",
+    "targetDetail": "5-x-x Inferno Ring / x-x-5 Tack Zone",
+    "chimpsLegal": true,
+    "tags": [
+      "reposition",
+      "multiplicative-damage",
+      "rabble-rouser"
+    ]
+  }
+]

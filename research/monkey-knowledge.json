@@ -1,0 +1,3467 @@
+[
+  {
+    "id": "mk:cheap-rangs",
+    "name": "Cheap 'Rangs",
+    "tree": "Primary",
+    "description": "Base cost of Boomerang Thrower reduced by 50.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 0,
+    "prerequisites": [
+      "mk:increased-lifespan"
+    ],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "specific-tower",
+    "affectedEntityIds": [
+      "tower:boomerang-monkey"
+    ],
+    "affectedCategories": [],
+    "tags": [
+      "cost-reduction",
+      "primary"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Cheap_%27Rangs"
+  },
+  {
+    "id": "mk:crossbow-reach",
+    "name": "Crossbow Reach",
+    "tree": "Primary",
+    "description": "Crossbow range increased.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 0,
+    "prerequisites": [
+      "mk:extra-dart-pops"
+    ],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "specific-tower",
+    "affectedEntityIds": [
+      "tower:dart-monkey"
+    ],
+    "affectedCategories": [],
+    "tags": [
+      "range",
+      "path-3",
+      "primary"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Crossbow_Reach"
+  },
+  {
+    "id": "mk:extra-dart-pops",
+    "name": "Extra Dart Pops",
+    "tree": "Primary",
+    "description": "Dart Monkeys get +1 pierce to all shots.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 0,
+    "prerequisites": [],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "specific-tower",
+    "affectedEntityIds": [
+      "tower:dart-monkey"
+    ],
+    "affectedCategories": [],
+    "tags": [
+      "pierce",
+      "primary"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Extra_Dart_Pops"
+  },
+  {
+    "id": "mk:fast-glue",
+    "name": "Fast Glue",
+    "tree": "Primary",
+    "description": "Glue Gunner 10% increased attack speed.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 0,
+    "prerequisites": [
+      "mk:fast-tack-attacks"
+    ],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "specific-tower",
+    "affectedEntityIds": [
+      "tower:glue-gunner"
+    ],
+    "affectedCategories": [],
+    "tags": [
+      "attack-speed",
+      "primary"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Fast_Glue"
+  },
+  {
+    "id": "mk:fast-tack-attacks",
+    "name": "Fast Tack Attacks",
+    "tree": "Primary",
+    "description": "Tack Shooter attack speed increased by 8%.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 0,
+    "prerequisites": [],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "specific-tower",
+    "affectedEntityIds": [
+      "tower:tack-shooter"
+    ],
+    "affectedCategories": [],
+    "tags": [
+      "attack-speed",
+      "primary"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Fast_Tack_Attacks"
+  },
+  {
+    "id": "mk:fraggy-frags",
+    "name": "Fraggy Frags",
+    "tree": "Primary",
+    "description": "Frag bombs get 2 extra frags.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 0,
+    "prerequisites": [
+      "mk:increased-lifespan"
+    ],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "specific-tower",
+    "affectedEntityIds": [
+      "tower:bomb-shooter"
+    ],
+    "affectedCategories": [],
+    "tags": [
+      "projectiles",
+      "path-3",
+      "primary"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Fraggy_Frags"
+  },
+  {
+    "id": "mk:hard-tacks",
+    "name": "Hard Tacks",
+    "tree": "Primary",
+    "description": "Tack Shooter tacks can pop Frozen Bloons.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 0,
+    "prerequisites": [
+      "mk:fast-tack-attacks"
+    ],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "specific-tower",
+    "affectedEntityIds": [
+      "tower:tack-shooter"
+    ],
+    "affectedCategories": [],
+    "tags": [
+      "frozen-popping",
+      "damage-type",
+      "primary"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Hard_Tacks"
+  },
+  {
+    "id": "mk:increased-lifespan",
+    "name": "Increased Lifespan",
+    "tree": "Primary",
+    "description": "Longer projectile lifespan for Dart Monkey, Bomb Shooter, Tack Shooter and Glue Gunner.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 0,
+    "prerequisites": [],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "specific-tower",
+    "affectedEntityIds": [
+      "tower:dart-monkey",
+      "tower:bomb-shooter",
+      "tower:tack-shooter",
+      "tower:glue-gunner"
+    ],
+    "affectedCategories": [],
+    "tags": [
+      "projectile-lifespan",
+      "primary"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Increased_Lifespan"
+  },
+  {
+    "id": "mk:poppy-blades",
+    "name": "Poppy Blades",
+    "tree": "Primary",
+    "description": "Blade Shooter upgrade gets +2 pierce.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 0,
+    "prerequisites": [
+      "mk:hard-tacks"
+    ],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "specific-tower",
+    "affectedEntityIds": [
+      "tower:tack-shooter"
+    ],
+    "affectedCategories": [],
+    "tags": [
+      "pierce",
+      "path-2",
+      "primary"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Poppy_Blades"
+  },
+  {
+    "id": "mk:4-and-4",
+    "name": "4 and 4",
+    "tree": "Primary",
+    "description": "Dart Monkey's triple shot gets 4 darts every 4th shot.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 0,
+    "prerequisites": [
+      "mk:crossbow-reach"
+    ],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "specific-tower",
+    "affectedEntityIds": [
+      "tower:dart-monkey"
+    ],
+    "affectedCategories": [],
+    "tags": [
+      "projectiles",
+      "path-3",
+      "primary"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/4_and_4"
+  },
+  {
+    "id": "mk:big-inferno",
+    "name": "Big Inferno",
+    "tree": "Primary",
+    "description": "Inferno Ring upgrade gets +3 burst radius.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 0,
+    "prerequisites": [
+      "mk:poppy-blades"
+    ],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "specific-tower",
+    "affectedEntityIds": [
+      "tower:tack-shooter"
+    ],
+    "affectedCategories": [],
+    "tags": [
+      "blast-radius",
+      "path-1",
+      "primary"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Big_Inferno"
+  },
+  {
+    "id": "mk:budget-clusters",
+    "name": "Budget Clusters",
+    "tree": "Primary",
+    "description": "Bomb Shooter's Cluster Bombs cost reduced by 100.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 0,
+    "prerequisites": [
+      "mk:fraggy-frags"
+    ],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "specific-tower",
+    "affectedEntityIds": [
+      "tower:bomb-shooter"
+    ],
+    "affectedCategories": [],
+    "tags": [
+      "cost-reduction",
+      "path-3",
+      "primary"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Budget_Clusters"
+  },
+  {
+    "id": "mk:extra-bounce",
+    "name": "Extra Bounce",
+    "tree": "Primary",
+    "description": "Increases Boomerang Ricochet pierce by 30.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 0,
+    "prerequisites": [
+      "mk:cheap-rangs"
+    ],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "specific-tower",
+    "affectedEntityIds": [
+      "tower:boomerang-monkey"
+    ],
+    "affectedCategories": [],
+    "tags": [
+      "pierce",
+      "path-1",
+      "primary"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Extra_Bounce"
+  },
+  {
+    "id": "mk:force-vs-force",
+    "name": "Force vs Force",
+    "tree": "Primary",
+    "description": "Juggernaut does +2 damage per shot to MOAB-Class Bloons.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 0,
+    "prerequisites": [
+      "mk:crossbow-reach"
+    ],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "specific-tower",
+    "affectedEntityIds": [
+      "tower:dart-monkey"
+    ],
+    "affectedCategories": [],
+    "tags": [
+      "moab-damage",
+      "path-1",
+      "primary"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Force_vs_Force"
+  },
+  {
+    "id": "mk:icy-chill",
+    "name": "Icy Chill",
+    "tree": "Primary",
+    "description": "Freeze radius slightly increased.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 0,
+    "prerequisites": [
+      "mk:hard-tacks"
+    ],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "specific-tower",
+    "affectedEntityIds": [
+      "tower:ice-monkey"
+    ],
+    "affectedCategories": [],
+    "tags": [
+      "range",
+      "freeze",
+      "primary"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Icy_Chill"
+  },
+  {
+    "id": "mk:more-splatty-glue",
+    "name": "More Splatty Glue",
+    "tree": "Primary",
+    "description": "Glue Splatter can affect 2 extra Bloons per shot.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 0,
+    "prerequisites": [
+      "mk:fast-glue"
+    ],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "specific-tower",
+    "affectedEntityIds": [
+      "tower:glue-gunner"
+    ],
+    "affectedCategories": [],
+    "tags": [
+      "pierce",
+      "path-2",
+      "primary"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/More_Splatty_Glue"
+  },
+  {
+    "id": "mk:recurring-rangs",
+    "name": "Recurring 'Rangs",
+    "tree": "Primary",
+    "description": "Boomerangs that return to the Boomerang Monkey will be thrown a second time.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 0,
+    "prerequisites": [
+      "mk:extra-bounce"
+    ],
+    "introduced": "Version 22.0",
+    "chimpsDisabled": true,
+    "scope": "specific-tower",
+    "affectedEntityIds": [
+      "tower:boomerang-monkey"
+    ],
+    "affectedCategories": [],
+    "tags": [
+      "projectiles",
+      "primary"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Recurring_%27Rangs"
+  },
+  {
+    "id": "mk:aviation-grade-glue",
+    "name": "Aviation Grade Glue",
+    "tree": "Primary",
+    "description": "MOAB Glue slows more than normal.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 250,
+    "prerequisites": [
+      "mk:more-splatty-glue"
+    ],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "specific-tower",
+    "affectedEntityIds": [
+      "tower:glue-gunner"
+    ],
+    "affectedCategories": [],
+    "tags": [
+      "slow",
+      "moab-stall",
+      "path-3",
+      "primary"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Aviation_Grade_Glue"
+  },
+  {
+    "id": "mk:hard-press",
+    "name": "Hard Press",
+    "tree": "Primary",
+    "description": "MOAB Press pushes back 30% further.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 250,
+    "prerequisites": [
+      "mk:extra-bounce"
+    ],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "specific-tower",
+    "affectedEntityIds": [
+      "tower:boomerang-monkey"
+    ],
+    "affectedCategories": [],
+    "tags": [
+      "knockback",
+      "moab-stall",
+      "path-3",
+      "primary"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Hard_Press"
+  },
+  {
+    "id": "mk:master-double-cross",
+    "name": "Master Double Cross",
+    "tree": "Primary",
+    "description": "Allows you to have TWO Crossbow Masters.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 250,
+    "prerequisites": [
+      "mk:4-and-4"
+    ],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "specific-tower",
+    "affectedEntityIds": [
+      "tower:dart-monkey"
+    ],
+    "affectedCategories": [],
+    "tags": [
+      "tier-5-cap",
+      "path-3",
+      "primary"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Master_Double_Cross"
+  },
+  {
+    "id": "mk:mega-mauler",
+    "name": "Mega Mauler",
+    "tree": "Primary",
+    "description": "MOAB Mauler does more damage per hit.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 250,
+    "prerequisites": [
+      "mk:aviation-grade-glue",
+      "mk:hard-press"
+    ],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "specific-tower",
+    "affectedEntityIds": [
+      "tower:bomb-shooter"
+    ],
+    "affectedCategories": [],
+    "tags": [
+      "moab-damage",
+      "path-2",
+      "primary"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Mega_Mauler"
+  },
+  {
+    "id": "mk:so-cold",
+    "name": "So... Cold...",
+    "tree": "Primary",
+    "description": "Ice Monkey's Permafrost upgrade slows by 60%.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 250,
+    "prerequisites": [
+      "mk:icy-chill"
+    ],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "specific-tower",
+    "affectedEntityIds": [
+      "tower:ice-monkey"
+    ],
+    "affectedCategories": [],
+    "tags": [
+      "slow",
+      "path-1",
+      "primary"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/So..._Cold..."
+  },
+  {
+    "id": "mk:big-cryo-blast",
+    "name": "Big Cryo Blast",
+    "tree": "Primary",
+    "description": "Cryo Cannon gets increased blast radius.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 500,
+    "prerequisites": [
+      "mk:so-cold"
+    ],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "specific-tower",
+    "affectedEntityIds": [
+      "tower:ice-monkey"
+    ],
+    "affectedCategories": [],
+    "tags": [
+      "blast-radius",
+      "path-3",
+      "primary"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Big_Cryo_Blast"
+  },
+  {
+    "id": "mk:bionic-augmentation",
+    "name": "Bionic Augmentation",
+    "tree": "Primary",
+    "description": "While Turbo Charge is active, Bionic Boomerang is able to target Camo Bloons.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 500,
+    "prerequisites": [
+      "mk:long-turbo"
+    ],
+    "introduced": "Version 30.0",
+    "chimpsDisabled": true,
+    "scope": "specific-tower",
+    "affectedEntityIds": [
+      "tower:boomerang-monkey"
+    ],
+    "affectedCategories": [],
+    "tags": [
+      "ability",
+      "camo",
+      "path-2",
+      "primary"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Bionic_Augmentation"
+  },
+  {
+    "id": "mk:cheaper-solution",
+    "name": "Cheaper Solution",
+    "tree": "Primary",
+    "description": "Bloon Liquefier cost reduced by 1000.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 500,
+    "prerequisites": [
+      "mk:aviation-grade-glue"
+    ],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "specific-tower",
+    "affectedEntityIds": [
+      "tower:glue-gunner"
+    ],
+    "affectedCategories": [],
+    "tags": [
+      "cost-reduction",
+      "path-1",
+      "primary"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Cheaper_Solution"
+  },
+  {
+    "id": "mk:come-on-everybody",
+    "name": "Come On Everybody!",
+    "tree": "Primary",
+    "description": "Primary towers attack 5% faster if all are below tier 3, and cost 5% less if all are tier 3 or 4.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 500,
+    "prerequisites": [
+      "mk:master-double-cross"
+    ],
+    "introduced": "Version 15.0",
+    "chimpsDisabled": true,
+    "scope": "tower-category",
+    "affectedEntityIds": [],
+    "affectedCategories": [
+      "Primary"
+    ],
+    "tags": [
+      "attack-speed",
+      "cost-reduction",
+      "primary"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Come_On_Everybody!"
+  },
+  {
+    "id": "mk:hypothermia",
+    "name": "Hypothermia",
+    "tree": "Primary",
+    "description": "Snowstorm freezes Bloons for longer.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 500,
+    "prerequisites": [
+      "mk:so-cold"
+    ],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "specific-tower",
+    "affectedEntityIds": [
+      "tower:ice-monkey"
+    ],
+    "affectedCategories": [],
+    "tags": [
+      "freeze",
+      "duration",
+      "path-2",
+      "primary"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Hypothermia"
+  },
+  {
+    "id": "mk:long-turbo",
+    "name": "Long Turbo",
+    "tree": "Primary",
+    "description": "Boomerang Turbo Charge ability lasts 15 seconds.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 500,
+    "prerequisites": [
+      "mk:hard-press"
+    ],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "specific-tower",
+    "affectedEntityIds": [
+      "tower:boomerang-monkey"
+    ],
+    "affectedCategories": [],
+    "tags": [
+      "ability",
+      "duration",
+      "path-2",
+      "primary"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Long_Turbo"
+  },
+  {
+    "id": "mk:violent-impact",
+    "name": "Violent Impact",
+    "tree": "Primary",
+    "description": "Bomb Shooter's Bloon Impact stuns for 25% longer.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 500,
+    "prerequisites": [
+      "mk:budget-clusters"
+    ],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "specific-tower",
+    "affectedEntityIds": [
+      "tower:bomb-shooter"
+    ],
+    "affectedCategories": [],
+    "tags": [
+      "stun",
+      "duration",
+      "path-1",
+      "primary"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Violent_Impact"
+  },
+  {
+    "id": "mk:bonus-glue-gunner",
+    "name": "Bonus Glue Gunner",
+    "tree": "Primary",
+    "description": "Start each game with 1 free Glue Gunner! (Only 1 free Monkey Tower per game)",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 1000,
+    "prerequisites": [
+      "mk:cheaper-solution"
+    ],
+    "introduced": "Version 30.0",
+    "chimpsDisabled": true,
+    "scope": "specific-tower",
+    "affectedEntityIds": [
+      "tower:glue-gunner"
+    ],
+    "affectedCategories": [],
+    "tags": [
+      "free-tower",
+      "early-game",
+      "economy",
+      "primary"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Bonus_Glue_Gunner"
+  },
+  {
+    "id": "mk:bonus-monkey",
+    "name": "Bonus Monkey!",
+    "tree": "Primary",
+    "description": "Start each game with 1 free Dart Monkey! (Only 1 free Monkey Tower per game)",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 1000,
+    "prerequisites": [
+      "mk:come-on-everybody"
+    ],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "specific-tower",
+    "affectedEntityIds": [
+      "tower:dart-monkey"
+    ],
+    "affectedCategories": [],
+    "tags": [
+      "free-tower",
+      "early-game",
+      "economy",
+      "primary"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Bonus_Monkey!"
+  },
+  {
+    "id": "mk:more-cash",
+    "name": "More Cash",
+    "tree": "Primary",
+    "description": "Increase starting cash by 200.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 1000,
+    "prerequisites": [
+      "mk:bonus-glue-gunner",
+      "mk:bonus-monkey"
+    ],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "universal",
+    "affectedEntityIds": [],
+    "affectedCategories": [],
+    "tags": [
+      "starting-cash",
+      "economy",
+      "early-game",
+      "primary"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/More_Cash"
+  },
+  {
+    "id": "mk:accelerated-aerodarts",
+    "name": "Accelerated Aerodarts",
+    "tree": "Military",
+    "description": "Darts from Monkey Aces fly faster.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 0,
+    "prerequisites": [
+      "mk:airforce-upgrades"
+    ],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "specific-tower",
+    "affectedEntityIds": [
+      "tower:monkey-ace"
+    ],
+    "affectedCategories": [],
+    "tags": [
+      "projectile-speed",
+      "military"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Accelerated_Aerodarts"
+  },
+  {
+    "id": "mk:airforce-upgrades",
+    "name": "Airforce Upgrades",
+    "tree": "Military",
+    "description": "Monkey Aces and Heli Pilots of Tier 3 or higher get +1 pierce per shot.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 0,
+    "prerequisites": [],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "specific-tower",
+    "affectedEntityIds": [
+      "tower:monkey-ace",
+      "tower:heli-pilot"
+    ],
+    "affectedCategories": [],
+    "tags": [
+      "pierce",
+      "tier-3-plus",
+      "military"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Airforce_Upgrades"
+  },
+  {
+    "id": "mk:big-bunch",
+    "name": "Big Bunch",
+    "tree": "Military",
+    "description": "Grape Shot shoots 6 grapes.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 0,
+    "prerequisites": [
+      "mk:naval-upgrades"
+    ],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "specific-tower",
+    "affectedEntityIds": [
+      "tower:monkey-buccaneer"
+    ],
+    "affectedCategories": [],
+    "tags": [
+      "projectiles",
+      "path-2",
+      "military"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Big_Bunch"
+  },
+  {
+    "id": "mk:ceramic-shock",
+    "name": "Ceramic Shock",
+    "tree": "Military",
+    "description": "Sniper hits on Ceramic Bloons slow them down briefly.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 0,
+    "prerequisites": [
+      "mk:elite-military-training"
+    ],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "specific-tower",
+    "affectedEntityIds": [
+      "tower:sniper-monkey"
+    ],
+    "affectedCategories": [],
+    "tags": [
+      "slow",
+      "ceramic",
+      "military"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Ceramic_Shock"
+  },
+  {
+    "id": "mk:elite-military-training",
+    "name": "Elite Military Training",
+    "tree": "Military",
+    "description": "All Military Monkeys get a one-off +1000xp and earn xp in-game 5% faster permanently.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 0,
+    "prerequisites": [],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "tower-category",
+    "affectedEntityIds": [],
+    "affectedCategories": [
+      "Military"
+    ],
+    "tags": [
+      "xp",
+      "military"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Elite_Military_Training"
+  },
+  {
+    "id": "mk:emergency-unlock",
+    "name": "Emergency Unlock",
+    "tree": "Military",
+    "description": "Activated ability toggle on: all Dartling Gunners follow cursor and get boosted swivel speed for a short time. When toggled off: all Dartling Gunners swap back to their previous target priority.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 0,
+    "prerequisites": [],
+    "introduced": "Version 22.0",
+    "chimpsDisabled": true,
+    "scope": "specific-tower",
+    "affectedEntityIds": [
+      "tower:dartling-gunner"
+    ],
+    "affectedCategories": [],
+    "tags": [
+      "ability",
+      "targeting",
+      "swivel-speed",
+      "military"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Emergency_Unlock"
+  },
+  {
+    "id": "mk:explosive-entry",
+    "name": "Explosive Entry",
+    "tree": "Military",
+    "description": "While the only non-Hero Monkey placed is a tier 0 Mortar, it has double attack rate but 75% reduced pierce.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 0,
+    "prerequisites": [],
+    "introduced": "Version 58.0",
+    "chimpsDisabled": true,
+    "scope": "specific-tower",
+    "affectedEntityIds": [
+      "tower:mortar-monkey"
+    ],
+    "affectedCategories": [],
+    "tags": [
+      "attack-speed",
+      "pierce",
+      "early-game",
+      "military"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Explosive_Entry"
+  },
+  {
+    "id": "mk:naval-upgrades",
+    "name": "Naval Upgrades",
+    "tree": "Military",
+    "description": "Monkey Buccaneer and Monkey Sub get +1 pierce per shot.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 0,
+    "prerequisites": [],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "specific-tower",
+    "affectedEntityIds": [
+      "tower:monkey-buccaneer",
+      "tower:monkey-sub"
+    ],
+    "affectedCategories": [],
+    "tags": [
+      "pierce",
+      "military"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Naval_Upgrades"
+  },
+  {
+    "id": "mk:breaking-ballistic",
+    "name": "Breaking Ballistic",
+    "tree": "Military",
+    "description": "Ballistic Missiles do more damage to Ceramic Bloons.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 0,
+    "prerequisites": [
+      "mk:naval-upgrades"
+    ],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "specific-tower",
+    "affectedEntityIds": [
+      "tower:monkey-sub"
+    ],
+    "affectedCategories": [],
+    "tags": [
+      "ceramic-damage",
+      "path-2",
+      "military"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Breaking_Ballistic"
+  },
+  {
+    "id": "mk:cheaper-maiming",
+    "name": "Cheaper Maiming",
+    "tree": "Military",
+    "description": "Maim MOAB cost reduced by 1000.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 0,
+    "prerequisites": [
+      "mk:ceramic-shock"
+    ],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "specific-tower",
+    "affectedEntityIds": [
+      "tower:sniper-monkey"
+    ],
+    "affectedCategories": [],
+    "tags": [
+      "cost-reduction",
+      "path-1",
+      "military"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Cheaper_Maiming"
+  },
+  {
+    "id": "mk:extra-burny-stuff",
+    "name": "Extra Burny Stuff",
+    "tree": "Military",
+    "description": "Burny Stuff pops every second.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 0,
+    "prerequisites": [
+      "mk:explosive-entry"
+    ],
+    "introduced": "Version 6.0",
+    "chimpsDisabled": true,
+    "scope": "specific-tower",
+    "affectedEntityIds": [
+      "tower:mortar-monkey"
+    ],
+    "affectedCategories": [],
+    "tags": [
+      "dot",
+      "path-2",
+      "military"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Extra_Burny_Stuff"
+  },
+  {
+    "id": "mk:faster-takedowns",
+    "name": "Faster Takedowns",
+    "tree": "Military",
+    "description": "MOAB Takedown Ability has 5 second faster cooldown.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 0,
+    "prerequisites": [
+      "mk:big-bunch"
+    ],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "specific-tower",
+    "affectedEntityIds": [
+      "tower:monkey-buccaneer"
+    ],
+    "affectedCategories": [],
+    "tags": [
+      "ability",
+      "cooldown",
+      "path-2",
+      "military"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Faster_Takedowns"
+  },
+  {
+    "id": "mk:gorgon-storm",
+    "name": "Gorgon Storm",
+    "tree": "Military",
+    "description": "Hydra Rocket Storm stuns damaged Bloons for a short time.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 0,
+    "prerequisites": [
+      "mk:emergency-unlock"
+    ],
+    "introduced": "Version 22.0",
+    "chimpsDisabled": true,
+    "scope": "specific-tower",
+    "affectedEntityIds": [
+      "tower:dartling-gunner"
+    ],
+    "affectedCategories": [],
+    "tags": [
+      "stun",
+      "path-2",
+      "military"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Gorgon_Storm"
+  },
+  {
+    "id": "mk:rapid-razors",
+    "name": "Rapid Razors",
+    "tree": "Military",
+    "description": "Razor Rotors pop Bloons faster.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 0,
+    "prerequisites": [
+      "mk:airforce-upgrades"
+    ],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "specific-tower",
+    "affectedEntityIds": [
+      "tower:heli-pilot"
+    ],
+    "affectedCategories": [],
+    "tags": [
+      "attack-speed",
+      "path-1",
+      "military"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Rapid_Razors"
+  },
+  {
+    "id": "mk:targeted-pineapples",
+    "name": "Targeted Pineapples",
+    "tree": "Military",
+    "description": "Pineapples are only dropped near tracks.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 0,
+    "prerequisites": [
+      "mk:accelerated-aerodarts"
+    ],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "specific-tower",
+    "affectedEntityIds": [
+      "tower:monkey-ace"
+    ],
+    "affectedCategories": [],
+    "tags": [
+      "targeting",
+      "path-1",
+      "military"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Targeted_Pineapples"
+  },
+  {
+    "id": "mk:cross-the-streams",
+    "name": "Cross the Streams",
+    "tree": "Military",
+    "description": "Where Plasma or Doom beams cross on the track they create temporary plasma pools.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 250,
+    "prerequisites": [
+      "mk:gorgon-storm"
+    ],
+    "introduced": "Version 22.0",
+    "chimpsDisabled": true,
+    "scope": "specific-tower",
+    "affectedEntityIds": [
+      "tower:dartling-gunner"
+    ],
+    "affectedCategories": [],
+    "tags": [
+      "damage",
+      "path-1",
+      "military"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Cross_the_Streams"
+  },
+  {
+    "id": "mk:gun-coolant",
+    "name": "Gun Coolant",
+    "tree": "Military",
+    "description": "Monkey Aces attack 10% faster.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 250,
+    "prerequisites": [
+      "mk:targeted-pineapples"
+    ],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "specific-tower",
+    "affectedEntityIds": [
+      "tower:monkey-ace"
+    ],
+    "affectedCategories": [],
+    "tags": [
+      "attack-speed",
+      "military"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Gun_Coolant"
+  },
+  {
+    "id": "mk:paint-stripper",
+    "name": "Paint Stripper",
+    "tree": "Military",
+    "description": "Mortar shattering shells removes Fortification from DDT Bloons.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 250,
+    "prerequisites": [
+      "mk:extra-burny-stuff"
+    ],
+    "introduced": "Version 6.0",
+    "chimpsDisabled": true,
+    "scope": "specific-tower",
+    "affectedEntityIds": [
+      "tower:mortar-monkey"
+    ],
+    "affectedCategories": [],
+    "tags": [
+      "defortify",
+      "ddt",
+      "path-3",
+      "military"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Paint_Stripper"
+  },
+  {
+    "id": "mk:quad-burst",
+    "name": "Quad Burst",
+    "tree": "Military",
+    "description": "Airburst Darts split into 4 instead of 3.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 250,
+    "prerequisites": [
+      "mk:breaking-ballistic"
+    ],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "specific-tower",
+    "affectedEntityIds": [
+      "tower:monkey-sub"
+    ],
+    "affectedCategories": [],
+    "tags": [
+      "projectiles",
+      "path-3",
+      "military"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Quad_Burst"
+  },
+  {
+    "id": "mk:trade-agreements",
+    "name": "Trade Agreements",
+    "tree": "Military",
+    "description": "Merchantman generates +$20 per round.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 250,
+    "prerequisites": [
+      "mk:faster-takedowns"
+    ],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "specific-tower",
+    "affectedEntityIds": [
+      "tower:monkey-buccaneer"
+    ],
+    "affectedCategories": [],
+    "tags": [
+      "income",
+      "economy",
+      "path-3",
+      "military"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Trade_Agreements"
+  },
+  {
+    "id": "mk:aeronautic-subsidy",
+    "name": "Aeronautic Subsidy",
+    "tree": "Military",
+    "description": "Monkey Ace tier 5 upgrades cost 10% less.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 500,
+    "prerequisites": [
+      "mk:gun-coolant"
+    ],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "specific-tower",
+    "affectedEntityIds": [
+      "tower:monkey-ace"
+    ],
+    "affectedCategories": [],
+    "tags": [
+      "cost-reduction",
+      "tier-5",
+      "military"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Aeronautic_Subsidy"
+  },
+  {
+    "id": "mk:budget-battery",
+    "name": "Budget Battery",
+    "tree": "Military",
+    "description": "Artillery Battery cost reduced by 600.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 500,
+    "prerequisites": [
+      "mk:paint-stripper"
+    ],
+    "introduced": "Version 6.0",
+    "chimpsDisabled": true,
+    "scope": "specific-tower",
+    "affectedEntityIds": [
+      "tower:mortar-monkey"
+    ],
+    "affectedCategories": [],
+    "tags": [
+      "cost-reduction",
+      "path-2",
+      "military"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Budget_Battery"
+  },
+  {
+    "id": "mk:charged-chinooks",
+    "name": "Charged Chinooks",
+    "tree": "Military",
+    "description": "Chinook Activated Abilities give 25% more lives and cash.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 500,
+    "prerequisites": [
+      "mk:rapid-razors"
+    ],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "specific-tower",
+    "affectedEntityIds": [
+      "tower:heli-pilot"
+    ],
+    "affectedCategories": [],
+    "tags": [
+      "ability",
+      "income",
+      "lives",
+      "path-2",
+      "military"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Charged_Chinooks"
+  },
+  {
+    "id": "mk:flanking-maneuvers",
+    "name": "Flanking Maneuvers",
+    "tree": "Military",
+    "description": "Sniper, Monkey Sub, & Monkey Buccaneer attack 10% faster when set to 'Last' targeting priority.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 500,
+    "prerequisites": [
+      "mk:quad-burst",
+      "mk:trade-agreements"
+    ],
+    "introduced": "Version 22.0",
+    "chimpsDisabled": true,
+    "scope": "specific-tower",
+    "affectedEntityIds": [
+      "tower:sniper-monkey",
+      "tower:monkey-sub",
+      "tower:monkey-buccaneer"
+    ],
+    "affectedCategories": [],
+    "tags": [
+      "attack-speed",
+      "targeting",
+      "military"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Flanking_Maneuvers"
+  },
+  {
+    "id": "mk:master-defender",
+    "name": "Master Defender",
+    "tree": "Military",
+    "description": "Elite Defender has no cooldown.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 500,
+    "prerequisites": [
+      "mk:cheaper-maiming"
+    ],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "specific-tower",
+    "affectedEntityIds": [
+      "tower:sniper-monkey"
+    ],
+    "affectedCategories": [],
+    "tags": [
+      "cooldown",
+      "path-3",
+      "military"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Master_Defender"
+  },
+  {
+    "id": "mk:wingmonkey",
+    "name": "Wingmonkey",
+    "tree": "Military",
+    "description": "Advanced flight pathing that coordinates multiple Monkey Aces on staggered attack runs.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 500,
+    "prerequisites": [
+      "mk:aeronautic-subsidy"
+    ],
+    "introduced": "Version 15.0",
+    "chimpsDisabled": true,
+    "scope": "specific-tower",
+    "affectedEntityIds": [
+      "tower:monkey-ace"
+    ],
+    "affectedCategories": [],
+    "tags": [
+      "targeting",
+      "flight-path",
+      "military"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Wingmonkey"
+  },
+  {
+    "id": "mk:advanced-logistics",
+    "name": "Advanced Logistics",
+    "tree": "Military",
+    "description": "All Military Monkeys base costs reduced by 5%.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 1000,
+    "prerequisites": [
+      "mk:aeronautic-subsidy",
+      "mk:door-gunner"
+    ],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "tower-category",
+    "affectedEntityIds": [],
+    "affectedCategories": [
+      "Military"
+    ],
+    "tags": [
+      "cost-reduction",
+      "military"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Advanced_Logistics"
+  },
+  {
+    "id": "mk:big-bloon-sabotage",
+    "name": "Big Bloon Sabotage",
+    "tree": "Military",
+    "description": "All MOAB-Class Bloons spawn in a partially damaged state.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 1000,
+    "prerequisites": [
+      "mk:sub-admiral",
+      "mk:master-defender"
+    ],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "universal",
+    "affectedEntityIds": [],
+    "affectedCategories": [],
+    "tags": [
+      "moab-health",
+      "boss-useful",
+      "military"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Big_Bloon_Sabotage_(BTD6)"
+  },
+  {
+    "id": "mk:comortarated-strike",
+    "name": "Comortarated Strike",
+    "tree": "Military",
+    "description": "Activated Ability: retargets all of your Mortars to one selected location.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 1000,
+    "prerequisites": [
+      "mk:budget-battery"
+    ],
+    "introduced": "Version 58.0",
+    "chimpsDisabled": true,
+    "scope": "specific-tower",
+    "affectedEntityIds": [
+      "tower:mortar-monkey"
+    ],
+    "affectedCategories": [],
+    "tags": [
+      "ability",
+      "targeting",
+      "qol",
+      "military"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Comortarated_Strike"
+  },
+  {
+    "id": "mk:door-gunner",
+    "name": "Door Gunner",
+    "tree": "Military",
+    "description": "Special Poperations Heli allows tier 4 and below Monkey Towers to attack Bloons while in transit.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 1000,
+    "prerequisites": [
+      "mk:charged-chinooks"
+    ],
+    "introduced": "Version 17.0",
+    "chimpsDisabled": true,
+    "scope": "specific-tower",
+    "affectedEntityIds": [
+      "tower:heli-pilot"
+    ],
+    "affectedCategories": [],
+    "tags": [
+      "ability",
+      "repositioning",
+      "path-2",
+      "military"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Door_Gunner"
+  },
+  {
+    "id": "mk:military-conscription",
+    "name": "Military Conscription",
+    "tree": "Military",
+    "description": "Purchase price of first Military Monkey each game is two thirds the normal.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 1000,
+    "prerequisites": [
+      "mk:trade-agreements"
+    ],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "tower-category",
+    "affectedEntityIds": [],
+    "affectedCategories": [
+      "Military"
+    ],
+    "tags": [
+      "cost-reduction",
+      "early-game",
+      "first-tower",
+      "military"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Military_Conscription"
+  },
+  {
+    "id": "mk:sub-admiral",
+    "name": "Sub Admiral",
+    "tree": "Military",
+    "description": "Sub Commander affects all Monkey Subs on screen.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 1000,
+    "prerequisites": [
+      "mk:flanking-maneuvers"
+    ],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "specific-tower",
+    "affectedEntityIds": [
+      "tower:monkey-sub"
+    ],
+    "affectedCategories": [],
+    "tags": [
+      "buff",
+      "global-range",
+      "path-3",
+      "military"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Sub_Admiral"
+  },
+  {
+    "id": "mk:cheaper-doubles",
+    "name": "Cheaper Doubles",
+    "tree": "Magic",
+    "description": "Ninja Double Shot cost reduced by 50.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 0,
+    "prerequisites": [
+      "mk:super-range"
+    ],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "specific-tower",
+    "affectedEntityIds": [
+      "tower:ninja-monkey"
+    ],
+    "affectedCategories": [],
+    "tags": [
+      "cost-reduction",
+      "path-1",
+      "magic"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Cheaper_Doubles"
+  },
+  {
+    "id": "mk:heavy-knockback",
+    "name": "Heavy Knockback",
+    "tree": "Magic",
+    "description": "Bloons hit by Knockback from Super Monkey are knocked back slightly harder.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 0,
+    "prerequisites": [
+      "mk:super-range"
+    ],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "specific-tower",
+    "affectedEntityIds": [
+      "tower:super-monkey"
+    ],
+    "affectedCategories": [],
+    "tags": [
+      "knockback",
+      "path-3",
+      "magic"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Heavy_Knockback"
+  },
+  {
+    "id": "mk:hot-magic",
+    "name": "Hot Magic",
+    "tree": "Magic",
+    "description": "All Magic type towers can pop Frozen Bloons.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 0,
+    "prerequisites": [
+      "mk:lingering-magic"
+    ],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "tower-category",
+    "affectedEntityIds": [],
+    "affectedCategories": [
+      "Magic"
+    ],
+    "tags": [
+      "frozen-popping",
+      "damage-type",
+      "magic"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Hot_Magic"
+  },
+  {
+    "id": "mk:lingering-magic",
+    "name": "Lingering Magic",
+    "tree": "Magic",
+    "description": "Longer projectile lifespan for Wizard Monkey, Super Monkey, Skywarden, and Druid.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 0,
+    "prerequisites": [],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "specific-tower",
+    "affectedEntityIds": [
+      "tower:wizard-monkey",
+      "tower:super-monkey",
+      "tower:skywarden",
+      "tower:druid"
+    ],
+    "affectedCategories": [],
+    "tags": [
+      "projectile-lifespan",
+      "magic"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Lingering_Magic"
+  },
+  {
+    "id": "mk:magic-tricks",
+    "name": "Magic Tricks",
+    "tree": "Magic",
+    "description": "Guided Magic and Intense Magic cost 25 less.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 0,
+    "prerequisites": [],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "specific-tower",
+    "affectedEntityIds": [
+      "tower:wizard-monkey"
+    ],
+    "affectedCategories": [],
+    "tags": [
+      "cost-reduction",
+      "path-1",
+      "path-3",
+      "magic"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Magic_Tricks"
+  },
+  {
+    "id": "mk:mo-monkey-money",
+    "name": "Mo' Monkey Money",
+    "tree": "Magic",
+    "description": "Earn 10% extra Monkey Money from game wins on any difficulty.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 0,
+    "prerequisites": [
+      "mk:speedy-brewing"
+    ],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "universal",
+    "affectedEntityIds": [],
+    "affectedCategories": [],
+    "tags": [
+      "monkey-money",
+      "meta-progression",
+      "magic"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Mo%27_Monkey_Money"
+  },
+  {
+    "id": "mk:super-range",
+    "name": "SUPER Range",
+    "tree": "Magic",
+    "description": "Increased range for the Super Range upgrade.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 0,
+    "prerequisites": [],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "specific-tower",
+    "affectedEntityIds": [
+      "tower:super-monkey"
+    ],
+    "affectedCategories": [],
+    "tags": [
+      "range",
+      "path-2",
+      "magic"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/SUPER_Range_(Monkey_Knowledge)"
+  },
+  {
+    "id": "mk:speedy-brewing",
+    "name": "Speedy Brewing",
+    "tree": "Magic",
+    "description": "All Alchemist's potions have 5% faster reload time.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 0,
+    "prerequisites": [
+      "mk:magic-tricks"
+    ],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "specific-tower",
+    "affectedEntityIds": [
+      "tower:alchemist"
+    ],
+    "affectedCategories": [],
+    "tags": [
+      "attack-speed",
+      "magic"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Speedy_Brewing"
+  },
+  {
+    "id": "mk:coral-sharpening",
+    "name": "Coral Sharpening",
+    "tree": "Magic",
+    "description": "Abyss Dweller grants nearby monkeys a 10% bonus pierce, Abyssal Warrior grants 20% and Lord of the Abyss 40%.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 0,
+    "prerequisites": [],
+    "introduced": "Version 58.0",
+    "chimpsDisabled": true,
+    "scope": "specific-tower",
+    "affectedEntityIds": [
+      "tower:mermonkey"
+    ],
+    "affectedCategories": [],
+    "tags": [
+      "buff",
+      "pierce",
+      "path-1",
+      "magic"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Coral_Sharpening"
+  },
+  {
+    "id": "mk:diversion-tactics",
+    "name": "Diversion Tactics",
+    "tree": "Magic",
+    "description": "Increased chance to distract Bloons from Distraction upgrade.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 0,
+    "prerequisites": [
+      "mk:cheaper-doubles"
+    ],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "specific-tower",
+    "affectedEntityIds": [
+      "tower:ninja-monkey"
+    ],
+    "affectedCategories": [],
+    "tags": [
+      "knockback",
+      "path-2",
+      "magic"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Diversion_Tactics"
+  },
+  {
+    "id": "mk:flame-jet",
+    "name": "Flame Jet",
+    "tree": "Magic",
+    "description": "Dragon's Breath flame projectiles move much faster.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 0,
+    "prerequisites": [
+      "mk:magic-tricks",
+      "mk:hot-magic"
+    ],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "specific-tower",
+    "affectedEntityIds": [
+      "tower:wizard-monkey"
+    ],
+    "affectedCategories": [],
+    "tags": [
+      "projectile-speed",
+      "path-2",
+      "magic"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Flame_Jet"
+  },
+  {
+    "id": "mk:strike-down-the-false",
+    "name": "Strike Down the False",
+    "tree": "Magic",
+    "description": "Sun Avatar can pop Purple Bloons.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 0,
+    "prerequisites": [
+      "mk:heavy-knockback"
+    ],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "specific-tower",
+    "affectedEntityIds": [
+      "tower:super-monkey"
+    ],
+    "affectedCategories": [],
+    "tags": [
+      "purple-popping",
+      "damage-type",
+      "path-1",
+      "magic"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Strike_Down_the_False"
+  },
+  {
+    "id": "mk:strong-tonic",
+    "name": "Strong Tonic",
+    "tree": "Magic",
+    "description": "Transforming Tonic lasts longer.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 0,
+    "prerequisites": [
+      "mk:speedy-brewing"
+    ],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "specific-tower",
+    "affectedEntityIds": [
+      "tower:alchemist"
+    ],
+    "affectedCategories": [],
+    "tags": [
+      "ability",
+      "duration",
+      "path-2",
+      "magic"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Strong_Tonic"
+  },
+  {
+    "id": "mk:warm-oak",
+    "name": "Warm Oak",
+    "tree": "Magic",
+    "description": "Heart of Oak cost reduced by 100.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 0,
+    "prerequisites": [
+      "mk:hot-magic"
+    ],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "specific-tower",
+    "affectedEntityIds": [
+      "tower:druid"
+    ],
+    "affectedCategories": [],
+    "tags": [
+      "cost-reduction",
+      "path-2",
+      "magic"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Warm_Oak"
+  },
+  {
+    "id": "mk:acid-stability",
+    "name": "Acid Stability",
+    "tree": "Magic",
+    "description": "Alchemists' acid pools last 5 seconds longer.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 250,
+    "prerequisites": [
+      "mk:strong-tonic"
+    ],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "specific-tower",
+    "affectedEntityIds": [
+      "tower:alchemist"
+    ],
+    "affectedCategories": [],
+    "tags": [
+      "duration",
+      "path-1",
+      "magic"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Acid_Stability"
+  },
+  {
+    "id": "mk:arcane-impale",
+    "name": "Arcane Impale",
+    "tree": "Magic",
+    "description": "Arcane Spike does extra damage to MOAB-Class and Ceramic Bloons.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 250,
+    "prerequisites": [
+      "mk:flame-jet"
+    ],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "specific-tower",
+    "affectedEntityIds": [
+      "tower:wizard-monkey"
+    ],
+    "affectedCategories": [],
+    "tags": [
+      "moab-damage",
+      "ceramic-damage",
+      "path-1",
+      "magic"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Arcane_Impale"
+  },
+  {
+    "id": "mk:cold-front",
+    "name": "Cold Front",
+    "tree": "Magic",
+    "description": "Ball Lightning's additional lightning bolts also freeze Bloons.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 250,
+    "prerequisites": [
+      "mk:warm-oak"
+    ],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "specific-tower",
+    "affectedEntityIds": [
+      "tower:druid"
+    ],
+    "affectedCategories": [],
+    "tags": [
+      "freeze",
+      "path-1",
+      "magic"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Cold_Front"
+  },
+  {
+    "id": "mk:make-a-splash",
+    "name": "Make A Splash",
+    "tree": "Magic",
+    "description": "Echosense also increases Mermonkey projectile size 3% per stack.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 250,
+    "prerequisites": [
+      "mk:coral-sharpening"
+    ],
+    "introduced": "Version 58.0",
+    "chimpsDisabled": true,
+    "scope": "specific-tower",
+    "affectedEntityIds": [
+      "tower:mermonkey"
+    ],
+    "affectedCategories": [],
+    "tags": [
+      "projectile-size",
+      "range",
+      "path-3",
+      "magic"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Make_A_Splash"
+  },
+  {
+    "id": "mk:x-ray-ultra",
+    "name": "X-ray Ultra",
+    "tree": "Magic",
+    "description": "Ultravision allows Super Monkeys to see through and fire through blocking objects.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 250,
+    "prerequisites": [
+      "mk:strike-down-the-false"
+    ],
+    "introduced": "Version 30.0",
+    "chimpsDisabled": true,
+    "scope": "specific-tower",
+    "affectedEntityIds": [
+      "tower:super-monkey"
+    ],
+    "affectedCategories": [],
+    "tags": [
+      "line-of-sight",
+      "path-3",
+      "magic"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/X-ray_Ultra"
+  },
+  {
+    "id": "mk:deadly-tranquility",
+    "name": "Deadly Tranquility",
+    "tree": "Magic",
+    "description": "1 Ninja at Bloonjitsu, Grandmaster Ninja, or Ascended Shadow, gets an extra shuriken per throw. Applies to your highest tier Ninja.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 500,
+    "prerequisites": [
+      "mk:diversion-tactics"
+    ],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "specific-tower",
+    "affectedEntityIds": [
+      "tower:ninja-monkey"
+    ],
+    "affectedCategories": [],
+    "tags": [
+      "projectiles",
+      "path-1",
+      "paragon-interaction",
+      "magic"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Deadly_Tranquility"
+  },
+  {
+    "id": "mk:there-can-be-only-one",
+    "name": "There Can Be Only One",
+    "tree": "Magic",
+    "description": "There can be only one.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 500,
+    "prerequisites": [
+      "mk:x-ray-ultra"
+    ],
+    "introduced": "Version 3.0",
+    "chimpsDisabled": true,
+    "scope": "specific-tower",
+    "affectedEntityIds": [
+      "tower:super-monkey"
+    ],
+    "affectedCategories": [],
+    "tags": [
+      "vtsg",
+      "tier-5",
+      "path-1",
+      "magic"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/There_Can_Be_Only_One_(Monkey_Knowledge)"
+  },
+  {
+    "id": "mk:vine-rupture",
+    "name": "Vine Rupture",
+    "tree": "Magic",
+    "description": "Grants Spirit of the Forest Druid a new ability to burst all track vines, doing big damage to all non-Lead Bloons. New vines will regrow after each Rupture.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 500,
+    "prerequisites": [
+      "mk:cold-front"
+    ],
+    "introduced": "Version 17.0",
+    "chimpsDisabled": true,
+    "scope": "specific-tower",
+    "affectedEntityIds": [
+      "tower:druid"
+    ],
+    "affectedCategories": [],
+    "tags": [
+      "ability",
+      "path-2",
+      "magic"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Vine_Rupture"
+  },
+  {
+    "id": "mk:mana-shield",
+    "name": "Mana Shield",
+    "tree": "Magic",
+    "description": "Creates a special shield that absorbs up to 25 lives for free. Recharges slowly each round if no Bloons leak.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 1000,
+    "prerequisites": [
+      "mk:arcane-impale",
+      "mk:the-oceans-chosen"
+    ],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "universal",
+    "affectedEntityIds": [],
+    "affectedCategories": [],
+    "tags": [
+      "lives",
+      "shield",
+      "survivability",
+      "magic"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Mana_Shield_(BTD6)"
+  },
+  {
+    "id": "mk:the-oceans-chosen",
+    "name": "The Ocean's Chosen",
+    "tree": "Magic",
+    "description": "Mermonkey have another 10% range in water. While only 1 Mermonkey placed, its upgrades are 10% cheaper and freezes 50% longer.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 1000,
+    "prerequisites": [
+      "mk:make-a-splash"
+    ],
+    "introduced": "Version 58.0",
+    "chimpsDisabled": true,
+    "scope": "specific-tower",
+    "affectedEntityIds": [
+      "tower:mermonkey"
+    ],
+    "affectedCategories": [],
+    "tags": [
+      "range",
+      "cost-reduction",
+      "freeze",
+      "solo-buff",
+      "magic"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/The_Ocean%27s_Chosen"
+  },
+  {
+    "id": "mk:tiny-tornadoes",
+    "name": "Tiny Tornadoes",
+    "tree": "Magic",
+    "description": "Druid tornadoes spawn 3 smaller tornadoes when they expire.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 1000,
+    "prerequisites": [
+      "mk:deadly-tranquility",
+      "mk:cold-front",
+      "mk:vine-rupture"
+    ],
+    "introduced": "Version 15.0",
+    "chimpsDisabled": true,
+    "scope": "specific-tower",
+    "affectedEntityIds": [
+      "tower:druid"
+    ],
+    "affectedCategories": [],
+    "tags": [
+      "projectiles",
+      "knockback",
+      "path-1",
+      "magic"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Tiny_Tornadoes_(BTD6)"
+  },
+  {
+    "id": "mk:first-last-line-of-defense",
+    "name": "First Last Line of Defense",
+    "tree": "Support",
+    "description": "Purchase price of first Spike Factory each game is $150 less.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 0,
+    "prerequisites": [
+      "mk:one-more-spike"
+    ],
+    "introduced": "Version 22.0",
+    "chimpsDisabled": true,
+    "scope": "specific-tower",
+    "affectedEntityIds": [
+      "tower:spike-factory"
+    ],
+    "affectedCategories": [],
+    "tags": [
+      "cost-reduction",
+      "early-game",
+      "first-tower",
+      "support"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/First_Last_Line_of_Defense"
+  },
+  {
+    "id": "mk:flat-pack-buildings",
+    "name": "Flat Pack Buildings",
+    "tree": "Support",
+    "description": "Farm and Village cost 2% less and sell for 2% more.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 0,
+    "prerequisites": [],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "specific-tower",
+    "affectedEntityIds": [
+      "tower:banana-farm",
+      "tower:monkey-village"
+    ],
+    "affectedCategories": [],
+    "tags": [
+      "cost-reduction",
+      "sell-price",
+      "economy",
+      "support"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Flat_Pack_Buildings"
+  },
+  {
+    "id": "mk:insider-trades",
+    "name": "Insider Trades",
+    "tree": "Support",
+    "description": "Monkey Business discount increases by 2%.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 0,
+    "prerequisites": [
+      "mk:flat-pack-buildings"
+    ],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "specific-tower",
+    "affectedEntityIds": [
+      "tower:monkey-village"
+    ],
+    "affectedCategories": [],
+    "tags": [
+      "discount",
+      "economy",
+      "path-3",
+      "support"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Insider_Trades"
+  },
+  {
+    "id": "mk:laser-beam-sharks",
+    "name": "Laser Beam Sharks",
+    "tree": "Support",
+    "description": "One simple request: sharks with laser beams attached to their heads!",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 0,
+    "prerequisites": [
+      "mk:the-early-bird"
+    ],
+    "introduced": "Version 58.0",
+    "chimpsDisabled": true,
+    "scope": "specific-tower",
+    "affectedEntityIds": [
+      "tower:beast-handler"
+    ],
+    "affectedCategories": [],
+    "tags": [
+      "projectiles",
+      "damage",
+      "path-1",
+      "support"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Laser_Beam_Sharks"
+  },
+  {
+    "id": "mk:more-valuable-bananas",
+    "name": "More Valuable Bananas",
+    "tree": "Support",
+    "description": "Valuable Bananas upgrade increases to 30%.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 0,
+    "prerequisites": [
+      "mk:flat-pack-buildings"
+    ],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "specific-tower",
+    "affectedEntityIds": [
+      "tower:banana-farm"
+    ],
+    "affectedCategories": [],
+    "tags": [
+      "income",
+      "economy",
+      "path-1",
+      "support"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/More_Valuable_Bananas"
+  },
+  {
+    "id": "mk:one-more-spike",
+    "name": "One More Spike",
+    "tree": "Support",
+    "description": "Spike Factory stacks get +1 spike.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 0,
+    "prerequisites": [],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "specific-tower",
+    "affectedEntityIds": [
+      "tower:spike-factory"
+    ],
+    "affectedCategories": [],
+    "tags": [
+      "pierce",
+      "support"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/One_More_Spike"
+  },
+  {
+    "id": "mk:the-early-bird",
+    "name": "The Early Bird",
+    "tree": "Support",
+    "description": "First Golden Eagle each game costs $300 less.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 0,
+    "prerequisites": [],
+    "introduced": "Version 58.0",
+    "chimpsDisabled": true,
+    "scope": "specific-tower",
+    "affectedEntityIds": [
+      "tower:beast-handler"
+    ],
+    "affectedCategories": [],
+    "tags": [
+      "cost-reduction",
+      "path-3",
+      "support"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/The_Early_Bird"
+  },
+  {
+    "id": "mk:bigger-banks",
+    "name": "Bigger Banks",
+    "tree": "Support",
+    "description": "Monkey Banks can hold 2500 extra money.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 0,
+    "prerequisites": [
+      "mk:insider-trades"
+    ],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "specific-tower",
+    "affectedEntityIds": [
+      "tower:banana-farm"
+    ],
+    "affectedCategories": [],
+    "tags": [
+      "income",
+      "economy",
+      "path-2",
+      "support"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Bigger_Banks"
+  },
+  {
+    "id": "mk:farm-subsidy",
+    "name": "Farm Subsidy",
+    "tree": "Support",
+    "description": "First Banana Farm each game costs 100 less.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 0,
+    "prerequisites": [
+      "mk:more-valuable-bananas"
+    ],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "specific-tower",
+    "affectedEntityIds": [
+      "tower:banana-farm"
+    ],
+    "affectedCategories": [],
+    "tags": [
+      "cost-reduction",
+      "early-game",
+      "first-tower",
+      "support"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Farm_Subsidy"
+  },
+  {
+    "id": "mk:monkey-education",
+    "name": "Monkey Education",
+    "tree": "Support",
+    "description": "All Monkeys XP earn rate increased by 8%.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 0,
+    "prerequisites": [],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "universal",
+    "affectedEntityIds": [],
+    "affectedCategories": [],
+    "tags": [
+      "xp",
+      "support"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Monkey_Education"
+  },
+  {
+    "id": "mk:philosoraptors",
+    "name": "Philosoraptors",
+    "tree": "Support",
+    "description": "+1 to all Velociraptor intelligence rolls! Also if all Dinos are the same tier and unmerged, they attack 10% faster for each extra placed up to 30%.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 0,
+    "prerequisites": [
+      "mk:laser-beam-sharks",
+      "mk:monkey-education"
+    ],
+    "introduced": "Version 58.0",
+    "chimpsDisabled": true,
+    "scope": "specific-tower",
+    "affectedEntityIds": [
+      "tower:beast-handler"
+    ],
+    "affectedCategories": [],
+    "tags": [
+      "attack-speed",
+      "path-2",
+      "support"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Philosoraptors"
+  },
+  {
+    "id": "mk:vigilant-sentries",
+    "name": "Vigilant Sentries",
+    "tree": "Support",
+    "description": "Sentry Turrets last longer than normal.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 0,
+    "prerequisites": [
+      "mk:one-more-spike"
+    ],
+    "introduced": "Version 12.0",
+    "chimpsDisabled": true,
+    "scope": "specific-tower",
+    "affectedEntityIds": [
+      "tower:engineer-monkey"
+    ],
+    "affectedCategories": [],
+    "tags": [
+      "duration",
+      "path-1",
+      "support"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Vigilant_Sentries"
+  },
+  {
+    "id": "mk:backroom-deals",
+    "name": "Backroom Deals",
+    "tree": "Support",
+    "description": "IMF Loan grants $1000 more and repay rate is 40%.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 250,
+    "prerequisites": [
+      "mk:bigger-banks"
+    ],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "specific-tower",
+    "affectedEntityIds": [
+      "tower:banana-farm"
+    ],
+    "affectedCategories": [],
+    "tags": [
+      "ability",
+      "economy",
+      "path-2",
+      "support"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Backroom_Deals"
+  },
+  {
+    "id": "mk:inland-revenue-streams",
+    "name": "Inland Revenue Streams",
+    "tree": "Support",
+    "description": "Monkey Town cash bonus increased by 10%.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 250,
+    "prerequisites": [
+      "mk:farm-subsidy"
+    ],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "specific-tower",
+    "affectedEntityIds": [
+      "tower:monkey-village"
+    ],
+    "affectedCategories": [],
+    "tags": [
+      "income",
+      "economy",
+      "path-3",
+      "support"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Inland_Revenue_Streams"
+  },
+  {
+    "id": "mk:thicker-foams",
+    "name": "Thicker Foams",
+    "tree": "Support",
+    "description": "Cleansing Foam can hit 3 more Bloons before expiring.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 250,
+    "prerequisites": [
+      "mk:vigilant-sentries"
+    ],
+    "introduced": "Version 12.0",
+    "chimpsDisabled": true,
+    "scope": "specific-tower",
+    "affectedEntityIds": [
+      "tower:engineer-monkey"
+    ],
+    "affectedCategories": [],
+    "tags": [
+      "pierce",
+      "path-2",
+      "support"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Thicker_Foams"
+  },
+  {
+    "id": "mk:to-arms",
+    "name": "To ARMS!",
+    "tree": "Support",
+    "description": "Call to Arms duration increased by 3 seconds.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 250,
+    "prerequisites": [
+      "mk:monkey-education"
+    ],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "specific-tower",
+    "affectedEntityIds": [
+      "tower:monkey-village"
+    ],
+    "affectedCategories": [],
+    "tags": [
+      "ability",
+      "duration",
+      "path-2",
+      "support"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/To_ARMS!"
+  },
+  {
+    "id": "mk:very-shreddy",
+    "name": "Very Shreddy",
+    "tree": "Support",
+    "description": "MOAB SHREDR spikes do +1 extra damage to MOAB-Class Bloons.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 250,
+    "prerequisites": [
+      "mk:first-last-line-of-defense"
+    ],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "specific-tower",
+    "affectedEntityIds": [
+      "tower:spike-factory"
+    ],
+    "affectedCategories": [],
+    "tags": [
+      "moab-damage",
+      "path-2",
+      "support"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Very_Shreddy"
+  },
+  {
+    "id": "mk:better-sell-deals",
+    "name": "Better Sell Deals",
+    "tree": "Support",
+    "description": "All Monkeys sell for 5% more.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 500,
+    "prerequisites": [
+      "mk:backroom-deals"
+    ],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "universal",
+    "affectedEntityIds": [],
+    "affectedCategories": [],
+    "tags": [
+      "sell-price",
+      "economy",
+      "support"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Better_Sell_Deals"
+  },
+  {
+    "id": "mk:big-traps",
+    "name": "Big Traps",
+    "tree": "Support",
+    "description": "Bloon Trap can hold 30 more RBE.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 500,
+    "prerequisites": [
+      "mk:thicker-foams"
+    ],
+    "introduced": "Version 12.0",
+    "chimpsDisabled": true,
+    "scope": "specific-tower",
+    "affectedEntityIds": [
+      "tower:engineer-monkey"
+    ],
+    "affectedCategories": [],
+    "tags": [
+      "rbe-capacity",
+      "path-3",
+      "support"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Big_Traps"
+  },
+  {
+    "id": "mk:global-ability-cooldowns",
+    "name": "Global Ability Cooldowns",
+    "tree": "Support",
+    "description": "All Ability cooldowns for all Monkeys reduced by 3%.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 500,
+    "prerequisites": [
+      "mk:to-arms"
+    ],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "universal",
+    "affectedEntityIds": [],
+    "affectedCategories": [],
+    "tags": [
+      "ability",
+      "cooldown",
+      "support"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Global_Ability_Cooldowns"
+  },
+  {
+    "id": "mk:healthy-bananas",
+    "name": "Healthy Bananas",
+    "tree": "Support",
+    "description": "Marketplaces now produce 1 life per round and Central Markets produce 3.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 500,
+    "prerequisites": [
+      "mk:inland-revenue-streams"
+    ],
+    "introduced": "Version 15.0",
+    "chimpsDisabled": true,
+    "scope": "specific-tower",
+    "affectedEntityIds": [
+      "tower:banana-farm"
+    ],
+    "affectedCategories": [],
+    "tags": [
+      "lives",
+      "economy",
+      "path-3",
+      "support"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Healthy_Bananas_(BTD6)"
+  },
+  {
+    "id": "mk:hi-value-mines",
+    "name": "Hi-Value Mines",
+    "tree": "Support",
+    "description": "Spiked Mines cost reduced by 1500.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 500,
+    "prerequisites": [
+      "mk:very-shreddy"
+    ],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "specific-tower",
+    "affectedEntityIds": [
+      "tower:spike-factory"
+    ],
+    "affectedCategories": [],
+    "tags": [
+      "cost-reduction",
+      "path-1",
+      "support"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Hi-Value_Mines"
+  },
+  {
+    "id": "mk:veteran-monkey-training",
+    "name": "Veteran Monkey Training",
+    "tree": "Support",
+    "description": "All Monkeys reload time reduced by 3%.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 500,
+    "prerequisites": [
+      "mk:to-arms"
+    ],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "universal",
+    "affectedEntityIds": [],
+    "affectedCategories": [],
+    "tags": [
+      "attack-speed",
+      "support"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Veteran_Monkey_Training"
+  },
+  {
+    "id": "mk:bank-deposits",
+    "name": "Bank Deposits",
+    "tree": "Support",
+    "description": "Tier 4 and above Monkey Banks can take deposits from available in game cash.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 1000,
+    "prerequisites": [
+      "mk:better-sell-deals"
+    ],
+    "introduced": "Version 18.0",
+    "chimpsDisabled": true,
+    "scope": "specific-tower",
+    "affectedEntityIds": [
+      "tower:banana-farm"
+    ],
+    "affectedCategories": [],
+    "tags": [
+      "income",
+      "economy",
+      "path-2",
+      "support"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Bank_Deposits"
+  },
+  {
+    "id": "mk:degrees-of-insight",
+    "name": "Degrees Of Insight",
+    "tree": "Support",
+    "description": "Paragon creation prompts will predict the resulting Paragon degree, up to the highest previously achieved for that Paragon.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 1000,
+    "prerequisites": [
+      "mk:hi-value-mines"
+    ],
+    "introduced": "Version 58.0",
+    "chimpsDisabled": true,
+    "scope": "paragon",
+    "affectedEntityIds": [],
+    "affectedCategories": [],
+    "tags": [
+      "paragon",
+      "qol",
+      "support"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Degrees_Of_Insight"
+  },
+  {
+    "id": "mk:paragon-of-power",
+    "name": "Paragon of Power",
+    "tree": "Support",
+    "description": "Paragons attack faster if there are no Tier 5 of the same tower.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 1000,
+    "prerequisites": [
+      "mk:veteran-monkey-training",
+      "mk:degrees-of-insight"
+    ],
+    "introduced": "Version 39.0",
+    "chimpsDisabled": true,
+    "scope": "paragon",
+    "affectedEntityIds": [],
+    "affectedCategories": [],
+    "tags": [
+      "paragon",
+      "attack-speed",
+      "support"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Paragon_of_Power"
+  },
+  {
+    "id": "mk:suns-enlightenment",
+    "name": "Sun's Enlightenment",
+    "tree": "Support",
+    "description": "Awaken the true knowledge of the Sun Temple.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 1000,
+    "prerequisites": [
+      "mk:global-ability-cooldowns"
+    ],
+    "introduced": "Version 58.0",
+    "chimpsDisabled": true,
+    "scope": "specific-tower",
+    "affectedEntityIds": [
+      "tower:super-monkey"
+    ],
+    "affectedCategories": [],
+    "tags": [
+      "qol",
+      "sacrifice",
+      "path-1",
+      "support"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Sun%27s_Enlightenment"
+  },
+  {
+    "id": "mk:united-in-our-differences",
+    "name": "United In Our Differences",
+    "tree": "Support",
+    "description": "While only 1 of any Monkey is placed, all placed Monkeys attack 1% faster.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 2500,
+    "prerequisites": [],
+    "introduced": "Version 58.0",
+    "chimpsDisabled": true,
+    "scope": "universal",
+    "affectedEntityIds": [],
+    "affectedCategories": [],
+    "tags": [
+      "attack-speed",
+      "paragon-interaction",
+      "support"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/United_In_Our_Differences"
+  },
+  {
+    "id": "mk:ability-discipline",
+    "name": "Ability Discipline",
+    "tree": "Heroes",
+    "description": "Hero level 10 Ability cooldowns reduced by 10%.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 0,
+    "prerequisites": [],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "all-heroes",
+    "affectedEntityIds": [],
+    "affectedCategories": [
+      "Heroes"
+    ],
+    "tags": [
+      "ability",
+      "cooldown",
+      "heroes"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Ability_Discipline"
+  },
+  {
+    "id": "mk:heroic-reach",
+    "name": "Heroic Reach",
+    "tree": "Heroes",
+    "description": "All heroes get slightly increased range.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 0,
+    "prerequisites": [],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "all-heroes",
+    "affectedEntityIds": [],
+    "affectedCategories": [
+      "Heroes"
+    ],
+    "tags": [
+      "range",
+      "heroes"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Heroic_Reach"
+  },
+  {
+    "id": "mk:heroic-velocity",
+    "name": "Heroic Velocity",
+    "tree": "Heroes",
+    "description": "All Heroes' projectile speeds increased slightly.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 0,
+    "prerequisites": [
+      "mk:heroic-reach"
+    ],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "all-heroes",
+    "affectedEntityIds": [],
+    "affectedCategories": [
+      "Heroes"
+    ],
+    "tags": [
+      "projectile-speed",
+      "heroes"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Heroic_Velocity"
+  },
+  {
+    "id": "mk:more-splody",
+    "name": "More 'Splody",
+    "tree": "Heroes",
+    "description": "Heroes' explosives get +2 pierce per shot.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 0,
+    "prerequisites": [],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "all-heroes",
+    "affectedEntityIds": [],
+    "affectedCategories": [
+      "Heroes"
+    ],
+    "tags": [
+      "pierce",
+      "explosive",
+      "heroes"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/More_%27Splody"
+  },
+  {
+    "id": "mk:scholarships",
+    "name": "Scholarships",
+    "tree": "Heroes",
+    "description": "Hero training costs reduced by 10%.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 0,
+    "prerequisites": [
+      "mk:more-splody"
+    ],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "all-heroes",
+    "affectedEntityIds": [],
+    "affectedCategories": [
+      "Heroes"
+    ],
+    "tags": [
+      "cost-reduction",
+      "hero-leveling",
+      "heroes"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Scholarships"
+  },
+  {
+    "id": "mk:ability-mastery",
+    "name": "Ability Mastery",
+    "tree": "Heroes",
+    "description": "At level 20, Heroes' level 3 Ability cooldown reduced by 30%.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 0,
+    "prerequisites": [
+      "mk:ability-discipline"
+    ],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "all-heroes",
+    "affectedEntityIds": [],
+    "affectedCategories": [
+      "Heroes"
+    ],
+    "tags": [
+      "ability",
+      "cooldown",
+      "heroes"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Ability_Mastery"
+  },
+  {
+    "id": "mk:quick-hands",
+    "name": "Quick Hands",
+    "tree": "Heroes",
+    "description": "Makes all heroes attack 4% faster.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 0,
+    "prerequisites": [
+      "mk:heroic-velocity"
+    ],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "all-heroes",
+    "affectedEntityIds": [],
+    "affectedCategories": [
+      "Heroes"
+    ],
+    "tags": [
+      "attack-speed",
+      "heroes"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Quick_Hands"
+  },
+  {
+    "id": "mk:self-taught-heroes",
+    "name": "Self Taught Heroes",
+    "tree": "Heroes",
+    "description": "Heroes earn XP 10% faster.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 0,
+    "prerequisites": [
+      "mk:scholarships"
+    ],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "all-heroes",
+    "affectedEntityIds": [],
+    "affectedCategories": [
+      "Heroes"
+    ],
+    "tags": [
+      "xp",
+      "hero-leveling",
+      "heroes"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Self_Taught_Heroes"
+  },
+  {
+    "id": "mk:hero-favors",
+    "name": "Hero Favors",
+    "tree": "Heroes",
+    "description": "Heroes' base cost reduced by 10%.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 250,
+    "prerequisites": [
+      "mk:self-taught-heroes",
+      "mk:quick-hands"
+    ],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "all-heroes",
+    "affectedEntityIds": [],
+    "affectedCategories": [
+      "Heroes"
+    ],
+    "tags": [
+      "cost-reduction",
+      "early-game",
+      "heroes"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Hero_Favors"
+  },
+  {
+    "id": "mk:big-bloon-blueprints",
+    "name": "Big Bloon Blueprints",
+    "tree": "Heroes",
+    "description": "Heroes do +1 extra damage to MOAB-Class Bloons with their base attack.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 500,
+    "prerequisites": [
+      "mk:ability-mastery"
+    ],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "all-heroes",
+    "affectedEntityIds": [],
+    "affectedCategories": [
+      "Heroes"
+    ],
+    "tags": [
+      "moab-damage",
+      "heroes"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Big_Bloon_Blueprints"
+  },
+  {
+    "id": "mk:empowered-heroes",
+    "name": "Empowered Heroes",
+    "tree": "Heroes",
+    "description": "Heroes start each game at level 3.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 500,
+    "prerequisites": [
+      "mk:hero-favors"
+    ],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "all-heroes",
+    "affectedEntityIds": [],
+    "affectedCategories": [
+      "Heroes"
+    ],
+    "tags": [
+      "hero-leveling",
+      "early-game",
+      "heroes"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Empowered_Heroes"
+  },
+  {
+    "id": "mk:monkeys-together-strong",
+    "name": "Monkeys Together Strong",
+    "tree": "Heroes",
+    "description": "Heroes receive 5% more experience per each Hero placed.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 1000,
+    "prerequisites": [
+      "mk:empowered-heroes"
+    ],
+    "introduced": "Version 22.0",
+    "chimpsDisabled": true,
+    "scope": "all-heroes",
+    "affectedEntityIds": [],
+    "affectedCategories": [
+      "Heroes"
+    ],
+    "tags": [
+      "xp",
+      "co-op",
+      "heroes"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Monkeys_Together_Strong"
+  },
+  {
+    "id": "mk:weak-point",
+    "name": "Weak Point",
+    "tree": "Heroes",
+    "description": "All Heroes deal +1 damage to Ceramic & Fortified Bloons.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 1000,
+    "prerequisites": [
+      "mk:monkeys-together-strong",
+      "mk:big-bloon-blueprints"
+    ],
+    "introduced": "Version 15.0",
+    "chimpsDisabled": true,
+    "scope": "all-heroes",
+    "affectedEntityIds": [],
+    "affectedCategories": [
+      "Heroes"
+    ],
+    "tags": [
+      "ceramic-damage",
+      "fortified-damage",
+      "heroes"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Weak_Point"
+  },
+  {
+    "id": "mk:bigger-camo-trap",
+    "name": "Bigger Camo Trap",
+    "tree": "Powers",
+    "description": "Camo Trap lasts for 600 Bloons.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 0,
+    "prerequisites": [],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "power",
+    "affectedEntityIds": [],
+    "affectedCategories": [
+      "Powers"
+    ],
+    "tags": [
+      "camo-trap",
+      "duration",
+      "powers-tree"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Bigger_Camo_Trap"
+  },
+  {
+    "id": "mk:budget-pontoons",
+    "name": "Budget Pontoons",
+    "tree": "Powers",
+    "description": "Pontoon costs 40 Monkey Money.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 0,
+    "prerequisites": [
+      "mk:cheaper-lakes"
+    ],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "power",
+    "affectedEntityIds": [],
+    "affectedCategories": [
+      "Powers"
+    ],
+    "tags": [
+      "pontoon",
+      "monkey-money",
+      "cost-reduction",
+      "powers-tree"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Budget_Pontoons"
+  },
+  {
+    "id": "mk:cheaper-lakes",
+    "name": "Cheaper Lakes",
+    "tree": "Powers",
+    "description": "Portable Lake costs 40 Monkey Money.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 0,
+    "prerequisites": [],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "power",
+    "affectedEntityIds": [],
+    "affectedCategories": [
+      "Powers"
+    ],
+    "tags": [
+      "portable-lake",
+      "monkey-money",
+      "cost-reduction",
+      "powers-tree"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Cheaper_Lakes"
+  },
+  {
+    "id": "mk:just-one-more",
+    "name": "Just One More",
+    "tree": "Powers",
+    "description": "Road Spike piles have 21 spikes in them.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 0,
+    "prerequisites": [],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "power",
+    "affectedEntityIds": [],
+    "affectedCategories": [
+      "Powers"
+    ],
+    "tags": [
+      "road-spikes",
+      "pierce",
+      "powers-tree"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Just_One_More"
+  },
+  {
+    "id": "mk:longer-time-stop",
+    "name": "Longer Time Stop",
+    "tree": "Powers",
+    "description": "Time Stop lasts longer than normal.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 0,
+    "prerequisites": [
+      "mk:just-one-more"
+    ],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "power",
+    "affectedEntityIds": [],
+    "affectedCategories": [
+      "Powers"
+    ],
+    "tags": [
+      "time-stop",
+      "duration",
+      "powers-tree"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Longer_Time_Stop"
+  },
+  {
+    "id": "mk:mauling-moab-mines",
+    "name": "Mauling MOAB Mines",
+    "tree": "Powers",
+    "description": "MOAB mine does extra damage.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 0,
+    "prerequisites": [
+      "mk:bigger-camo-trap"
+    ],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "power",
+    "affectedEntityIds": [],
+    "affectedCategories": [
+      "Powers"
+    ],
+    "tags": [
+      "moab-mine",
+      "damage",
+      "powers-tree"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Mauling_MOAB_Mines"
+  },
+  {
+    "id": "mk:longer-boosts",
+    "name": "Longer Boosts",
+    "tree": "Powers",
+    "description": "Monkey Boost lasts longer.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 0,
+    "prerequisites": [
+      "mk:longer-time-stop"
+    ],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "power",
+    "affectedEntityIds": [],
+    "affectedCategories": [
+      "Powers"
+    ],
+    "tags": [
+      "monkey-boost",
+      "duration",
+      "powers-tree"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Longer_Boosts"
+  },
+  {
+    "id": "mk:powerful-monkey-storm",
+    "name": "Powerful Monkey Storm",
+    "tree": "Powers",
+    "description": "Super Monkey Storm does more damage.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 0,
+    "prerequisites": [
+      "mk:budget-pontoons",
+      "mk:longer-boosts"
+    ],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "power",
+    "affectedEntityIds": [],
+    "affectedCategories": [
+      "Powers"
+    ],
+    "tags": [
+      "super-monkey-storm",
+      "damage",
+      "powers-tree"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Powerful_Monkey_Storm"
+  },
+  {
+    "id": "mk:supersize-glue-trap",
+    "name": "Supersize Glue Trap",
+    "tree": "Powers",
+    "description": "Glue Trap can slow MOAB-Class Bloons, though the bigger the Bloon, the more glue is used up.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 0,
+    "prerequisites": [
+      "mk:mauling-moab-mines"
+    ],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "power",
+    "affectedEntityIds": [],
+    "affectedCategories": [
+      "Powers"
+    ],
+    "tags": [
+      "glue-trap",
+      "moab-stall",
+      "powers-tree"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Supersize_Glue_Trap"
+  },
+  {
+    "id": "mk:ambush-tech",
+    "name": "Ambush Tech",
+    "tree": "Powers",
+    "description": "Techbot gains a targeting option to trigger only when Bloons enter a specific track area.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 250,
+    "prerequisites": [
+      "mk:supersize-glue-trap"
+    ],
+    "introduced": "Version 17.0",
+    "chimpsDisabled": true,
+    "scope": "power",
+    "affectedEntityIds": [],
+    "affectedCategories": [
+      "Powers"
+    ],
+    "tags": [
+      "tech-bot",
+      "targeting",
+      "qol",
+      "powers-tree"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Ambush_Tech"
+  },
+  {
+    "id": "mk:fit-farmers",
+    "name": "Fit Farmers",
+    "tree": "Powers",
+    "description": "Monkey Farmers have larger radius.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 250,
+    "prerequisites": [
+      "mk:powerful-monkey-storm"
+    ],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "power",
+    "affectedEntityIds": [],
+    "affectedCategories": [
+      "Powers"
+    ],
+    "tags": [
+      "monkey-farmer",
+      "range",
+      "powers-tree"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Fit_Farmers"
+  },
+  {
+    "id": "mk:pre-game-prep",
+    "name": "Pre-game Prep",
+    "tree": "Powers",
+    "description": "Start each game with a pile of permanent Road Spikes at the end of the track.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 250,
+    "prerequisites": [
+      "mk:longer-boosts"
+    ],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "universal",
+    "affectedEntityIds": [],
+    "affectedCategories": [],
+    "tags": [
+      "road-spikes",
+      "lives",
+      "early-game",
+      "survivability",
+      "powers-tree"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Pre-game_Prep"
+  },
+  {
+    "id": "mk:budget-cash-drops",
+    "name": "Budget Cash Drops",
+    "tree": "Powers",
+    "description": "Cash Drops cost 20 Monkey Money less.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 500,
+    "prerequisites": [
+      "mk:fit-farmers"
+    ],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "power",
+    "affectedEntityIds": [],
+    "affectedCategories": [
+      "Powers"
+    ],
+    "tags": [
+      "cash-drop",
+      "monkey-money",
+      "cost-reduction",
+      "powers-tree"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Budget_Cash_Drops"
+  },
+  {
+    "id": "mk:supa-thrive",
+    "name": "Supa-Thrive",
+    "tree": "Powers",
+    "description": "Thrive adds 30% instead of 25%.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 500,
+    "prerequisites": [
+      "mk:fit-farmers"
+    ],
+    "introduced": "Launch",
+    "chimpsDisabled": true,
+    "scope": "power",
+    "affectedEntityIds": [],
+    "affectedCategories": [
+      "Powers"
+    ],
+    "tags": [
+      "thrive",
+      "income",
+      "powers-tree"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Supa-Thrive"
+  },
+  {
+    "id": "mk:grand-prix-spree",
+    "name": "Grand Prix Spree",
+    "tree": "Powers",
+    "description": "Monkey Money cost to enter Races is reduced by 10%.",
+    "mkPointsCost": 1,
+    "monkeyMoneyCost": 1000,
+    "prerequisites": [
+      "mk:budget-cash-drops"
+    ],
+    "introduced": "Version 22.0",
+    "chimpsDisabled": true,
+    "scope": "universal",
+    "affectedEntityIds": [],
+    "affectedCategories": [],
+    "tags": [
+      "races",
+      "monkey-money",
+      "cost-reduction",
+      "powers-tree"
+    ],
+    "wikiUrl": "https://www.bloonswiki.com/Grand_Prix_Spree"
+  }
+]

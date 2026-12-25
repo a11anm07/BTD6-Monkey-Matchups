@@ -1,0 +1,2639 @@
+[
+  {
+    "id": "syn:mk-there-can-be-only-one__adora__vengeful",
+    "sourceId": "mk:there-can-be-only-one",
+    "targetId": "hero:adora",
+    "direction": "source-buffs-target",
+    "kind": "mk-upgrade",
+    "strength": "S",
+    "title": "Vengeful Adora Transformation",
+    "mechanism": "There Can Be Only One unlocks the Vengeful True Sun God (VTSG). When a Lv. 20 Adora has a Sun Temple in range that upgrades into a True Sun God, she becomes True Adora (+24 main attack damage, +30 pierce; Ball of Light gains +180 damage and +35 pierce). If that TSG transforms into a VTSG (or receives a crosspath upgrade in her range), she transforms into Vengeful Adora (cosmetic upgrade over True Adora, unlocks Strangely Adorable achievement).",
+    "sourceDetail": "There Can Be Only One (Magic MK)",
+    "targetDetail": "Lv. 20 Adora + VTSG in range",
+    "chimpsLegal": false,
+    "tags": [
+      "vengeful",
+      "late-game",
+      "hero-secret",
+      "freeplay"
+    ]
+  },
+  {
+    "id": "syn:mk-empowered-heroes__captain-churchill__lv3-start",
+    "sourceId": "mk:empowered-heroes",
+    "targetId": "hero:captain-churchill",
+    "direction": "source-buffs-target",
+    "kind": "mk-upgrade",
+    "strength": "S",
+    "title": "Instant Armor Piercing Shells Start",
+    "mechanism": "Empowered Heroes places Captain Churchill directly at Lv. 3 instead of Lv. 1, bypassing the slowest early XP levels on his 1.71x XP curve and immediately unlocking his Armor Piercing Shells ability (30s cooldown) plus early shell stats.",
+    "sourceDetail": "Empowered Heroes (Heroes MK)",
+    "targetDetail": "Captain Churchill (1.71x XP scale, Lv. 3 AP Shells)",
+    "chimpsLegal": false,
+    "tags": [
+      "early-game",
+      "xp-skip",
+      "level-spike"
+    ]
+  },
+  {
+    "id": "syn:mk-empowered-heroes__adora__lv3-start",
+    "sourceId": "mk:empowered-heroes",
+    "targetId": "hero:adora",
+    "direction": "source-buffs-target",
+    "kind": "mk-upgrade",
+    "strength": "A",
+    "title": "Instant Long Arm of Light Start",
+    "mechanism": "Empowered Heroes starts Adora at Lv. 3, skipping early XP levels on her 1.71x XP scale and immediately unlocking The Long Arm of Light (45s cooldown: doubles Divine Bolt range/pierce, +50% projectile radius, and lets her pop Purple/Glass Bloons for 10s).",
+    "sourceDetail": "Empowered Heroes (Heroes MK)",
+    "targetDetail": "Adora (1.71x XP scale, Lv. 3 Long Arm of Light)",
+    "chimpsLegal": false,
+    "tags": [
+      "early-game",
+      "xp-skip",
+      "purple-popping"
+    ]
+  },
+  {
+    "id": "syn:mk-empowered-heroes__admiral-brickell__lv3-start",
+    "sourceId": "mk:empowered-heroes",
+    "targetId": "hero:admiral-brickell",
+    "direction": "source-buffs-target",
+    "kind": "mk-upgrade",
+    "strength": "S",
+    "title": "Instant Naval Tactics Start",
+    "mechanism": "Empowered Heroes starts Admiral Brickell at Lv. 3, unlocking Naval Tactics (50s cooldown) immediately on placement to buff herself and nearby Monkey Subs and Monkey Buccaneers right through the early rounds.",
+    "sourceDetail": "Empowered Heroes (Heroes MK)",
+    "targetDetail": "Admiral Brickell (1.425x XP scale, Lv. 3 Naval Tactics)",
+    "chimpsLegal": false,
+    "tags": [
+      "early-game",
+      "water",
+      "level-spike"
+    ]
+  },
+  {
+    "id": "syn:mk-empowered-heroes__sauda__lv3-start",
+    "sourceId": "mk:empowered-heroes",
+    "targetId": "hero:sauda",
+    "direction": "source-buffs-target",
+    "kind": "mk-upgrade",
+    "strength": "S",
+    "title": "Instant Leaping Sword Start",
+    "mechanism": "Empowered Heroes starts Sauda at Lv. 3, granting Leaping Sword (30s cooldown) on placement so she can leap across lanes and delete early Camo/Lead/clustered Bloons immediately while skipping early levels on her 1.425x XP curve.",
+    "sourceDetail": "Empowered Heroes (Heroes MK)",
+    "targetDetail": "Sauda (1.425x XP scale, Lv. 3 Leaping Sword)",
+    "chimpsLegal": false,
+    "tags": [
+      "early-game",
+      "level-spike",
+      "lead-popping"
+    ]
+  },
+  {
+    "id": "syn:mk-empowered-heroes__benjamin__lv3-start",
+    "sourceId": "mk:empowered-heroes",
+    "targetId": "hero:benjamin",
+    "direction": "source-buffs-target",
+    "kind": "economy",
+    "strength": "S",
+    "title": "Faster Bank Hack & Biohack Start",
+    "mechanism": "Empowered Heroes starts Benjamin at Lv. 3 (skipping early levels on his 1.5x XP scale), unlocking Biohack (30s cooldown) immediately and putting him one level closer to Cyber Security (Lv. 4) and Bank Hack (Lv. 5) for faster snowballing.",
+    "sourceDetail": "Empowered Heroes (Heroes MK)",
+    "targetDetail": "Benjamin (1.5x XP scale, Lv. 3 Biohack)",
+    "chimpsLegal": false,
+    "tags": [
+      "economy",
+      "early-game",
+      "xp-skip"
+    ]
+  },
+  {
+    "id": "syn:mk-empowered-heroes__corvus__lv3-start",
+    "sourceId": "mk:empowered-heroes",
+    "targetId": "hero:corvus",
+    "direction": "source-buffs-target",
+    "kind": "mk-upgrade",
+    "strength": "S",
+    "title": "Instant Soul Harvest Mana Engine",
+    "mechanism": "Empowered Heroes starts Corvus at Lv. 3, unlocking Soul Harvest (40s cooldown: damages up to 20 Bloons in range and restores 100 Mana plus 1 per damage dealt) immediately on placement to power his Spellbook from the very first round he hits the map.",
+    "sourceDetail": "Empowered Heroes (Heroes MK)",
+    "targetDetail": "Corvus (1.425x XP scale, Lv. 3 Soul Harvest)",
+    "chimpsLegal": false,
+    "tags": [
+      "early-game",
+      "mana",
+      "level-spike"
+    ]
+  },
+  {
+    "id": "syn:mk-empowered-heroes__silas__lv3-start",
+    "sourceId": "mk:empowered-heroes",
+    "targetId": "hero:silas",
+    "direction": "source-buffs-target",
+    "kind": "mk-upgrade",
+    "strength": "A",
+    "title": "Instant Frostbite Coverage",
+    "mechanism": "Empowered Heroes starts Silas at Lv. 3 on his 1.5x XP curve, immediately unlocking Frostbite (30s cooldown), which temporarily lets his main attack damage any Bloon type (overcoming White/Zebra/Purple immunities) and burst frozen targets.",
+    "sourceDetail": "Empowered Heroes (Heroes MK)",
+    "targetDetail": "Silas (1.5x XP scale, Lv. 3 Frostbite)",
+    "chimpsLegal": false,
+    "tags": [
+      "early-game",
+      "freeze",
+      "level-spike"
+    ]
+  },
+  {
+    "id": "syn:mk-empowered-heroes__dan-d-monke__lv3-start",
+    "sourceId": "mk:empowered-heroes",
+    "targetId": "hero:dan-d-monke",
+    "direction": "source-buffs-target",
+    "kind": "mk-upgrade",
+    "strength": "S",
+    "title": "Instant Transformation Form-Swap",
+    "mechanism": "Empowered Heroes starts Dan D'Monke at Lv. 3, immediately unlocking Transformation (20s cooldown) so he can swap between Monkey of the Court and The Masqued Macaque with its lightning blast and brief attack-speed buff from placement.",
+    "sourceDetail": "Empowered Heroes (Heroes MK)",
+    "targetDetail": "Dan D'Monke (1.425x XP scale, Lv. 3 Transformation)",
+    "chimpsLegal": false,
+    "tags": [
+      "early-game",
+      "level-spike",
+      "stance-swap"
+    ]
+  },
+  {
+    "id": "syn:mk-empowered-heroes__obyn-greenfoot__lv3-start",
+    "sourceId": "mk:empowered-heroes",
+    "targetId": "hero:obyn-greenfoot",
+    "direction": "source-buffs-target",
+    "kind": "mk-upgrade",
+    "strength": "A",
+    "title": "Instant Brambles Opening",
+    "mechanism": "Empowered Heroes starts Obyn Greenfoot at Lv. 3, immediately giving him Brambles (30s cooldown) to catch early Camo/Lead/leak threats on the track without waiting through his first two levels.",
+    "sourceDetail": "Empowered Heroes (Heroes MK)",
+    "targetDetail": "Obyn Greenfoot (Lv. 3 Brambles)",
+    "chimpsLegal": false,
+    "tags": [
+      "early-game",
+      "camo",
+      "lead-popping"
+    ]
+  },
+  {
+    "id": "syn:mk-hero-favors__captain-churchill__discount",
+    "sourceId": "mk:hero-favors",
+    "targetId": "hero:captain-churchill",
+    "direction": "source-buffs-target",
+    "kind": "economy",
+    "strength": "S",
+    "title": "Churchill Placement Cost Relief",
+    "mechanism": "Hero Favors reduces Hero base cost by 10%, saving $200 on Captain Churchill's $2,000 Medium base cost — the largest flat savings of any Hero, drastically accelerating his entry round.",
+    "sourceDetail": "Hero Favors (Heroes MK)",
+    "targetDetail": "Captain Churchill ($2,000 Medium base cost -> $1,800)",
+    "chimpsLegal": false,
+    "tags": [
+      "economy",
+      "early-game",
+      "discount"
+    ]
+  },
+  {
+    "id": "syn:mk-hero-favors__corvus__discount",
+    "sourceId": "mk:hero-favors",
+    "targetId": "hero:corvus",
+    "direction": "source-buffs-target",
+    "kind": "economy",
+    "strength": "A",
+    "title": "Corvus Early Entry Discount",
+    "mechanism": "Hero Favors reduces Hero base cost by 10%, cutting Corvus's $1,325 Medium base cost (second-most expensive Hero) by 10% so his XP clock and mana generation start earlier.",
+    "sourceDetail": "Hero Favors (Heroes MK)",
+    "targetDetail": "Corvus ($1,325 Medium base cost)",
+    "chimpsLegal": false,
+    "tags": [
+      "economy",
+      "early-game",
+      "discount"
+    ]
+  },
+  {
+    "id": "syn:mk-hero-favors__benjamin__discount",
+    "sourceId": "mk:hero-favors",
+    "targetId": "hero:benjamin",
+    "direction": "source-buffs-target",
+    "kind": "economy",
+    "strength": "S",
+    "title": "Earlier Benjamin Greed Snowball",
+    "mechanism": "Hero Favors cuts Benjamin's $1,200 Medium base cost by 10% ($120 saved), getting his round-end income and Skimming online earlier to compound across an entire game.",
+    "sourceDetail": "Hero Favors (Heroes MK)",
+    "targetDetail": "Benjamin ($1,200 Medium base cost -> $1,080)",
+    "chimpsLegal": false,
+    "tags": [
+      "economy",
+      "early-game",
+      "discount"
+    ]
+  },
+  {
+    "id": "syn:mk-hero-favors__adora__discount",
+    "sourceId": "mk:hero-favors",
+    "targetId": "hero:adora",
+    "direction": "source-buffs-target",
+    "kind": "economy",
+    "strength": "A",
+    "title": "Earlier Adora XP Clock",
+    "mechanism": "Hero Favors cuts Adora's $1,000 Medium base cost by 10% ($100 saved), accelerating her placement and preserving cash for Blood Sacrifice fodder or early defenses.",
+    "sourceDetail": "Hero Favors (Heroes MK)",
+    "targetDetail": "Adora ($1,000 Medium base cost -> $900)",
+    "chimpsLegal": false,
+    "tags": [
+      "economy",
+      "early-game",
+      "discount"
+    ]
+  },
+  {
+    "id": "syn:mk-hero-favors__rosalia__discount",
+    "sourceId": "mk:hero-favors",
+    "targetId": "hero:rosalia",
+    "direction": "source-buffs-target",
+    "kind": "economy",
+    "strength": "B",
+    "title": "Earlier Rosalia Workshop",
+    "mechanism": "Hero Favors cuts Rosalia's $875 Medium base cost by 10%, placing her workshop sooner so she reaches Lv. 6 Tinker Target discounts (10% off Ace/Heli upgrades) earlier.",
+    "sourceDetail": "Hero Favors (Heroes MK)",
+    "targetDetail": "Rosalia ($875 Medium base cost)",
+    "chimpsLegal": false,
+    "tags": [
+      "economy",
+      "early-game",
+      "discount"
+    ]
+  },
+  {
+    "id": "syn:mk-hero-favors__admiral-brickell__discount",
+    "sourceId": "mk:hero-favors",
+    "targetId": "hero:admiral-brickell",
+    "direction": "source-buffs-target",
+    "kind": "economy",
+    "strength": "B",
+    "title": "Earlier Brickell Water Anchor",
+    "mechanism": "Hero Favors cuts Admiral Brickell's $900 Medium base cost by 10% ($90 saved), speeding up her placement on water maps to begin laying Sea Mines and leveling toward Mega Mine.",
+    "sourceDetail": "Hero Favors (Heroes MK)",
+    "targetDetail": "Admiral Brickell ($900 Medium base cost -> $810)",
+    "chimpsLegal": false,
+    "tags": [
+      "economy",
+      "water",
+      "discount"
+    ]
+  },
+  {
+    "id": "syn:mk-self-taught-heroes__captain-churchill__xp",
+    "sourceId": "mk:self-taught-heroes",
+    "targetId": "hero:captain-churchill",
+    "direction": "source-buffs-target",
+    "kind": "mk-upgrade",
+    "strength": "S",
+    "title": "Churchill Slow-Curve Acceleration",
+    "mechanism": "Self Taught Heroes increases all Hero XP gain by +10%, offsetting Captain Churchill's tied-slowest 1.71x XP scale so he reaches key power spikes (including Lv. 20 MOAB Barrage upgrades) significantly sooner.",
+    "sourceDetail": "Self Taught Heroes (Heroes MK)",
+    "targetDetail": "Captain Churchill (1.71x XP scale)",
+    "chimpsLegal": false,
+    "tags": [
+      "xp",
+      "late-game",
+      "level-scaling"
+    ]
+  },
+  {
+    "id": "syn:mk-self-taught-heroes__adora__xp",
+    "sourceId": "mk:self-taught-heroes",
+    "targetId": "hero:adora",
+    "direction": "source-buffs-target",
+    "kind": "mk-upgrade",
+    "strength": "A",
+    "title": "Adora Slow-Curve Acceleration",
+    "mechanism": "Self Taught Heroes grants +10% Hero XP gain, easing Adora's 1.71x XP scale toward Lv. 20 True Adora / Vengeful Adora and reducing the total Blood Sacrifice cash required to cap her.",
+    "sourceDetail": "Self Taught Heroes (Heroes MK)",
+    "targetDetail": "Adora (1.71x XP scale)",
+    "chimpsLegal": false,
+    "tags": [
+      "xp",
+      "late-game",
+      "freeplay"
+    ]
+  },
+  {
+    "id": "syn:mk-self-taught-heroes__psi__xp",
+    "sourceId": "mk:self-taught-heroes",
+    "targetId": "hero:psi",
+    "direction": "source-buffs-target",
+    "kind": "mk-upgrade",
+    "strength": "S",
+    "title": "Psi Slow-Curve to Lv. 20 Global Scream",
+    "mechanism": "Self Taught Heroes adds +10% XP gain to Psi (1.5x XP scale), helping Psi reach crucial target thresholds (Ceramics/MOABs/BFBs/ZOMGs) and Lv. 20 Psionic Scream much faster.",
+    "sourceDetail": "Self Taught Heroes (Heroes MK)",
+    "targetDetail": "Psi (1.5x XP scale)",
+    "chimpsLegal": false,
+    "tags": [
+      "xp",
+      "late-game",
+      "level-scaling"
+    ]
+  },
+  {
+    "id": "syn:mk-self-taught-heroes__ezili__xp",
+    "sourceId": "mk:self-taught-heroes",
+    "targetId": "hero:ezili",
+    "direction": "source-buffs-target",
+    "kind": "mk-upgrade",
+    "strength": "S",
+    "title": "Round 100 Lv. 20 BAD-Hex Threshold",
+    "mechanism": "Ezili (1.425x XP scale) falls short of Lv. 20 by Round 100 without help on standard maps; Self Taught Heroes (+10% XP) pushes her over or close to the Lv. 20 threshold where MOAB Hex can target BADs.",
+    "sourceDetail": "Self Taught Heroes (Heroes MK)",
+    "targetDetail": "Ezili (1.425x XP scale, Lv. 20 MOAB Hex vs BADs)",
+    "chimpsLegal": false,
+    "tags": [
+      "xp",
+      "bad-damage",
+      "late-game"
+    ]
+  },
+  {
+    "id": "syn:mk-self-taught-heroes__corvus__xp",
+    "sourceId": "mk:self-taught-heroes",
+    "targetId": "hero:corvus",
+    "direction": "source-buffs-target",
+    "kind": "mk-upgrade",
+    "strength": "A",
+    "title": "Corvus Spellbook Level Acceleration",
+    "mechanism": "Self Taught Heroes adds +10% XP gain to Corvus (1.425x XP scale), unlocking higher-impact Spellbook spells and Dark Ritual upgrades faster without spending extra cash.",
+    "sourceDetail": "Self Taught Heroes (Heroes MK)",
+    "targetDetail": "Corvus (1.425x XP scale)",
+    "chimpsLegal": false,
+    "tags": [
+      "xp",
+      "mana",
+      "level-scaling"
+    ]
+  },
+  {
+    "id": "syn:mk-monkeys-together-strong__etienne__xp",
+    "sourceId": "mk:monkeys-together-strong",
+    "targetId": "hero:etienne",
+    "direction": "source-buffs-target",
+    "kind": "mk-upgrade",
+    "strength": "A",
+    "title": "Guaranteed +5% Solo / Multi-Hero XP",
+    "mechanism": "Monkeys Together Strong grants +5% XP per Hero placed on screen, counting the first Hero. Even solo, Etienne receives +5% XP toward Lv. 8 global UAV camo and Lv. 10 UCAV; in Co-op, each added Hero compounds the XP boost for every Hero.",
+    "sourceDetail": "Monkeys Together Strong (Heroes MK)",
+    "targetDetail": "Etienne (1.0x XP scale, Lv. 8 UAV / Lv. 10 UCAV)",
+    "chimpsLegal": false,
+    "tags": [
+      "xp",
+      "co-op",
+      "camo"
+    ]
+  },
+  {
+    "id": "syn:mk-scholarships__ezili__lv20-buy",
+    "sourceId": "mk:scholarships",
+    "targetId": "hero:ezili",
+    "direction": "source-buffs-target",
+    "kind": "economy",
+    "strength": "S",
+    "title": "Cheaper Lv. 20 Hex Rebuy Cycle",
+    "mechanism": "Scholarships reduces Hero level-training costs by 10%. Because selling and rebuying Ezili to Lv. 20 resets MOAB Hex's cooldown to 0s while leaving active Hexes on-screen, Scholarships meaningfully lowers the cost of multi-Hex BAD freeplay loops.",
+    "sourceDetail": "Scholarships (Heroes MK)",
+    "targetDetail": "Ezili (Lv. 20 MOAB Hex buy/resell loop)",
+    "chimpsLegal": false,
+    "tags": [
+      "economy",
+      "freeplay",
+      "bad-damage",
+      "discount"
+    ]
+  },
+  {
+    "id": "syn:mk-scholarships__psi__lv20-buy",
+    "sourceId": "mk:scholarships",
+    "targetId": "hero:psi",
+    "direction": "source-buffs-target",
+    "kind": "economy",
+    "strength": "A",
+    "title": "Discounted Psi Endgame Spike",
+    "mechanism": "Scholarships lowers Hero level-purchase costs by 10%, making it substantially cheaper to manually buy Psi's final levels (1.5x XP scale) when pushing for Lv. 20 Psionic Scream on R98-R100.",
+    "sourceDetail": "Scholarships (Heroes MK)",
+    "targetDetail": "Psi (1.5x XP scale, Lv. 20)",
+    "chimpsLegal": false,
+    "tags": [
+      "economy",
+      "late-game",
+      "discount"
+    ]
+  },
+  {
+    "id": "syn:mk-ability-mastery__ezili__lv3-cd",
+    "sourceId": "mk:ability-mastery",
+    "targetId": "hero:ezili",
+    "direction": "source-buffs-target",
+    "kind": "mk-upgrade",
+    "strength": "S",
+    "title": "High-Uptime Heartstopper at Lv. 20",
+    "mechanism": "Ability Mastery reduces a Lv. 20 Hero's Lv. 3 ability cooldown by 30%, cutting Ezili's Heartstopper cooldown (already 30s at Lv. 14+) down to 21s against its 15s duration for near-permanent Regrow/Purple/Glass removal.",
+    "sourceDetail": "Ability Mastery (Heroes MK)",
+    "targetDetail": "Ezili Lv. 20 (Heartstopper 30s -> 21s CD)",
+    "chimpsLegal": false,
+    "tags": [
+      "cooldown",
+      "late-game",
+      "freeplay"
+    ]
+  },
+  {
+    "id": "syn:mk-ability-mastery__admiral-brickell__lv3-cd",
+    "sourceId": "mk:ability-mastery",
+    "targetId": "hero:admiral-brickell",
+    "direction": "source-buffs-target",
+    "kind": "mk-upgrade",
+    "strength": "S",
+    "title": "30% Faster Naval Tactics at Lv. 20",
+    "mechanism": "Ability Mastery cuts Lv. 20 Admiral Brickell's Lv. 3 Naval Tactics cooldown by 30% (from 50s to 35s), dramatically increasing uptime on her attack-speed aura for water fleets.",
+    "sourceDetail": "Ability Mastery (Heroes MK)",
+    "targetDetail": "Admiral Brickell Lv. 20 (Naval Tactics 50s -> 35s CD)",
+    "chimpsLegal": false,
+    "tags": [
+      "cooldown",
+      "water",
+      "late-game"
+    ]
+  },
+  {
+    "id": "syn:mk-ability-mastery__striker-jones__lv3-cd",
+    "sourceId": "mk:ability-mastery",
+    "targetId": "hero:striker-jones",
+    "direction": "source-buffs-target",
+    "kind": "mk-upgrade",
+    "strength": "S",
+    "title": "Spammable Concussive Shell Stun",
+    "mechanism": "Ability Mastery slashes Lv. 20 Striker Jones's Concussive Shell cooldown by 30% (from 16s to ~11.2s), giving constant long-range explosive stuns against clustered Ceramics and non-BAD MOAB-Class Bloons.",
+    "sourceDetail": "Ability Mastery (Heroes MK)",
+    "targetDetail": "Striker Jones Lv. 20 (Concussive Shell 16s -> ~11.2s CD)",
+    "chimpsLegal": false,
+    "tags": [
+      "cooldown",
+      "stall",
+      "late-game"
+    ]
+  },
+  {
+    "id": "syn:mk-ability-mastery__pat-fusty__lv3-cd",
+    "sourceId": "mk:ability-mastery",
+    "targetId": "hero:pat-fusty",
+    "direction": "source-buffs-target",
+    "kind": "mk-upgrade",
+    "strength": "S",
+    "title": "Higher Rallying Roar Uptime",
+    "mechanism": "Ability Mastery reduces Lv. 20 Pat Fusty's Rallying Roar cooldown by 30% (from 45s to 31.5s), boosting uptime on his +1/+3 area damage buff for fast-firing towers like Tack Zone and Grandmaster Ninja.",
+    "sourceDetail": "Ability Mastery (Heroes MK)",
+    "targetDetail": "Pat Fusty Lv. 20 (Rallying Roar 45s -> 31.5s CD)",
+    "chimpsLegal": false,
+    "tags": [
+      "cooldown",
+      "buff",
+      "late-game"
+    ]
+  },
+  {
+    "id": "syn:mk-ability-mastery__psi__lv3-cd",
+    "sourceId": "mk:ability-mastery",
+    "targetId": "hero:psi",
+    "direction": "source-buffs-target",
+    "kind": "mk-upgrade",
+    "strength": "A",
+    "title": "Faster Psychic Blast Stun Cycles",
+    "mechanism": "Ability Mastery reduces Lv. 20 Psi's Psychic Blast cooldown by 30% (from 45s to 31.5s), giving more frequent 6-second AoE stuns on up to 200 Bloons within 60 units.",
+    "sourceDetail": "Ability Mastery (Heroes MK)",
+    "targetDetail": "Psi Lv. 20 (Psychic Blast 45s -> 31.5s CD)",
+    "chimpsLegal": false,
+    "tags": [
+      "cooldown",
+      "stall",
+      "late-game"
+    ]
+  },
+  {
+    "id": "syn:mk-ability-mastery__adora__lv3-cd",
+    "sourceId": "mk:ability-mastery",
+    "targetId": "hero:adora",
+    "direction": "source-buffs-target",
+    "kind": "mk-upgrade",
+    "strength": "A",
+    "title": "High-Uptime Long Arm of Light",
+    "mechanism": "Ability Mastery drops Lv. 20 Adora's The Long Arm of Light cooldown by 30% (from 45s to 31.5s) against its 15s duration (Lv. 16+), giving nearly 50% uptime on doubled range/pierce, +2 damage, and all-Bloon-type popping.",
+    "sourceDetail": "Ability Mastery (Heroes MK)",
+    "targetDetail": "Adora Lv. 20 (Long Arm of Light 45s -> 31.5s CD)",
+    "chimpsLegal": false,
+    "tags": [
+      "cooldown",
+      "late-game",
+      "purple-popping"
+    ]
+  },
+  {
+    "id": "syn:mk-ability-mastery__corvus__lv3-cd",
+    "sourceId": "mk:ability-mastery",
+    "targetId": "hero:corvus",
+    "direction": "source-buffs-target",
+    "kind": "mk-upgrade",
+    "strength": "A",
+    "title": "More Frequent Soul Harvest Refills",
+    "mechanism": "Ability Mastery trims Lv. 20 Corvus's Soul Harvest cooldown by 30% (from 40s to 28s), sustaining higher Mana income for expensive endgame Spellbook rotations.",
+    "sourceDetail": "Ability Mastery (Heroes MK)",
+    "targetDetail": "Corvus Lv. 20 (Soul Harvest 40s -> 28s CD)",
+    "chimpsLegal": false,
+    "tags": [
+      "cooldown",
+      "mana",
+      "late-game"
+    ]
+  },
+  {
+    "id": "syn:mk-ability-discipline__ezili__lv10-cd",
+    "sourceId": "mk:ability-discipline",
+    "targetId": "hero:ezili",
+    "direction": "source-buffs-target",
+    "kind": "mk-upgrade",
+    "strength": "S",
+    "title": "10% Faster MOAB Hex Cooldown",
+    "mechanism": "Ability Discipline cuts all Hero Lv. 10 ability cooldowns by 10%, lowering Ezili's MOAB Hex from 60s to 54s. Combined with Energizer and The Final Harmonic in freeplay, this helps push Hex past 100% uptime.",
+    "sourceDetail": "Ability Discipline (Heroes MK)",
+    "targetDetail": "Ezili (MOAB Hex 60s -> 54s CD)",
+    "chimpsLegal": false,
+    "tags": [
+      "cooldown",
+      "bad-damage",
+      "freeplay"
+    ]
+  },
+  {
+    "id": "syn:mk-ability-discipline__gwendolin__lv10-cd",
+    "sourceId": "mk:ability-discipline",
+    "targetId": "hero:gwendolin",
+    "direction": "source-buffs-target",
+    "kind": "mk-upgrade",
+    "strength": "A",
+    "title": "Faster Firestorm Global Buff",
+    "mechanism": "Ability Discipline trims Gwendolin's Firestorm cooldown by 10% (from 60s to 54s), increasing uptime on both its full-screen Fire DoT and its map-wide Heat It Up damage/Lead-popping buff.",
+    "sourceDetail": "Ability Discipline (Heroes MK)",
+    "targetDetail": "Gwendolin (Firestorm 60s -> 54s CD)",
+    "chimpsLegal": false,
+    "tags": [
+      "cooldown",
+      "buff",
+      "lead-popping"
+    ]
+  },
+  {
+    "id": "syn:mk-ability-discipline__admiral-brickell__lv10-cd",
+    "sourceId": "mk:ability-discipline",
+    "targetId": "hero:admiral-brickell",
+    "direction": "source-buffs-target",
+    "kind": "mk-upgrade",
+    "strength": "A",
+    "title": "Faster Mega Mine Stacking",
+    "mechanism": "Ability Discipline reduces Admiral Brickell's Mega Mine cooldown by 10% (from 75s to 67.5s), allowing faster stacking of persistent water mines for ZOMG/BAD bursts.",
+    "sourceDetail": "Ability Discipline (Heroes MK)",
+    "targetDetail": "Admiral Brickell (Mega Mine 75s -> 67.5s CD)",
+    "chimpsLegal": false,
+    "tags": [
+      "cooldown",
+      "water",
+      "moab-damage"
+    ]
+  },
+  {
+    "id": "syn:mk-ability-discipline__benjamin__lv10-cd",
+    "sourceId": "mk:ability-discipline",
+    "targetId": "hero:benjamin",
+    "direction": "source-buffs-target",
+    "kind": "economy",
+    "strength": "A",
+    "title": "More Frequent Syphon Funding",
+    "mechanism": "Ability Discipline trims Benjamin's Syphon Funding cooldown by 10% (from 65s to 58.5s), enabling more frequent 10-second windows of 1-layer Bloon downgrades and double cash per pop.",
+    "sourceDetail": "Ability Discipline (Heroes MK)",
+    "targetDetail": "Benjamin (Syphon Funding 65s -> 58.5s CD)",
+    "chimpsLegal": false,
+    "tags": [
+      "cooldown",
+      "economy",
+      "late-game"
+    ]
+  },
+  {
+    "id": "syn:mk-more-splody__rosalia__explosives",
+    "sourceId": "mk:more-splody",
+    "targetId": "hero:rosalia",
+    "direction": "source-buffs-target",
+    "kind": "mk-upgrade",
+    "strength": "A",
+    "title": "Rosalia Grenade & Missile Pierce",
+    "mechanism": "More 'Splody grants +2 pierce to all Heroes' explosive projectiles, explicitly applying to Rosalia's grenades (base 10 -> 12 pierce), Scatter Missile explosions, and Kinetic Charge explosion (500 -> 502 pierce).",
+    "sourceDetail": "More 'Splody (Heroes MK)",
+    "targetDetail": "Rosalia (grenades, Scatter Missile, Kinetic Charge)",
+    "chimpsLegal": false,
+    "tags": [
+      "pierce",
+      "explosive",
+      "aoe"
+    ]
+  },
+  {
+    "id": "syn:mk-more-splody__striker-jones__explosives",
+    "sourceId": "mk:more-splody",
+    "targetId": "hero:striker-jones",
+    "direction": "source-buffs-target",
+    "kind": "mk-upgrade",
+    "strength": "A",
+    "title": "Striker Bazooka & Stun Pierce",
+    "mechanism": "More 'Splody gives +2 pierce to Striker Jones's main bazooka explosion and his Concussive Shell stun explosion (36 -> 38 Bloons stunned), improving dense rush control.",
+    "sourceDetail": "More 'Splody (Heroes MK)",
+    "targetDetail": "Striker Jones (main attack & Concussive Shell)",
+    "chimpsLegal": false,
+    "tags": [
+      "pierce",
+      "explosive",
+      "stall"
+    ]
+  },
+  {
+    "id": "syn:mk-more-splody__geraldo__explosives",
+    "sourceId": "mk:more-splody",
+    "targetId": "hero:geraldo",
+    "direction": "source-buffs-target",
+    "kind": "mk-upgrade",
+    "strength": "B",
+    "title": "Geraldo Splash & Nail Mine Pierce",
+    "mechanism": "More 'Splody adds +2 pierce to Geraldo's main attack splash and his shop Nail Mine explosions, giving modest extra cleanup power against packed early/mid-game waves.",
+    "sourceDetail": "More 'Splody (Heroes MK)",
+    "targetDetail": "Geraldo (main attack splash & Nail Mine explosion)",
+    "chimpsLegal": false,
+    "tags": [
+      "pierce",
+      "explosive",
+      "early-game"
+    ]
+  },
+  {
+    "id": "syn:mk-more-splody__quincy__explosives",
+    "sourceId": "mk:more-splody",
+    "targetId": "hero:quincy",
+    "direction": "source-buffs-target",
+    "kind": "mk-upgrade",
+    "strength": "B",
+    "title": "Quincy Exploding Arrow Pierce",
+    "mechanism": "More 'Splody increases Quincy's exploding arrow explosion pierce from 10 to 12, improving his Ceramic and grouped-Bloon AoE once exploding arrows unlock.",
+    "sourceDetail": "More 'Splody (Heroes MK)",
+    "targetDetail": "Quincy (exploding arrows: 10 -> 12 pierce)",
+    "chimpsLegal": false,
+    "tags": [
+      "pierce",
+      "explosive",
+      "aoe"
+    ]
+  },
+  {
+    "id": "syn:mk-more-splody__etienne__ucav",
+    "sourceId": "mk:more-splody",
+    "targetId": "hero:etienne",
+    "direction": "source-buffs-target",
+    "kind": "mk-upgrade",
+    "strength": "A",
+    "title": "UCAV Missile Pierce Boost",
+    "mechanism": "More 'Splody adds +2 pierce to Etienne's Lv. 10 UCAV explosive missiles (10 homing missiles per volley), increasing total AoE damage against stacked mid- and late-game rushes.",
+    "sourceDetail": "More 'Splody (Heroes MK)",
+    "targetDetail": "Etienne (Lv. 10 UCAV missiles)",
+    "chimpsLegal": false,
+    "tags": [
+      "pierce",
+      "explosive",
+      "global"
+    ]
+  },
+  {
+    "id": "syn:mk-big-bloon-blueprints__quincy__moab",
+    "sourceId": "mk:big-bloon-blueprints",
+    "targetId": "hero:quincy",
+    "direction": "source-buffs-target",
+    "kind": "mk-upgrade",
+    "strength": "A",
+    "title": "Quincy Rapid-Fire MOAB Bonus",
+    "mechanism": "Big Bloon Blueprints grants +1 MOAB-Class damage to Quincy's arrows AND his exploding arrow explosions, scaling aggressively with Rapid Shot (3x attack speed) and Storm of Arrows.",
+    "sourceDetail": "Big Bloon Blueprints (Heroes MK)",
+    "targetDetail": "Quincy (arrows & exploding arrow explosions)",
+    "chimpsLegal": false,
+    "tags": [
+      "moab-damage",
+      "projectile",
+      "early-mid-game"
+    ]
+  },
+  {
+    "id": "syn:mk-big-bloon-blueprints__captain-churchill__moab",
+    "sourceId": "mk:big-bloon-blueprints",
+    "targetId": "hero:captain-churchill",
+    "direction": "source-buffs-target",
+    "kind": "mk-upgrade",
+    "strength": "A",
+    "title": "Churchill Multi-Explosion MOAB Bonus",
+    "mechanism": "Big Bloon Blueprints adds +1 damage to MOAB-Class Bloons on Captain Churchill's shell explosions, multiplying with the extra explosions during Armor Piercing Shells.",
+    "sourceDetail": "Big Bloon Blueprints (Heroes MK)",
+    "targetDetail": "Captain Churchill (shell explosions)",
+    "chimpsLegal": false,
+    "tags": [
+      "moab-damage",
+      "explosive",
+      "late-game"
+    ]
+  },
+  {
+    "id": "syn:mk-big-bloon-blueprints__admiral-brickell__moab",
+    "sourceId": "mk:big-bloon-blueprints",
+    "targetId": "hero:admiral-brickell",
+    "direction": "source-buffs-target",
+    "kind": "mk-upgrade",
+    "strength": "A",
+    "title": "Brickell Pistol & Mine MOAB Bonus",
+    "mechanism": "Big Bloon Blueprints adds +1 MOAB-Class damage to Admiral Brickell's pistol AND her Sea Mines (both initial hit and explosion), boosting her R40/R60/R80 single-target burst.",
+    "sourceDetail": "Big Bloon Blueprints (Heroes MK)",
+    "targetDetail": "Admiral Brickell (pistol, mine hit & mine explosion)",
+    "chimpsLegal": false,
+    "tags": [
+      "moab-damage",
+      "water",
+      "burst"
+    ]
+  },
+  {
+    "id": "syn:mk-weak-point__sauda__ceramics",
+    "sourceId": "mk:weak-point",
+    "targetId": "hero:sauda",
+    "direction": "source-buffs-target",
+    "kind": "mk-upgrade",
+    "strength": "S",
+    "title": "Sauda +2 Damage vs Fortified Ceramics",
+    "mechanism": "Weak Point grants +1 damage to Ceramics and +1 to Fortified Bloons (stacking to +2 vs Fortified Ceramics) on all Hero projectiles. On fast-slashing Sauda, this greatly strengthens her R63/R76/R78 Ceramic cleanup and R98 Fortified DPS.",
+    "sourceDetail": "Weak Point (Heroes MK)",
+    "targetDetail": "Sauda (fast melee slashes)",
+    "chimpsLegal": false,
+    "tags": [
+      "ceramic-damage",
+      "fortified",
+      "early-mid-game"
+    ]
+  },
+  {
+    "id": "syn:mk-weak-point__etienne__ceramics",
+    "sourceId": "mk:weak-point",
+    "targetId": "hero:etienne",
+    "direction": "source-buffs-target",
+    "kind": "mk-upgrade",
+    "strength": "A",
+    "title": "Drone Swarm Ceramic Shredding",
+    "mechanism": "Weak Point adds +1 Ceramic and +1 Fortified damage (+2 vs Fortified Ceramics) across every active drone dart, multiplying significantly when Etienne has 4 regular drones plus 4 Drone Swarm drones firing together.",
+    "sourceDetail": "Weak Point (Heroes MK)",
+    "targetDetail": "Etienne (4 drones + 4 Drone Swarm drones)",
+    "chimpsLegal": false,
+    "tags": [
+      "ceramic-damage",
+      "fortified",
+      "multi-projectile"
+    ]
+  },
+  {
+    "id": "syn:mk-weak-point__quincy__ceramics",
+    "sourceId": "mk:weak-point",
+    "targetId": "hero:quincy",
+    "direction": "source-buffs-target",
+    "kind": "mk-upgrade",
+    "strength": "A",
+    "title": "Rapid Shot Ceramic Cleanup",
+    "mechanism": "Weak Point's +1 Ceramic and +1 Fortified damage (+2 vs Fortified Ceramics) dramatically boosts Quincy's low base damage per arrow, especially during 3x attack speed Rapid Shot windows.",
+    "sourceDetail": "Weak Point (Heroes MK)",
+    "targetDetail": "Quincy (arrows & Rapid Shot)",
+    "chimpsLegal": false,
+    "tags": [
+      "ceramic-damage",
+      "fortified",
+      "early-mid-game"
+    ]
+  },
+  {
+    "id": "syn:mk-heroic-velocity__quincy__fast-arrows",
+    "sourceId": "mk:heroic-velocity",
+    "targetId": "hero:quincy",
+    "direction": "source-buffs-target",
+    "kind": "mk-upgrade",
+    "strength": "A",
+    "title": "Fewer Whiffs on Fast Bloons",
+    "mechanism": "Heroic Velocity increases all Heroes' projectile speed by +15%, directly reducing misses on Quincy's fast-target arrow shots (especially Pinks, Yellows, and DDTs).",
+    "sourceDetail": "Heroic Velocity (Heroes MK)",
+    "targetDetail": "Quincy (arrows +15% projectile speed)",
+    "chimpsLegal": false,
+    "tags": [
+      "projectile-speed",
+      "reliability",
+      "anti-whiff"
+    ]
+  },
+  {
+    "id": "syn:mk-heroic-velocity__captain-churchill__shells",
+    "sourceId": "mk:heroic-velocity",
+    "targetId": "hero:captain-churchill",
+    "direction": "source-buffs-target",
+    "kind": "mk-upgrade",
+    "strength": "B",
+    "title": "Faster Churchill Tank Shells",
+    "mechanism": "Heroic Velocity increases projectile speed by +15%, letting Captain Churchill's long-range bouncing tank shells reach fast DDTs and Ceramics with less lead-time error.",
+    "sourceDetail": "Heroic Velocity (Heroes MK)",
+    "targetDetail": "Captain Churchill (tank shells +15% speed)",
+    "chimpsLegal": false,
+    "tags": [
+      "projectile-speed",
+      "reliability"
+    ]
+  },
+  {
+    "id": "syn:mk-big-bloon-sabotage__ezili__moab-hp",
+    "sourceId": "mk:big-bloon-sabotage",
+    "targetId": "hero:ezili",
+    "direction": "source-buffs-target",
+    "kind": "mk-upgrade",
+    "strength": "B",
+    "title": "Lower Blimp HP Alongside MOAB Hex",
+    "mechanism": "Big Bloon Sabotage spawns all MOAB-Class Bloons (and their blimp children) with 10% less HP (excluding Bosses). Note the nuance: MOAB Hex deals % max HP per second so Hex kill duration stays proportional, while non-Hex cleanup towers finish weakened blimps faster; disable in Boss/Paragon pop-farming modes.",
+    "sourceDetail": "Big Bloon Sabotage (Military MK)",
+    "targetDetail": "Ezili (MOAB Hex + weakened blimp cleanup)",
+    "chimpsLegal": false,
+    "tags": [
+      "moab-damage",
+      "late-game",
+      "caveat"
+    ]
+  },
+  {
+    "id": "syn:mk-big-bloon-sabotage__admiral-brickell__mine-breakpoints",
+    "sourceId": "mk:big-bloon-sabotage",
+    "targetId": "hero:admiral-brickell",
+    "direction": "source-buffs-target",
+    "kind": "mk-upgrade",
+    "strength": "A",
+    "title": "Easier Mega Mine Kill Breakpoints",
+    "mechanism": "Big Bloon Sabotage cuts MOAB-Class spawn HP by 10% (including children), making Admiral Brickell's stacked Sea Mines and Mega Mines hit clean one-shot kill breakpoints on R40/R60/R80/R97/R100 blimps.",
+    "sourceDetail": "Big Bloon Sabotage (Military MK)",
+    "targetDetail": "Admiral Brickell (Sea Mines & Mega Mine)",
+    "chimpsLegal": false,
+    "tags": [
+      "moab-damage",
+      "water",
+      "burst"
+    ]
+  },
+  {
+    "id": "syn:mk-naval-upgrades__admiral-brickell__fleet",
+    "sourceId": "mk:naval-upgrades",
+    "targetId": "hero:admiral-brickell",
+    "direction": "bidirectional",
+    "kind": "buff",
+    "strength": "S",
+    "title": "Naval Tactics + Pierce-Boosted Fleet",
+    "mechanism": "Naval Upgrades does not alter Brickell's own pistol, but grants +1 pierce to every Monkey Sub and Monkey Buccaneer attack (including Airburst Darts and Grape Shot). Brickell's Naval Tactics attack-speed aura multiplies those extra-pierce shots across her entire water fleet.",
+    "sourceDetail": "Naval Upgrades (Military MK)",
+    "targetDetail": "Admiral Brickell (Naval Tactics fleet core)",
+    "chimpsLegal": false,
+    "tags": [
+      "water",
+      "pierce",
+      "fleet"
+    ]
+  },
+  {
+    "id": "syn:mk-advanced-logistics__admiral-brickell__fleet",
+    "sourceId": "mk:advanced-logistics",
+    "targetId": "hero:admiral-brickell",
+    "direction": "bidirectional",
+    "kind": "economy",
+    "strength": "A",
+    "title": "Cheaper Water Fleet Around Brickell",
+    "mechanism": "Advanced Logistics reduces base costs of all Military towers by 5%, letting you spam more Monkey Subs and Monkey Buccaneers inside Admiral Brickell's Naval Tactics range earlier (does not discount Brickell herself).",
+    "sourceDetail": "Advanced Logistics (Military MK)",
+    "targetDetail": "Admiral Brickell (Naval Tactics Sub/Buccaneer spam)",
+    "chimpsLegal": false,
+    "tags": [
+      "water",
+      "economy",
+      "fleet"
+    ]
+  },
+  {
+    "id": "syn:mk-flanking-maneuvers__admiral-brickell__fleet",
+    "sourceId": "mk:flanking-maneuvers",
+    "targetId": "hero:admiral-brickell",
+    "direction": "bidirectional",
+    "kind": "buff",
+    "strength": "A",
+    "title": "Last-Targeting Speed Stacked w/ Naval Tactics",
+    "mechanism": "Flanking Maneuvers reduces attack cooldown by 10% (~11.11% faster) on Monkey Subs and Buccaneers set to Last targeting (not Carrier planes). This stacks with Admiral Brickell's Naval Tactics aura on long-range Ballistic/Sub Commander/Buccaneer lanes.",
+    "sourceDetail": "Flanking Maneuvers (Military MK)",
+    "targetDetail": "Admiral Brickell (buffs Last-targeted Subs/Buccs)",
+    "chimpsLegal": false,
+    "tags": [
+      "water",
+      "attack-speed",
+      "targeting"
+    ]
+  },
+  {
+    "id": "syn:mk-healthy-bananas__ezili__totem-lives",
+    "sourceId": "mk:healthy-bananas",
+    "targetId": "hero:ezili",
+    "direction": "source-buffs-target",
+    "kind": "economy",
+    "strength": "S",
+    "title": "Marketplace Life Engine for Sacrificial Totem",
+    "mechanism": "Ezili's Sacrificial Totem costs 10 real lives and explicitly ignores Mana Shield 'lives'. Healthy Bananas makes every Marketplace produce +1 life/round and every Central Market produce +3 lives/round (not Monkey Wall Street), steadily funding repeated Totem casts without draining your life buffer.",
+    "sourceDetail": "Healthy Bananas (Support MK)",
+    "targetDetail": "Ezili (Sacrificial Totem: 10 real lives)",
+    "chimpsLegal": false,
+    "tags": [
+      "lives",
+      "economy",
+      "buff",
+      "totem"
+    ]
+  },
+  {
+    "id": "syn:mk-mana-shield__ezili__totem-caveat",
+    "sourceId": "mk:mana-shield",
+    "targetId": "hero:ezili",
+    "direction": "source-buffs-target",
+    "kind": "utility",
+    "strength": "B",
+    "title": "Mana Shield Protects Leaks, Not Totem Cost",
+    "mechanism": "Mana Shield grants 25 regenerating shield lives (5/round when no lives/shield are lost; disabled on Impoppable). Crucially, Ezili's Sacrificial Totem IGNORES Mana Shield and still drains 10 real lives—so Mana Shield only shields you from leaks while you intentionally spend real lives on Totem.",
+    "sourceDetail": "Mana Shield (Magic MK)",
+    "targetDetail": "Ezili (Sacrificial Totem ignores shield)",
+    "chimpsLegal": false,
+    "tags": [
+      "lives",
+      "caveat",
+      "totem"
+    ]
+  },
+  {
+    "id": "syn:mk-mana-shield__dan-d-monke__lv19-damage",
+    "sourceId": "mk:mana-shield",
+    "targetId": "hero:dan-d-monke",
+    "direction": "source-buffs-target",
+    "kind": "mk-upgrade",
+    "strength": "S",
+    "title": "Starting Mana Shield Fuels Lv. 19 Sword DPS",
+    "mechanism": "Starting at Lv. 19, Dan D'Monke generates 1 Mana Shield per pop (max 100) and his sword attacks gain +1% damage per Mana Shield (up to +100%). Mana Shield MK starts the game with 25 shield (regenerating 5/round up to 25; disabled on Impoppable), giving an instant +25% damage floor upon reaching Lv. 19.",
+    "sourceDetail": "Mana Shield (Magic MK)",
+    "targetDetail": "Dan D'Monke (Lv. 19 Mana Shield -> +1% sword dmg/shield)",
+    "chimpsLegal": false,
+    "tags": [
+      "mana-shield",
+      "damage-scaling",
+      "late-game"
+    ]
+  },
+  {
+    "id": "syn:mk-mana-shield__benjamin__cyber-security",
+    "sourceId": "mk:mana-shield",
+    "targetId": "hero:benjamin",
+    "direction": "bidirectional",
+    "kind": "utility",
+    "strength": "A",
+    "title": "Layered Leak Recovery & Shield Buffer",
+    "mechanism": "Mana Shield absorbs up to 25 leaked lives for free (recharging 5/round if untouched; disabled on Impoppable), while Benjamin's Cyber Security restores 5 real lives/round at Lv. 4 and generates 10/round up to +100 over starting lives at Lv. 14—allowing small leaks to stay absorbed while real lives heal underneath.",
+    "sourceDetail": "Mana Shield (Magic MK)",
+    "targetDetail": "Benjamin (Cyber Security Lv. 4/14 life regen)",
+    "chimpsLegal": false,
+    "tags": [
+      "lives",
+      "safety-net",
+      "economy"
+    ]
+  },
+  {
+    "id": "syn:mk-better-sell-deals__geraldo__action-figure",
+    "sourceId": "mk:better-sell-deals",
+    "targetId": "hero:geraldo",
+    "direction": "source-buffs-target",
+    "kind": "economy",
+    "strength": "B",
+    "title": "Action Figure Purchase-Cost Sell Bonus",
+    "mechanism": "Better Sell Deals adds +5% sellback rate additively to towers (70% -> 75%). For Geraldo's Rare Quincy Action Figure, it adds 5% of the item's original purchase cost to its sell value (it does NOT multiply the appreciation gained over time).",
+    "sourceDetail": "Better Sell Deals (Support MK)",
+    "targetDetail": "Geraldo (Rare Quincy Action Figure)",
+    "chimpsLegal": false,
+    "tags": [
+      "economy",
+      "sellback",
+      "caveat"
+    ]
+  },
+  {
+    "id": "syn:mk-heroic-reach__silas__ice-aura",
+    "sourceId": "mk:heroic-reach",
+    "targetId": "hero:silas",
+    "direction": "source-buffs-target",
+    "kind": "mk-upgrade",
+    "strength": "B",
+    "title": "Slightly Wider Silas Ice Control",
+    "mechanism": "Heroic Reach adds +2 range units to all Heroes, giving Silas slightly more room to catch entering Bloons with his ricocheting ice orbs and rime/freeze synergies (alongside his water-freezing Arctic Wind radius).",
+    "sourceDetail": "Heroic Reach (Heroes MK)",
+    "targetDetail": "Silas (+2 units range)",
+    "chimpsLegal": false,
+    "tags": [
+      "range",
+      "freeze"
+    ]
+  },
+  {
+    "id": "syn:mk-quick-hands__dan-d-monke__attack-speed",
+    "sourceId": "mk:quick-hands",
+    "targetId": "hero:dan-d-monke",
+    "direction": "source-buffs-target",
+    "kind": "mk-upgrade",
+    "strength": "B",
+    "title": "Faster Dual-Form Rapier Attacks",
+    "mechanism": "Quick Hands reduces Hero attack cooldown by 4% (~4.17% faster attacks), accelerating both Dan D'Monke's fast base rapier slashes and The Masqued Macaque's heavier chain-lightning strikes.",
+    "sourceDetail": "Quick Hands (Heroes MK)",
+    "targetDetail": "Dan D'Monke (0.5s base sword cooldown -> ~4.17% faster)",
+    "chimpsLegal": false,
+    "tags": [
+      "attack-speed",
+      "stance-swap"
+    ]
+  },
+  {
+    "id": "syn:mk-quick-hands__gwendolin__heat-it-up",
+    "sourceId": "mk:quick-hands",
+    "targetId": "hero:gwendolin",
+    "direction": "source-buffs-target",
+    "kind": "mk-upgrade",
+    "strength": "A",
+    "title": "Faster Heat It Up Trigger Cadence",
+    "mechanism": "Quick Hands reduces Hero attack cooldown by 4% (~4.17% faster), helping Gwendolin build up the shot count needed to trigger her Heat It Up aura (+1 damage and Lead popping to nearby towers) slightly faster.",
+    "sourceDetail": "Quick Hands (Heroes MK)",
+    "targetDetail": "Gwendolin (Heat It Up shot cadence)",
+    "chimpsLegal": false,
+    "tags": [
+      "attack-speed",
+      "buff"
+    ]
+  },
+  {
+    "id": "syn:mk-master-double-cross__dart-monkey__dual-xbm",
+    "sourceId": "mk:master-double-cross",
+    "targetId": "tower:dart-monkey",
+    "direction": "source-buffs-target",
+    "kind": "paragon",
+    "strength": "S",
+    "title": "Dual Crossbow Masters & Degree 11 Paragon",
+    "mechanism": "Master Double Cross lets you place two Crossbow Masters at once. Sacrificing both into Apex Plasma Master yields a Degree 11 Paragon with zero extra power, and lets 3-player Co-op reach Degree 100 without Paragon Power Totems.",
+    "sourceDetail": "Master Double Cross (Primary MK)",
+    "targetDetail": "Dart Monkey (Crossbow Master & Apex Plasma Master)",
+    "chimpsLegal": false,
+    "tags": [
+      "paragon",
+      "tier-5",
+      "co-op",
+      "degree"
+    ]
+  },
+  {
+    "id": "syn:mk-extra-dart-pops__dart-monkey__pierce",
+    "sourceId": "mk:extra-dart-pops",
+    "targetId": "tower:dart-monkey",
+    "direction": "source-buffs-target",
+    "kind": "mk-upgrade",
+    "strength": "A",
+    "title": "Universal +1 Dart Pierce (Including Paragon)",
+    "mechanism": "Extra Dart Pops adds +1 pierce to every Dart Monkey projectile, from early 0-0-0 free Dart start through Triple Shot, Crossbow, Juggernaut, and even all Apex Plasma Master projectiles.",
+    "sourceDetail": "Extra Dart Pops (Primary MK)",
+    "targetDetail": "Dart Monkey (all projectiles + Apex Plasma Master)",
+    "chimpsLegal": false,
+    "tags": [
+      "pierce",
+      "early-game",
+      "paragon"
+    ]
+  },
+  {
+    "id": "syn:mk-4-and-4__dart-monkey__extra-proj",
+    "sourceId": "mk:4-and-4",
+    "targetId": "tower:dart-monkey",
+    "direction": "source-buffs-target",
+    "kind": "mk-upgrade",
+    "strength": "A",
+    "title": "Fourth-Shot Extra Projectile",
+    "mechanism": "4 and 4 makes Triple Shot, Super Monkey Fan Club, Plasma Monkey Fan Club (when untransformed), and Apex Plasma Master fire 4 projectiles instead of 3 every fourth shot — including Apex Plasma Master's large juggernaut balls.",
+    "sourceDetail": "4 and 4 (Primary MK)",
+    "targetDetail": "Dart Monkey (x-3-x, SMFC/PMFC base, Paragon)",
+    "chimpsLegal": false,
+    "tags": [
+      "multi-projectile",
+      "paragon"
+    ]
+  },
+  {
+    "id": "syn:mk-force-vs-force__dart-monkey__juggernaut-moab",
+    "sourceId": "mk:force-vs-force",
+    "targetId": "tower:dart-monkey",
+    "direction": "source-buffs-target",
+    "kind": "mk-upgrade",
+    "strength": "A",
+    "title": "Juggernaut & Paragon +2 MOAB Damage",
+    "mechanism": "Force vs Force adds +2 MOAB-Class damage to every projectile from Juggernaut, Ultra-Juggernaut, and Apex Plasma Master — a huge multiplicative bump against dense blimp rounds and Bosses.",
+    "sourceDetail": "Force vs Force (Primary MK)",
+    "targetDetail": "Dart Monkey (4-x-x, 5-x-x, Apex Plasma Master)",
+    "chimpsLegal": false,
+    "tags": [
+      "moab-damage",
+      "paragon"
+    ]
+  },
+  {
+    "id": "syn:mk-extra-bounce__boomerang-monkey__ricochet-pierce",
+    "sourceId": "mk:extra-bounce",
+    "targetId": "tower:boomerang-monkey",
+    "direction": "source-buffs-target",
+    "kind": "mk-upgrade",
+    "strength": "S",
+    "title": "+30 Ricochet & Orbital Glaive Pierce",
+    "mechanism": "Extra Bounce adds +30 pierce to Glaive Ricochet (15 -> 45), M.O.A.R. Glaives (60 -> 90), Glaive Lord thrown glaives (60 -> 90) and orbital glaives (200 -> 230), plus Glaive Dominus main/orbital/heavy Kylie projectiles (not explosions).",
+    "sourceDetail": "Extra Bounce (Primary MK)",
+    "targetDetail": "Boomerang Monkey (3+-x-x & Glaive Dominus)",
+    "chimpsLegal": false,
+    "tags": [
+      "pierce",
+      "race",
+      "paragon"
+    ]
+  },
+  {
+    "id": "syn:mk-recurring-rangs__boomerang-monkey__double-loop",
+    "sourceId": "mk:recurring-rangs",
+    "targetId": "tower:boomerang-monkey",
+    "direction": "source-buffs-target",
+    "kind": "mk-upgrade",
+    "strength": "A",
+    "title": "Second-Loop Boomerang Throw",
+    "mechanism": "Recurring 'Rangs makes returning boomerangs loop a second time if they still have pierce remaining, effectively adding free cleanup hits on early/mid-game tracks (does not affect Glaive Dominus).",
+    "sourceDetail": "Recurring 'Rangs (Primary MK)",
+    "targetDetail": "Boomerang Monkey (non-Paragon paths)",
+    "chimpsLegal": false,
+    "tags": [
+      "pierce",
+      "early-mid-game"
+    ]
+  },
+  {
+    "id": "syn:mk-hard-press__boomerang-monkey__moab-push",
+    "sourceId": "mk:hard-press",
+    "targetId": "tower:boomerang-monkey",
+    "direction": "source-buffs-target",
+    "kind": "mk-upgrade",
+    "strength": "S",
+    "title": "30% Stronger MOAB Press Knockback",
+    "mechanism": "Hard Press increases MOAB Press (and MOAB Domination) knockback distance against MOAB-Class Bloons by +30%, and also applies to Glaive Dominus's heavy Kylie boomerangs.",
+    "sourceDetail": "Hard Press (Primary MK)",
+    "targetDetail": "Boomerang Monkey (x-x-4, x-x-5, Glaive Dominus)",
+    "chimpsLegal": false,
+    "tags": [
+      "stall",
+      "moab-damage",
+      "paragon"
+    ]
+  },
+  {
+    "id": "syn:mk-long-turbo__boomerang-monkey__ability-dur",
+    "sourceId": "mk:long-turbo",
+    "targetId": "tower:boomerang-monkey",
+    "direction": "source-buffs-target",
+    "kind": "mk-upgrade",
+    "strength": "A",
+    "title": "+5s Turbo & Perma Charge Duration",
+    "mechanism": "Long Turbo extends Turbo Charge duration from 10s to 15s and Perma Charge from 15s to 20s (does not affect Glaive Dominus).",
+    "sourceDetail": "Long Turbo (Primary MK)",
+    "targetDetail": "Boomerang Monkey (x-4-x & x-5-x)",
+    "chimpsLegal": false,
+    "tags": [
+      "ability-duration",
+      "dps"
+    ]
+  },
+  {
+    "id": "syn:mk-bionic-augmentation__boomerang-monkey__camo",
+    "sourceId": "mk:bionic-augmentation",
+    "targetId": "tower:boomerang-monkey",
+    "direction": "source-buffs-target",
+    "kind": "mk-upgrade",
+    "strength": "A",
+    "title": "Camo Detection During Turbo/Perma Charge",
+    "mechanism": "Bionic Augmentation grants Camo detection to Boomerang Monkeys while their Turbo Charge or Perma Charge abilities are active, letting x-4-x / x-5-x handle DDTs or Camo rushes without a village.",
+    "sourceDetail": "Bionic Augmentation (Primary MK)",
+    "targetDetail": "Boomerang Monkey (x-4-x & x-5-x active ability)",
+    "chimpsLegal": false,
+    "tags": [
+      "camo",
+      "ddt"
+    ]
+  },
+  {
+    "id": "syn:mk-mega-mauler__bomb-shooter__moab-dmg",
+    "sourceId": "mk:mega-mauler",
+    "targetId": "tower:bomb-shooter",
+    "direction": "source-buffs-target",
+    "kind": "mk-upgrade",
+    "strength": "S",
+    "title": "+2 Mauler MOAB-Class Damage",
+    "mechanism": "Mega Mauler adds +2 MOAB-Class damage to MOAB Mauler and its upgrades (not Frag Bombs, Assassin/Eliminator abilities, or Ballistic Obliteration Missile Bunker), heavily boosting Mauler spam efficiency.",
+    "sourceDetail": "Mega Mauler (Primary MK)",
+    "targetDetail": "Bomb Shooter (x-3-x, x-4-x, x-5-x main shot)",
+    "chimpsLegal": false,
+    "tags": [
+      "moab-damage",
+      "spam"
+    ]
+  },
+  {
+    "id": "syn:mk-violent-impact__bomb-shooter__stun",
+    "sourceId": "mk:violent-impact",
+    "targetId": "tower:bomb-shooter",
+    "direction": "source-buffs-target",
+    "kind": "mk-upgrade",
+    "strength": "A",
+    "title": "25% Longer Bloon Impact Stun",
+    "mechanism": "Violent Impact increases Bloon Impact's stun duration from 1.4s to 1.75s (+25%), tightening mid-game Ceramic control (does not affect Bloon Crush or Ballistic Obliteration Missile Bunker).",
+    "sourceDetail": "Violent Impact (Primary MK)",
+    "targetDetail": "Bomb Shooter (4-x-x Bloon Impact)",
+    "chimpsLegal": false,
+    "tags": [
+      "stall",
+      "ceramic-damage"
+    ]
+  },
+  {
+    "id": "syn:mk-fast-tack-attacks__tack-shooter__speed",
+    "sourceId": "mk:fast-tack-attacks",
+    "targetId": "tower:tack-shooter",
+    "direction": "source-buffs-target",
+    "kind": "mk-upgrade",
+    "strength": "A",
+    "title": "8% Tack Shooter Attack Speed",
+    "mechanism": "Fast Tack Attacks increases attack speed by 8% on all Tack Shooter upgrades and every attack of the Crucible of Steel and Flame Paragon.",
+    "sourceDetail": "Fast Tack Attacks (Primary MK)",
+    "targetDetail": "Tack Shooter (all tiers + Paragon)",
+    "chimpsLegal": false,
+    "tags": [
+      "attack-speed",
+      "paragon"
+    ]
+  },
+  {
+    "id": "syn:mk-big-inferno__tack-shooter__ring-radius",
+    "sourceId": "mk:big-inferno",
+    "targetId": "tower:tack-shooter",
+    "direction": "source-buffs-target",
+    "kind": "mk-upgrade",
+    "strength": "B",
+    "title": "Larger Inferno Ring Range & Blast",
+    "mechanism": "Big Inferno grants +3 range units and +3 AoE radius to Inferno Ring. Caveat: on Crucible of Steel and Flame it only expands display range and Maelstrom fire-ring visuals, not the damaging hitbox.",
+    "sourceDetail": "Big Inferno (Primary MK)",
+    "targetDetail": "Tack Shooter (5-x-x Inferno Ring)",
+    "chimpsLegal": false,
+    "tags": [
+      "range",
+      "aoe",
+      "caveat"
+    ]
+  },
+  {
+    "id": "syn:mk-so-cold__ice-monkey__permafrost",
+    "sourceId": "mk:so-cold",
+    "targetId": "tower:ice-monkey",
+    "direction": "source-buffs-target",
+    "kind": "mk-upgrade",
+    "strength": "S",
+    "title": "Stronger Permafrost & Paragon Roar Slow",
+    "mechanism": "So... Cold... strengthens Permafrost speed multipliers to 40% (60% slow) on regular Bloons for standard Ice Monkeys, 45% (55% slow) for Embrittlement/Super Brittle/Absolute Zero with Permafrost, and 67.5% (32.5% slow) on MOAB-Class Bloons for Super Brittle and Absolute Zero. On Herald of Everfrost's roar, the Paragon interactions table lists -37.5% speed for MOAB-Class Bloons and -55% for regular Bloons.",
+    "sourceDetail": "So... Cold... (Primary MK)",
+    "targetDetail": "Ice Monkey (Permafrost & Herald of Everfrost)",
+    "chimpsLegal": false,
+    "tags": [
+      "slow",
+      "stall",
+      "paragon"
+    ]
+  },
+  {
+    "id": "syn:mk-hypothermia__ice-monkey__ability-freeze",
+    "sourceId": "mk:hypothermia",
+    "targetId": "tower:ice-monkey",
+    "direction": "source-buffs-target",
+    "kind": "mk-upgrade",
+    "strength": "A",
+    "title": "+1s Snowstorm & Absolute Zero Freeze",
+    "mechanism": "Hypothermia adds +1 second to Snowstorm (6s -> 7s) and Absolute Zero (10s -> 11s) ability freeze durations (does not affect main attacks or Herald of Everfrost).",
+    "sourceDetail": "Hypothermia (Primary MK)",
+    "targetDetail": "Ice Monkey (x-4-x & x-5-x abilities)",
+    "chimpsLegal": false,
+    "tags": [
+      "freeze",
+      "ability-duration",
+      "stall"
+    ]
+  },
+  {
+    "id": "syn:mk-aviation-grade-glue__glue-gunner__moab-slow",
+    "sourceId": "mk:aviation-grade-glue",
+    "targetId": "tower:glue-gunner",
+    "direction": "source-buffs-target",
+    "kind": "mk-upgrade",
+    "strength": "S",
+    "title": "Stronger MOAB Glue Slowdown",
+    "mechanism": "Aviation Grade Glue increases MOAB Glue (and Relentless/Super Glue) slowdown on MOAB-Class Bloons from 37.5% to 45% (does not affect regular Bloon slow).",
+    "sourceDetail": "Aviation Grade Glue (Primary MK)",
+    "targetDetail": "Glue Gunner (x-x-3, x-x-4, x-x-5)",
+    "chimpsLegal": false,
+    "tags": [
+      "slow",
+      "stall",
+      "late-game"
+    ]
+  },
+  {
+    "id": "syn:mk-come-on-everybody__dart-monkey__primary-buff",
+    "sourceId": "mk:come-on-everybody",
+    "targetId": "tower:dart-monkey",
+    "direction": "source-buffs-target",
+    "kind": "economy",
+    "strength": "S",
+    "title": "All-Primary Early Speed / Tier 3-4 Discount",
+    "mechanism": "Come On Everybody! reduces Primary attack cooldowns by 5% (~5.26% faster) while ALL Primary towers are below Tier 3, OR cuts upgrade costs by 5% (including one Tier 5 purchase) while ALL Primary towers are Tier 3 or 4. Mixing tiers disables both buffs.",
+    "sourceDetail": "Come On Everybody! (Primary MK)",
+    "targetDetail": "Primary Towers (Dart, Boomer, Bomb, Tack, Ice, Glue, Desperado)",
+    "chimpsLegal": false,
+    "tags": [
+      "economy",
+      "attack-speed",
+      "discount"
+    ]
+  },
+  {
+    "id": "syn:mk-bonus-glue-gunner__glue-gunner__free-start",
+    "sourceId": "mk:bonus-glue-gunner",
+    "targetId": "tower:glue-gunner",
+    "direction": "source-buffs-target",
+    "kind": "economy",
+    "strength": "A",
+    "title": "Free Glue Gunner Opening",
+    "mechanism": "Bonus Glue Gunner grants 1 free Glue Gunner per game (saving $225 on Medium vs Dart's $200), ideal for cheap stalling or Corrosive/MOAB Glue build paths. Mutually exclusive with Bonus Monkey!.",
+    "sourceDetail": "Bonus Glue Gunner (Primary MK)",
+    "targetDetail": "Glue Gunner (base 0-0-0 free)",
+    "chimpsLegal": false,
+    "tags": [
+      "economy",
+      "early-game",
+      "free-tower"
+    ]
+  },
+  {
+    "id": "syn:mk-come-on-everybody__desperado__primary-discount",
+    "sourceId": "mk:come-on-everybody",
+    "targetId": "tower:desperado",
+    "direction": "source-buffs-target",
+    "kind": "economy",
+    "strength": "B",
+    "title": "Primary Tier-Bracket Speed / Upgrade Discount",
+    "mechanism": "As a Primary tower, Desperado qualifies for Come On Everybody! — gaining ~5.26% faster attack speed when all Primary towers are Tier 0-2, or 5% upgrade discount when all Primary towers are Tier 3-4.",
+    "sourceDetail": "Come On Everybody! (Primary MK)",
+    "targetDetail": "Desperado (Primary category)",
+    "chimpsLegal": false,
+    "tags": [
+      "economy",
+      "discount",
+      "primary"
+    ]
+  },
+  {
+    "id": "syn:mk-ceramic-shock__sniper-monkey__slow",
+    "sourceId": "mk:ceramic-shock",
+    "targetId": "tower:sniper-monkey",
+    "direction": "source-buffs-target",
+    "kind": "mk-upgrade",
+    "strength": "A",
+    "title": "70% Ceramic Slow on Sniper Hits",
+    "mechanism": "Ceramic Shock makes Sniper Monkey hits slow Ceramic Bloons by 70% for 0.6s, and carries onto S.P.I.D.E.R. Monkey Paragon's main shot, shrapnel, and explosions.",
+    "sourceDetail": "Ceramic Shock (Military MK)",
+    "targetDetail": "Sniper Monkey (all tiers + S.P.I.D.E.R. Monkey)",
+    "chimpsLegal": false,
+    "tags": [
+      "slow",
+      "ceramic-damage",
+      "paragon"
+    ]
+  },
+  {
+    "id": "syn:mk-master-defender__sniper-monkey__elite-cd",
+    "sourceId": "mk:master-defender",
+    "targetId": "tower:sniper-monkey",
+    "direction": "source-buffs-target",
+    "kind": "mk-upgrade",
+    "strength": "S",
+    "title": "50% Shorter Elite Defender Retaliation CD",
+    "mechanism": "Master Defender halves Elite Defender's passive life-loss retaliation cooldown from 10s to 5s. Because the 4x attack-speed buff lasts 7s, it can immediately re-trigger once it expires (no effect on S.P.I.D.E.R. Monkey).",
+    "sourceDetail": "Master Defender (Military MK)",
+    "targetDetail": "Sniper Monkey (x-x-5 Elite Defender)",
+    "chimpsLegal": false,
+    "tags": [
+      "cooldown",
+      "passive",
+      "dps"
+    ]
+  },
+  {
+    "id": "syn:mk-flanking-maneuvers__sniper-monkey__last-speed",
+    "sourceId": "mk:flanking-maneuvers",
+    "targetId": "tower:sniper-monkey",
+    "direction": "source-buffs-target",
+    "kind": "mk-upgrade",
+    "strength": "A",
+    "title": "Last-Targeting Sniper Fire-Rate Boost",
+    "mechanism": "Flanking Maneuvers reduces attack cooldown by 10% (~11.11% faster) when set to Last targeting, affecting all Sniper Monkeys and S.P.I.D.E.R. Monkey's main attack.",
+    "sourceDetail": "Flanking Maneuvers (Military MK)",
+    "targetDetail": "Sniper Monkey (all tiers + Paragon main attack)",
+    "chimpsLegal": false,
+    "tags": [
+      "attack-speed",
+      "targeting",
+      "paragon"
+    ]
+  },
+  {
+    "id": "syn:mk-sub-admiral__monkey-sub__global-aura",
+    "sourceId": "mk:sub-admiral",
+    "targetId": "tower:monkey-sub",
+    "direction": "source-buffs-target",
+    "kind": "mk-upgrade",
+    "strength": "S",
+    "title": "Map-Wide Sub Commander Buff",
+    "mechanism": "Sub Admiral expands Sub Commander's buff radius to cover EVERY Monkey Sub on screen, unlocking full-map multi-pool Sub armies on split-water maps (does not affect submerged Nautic Siege Core's buff).",
+    "sourceDetail": "Sub Admiral (Military MK)",
+    "targetDetail": "Monkey Sub (x-x-5 Sub Commander)",
+    "chimpsLegal": false,
+    "tags": [
+      "global",
+      "water",
+      "aura"
+    ]
+  },
+  {
+    "id": "syn:mk-quad-burst__monkey-sub__airburst-split",
+    "sourceId": "mk:quad-burst",
+    "targetId": "tower:monkey-sub",
+    "direction": "source-buffs-target",
+    "kind": "mk-upgrade",
+    "strength": "S",
+    "title": "Extra Airburst Split Darts",
+    "mechanism": "Quad Burst splits Airburst Darts into 4 darts instead of 3 on standard crosspaths, and 6 instead of 5 on Sub Commander (no effect on Nautic Siege Core).",
+    "sourceDetail": "Quad Burst (Military MK)",
+    "targetDetail": "Monkey Sub (x-x-2+ & x-x-5)",
+    "chimpsLegal": false,
+    "tags": [
+      "multi-projectile",
+      "water",
+      "dps"
+    ]
+  },
+  {
+    "id": "syn:mk-naval-upgrades__monkey-sub__pierce",
+    "sourceId": "mk:naval-upgrades",
+    "targetId": "tower:monkey-sub",
+    "direction": "source-buffs-target",
+    "kind": "mk-upgrade",
+    "strength": "S",
+    "title": "+1 Pierce on All Sub Projectiles",
+    "mechanism": "Naval Upgrades grants +1 pierce to every Monkey Sub attack including secondary Airburst Darts and Nautic Siege Core projectiles (except pierce-capped ones).",
+    "sourceDetail": "Naval Upgrades (Military MK)",
+    "targetDetail": "Monkey Sub (all tiers + Nautic Siege Core)",
+    "chimpsLegal": false,
+    "tags": [
+      "pierce",
+      "water",
+      "paragon"
+    ]
+  },
+  {
+    "id": "syn:mk-naval-upgrades__monkey-buccaneer__pierce",
+    "sourceId": "mk:naval-upgrades",
+    "targetId": "tower:monkey-buccaneer",
+    "direction": "source-buffs-target",
+    "kind": "mk-upgrade",
+    "strength": "S",
+    "title": "+1 Pierce on Grape Shot & Navarch",
+    "mechanism": "Naval Upgrades grants +1 pierce to every Monkey Buccaneer attack, including Grape Shot's secondary grapes and Navarch of the Seas projectiles (except pierce-capped ones).",
+    "sourceDetail": "Naval Upgrades (Military MK)",
+    "targetDetail": "Monkey Buccaneer (all tiers + Navarch)",
+    "chimpsLegal": false,
+    "tags": [
+      "pierce",
+      "water",
+      "paragon"
+    ]
+  },
+  {
+    "id": "syn:mk-trade-agreements__monkey-buccaneer__income",
+    "sourceId": "mk:trade-agreements",
+    "targetId": "tower:monkey-buccaneer",
+    "direction": "source-buffs-target",
+    "kind": "economy",
+    "strength": "S",
+    "title": "+$20 Round Income Per Merchantman",
+    "mechanism": "Trade Agreements adds +$20 per round to Merchantman, Favored Trades, Trade Empire, and Navarch of the Seas — compounding rapidly across 10–20 boat farming setups.",
+    "sourceDetail": "Trade Agreements (Military MK)",
+    "targetDetail": "Monkey Buccaneer (x-x-3+ & Navarch)",
+    "chimpsLegal": false,
+    "tags": [
+      "economy",
+      "farming",
+      "water",
+      "paragon"
+    ]
+  },
+  {
+    "id": "syn:mk-faster-takedowns__monkey-buccaneer__hook-cd",
+    "sourceId": "mk:faster-takedowns",
+    "targetId": "tower:monkey-buccaneer",
+    "direction": "source-buffs-target",
+    "kind": "mk-upgrade",
+    "strength": "A",
+    "title": "-5s Takedown & Navarch Hook Ability CD",
+    "mechanism": "Faster Takedowns cuts the activated hook ability cooldown of Monkey Pirates, Pirate Lord, and Navarch of the Seas by 5 seconds (does not affect Navarch's passive hooks).",
+    "sourceDetail": "Faster Takedowns (Military MK)",
+    "targetDetail": "Monkey Buccaneer (x-4-x, x-5-x, Navarch ability)",
+    "chimpsLegal": false,
+    "tags": [
+      "cooldown",
+      "water",
+      "paragon"
+    ]
+  },
+  {
+    "id": "syn:mk-wingmonkey__monkey-ace__targeting",
+    "sourceId": "mk:wingmonkey",
+    "targetId": "tower:monkey-ace",
+    "direction": "source-buffs-target",
+    "kind": "mk-upgrade",
+    "strength": "S",
+    "title": "Wingmonkey Dynamic Flight Pathing",
+    "mechanism": "Wingmonkey unlocks a dynamic targeting option on all Monkey Aces (including Goliath Doomship) that chases Bloons closest to the exit in staggered groups of three rather than following fixed loops.",
+    "sourceDetail": "Wingmonkey (Military MK)",
+    "targetDetail": "Monkey Ace (all tiers + Goliath Doomship)",
+    "chimpsLegal": false,
+    "tags": [
+      "targeting",
+      "micro",
+      "paragon"
+    ]
+  },
+  {
+    "id": "syn:mk-gun-coolant__monkey-ace__speed",
+    "sourceId": "mk:gun-coolant",
+    "targetId": "tower:monkey-ace",
+    "direction": "source-buffs-target",
+    "kind": "mk-upgrade",
+    "strength": "A",
+    "title": "10% Faster Monkey Ace & Doomship Attacks",
+    "mechanism": "Gun Coolant increases attack speed by 10% across all Monkey Ace attacks and every weapon of the Goliath Doomship Paragon.",
+    "sourceDetail": "Gun Coolant (Military MK)",
+    "targetDetail": "Monkey Ace (all tiers + Goliath Doomship)",
+    "chimpsLegal": false,
+    "tags": [
+      "attack-speed",
+      "paragon"
+    ]
+  },
+  {
+    "id": "syn:mk-aeronautic-subsidy__monkey-ace__t5-discount",
+    "sourceId": "mk:aeronautic-subsidy",
+    "targetId": "tower:monkey-ace",
+    "direction": "source-buffs-target",
+    "kind": "economy",
+    "strength": "A",
+    "title": "10% Off Ace Tier 5 Upgrades",
+    "mechanism": "Aeronautic Subsidy discounts Sky Shredder, Tsar Bomba, and Flying Fortress upgrades by 10%, saving thousands on Flying Fortress and Goliath Doomship Paragon setup.",
+    "sourceDetail": "Aeronautic Subsidy (Military MK)",
+    "targetDetail": "Monkey Ace (all three Tier 5 upgrades)",
+    "chimpsLegal": false,
+    "tags": [
+      "economy",
+      "discount",
+      "tier-5"
+    ]
+  },
+  {
+    "id": "syn:mk-door-gunner__heli-pilot__mobile-tower",
+    "sourceId": "mk:door-gunner",
+    "targetId": "tower:heli-pilot",
+    "direction": "source-buffs-target",
+    "kind": "mk-upgrade",
+    "strength": "S",
+    "title": "Mobile Line-of-Sight-Ignoring Tower Carrier",
+    "mechanism": "Door Gunner gives Special Poperations an ability to carry one Tier 4 or below tower indefinitely. The carried tower attacks continuously while ignoring line-of-sight blockers (though its abilities pause and it cannot be selected; selling the Heli sells it too). Carried towers can still be sacrificed to Paragons.",
+    "sourceDetail": "Door Gunner (Military MK)",
+    "targetDetail": "Heli Pilot (x-5-x Special Poperations)",
+    "chimpsLegal": false,
+    "tags": [
+      "utility",
+      "micro",
+      "line-of-sight",
+      "tier-5"
+    ]
+  },
+  {
+    "id": "syn:mk-charged-chinooks__heli-pilot__crates",
+    "sourceId": "mk:charged-chinooks",
+    "targetId": "tower:heli-pilot",
+    "direction": "source-buffs-target",
+    "kind": "economy",
+    "strength": "S",
+    "title": "+25% Chinook & Spec Ops Supply Crates",
+    "mechanism": "Charged Chinooks boosts Supply Crate payouts by +25% (rounded down): Support Chinook jumps from 10 lives / $1,550 to 12 lives / $1,938; Special Poperations jumps from 25 lives / $4,500 to 31 lives / $5,625.",
+    "sourceDetail": "Charged Chinooks (Military MK)",
+    "targetDetail": "Heli Pilot (x-4-x & x-5-x Supply Crate)",
+    "chimpsLegal": false,
+    "tags": [
+      "economy",
+      "lives",
+      "farming"
+    ]
+  },
+  {
+    "id": "syn:mk-paint-stripper__mortar-monkey__fortified-ddt",
+    "sourceId": "mk:paint-stripper",
+    "targetId": "tower:mortar-monkey",
+    "direction": "source-buffs-target",
+    "kind": "mk-upgrade",
+    "strength": "S",
+    "title": "Shattering Shells Defortifies DDTs",
+    "mechanism": "Paint Stripper upgrades Shattering Shells (x-x-4 Mortar) to strip Fortification off Fortified DDTs, halving their effective HP against R95/R99 DDT rushes.",
+    "sourceDetail": "Paint Stripper (Military MK)",
+    "targetDetail": "Mortar Monkey (x-x-4 Shattering Shells)",
+    "chimpsLegal": false,
+    "tags": [
+      "ddt",
+      "fortified",
+      "de-fortify"
+    ]
+  },
+  {
+    "id": "syn:mk-explosive-entry__mortar-monkey__solo-start",
+    "sourceId": "mk:explosive-entry",
+    "targetId": "tower:mortar-monkey",
+    "direction": "source-buffs-target",
+    "kind": "mk-upgrade",
+    "strength": "A",
+    "title": "Double-Speed Solo Tier 0 Mortar Start",
+    "mechanism": "Explosive Entry halves attack cooldown (2x speed) on an unupgraded Mortar Monkey while cutting pierce by 75% (to 6.25) when it is the only non-Hero tower placed. Caveat: Hero sub-towers (e.g., Lv. 4+ Obyn totems) count as non-Heroes and disable it.",
+    "sourceDetail": "Explosive Entry (Military MK)",
+    "targetDetail": "Mortar Monkey (0-0-0 solo start)",
+    "chimpsLegal": false,
+    "tags": [
+      "early-game",
+      "attack-speed",
+      "caveat"
+    ]
+  },
+  {
+    "id": "syn:mk-comortarated-strike__mortar-monkey__sync",
+    "sourceId": "mk:comortarated-strike",
+    "targetId": "tower:mortar-monkey",
+    "direction": "source-buffs-target",
+    "kind": "utility",
+    "strength": "A",
+    "title": "Synchronized Multi-Mortar Retargeting",
+    "mechanism": "Comortarated Strike adds a shared activated ability (3s cooldown) that instantly retargets all placed Mortar Monkeys to a single chosen point.",
+    "sourceDetail": "Comortarated Strike (Military MK)",
+    "targetDetail": "Mortar Monkey (all Mortars on screen)",
+    "chimpsLegal": false,
+    "tags": [
+      "utility",
+      "micro",
+      "targeting"
+    ]
+  },
+  {
+    "id": "syn:mk-cross-the-streams__dartling-gunner__plasma-pools",
+    "sourceId": "mk:cross-the-streams",
+    "targetId": "tower:dartling-gunner",
+    "direction": "source-buffs-target",
+    "kind": "mk-upgrade",
+    "strength": "S",
+    "title": "Intersecting Beam Plasma Pools",
+    "mechanism": "Cross the Streams spawns temporary plasma pools every 0.5s wherever two Plasma Accelerator or Ray of Doom beams intersect (not counting tips). Pools deal 3 contact damage to all Bloon types (including Camo), inflict 1 DoT every 2s for 4.05s, have 8 pierce, and last up to 7s.",
+    "sourceDetail": "Cross the Streams (Military MK)",
+    "targetDetail": "Dartling Gunner (4-x-x & 5-x-x)",
+    "chimpsLegal": false,
+    "tags": [
+      "aoe",
+      "camo",
+      "dot",
+      "placement"
+    ]
+  },
+  {
+    "id": "syn:mk-gorgon-storm__dartling-gunner__stun",
+    "sourceId": "mk:gorgon-storm",
+    "targetId": "tower:dartling-gunner",
+    "direction": "source-buffs-target",
+    "kind": "mk-upgrade",
+    "strength": "S",
+    "title": "Rocket Storm Ability Bloon & MOAB Stun",
+    "mechanism": "Gorgon Storm makes Hydra Rocket Storm's ability rockets stun regular Bloons for 0.5s and MOAB-Class Bloons for 0.1s, turning an already strong mid-game panic button into an AoE stall.",
+    "sourceDetail": "Gorgon Storm (Military MK)",
+    "targetDetail": "Dartling Gunner (x-4-x Rocket Storm)",
+    "chimpsLegal": false,
+    "tags": [
+      "stall",
+      "mid-game"
+    ]
+  },
+  {
+    "id": "syn:mk-emergency-unlock__dartling-gunner__swivel",
+    "sourceId": "mk:emergency-unlock",
+    "targetId": "tower:dartling-gunner",
+    "direction": "source-buffs-target",
+    "kind": "utility",
+    "strength": "A",
+    "title": "Global Follow-Cursor +50% Swivel Toggle",
+    "mechanism": "Emergency Unlock toggles all Dartling Gunners (including B.A.D.S. on Target Independent) to Normal/follow-cursor with +50% swivel speed for 15s, reverting each tower's prior targeting when toggled off.",
+    "sourceDetail": "Emergency Unlock (Military MK)",
+    "targetDetail": "Dartling Gunner (all tiers)",
+    "chimpsLegal": false,
+    "tags": [
+      "micro",
+      "targeting",
+      "utility"
+    ]
+  },
+  {
+    "id": "syn:mk-arcane-impale__wizard-monkey__bonus-dmg",
+    "sourceId": "mk:arcane-impale",
+    "targetId": "tower:wizard-monkey",
+    "direction": "source-buffs-target",
+    "kind": "mk-upgrade",
+    "strength": "A",
+    "title": "+1 Ceramic & MOAB Arcane Damage",
+    "mechanism": "Arcane Impale grants +1 Ceramic and +1 MOAB-Class damage to Arcane Spike and Archmage's primary attacks (does not affect Magus Perfectus).",
+    "sourceDetail": "Arcane Impale (Magic MK)",
+    "targetDetail": "Wizard Monkey (4-x-x & 5-x-x)",
+    "chimpsLegal": false,
+    "tags": [
+      "moab-damage",
+      "ceramic-damage"
+    ]
+  },
+  {
+    "id": "syn:mk-flame-jet__wizard-monkey__dbreath-speed",
+    "sourceId": "mk:flame-jet",
+    "targetId": "tower:wizard-monkey",
+    "direction": "source-buffs-target",
+    "kind": "mk-upgrade",
+    "strength": "B",
+    "title": "50% Faster Dragon's Breath Flames",
+    "mechanism": "Flame Jet increases Dragon's Breath flame projectile speed by 50%, helping hit fast Bloons reliably (does not affect Phoenix, Lava Phoenix, or Magus Perfectus flames).",
+    "sourceDetail": "Flame Jet (Magic MK)",
+    "targetDetail": "Wizard Monkey (x-3-x Dragon's Breath)",
+    "chimpsLegal": false,
+    "tags": [
+      "projectile-speed",
+      "mid-game"
+    ]
+  },
+  {
+    "id": "syn:mk-there-can-be-only-one__super-monkey__vtsg",
+    "sourceId": "mk:there-can-be-only-one",
+    "targetId": "tower:super-monkey",
+    "direction": "source-buffs-target",
+    "kind": "mk-upgrade",
+    "strength": "S",
+    "title": "Vengeful True Sun God Unlock",
+    "mechanism": "There Can Be Only One allows upgrading a max-sacrificed Sun Temple into a True Sun God (with max 4-category sacrifices) while Anti-Bloon and Legend of the Night sit outside its range, absorbing both Tier 5s to create the VTSG — the strongest non-Paragon tower in BTD6.",
+    "sourceDetail": "There Can Be Only One (Magic MK)",
+    "targetDetail": "Super Monkey (5-x-x + x-5-x + x-x-5)",
+    "chimpsLegal": false,
+    "tags": [
+      "vengeful",
+      "late-game",
+      "freeplay",
+      "tier-5"
+    ]
+  },
+  {
+    "id": "syn:mk-strike-down-the-false__super-monkey__sun-avatar-purple",
+    "sourceId": "mk:strike-down-the-false",
+    "targetId": "tower:super-monkey",
+    "direction": "source-buffs-target",
+    "kind": "mk-upgrade",
+    "strength": "S",
+    "title": "Sun Avatar & Mini-Avatars Pop Purples",
+    "mechanism": "Strike Down the False removes Purple Bloon immunity from Sun Avatar AND from the mini-Sun Avatars spawned by Sun Temple / True Sun God (with >$50k Magic sacrifices).",
+    "sourceDetail": "Strike Down the False (Magic MK)",
+    "targetDetail": "Super Monkey (3-x-x & Temple mini-Avatars)",
+    "chimpsLegal": false,
+    "tags": [
+      "purple-popping",
+      "late-game",
+      "freeplay"
+    ]
+  },
+  {
+    "id": "syn:mk-x-ray-ultra__super-monkey__los",
+    "sourceId": "mk:x-ray-ultra",
+    "targetId": "tower:super-monkey",
+    "direction": "source-buffs-target",
+    "kind": "mk-upgrade",
+    "strength": "S",
+    "title": "Ultravision Ignores Line of Sight",
+    "mechanism": "X-ray Ultra enables Ultravision Super Monkeys (x-x-2+) to see and fire straight through line-of-sight blockers, unlocking vastly better placement spots on walled maps.",
+    "sourceDetail": "X-ray Ultra (Magic MK)",
+    "targetDetail": "Super Monkey (x-x-2+ Ultravision)",
+    "chimpsLegal": false,
+    "tags": [
+      "line-of-sight",
+      "placement",
+      "utility"
+    ]
+  },
+  {
+    "id": "syn:mk-deadly-tranquility__ninja-monkey__extra-shuriken",
+    "sourceId": "mk:deadly-tranquility",
+    "targetId": "tower:ninja-monkey",
+    "direction": "source-buffs-target",
+    "kind": "mk-upgrade",
+    "strength": "S",
+    "title": "Extra Projectile on Top Ninja / Paragon",
+    "mechanism": "Deadly Tranquility buffs your single highest-tier Bloonjitsu (5 -> 6 shurikens), Grandmaster Ninja (8 -> 9 shurikens), or Ascended Shadow (9 shurikens, 6 flash bombs, and 4 shurikens per bomb explosion).",
+    "sourceDetail": "Deadly Tranquility (Magic MK)",
+    "targetDetail": "Ninja Monkey (4-x-x, 5-x-x, Ascended Shadow)",
+    "chimpsLegal": false,
+    "tags": [
+      "multi-projectile",
+      "paragon",
+      "tier-5"
+    ]
+  },
+  {
+    "id": "syn:mk-diversion-tactics__ninja-monkey__blowback",
+    "sourceId": "mk:diversion-tactics",
+    "targetId": "tower:ninja-monkey",
+    "direction": "source-buffs-target",
+    "kind": "mk-upgrade",
+    "strength": "A",
+    "title": "+2.5% Distraction Chance Across Weapons",
+    "mechanism": "Diversion Tactics adds +2.5% distraction chance additively to Distraction Ninjas across shurikens (15% -> 17.5%), caltrops (10% -> 12.5%), Flash Bombs (30% -> 32.5%), Sticky/Master Bombs, and all Ascended Shadow blowback projectiles (15% -> 17.5%).",
+    "sourceDetail": "Diversion Tactics (Magic MK)",
+    "targetDetail": "Ninja Monkey (x-1-x+ & Ascended Shadow)",
+    "chimpsLegal": false,
+    "tags": [
+      "stall",
+      "paragon"
+    ]
+  },
+  {
+    "id": "syn:mk-speedy-brewing__alchemist__brew-cadence",
+    "sourceId": "mk:speedy-brewing",
+    "targetId": "tower:alchemist",
+    "direction": "source-buffs-target",
+    "kind": "mk-upgrade",
+    "strength": "S",
+    "title": "5% Faster Berserker Brew & Potion Cooldown",
+    "mechanism": "Speedy Brewing cuts attack/potion cooldown by 5% (~5.26% faster) on all Alchemists — including Berserker Brew / Stronger Stimulant buff throws and Transforming Tonic attacks.",
+    "sourceDetail": "Speedy Brewing (Magic MK)",
+    "targetDetail": "Alchemist (all paths, incl. 3-x-x/4-x-x)",
+    "chimpsLegal": false,
+    "tags": [
+      "buff",
+      "attack-speed",
+      "support"
+    ]
+  },
+  {
+    "id": "syn:mk-strong-tonic__alchemist__duration",
+    "sourceId": "mk:strong-tonic",
+    "targetId": "tower:alchemist",
+    "direction": "source-buffs-target",
+    "kind": "mk-upgrade",
+    "strength": "B",
+    "title": "+4s Transforming Tonic / Total Trans.",
+    "mechanism": "Strong Tonic extends Transforming Tonic and Total Transformation ability duration from 20s to 24s (does not affect the duration of transformed monkeys under Total Transformation).",
+    "sourceDetail": "Strong Tonic (Magic MK)",
+    "targetDetail": "Alchemist (x-4-x & x-5-x abilities)",
+    "chimpsLegal": false,
+    "tags": [
+      "ability-duration",
+      "mid-game"
+    ]
+  },
+  {
+    "id": "syn:mk-tiny-tornadoes__druid__mini-tornadoes",
+    "sourceId": "mk:tiny-tornadoes",
+    "targetId": "tower:druid",
+    "direction": "source-buffs-target",
+    "kind": "mk-upgrade",
+    "strength": "S",
+    "title": "3 Mini-Tornadoes Per Storm Expiry",
+    "mechanism": "Tiny Tornadoes makes every Druid of the Storm tornado spawn 3 mini-tornadoes on expiry (5 pierce each, 33–300 units blowback; blocked by White/Purple immunity). Great for stall chains (does not affect Root of all Nature).",
+    "sourceDetail": "Tiny Tornadoes (Magic MK)",
+    "targetDetail": "Druid (3-x-x+ tornadoes)",
+    "chimpsLegal": false,
+    "tags": [
+      "stall",
+      "blowback",
+      "mid-game"
+    ]
+  },
+  {
+    "id": "syn:mk-cold-front__druid__freeze-bolts",
+    "sourceId": "mk:cold-front",
+    "targetId": "tower:druid",
+    "direction": "source-buffs-target",
+    "kind": "mk-upgrade",
+    "strength": "A",
+    "title": "Ball Lightning Bolts Freeze Bloons",
+    "mechanism": "Cold Front lets the secondary lightning bolts forking off Ball Lightning balls freeze Bloons, adding strong crowd control to top-path Druids (does not affect Root of all Nature).",
+    "sourceDetail": "Cold Front (Magic MK)",
+    "targetDetail": "Druid (4-x-x & 5-x-x Ball Lightning)",
+    "chimpsLegal": false,
+    "tags": [
+      "freeze",
+      "stall"
+    ]
+  },
+  {
+    "id": "syn:mk-vine-rupture__druid__sotf-ability",
+    "sourceId": "mk:vine-rupture",
+    "targetId": "tower:druid",
+    "direction": "source-buffs-target",
+    "kind": "mk-upgrade",
+    "strength": "S",
+    "title": "Spirit of the Forest Vine Detonation",
+    "mechanism": "Vine Rupture grants Spirit of the Forest an activated ability that bursts all track vines for 150 damage (60 pierce; Lead/Frozen require Hard Thorns) and stuns regulars for 7s and non-BAD MOAB-Class Bloons for 3s (can stun DDTs even without damaging them).",
+    "sourceDetail": "Vine Rupture (Magic MK)",
+    "targetDetail": "Druid (x-5-x Spirit of the Forest)",
+    "chimpsLegal": false,
+    "tags": [
+      "stall",
+      "burst",
+      "tier-5"
+    ]
+  },
+  {
+    "id": "syn:mk-the-oceans-chosen__mermonkey__solo-buff",
+    "sourceId": "mk:the-oceans-chosen",
+    "targetId": "tower:mermonkey",
+    "direction": "source-buffs-target",
+    "kind": "mk-upgrade",
+    "strength": "S",
+    "title": "Solo Mermonkey Discount & Freeze Duration",
+    "mechanism": "The Ocean's Chosen adds +10% range in water for all Mermonkeys, and while only 1 Mermonkey is placed, makes its upgrades 10% cheaper and its freezes 50% longer.",
+    "sourceDetail": "The Ocean's Chosen (Magic MK)",
+    "targetDetail": "Mermonkey (all paths; solo bonus)",
+    "chimpsLegal": false,
+    "tags": [
+      "economy",
+      "freeze",
+      "water",
+      "discount"
+    ]
+  },
+  {
+    "id": "syn:mk-coral-sharpening__mermonkey__pierce-aura",
+    "sourceId": "mk:coral-sharpening",
+    "targetId": "tower:mermonkey",
+    "direction": "source-buffs-target",
+    "kind": "buff",
+    "strength": "S",
+    "title": "Abyss Path Grants +10% to +40% Pierce Aura",
+    "mechanism": "Coral Sharpening makes top-path Mermonkeys grant nearby towers bonus pierce: Abyss Dweller +10%, Abyssal Warrior +20%, and Lord of the Abyss +40%.",
+    "sourceDetail": "Coral Sharpening (Magic MK)",
+    "targetDetail": "Mermonkey (3-x-x, 4-x-x, 5-x-x aura)",
+    "chimpsLegal": false,
+    "tags": [
+      "pierce",
+      "buff",
+      "aura"
+    ]
+  },
+  {
+    "id": "syn:mk-lingering-magic__skywarden__lifespan",
+    "sourceId": "mk:lingering-magic",
+    "targetId": "tower:skywarden",
+    "direction": "source-buffs-target",
+    "kind": "mk-upgrade",
+    "strength": "A",
+    "title": "+20% Skywarden Projectile Lifespan",
+    "mechanism": "Lingering Magic extends projectile lifespan by 20% for Skywarden (alongside Wizard Monkey, Super Monkey, and Druid, plus Magus Perfectus and Root of all Nature Paragons), letting long-range Magic projectiles connect further down lanes.",
+    "sourceDetail": "Lingering Magic (Magic MK)",
+    "targetDetail": "Skywarden (also Wizard, Super, Druid)",
+    "chimpsLegal": false,
+    "tags": [
+      "lifespan",
+      "magic"
+    ]
+  },
+  {
+    "id": "syn:mk-bank-deposits__banana-farm__interest-snowball",
+    "sourceId": "mk:bank-deposits",
+    "targetId": "tower:banana-farm",
+    "direction": "source-buffs-target",
+    "kind": "economy",
+    "strength": "S",
+    "title": "Manual Cash Deposits Into IMF / Nomics",
+    "mechanism": "Bank Deposits unlocks the Deposit button on IMF Loan and Monkey-Nomics (depositing half remaining capacity per click). Deposited cash begins earning 15% round-end interest after 2 rounds, turning surplus cash into explosive compounding.",
+    "sourceDetail": "Bank Deposits (Support MK)",
+    "targetDetail": "Banana Farm (x-4-x IMF Loan & x-5-x Monkey-Nomics)",
+    "chimpsLegal": false,
+    "tags": [
+      "economy",
+      "farming",
+      "interest"
+    ]
+  },
+  {
+    "id": "syn:mk-healthy-bananas__banana-farm__life-gen",
+    "sourceId": "mk:healthy-bananas",
+    "targetId": "tower:banana-farm",
+    "direction": "source-buffs-target",
+    "kind": "economy",
+    "strength": "A",
+    "title": "Marketplace & Central Market Life Generation",
+    "mechanism": "Healthy Bananas grants +1 life/round per Marketplace and +3 lives/round per Central Market at round end (does not affect Monkey Wall Street), turning bottom-path farming into passive life recovery.",
+    "sourceDetail": "Healthy Bananas (Support MK)",
+    "targetDetail": "Banana Farm (x-x-3 & x-x-4)",
+    "chimpsLegal": false,
+    "tags": [
+      "lives",
+      "economy",
+      "farming"
+    ]
+  },
+  {
+    "id": "syn:mk-one-more-spike__spike-factory__stack-size",
+    "sourceId": "mk:one-more-spike",
+    "targetId": "tower:spike-factory",
+    "direction": "source-buffs-target",
+    "kind": "mk-upgrade",
+    "strength": "A",
+    "title": "+1 Spike Per Pile (Including Paragon)",
+    "mechanism": "One More Spike adds +1 spike to every Spike Factory pile across all paths and Mega Massive Munitions Factory projectiles (except pierce-capped ones).",
+    "sourceDetail": "One More Spike (Support MK)",
+    "targetDetail": "Spike Factory (all tiers + Paragon)",
+    "chimpsLegal": false,
+    "tags": [
+      "pierce",
+      "paragon",
+      "cleanup"
+    ]
+  },
+  {
+    "id": "syn:mk-very-shreddy__spike-factory__moab-dmg",
+    "sourceId": "mk:very-shreddy",
+    "targetId": "tower:spike-factory",
+    "direction": "source-buffs-target",
+    "kind": "mk-upgrade",
+    "strength": "A",
+    "title": "+1 MOAB-Class Damage Per SHREDR Spike",
+    "mechanism": "Very Shreddy adds +1 MOAB-Class damage to MOAB SHREDR spikes (does not affect Mega Massive Munitions Factory), significantly amplifying bottom- and middle-path boss/BAD shred.",
+    "sourceDetail": "Very Shreddy (Support MK)",
+    "targetDetail": "Spike Factory (x-3-x+ MOAB SHREDR)",
+    "chimpsLegal": false,
+    "tags": [
+      "moab-damage",
+      "boss"
+    ]
+  },
+  {
+    "id": "syn:mk-to-arms__monkey-village__cta-dur",
+    "sourceId": "mk:to-arms",
+    "targetId": "tower:monkey-village",
+    "direction": "source-buffs-target",
+    "kind": "mk-upgrade",
+    "strength": "S",
+    "title": "+3s Call to Arms & Homeland Defense",
+    "mechanism": "To ARMS! extends Call to Arms duration from 15s to 18s (+20%) and Homeland Defense from 20s to 23s (+15%), increasing peak uptime of BTD6's strongest map-wide DPS buff.",
+    "sourceDetail": "To ARMS! (Support MK)",
+    "targetDetail": "Monkey Village (x-4-x & x-5-x)",
+    "chimpsLegal": false,
+    "tags": [
+      "ability-duration",
+      "buff",
+      "late-game"
+    ]
+  },
+  {
+    "id": "syn:mk-inland-revenue-streams__monkey-village__cash",
+    "sourceId": "mk:inland-revenue-streams",
+    "targetId": "tower:monkey-village",
+    "direction": "source-buffs-target",
+    "kind": "economy",
+    "strength": "S",
+    "title": "Monkey Town Bonus +50% -> +60%",
+    "mechanism": "Inland Revenue Streams increases Monkey Town's pop-cash bonus from +50% to +60%, creating major extra income across dense mid-game rounds and Boss farming.",
+    "sourceDetail": "Inland Revenue Streams (Support MK)",
+    "targetDetail": "Monkey Village (x-x-3 Monkey Town)",
+    "chimpsLegal": false,
+    "tags": [
+      "economy",
+      "farming"
+    ]
+  },
+  {
+    "id": "syn:mk-vigilant-sentries__engineer-monkey__lifespan",
+    "sourceId": "mk:vigilant-sentries",
+    "targetId": "tower:engineer-monkey",
+    "direction": "source-buffs-target",
+    "kind": "mk-upgrade",
+    "strength": "A",
+    "title": "+5s Sentry Lifespan (Including Master Builder)",
+    "mechanism": "Vigilant Sentries increases sentry lifespan by 5s across regular/Expert/Champion sentries (25s -> 30s) and Master Builder's Modified Sentry Paragons (19s -> 24s, +26% uptime).",
+    "sourceDetail": "Vigilant Sentries (Support MK)",
+    "targetDetail": "Engineer Monkey (all sentries + Master Builder)",
+    "chimpsLegal": false,
+    "tags": [
+      "lifespan",
+      "paragon",
+      "dps"
+    ]
+  },
+  {
+    "id": "syn:mk-big-traps__engineer-monkey__trap-rbe",
+    "sourceId": "mk:big-traps",
+    "targetId": "tower:engineer-monkey",
+    "direction": "source-buffs-target",
+    "kind": "economy",
+    "strength": "A",
+    "title": "+30 Bloon Trap RBE Capacity",
+    "mechanism": "Big Traps adds +30 RBE capacity to Engineer Monkey's Bloon Trap (does not affect Master Builder), capturing larger chunks of cash-bonus pops per deployment.",
+    "sourceDetail": "Big Traps (Support MK)",
+    "targetDetail": "Engineer Monkey (x-x-4 Bloon Trap)",
+    "chimpsLegal": false,
+    "tags": [
+      "economy",
+      "farming"
+    ]
+  },
+  {
+    "id": "syn:mk-big-bloon-sabotage__beast-handler__megalodon-instakill",
+    "sourceId": "mk:big-bloon-sabotage",
+    "targetId": "tower:beast-handler",
+    "direction": "source-buffs-target",
+    "kind": "mk-upgrade",
+    "strength": "S",
+    "title": "Higher Megalodon Instakill Round Caps",
+    "mechanism": "Big Bloon Sabotage spawns MOAB-Class Bloons with 10% less HP, extending top-path Beast Handler instakill round ceilings: BAD R200->R207, ZOMG R305->R312, BFB R534->R549, DDT R901->R957, and MOAB R1401->R1512.",
+    "sourceDetail": "Big Bloon Sabotage (Military MK)",
+    "targetDetail": "Beast Handler (top path Megalodon / water beasts)",
+    "chimpsLegal": false,
+    "tags": [
+      "freeplay",
+      "instakill",
+      "moab-damage"
+    ]
+  },
+  {
+    "id": "syn:mk-laser-beam-sharks__beast-handler__extra-attack",
+    "sourceId": "mk:laser-beam-sharks",
+    "targetId": "tower:beast-handler",
+    "direction": "source-buffs-target",
+    "kind": "mk-upgrade",
+    "strength": "A",
+    "title": "Great White/Orca/Megalodon Laser Attack",
+    "mechanism": "Laser Beam Sharks adds an independent laser projectile (2 damage, 5 pierce; unaffected by merging) spawned for every Bloon hit by Great White, Orca, or Megalodon's thrash attack.",
+    "sourceDetail": "Laser Beam Sharks (Support MK)",
+    "targetDetail": "Beast Handler (3-x-x, 4-x-x, 5-x-x)",
+    "chimpsLegal": false,
+    "tags": [
+      "extra-attack",
+      "pierce",
+      "water"
+    ]
+  },
+  {
+    "id": "syn:mk-philosoraptors__beast-handler__unmerged-pack",
+    "sourceId": "mk:philosoraptors",
+    "targetId": "tower:beast-handler",
+    "direction": "source-buffs-target",
+    "kind": "mk-upgrade",
+    "strength": "A",
+    "title": "Unmerged Same-Tier Dino Pack Speed",
+    "mechanism": "Philosoraptors grants +10% attack speed per extra unmerged path-2 Beast (Velociraptor and above) of the same tier, stacking up to +30%. Disabled if any dinos are merged or tiers are mixed.",
+    "sourceDetail": "Philosoraptors (Support MK)",
+    "targetDetail": "Beast Handler (x-3-x+ unmerged dinosaurs)",
+    "chimpsLegal": false,
+    "tags": [
+      "attack-speed",
+      "placement",
+      "pack"
+    ]
+  },
+  {
+    "id": "syn:mk-united-in-our-differences__bloonscrapper__singleton-speed",
+    "sourceId": "mk:united-in-our-differences",
+    "targetId": "tower:bloonscrapper",
+    "direction": "source-buffs-target",
+    "kind": "buff",
+    "strength": "B",
+    "title": "Singleton Roster +1% Per Unique Tower",
+    "mechanism": "United In Our Differences grants +1% attack speed per unique tower type on screen (including Heroes and Paragons, max +25% with 25 unique towers) as long as only one of each tower exists. Adding Bloonscrapper as a unique slot increases the speed aura for the whole defense.",
+    "sourceDetail": "United In Our Differences (Support MK)",
+    "targetDetail": "Bloonscrapper (unique tower slot in singleton builds)",
+    "chimpsLegal": false,
+    "tags": [
+      "attack-speed",
+      "paragon",
+      "utility"
+    ]
+  },
+  {
+    "id": "syn:mk-more-cash__mk-bonus-monkey__opening",
+    "sourceId": "mk:more-cash",
+    "targetId": "mk:bonus-monkey",
+    "direction": "combo",
+    "kind": "economy",
+    "strength": "S",
+    "title": "Maxed Early-Game Opening Cash Stack",
+    "mechanism": "More Cash adds +$200 starting cash ($650 -> $850 Medium; $325 -> $425 Half Cash) while Bonus Monkey! supplies a free Dart Monkey ($200 Medium value), effectively giving +$400 equivalent early-game momentum to jumpstart a Hero or Banana Farm immediately.",
+    "sourceDetail": "More Cash (Primary MK)",
+    "targetDetail": "Bonus Monkey! (Primary MK)",
+    "chimpsLegal": false,
+    "tags": [
+      "economy",
+      "early-game",
+      "half-cash"
+    ]
+  },
+  {
+    "id": "syn:mk-more-cash__mk-bonus-glue-gunner__opening",
+    "sourceId": "mk:more-cash",
+    "targetId": "mk:bonus-glue-gunner",
+    "direction": "combo",
+    "kind": "economy",
+    "strength": "A",
+    "title": "Cash + Free Stall Opening",
+    "mechanism": "More Cash (+$200 starting cash) paired with Bonus Glue Gunner ($225 Medium value free tower) gives the highest raw dollar-value start for strategies that rely on cheap stall rather than a Dart opener (mutually exclusive with Bonus Monkey!).",
+    "sourceDetail": "More Cash (Primary MK)",
+    "targetDetail": "Bonus Glue Gunner (Primary MK)",
+    "chimpsLegal": false,
+    "tags": [
+      "economy",
+      "early-game",
+      "discount"
+    ]
+  },
+  {
+    "id": "syn:mk-bank-deposits__mk-bigger-banks__interest",
+    "sourceId": "mk:bank-deposits",
+    "targetId": "mk:bigger-banks",
+    "direction": "combo",
+    "kind": "economy",
+    "strength": "S",
+    "title": "Expanded $12,500 Interest Compounding Cap",
+    "mechanism": "Bigger Banks raises IMF Loan and Monkey-Nomics capacity from $10,000 to $12,500, directly increasing how much Bank Deposits can inject per click (half of remaining capacity) and letting 15% round-end interest compound up to a $12,500 ceiling.",
+    "sourceDetail": "Bank Deposits (Support MK)",
+    "targetDetail": "Bigger Banks (Support MK)",
+    "chimpsLegal": false,
+    "tags": [
+      "economy",
+      "farming",
+      "interest"
+    ]
+  },
+  {
+    "id": "syn:mk-backroom-deals__mk-bigger-banks__imf-loop",
+    "sourceId": "mk:backroom-deals",
+    "targetId": "mk:bigger-banks",
+    "direction": "combo",
+    "kind": "economy",
+    "strength": "S",
+    "title": "Turbocharged IMF Loan & Nomics Cycles",
+    "mechanism": "Backroom Deals raises IMF Loan/Monkey-Nomics ability payout from $9,000 to $10,000 and cuts debt repayment rate from 50% to 40%. Paired with Bigger Banks' $12,500 bank cap, every loan cycle feeds larger interest deposits with less income drain.",
+    "sourceDetail": "Backroom Deals (Support MK)",
+    "targetDetail": "Bigger Banks (Support MK)",
+    "chimpsLegal": false,
+    "tags": [
+      "economy",
+      "farming",
+      "loan"
+    ]
+  },
+  {
+    "id": "syn:mk-more-valuable-bananas__mk-bigger-banks__fill-speed",
+    "sourceId": "mk:more-valuable-bananas",
+    "targetId": "mk:bigger-banks",
+    "direction": "combo",
+    "kind": "economy",
+    "strength": "A",
+    "title": "Faster Fill Into Bigger Bank Capacity",
+    "mechanism": "More Valuable Bananas boosts Valuable Bananas from +25% to +30%, including in-round banana generation inside Monkey Banks (not interest/abilities). Pairing it with Bigger Banks (+$2,500 cap) prevents premature capping while snowballing toward $9,500/$12,500.",
+    "sourceDetail": "More Valuable Bananas (Support MK)",
+    "targetDetail": "Bigger Banks (Support MK)",
+    "chimpsLegal": false,
+    "tags": [
+      "economy",
+      "farming"
+    ]
+  },
+  {
+    "id": "syn:mk-bank-deposits__mk-backroom-deals__self-funding",
+    "sourceId": "mk:bank-deposits",
+    "targetId": "mk:backroom-deals",
+    "direction": "combo",
+    "kind": "economy",
+    "strength": "S",
+    "title": "Loan-to-Deposit Arbitrage Loop",
+    "mechanism": "Backroom Deals supplies an extra +$1,000 per IMF Loan/Monkey-Nomics trigger ($9,000 -> $10,000) at a softer 40% repay rate, creating immediate liquidity that can be fed straight into Bank Deposits to earn 15% round-end interest.",
+    "sourceDetail": "Bank Deposits (Support MK)",
+    "targetDetail": "Backroom Deals (Support MK)",
+    "chimpsLegal": false,
+    "tags": [
+      "economy",
+      "farming",
+      "interest",
+      "loan"
+    ]
+  },
+  {
+    "id": "syn:mk-empowered-heroes__mk-self-taught-heroes__xp-snowball",
+    "sourceId": "mk:empowered-heroes",
+    "targetId": "mk:self-taught-heroes",
+    "direction": "combo",
+    "kind": "combo",
+    "strength": "S",
+    "title": "Lv. 3 Head Start + 10% XP Acceleration",
+    "mechanism": "Empowered Heroes skips the first two levels immediately (starting at Lv. 3), and Self Taught Heroes multiplies every subsequent round's XP by +10% — compounding to hit Lv. 10 and Lv. 20 milestones significantly earlier on slow-curve Heroes.",
+    "sourceDetail": "Empowered Heroes (Heroes MK)",
+    "targetDetail": "Self Taught Heroes (Heroes MK)",
+    "chimpsLegal": false,
+    "tags": [
+      "xp",
+      "early-game",
+      "late-game"
+    ]
+  },
+  {
+    "id": "syn:mk-self-taught-heroes__mk-monkeys-together-strong__xp-stack",
+    "sourceId": "mk:self-taught-heroes",
+    "targetId": "mk:monkeys-together-strong",
+    "direction": "combo",
+    "kind": "combo",
+    "strength": "S",
+    "title": "Stacked Multi-Source Hero XP Gain",
+    "mechanism": "Self Taught Heroes (+10% Hero XP) stacks with Monkeys Together Strong (+5% Hero XP per Hero on screen, counting the first Hero), guaranteeing at least +15% bonus XP solo and massive acceleration in 2–4 player Co-op.",
+    "sourceDetail": "Self Taught Heroes (Heroes MK)",
+    "targetDetail": "Monkeys Together Strong (Heroes MK)",
+    "chimpsLegal": false,
+    "tags": [
+      "xp",
+      "co-op",
+      "level-scaling"
+    ]
+  },
+  {
+    "id": "syn:mk-self-taught-heroes__mk-monkey-education__xp-stack",
+    "sourceId": "mk:self-taught-heroes",
+    "targetId": "mk:monkey-education",
+    "direction": "combo",
+    "kind": "combo",
+    "strength": "S",
+    "title": "Maximum Solo Hero XP Stack",
+    "mechanism": "Monkey Education boosts end-of-round XP by +8% for both towers AND Heroes. Stacked with Self Taught Heroes (+10%) and Monkeys Together Strong (+5% solo), Heroes achieve major passive acceleration toward Lv. 20 without spending cash.",
+    "sourceDetail": "Self Taught Heroes (Heroes MK)",
+    "targetDetail": "Monkey Education (Support MK)",
+    "chimpsLegal": false,
+    "tags": [
+      "xp",
+      "late-game",
+      "level-scaling"
+    ]
+  },
+  {
+    "id": "syn:mk-ability-mastery__mk-ability-discipline__hero-cds",
+    "sourceId": "mk:ability-mastery",
+    "targetId": "mk:ability-discipline",
+    "direction": "combo",
+    "kind": "combo",
+    "strength": "A",
+    "title": "Full Lv. 20 Hero Ability Rotation Boost",
+    "mechanism": "Ability Mastery slashes Lv. 20 Heroes' Lv. 3 ability cooldowns by 30%, while Ability Discipline cuts Lv. 10 ability cooldowns by 10% — giving maximum uptime across both core cooldown slots on ability-centric Heroes like Ezili, Brickell, Pat, and Adora.",
+    "sourceDetail": "Ability Mastery (Heroes MK)",
+    "targetDetail": "Ability Discipline (Heroes MK)",
+    "chimpsLegal": false,
+    "tags": [
+      "cooldown",
+      "late-game",
+      "freeplay"
+    ]
+  },
+  {
+    "id": "syn:mk-military-conscription__mk-advanced-logistics__opener",
+    "sourceId": "mk:military-conscription",
+    "targetId": "mk:advanced-logistics",
+    "direction": "combo",
+    "kind": "economy",
+    "strength": "S",
+    "title": "Additive 38% First Military Tower Discount",
+    "mechanism": "Military Conscription discounts your first Military tower's base cost by 33%, and Advanced Logistics reduces all Military base costs by 5%. They stack additively for a 38% total discount on your opening Sniper, Sub, Buccaneer, Heli, Mortar, or Dartling.",
+    "sourceDetail": "Military Conscription (Military MK)",
+    "targetDetail": "Advanced Logistics (Military MK)",
+    "chimpsLegal": false,
+    "tags": [
+      "economy",
+      "early-game",
+      "discount"
+    ]
+  },
+  {
+    "id": "syn:mk-farm-subsidy__mk-flat-pack-buildings__first-farm",
+    "sourceId": "mk:farm-subsidy",
+    "targetId": "mk:flat-pack-buildings",
+    "direction": "combo",
+    "kind": "economy",
+    "strength": "S",
+    "title": "Cheapest Possible Round-1 Banana Farm",
+    "mechanism": "Flat Pack Buildings cuts Banana Farm cost by 2% ($1,250 -> $1,225 Medium) and Farm Subsidy subtracts a flat $100 afterwards ($1,225 -> $1,125 Medium), making first-farm greed timings noticeably faster on every difficulty.",
+    "sourceDetail": "Farm Subsidy (Support MK)",
+    "targetDetail": "Flat Pack Buildings (Support MK)",
+    "chimpsLegal": false,
+    "tags": [
+      "economy",
+      "farming",
+      "discount",
+      "early-game"
+    ]
+  },
+  {
+    "id": "syn:mk-flat-pack-buildings__mk-better-sell-deals__sellback",
+    "sourceId": "mk:flat-pack-buildings",
+    "targetId": "mk:better-sell-deals",
+    "direction": "combo",
+    "kind": "economy",
+    "strength": "A",
+    "title": "77% Sellback Rate on Farms & Villages",
+    "mechanism": "Flat Pack Buildings (+2% sell value on Farms and Villages) combines with Better Sell Deals (+5% additive sellback on all towers) to lift Farm/Village sellback from 70% to 77% — huge for liquidating farms into Boss defense or Paragons.",
+    "sourceDetail": "Flat Pack Buildings (Support MK)",
+    "targetDetail": "Better Sell Deals (Support MK)",
+    "chimpsLegal": false,
+    "tags": [
+      "economy",
+      "sellback",
+      "farming"
+    ]
+  },
+  {
+    "id": "syn:mk-there-can-be-only-one__mk-strike-down-the-false__temple-army",
+    "sourceId": "mk:there-can-be-only-one",
+    "targetId": "mk:strike-down-the-false",
+    "direction": "combo",
+    "kind": "combo",
+    "strength": "S",
+    "title": "VTSG Mini-Sun Avatars Pop Purples",
+    "mechanism": "There Can Be Only One unlocks the VTSG (whose >$50k Magic sacrifices spawn high-DPS mini-Sun Avatars), and Strike Down the False lets Sun Avatars — including Temple/TSG/VTSG mini-Sun Avatars — damage Purple Bloons directly.",
+    "sourceDetail": "There Can Be Only One (Magic MK)",
+    "targetDetail": "Strike Down the False (Magic MK)",
+    "chimpsLegal": false,
+    "tags": [
+      "vengeful",
+      "purple-popping",
+      "freeplay"
+    ]
+  },
+  {
+    "id": "syn:mk-paragon-of-power__mk-veteran-monkey-training__paragon-dps",
+    "sourceId": "mk:paragon-of-power",
+    "targetId": "mk:veteran-monkey-training",
+    "direction": "combo",
+    "kind": "paragon",
+    "strength": "S",
+    "title": "80.83% Combined Paragon Attack Cooldown",
+    "mechanism": "Paragon of Power reduces Paragon attack cooldown to 83.33% (~20% faster) when no Tier 5 of the same tower exists. Stacking with Veteran Monkey Training (-3% cooldown on all towers incl. Paragons) pushes cooldown to 80.83% (~23.71% attack speed increase).",
+    "sourceDetail": "Paragon of Power (Support MK)",
+    "targetDetail": "Veteran Monkey Training (Support MK)",
+    "chimpsLegal": false,
+    "tags": [
+      "paragon",
+      "attack-speed",
+      "boss",
+      "freeplay"
+    ]
+  },
+  {
+    "id": "syn:mk-paragon-of-power__mk-master-double-cross__dart-paragon",
+    "sourceId": "mk:paragon-of-power",
+    "targetId": "mk:master-double-cross",
+    "direction": "combo",
+    "kind": "paragon",
+    "strength": "S",
+    "title": "Fast-Track High-Degree Empowered Dart Paragon",
+    "mechanism": "Master Double Cross feeds a second Crossbow Master into Apex Plasma Master (Degree 11 base with zero extra power), and once fused with no Tier 5 Dart left on screen, Paragon of Power immediately grants Apex Plasma Master its ~20% attack-speed boost.",
+    "sourceDetail": "Paragon of Power (Support MK)",
+    "targetDetail": "Master Double Cross (Primary MK)",
+    "chimpsLegal": false,
+    "tags": [
+      "paragon",
+      "degree",
+      "attack-speed",
+      "boss"
+    ]
+  },
+  {
+    "id": "syn:mk-mana-shield__mk-pre-game-prep__leak-defense",
+    "sourceId": "mk:mana-shield",
+    "targetId": "mk:pre-game-prep",
+    "direction": "combo",
+    "kind": "utility",
+    "strength": "S",
+    "title": "Layered Free Leak Insurance for Early Greed",
+    "mechanism": "Pre-game Prep places 20 permanent Road Spikes at every track exit (not boosted by Just One More) to delete early leaks before they touch Mana Shield — preserving the 25 regenerating shield lives so you can greed Farms or Heroes harder (Mana Shield disabled on Impoppable).",
+    "sourceDetail": "Mana Shield (Magic MK)",
+    "targetDetail": "Pre-game Prep (Powers MK)",
+    "chimpsLegal": false,
+    "tags": [
+      "lives",
+      "early-game",
+      "safety-net",
+      "farming"
+    ]
+  },
+  {
+    "id": "syn:mk-healthy-bananas__mk-mana-shield__sustain",
+    "sourceId": "mk:healthy-bananas",
+    "targetId": "mk:mana-shield",
+    "direction": "combo",
+    "kind": "utility",
+    "strength": "A",
+    "title": "Dual-Layer Real-Life + Shield Recovery",
+    "mechanism": "Healthy Bananas restores real lives every round (+1 Marketplace, +3 Central Market), while Mana Shield (outside Impoppable) puts a 25-life regenerating shield above them so small leaks don't halt your real-life recovery or drop below Ezili/life-loss buffers.",
+    "sourceDetail": "Healthy Bananas (Support MK)",
+    "targetDetail": "Mana Shield (Magic MK)",
+    "chimpsLegal": false,
+    "tags": [
+      "lives",
+      "farming",
+      "safety-net"
+    ]
+  },
+  {
+    "id": "syn:mk-come-on-everybody__mk-insider-trades__primary-discount",
+    "sourceId": "mk:come-on-everybody",
+    "targetId": "mk:insider-trades",
+    "direction": "combo",
+    "kind": "economy",
+    "strength": "A",
+    "title": "Stacked Primary Tier 3-4 Village Discounts",
+    "mechanism": "Insider Trades lifts Monkey Business's discount from 10% to 12% on Tier 0–3 upgrades. While all Primary towers are Tier 3 or 4, Come On Everybody!'s 5% upgrade discount stacks specifically on Tier 3 upgrades (and discounts Tier 4/one Tier 5 purchase on its own).",
+    "sourceDetail": "Come On Everybody! (Primary MK)",
+    "targetDetail": "Insider Trades (Support MK)",
+    "chimpsLegal": false,
+    "tags": [
+      "economy",
+      "discount",
+      "spam"
+    ]
+  },
+  {
+    "id": "syn:mk-hero-favors__mk-scholarships__hero-budget",
+    "sourceId": "mk:hero-favors",
+    "targetId": "mk:scholarships",
+    "direction": "combo",
+    "kind": "economy",
+    "strength": "A",
+    "title": "10% Cheaper Hero Placement & Training",
+    "mechanism": "Hero Favors reduces Hero placement cost by 10% and Scholarships reduces manual level-training costs by 10%, lowering total cash outlay for rush-leveled Boss/freeplay Heroes like Churchill, Adora, Ezili, and Psi.",
+    "sourceDetail": "Hero Favors (Heroes MK)",
+    "targetDetail": "Scholarships (Heroes MK)",
+    "chimpsLegal": false,
+    "tags": [
+      "economy",
+      "discount",
+      "boss",
+      "freeplay"
+    ]
+  }
+]
