@@ -13,12 +13,20 @@ import type {
 import type { GraphPreset } from '../engine/synergyEngine';
 
 export const PALETTE = {
-  canvas: '#0B1120',
-  surface: '#111827',
-  card: '#1E293B',
-  border: '#334155',
-  hero: '#F43F5E',
-  mk: '#06B6D4',
+  canvas: '#fdf6e3',
+  surface: '#fffdf7',
+  card: '#fffbf0',
+  border: '#1b2442',
+  ink: '#1b2442',
+  cornflower: '#324376',
+  yonder: '#586ba4',
+  buff: '#f5dd90',
+  tangerine: '#f68e5f',
+  bittersweet: '#f76c5e',
+  hero: '#d9483b',
+  heroSurface: '#f76c5e',
+  mk: '#586ba4',
+  mkSurface: '#e6eaf6',
 } as const;
 
 export const TOWER_CATEGORY_META: Record<
@@ -27,6 +35,8 @@ export const TOWER_CATEGORY_META: Record<
     label: string;
     shortLabel: string;
     hex: string;
+    cardBg: string;
+    iconFill: string;
     badgeClass: string;
     chipActiveClass: string;
     dotClass: string;
@@ -36,38 +46,46 @@ export const TOWER_CATEGORY_META: Record<
   Primary: {
     label: 'Primary',
     shortLabel: 'PRI',
-    hex: '#3B82F6',
-    badgeClass: 'bg-blue-500/15 text-blue-300 border-blue-500/40',
-    chipActiveClass: 'bg-blue-500/20 text-blue-200 border-blue-400/60',
-    dotClass: 'bg-blue-500',
-    textClass: 'text-blue-400',
+    hex: '#586ba4',
+    cardBg: '#586ba4',
+    iconFill: '#586ba4',
+    badgeClass: 'bg-[#586ba4] text-[#fffdf7] border-[#1b2442]',
+    chipActiveClass: 'bg-[#324376] text-[#fffdf7] border-[#1b2442]',
+    dotClass: 'bg-[#586ba4]',
+    textClass: 'text-[#586ba4]',
   },
   Military: {
     label: 'Military',
     shortLabel: 'MIL',
-    hex: '#22C55E',
-    badgeClass: 'bg-green-500/15 text-green-300 border-green-500/40',
-    chipActiveClass: 'bg-green-500/20 text-green-200 border-green-400/60',
-    dotClass: 'bg-green-500',
-    textClass: 'text-green-400',
+    hex: '#324376',
+    cardBg: '#324376',
+    iconFill: '#324376',
+    badgeClass: 'bg-[#324376] text-[#fffdf7] border-[#1b2442]',
+    chipActiveClass: 'bg-[#324376] text-[#fffdf7] border-[#1b2442]',
+    dotClass: 'bg-[#324376]',
+    textClass: 'text-[#324376]',
   },
   Magic: {
     label: 'Magic',
     shortLabel: 'MAG',
-    hex: '#A855F7',
-    badgeClass: 'bg-purple-500/15 text-purple-300 border-purple-500/40',
-    chipActiveClass: 'bg-purple-500/20 text-purple-200 border-purple-400/60',
-    dotClass: 'bg-purple-500',
-    textClass: 'text-purple-400',
+    hex: '#f68e5f',
+    cardBg: '#f68e5f',
+    iconFill: '#f68e5f',
+    badgeClass: 'bg-[#f68e5f] text-[#1b2442] border-[#1b2442]',
+    chipActiveClass: 'bg-[#324376] text-[#fffdf7] border-[#1b2442]',
+    dotClass: 'bg-[#f68e5f]',
+    textClass: 'text-[#d16336]',
   },
   Support: {
     label: 'Support',
     shortLabel: 'SUP',
-    hex: '#F59E0B',
-    badgeClass: 'bg-amber-500/15 text-amber-300 border-amber-500/40',
-    chipActiveClass: 'bg-amber-500/20 text-amber-200 border-amber-400/60',
-    dotClass: 'bg-amber-500',
-    textClass: 'text-amber-400',
+    hex: '#c49b27',
+    cardBg: '#f5dd90',
+    iconFill: '#f5dd90',
+    badgeClass: 'bg-[#f5dd90] text-[#1b2442] border-[#1b2442]',
+    chipActiveClass: 'bg-[#324376] text-[#fffdf7] border-[#1b2442]',
+    dotClass: 'bg-[#f5dd90]',
+    textClass: 'text-[#9a7817]',
   },
 };
 
@@ -85,50 +103,50 @@ export const MK_TREE_META: Record<
   Primary: {
     label: 'Primary MK',
     shortLabel: 'PRI MK',
-    hex: '#38BDF8',
-    badgeClass: 'bg-cyan-500/15 text-cyan-200 border-blue-400/45',
-    chipActiveClass: 'bg-cyan-500/20 text-cyan-100 border-cyan-400/60',
-    dotClass: 'bg-sky-400',
+    hex: '#586ba4',
+    badgeClass: 'bg-[#e6eaf6] text-[#1b2442] border-[#1b2442]',
+    chipActiveClass: 'bg-[#324376] text-[#fffdf7] border-[#1b2442]',
+    dotClass: 'bg-[#586ba4]',
   },
   Military: {
     label: 'Military MK',
     shortLabel: 'MIL MK',
-    hex: '#2DD4BF',
-    badgeClass: 'bg-cyan-500/15 text-cyan-200 border-emerald-400/45',
-    chipActiveClass: 'bg-cyan-500/20 text-cyan-100 border-cyan-400/60',
-    dotClass: 'bg-teal-400',
+    hex: '#324376',
+    badgeClass: 'bg-[#e6eaf6] text-[#1b2442] border-[#1b2442]',
+    chipActiveClass: 'bg-[#324376] text-[#fffdf7] border-[#1b2442]',
+    dotClass: 'bg-[#324376]',
   },
   Magic: {
     label: 'Magic MK',
     shortLabel: 'MAG MK',
-    hex: '#818CF8',
-    badgeClass: 'bg-cyan-500/15 text-cyan-200 border-purple-400/45',
-    chipActiveClass: 'bg-cyan-500/20 text-cyan-100 border-cyan-400/60',
-    dotClass: 'bg-indigo-400',
+    hex: '#f68e5f',
+    badgeClass: 'bg-[#fdebe6] text-[#1b2442] border-[#1b2442]',
+    chipActiveClass: 'bg-[#324376] text-[#fffdf7] border-[#1b2442]',
+    dotClass: 'bg-[#f68e5f]',
   },
   Support: {
     label: 'Support MK',
     shortLabel: 'SUP MK',
-    hex: '#FBBF24',
-    badgeClass: 'bg-cyan-500/15 text-cyan-200 border-amber-400/45',
-    chipActiveClass: 'bg-cyan-500/20 text-cyan-100 border-cyan-400/60',
-    dotClass: 'bg-amber-400',
+    hex: '#c49b27',
+    badgeClass: 'bg-[#fbf0c8] text-[#1b2442] border-[#1b2442]',
+    chipActiveClass: 'bg-[#324376] text-[#fffdf7] border-[#1b2442]',
+    dotClass: 'bg-[#f5dd90]',
   },
   Heroes: {
     label: 'Heroes MK',
     shortLabel: 'HERO MK',
-    hex: '#FB7185',
-    badgeClass: 'bg-cyan-500/15 text-cyan-200 border-rose-400/45',
-    chipActiveClass: 'bg-cyan-500/20 text-cyan-100 border-cyan-400/60',
-    dotClass: 'bg-rose-400',
+    hex: '#f76c5e',
+    badgeClass: 'bg-[#fdebe6] text-[#1b2442] border-[#1b2442]',
+    chipActiveClass: 'bg-[#324376] text-[#fffdf7] border-[#1b2442]',
+    dotClass: 'bg-[#f76c5e]',
   },
   Powers: {
     label: 'Powers MK',
     shortLabel: 'PWR MK',
-    hex: '#06B6D4',
-    badgeClass: 'bg-cyan-500/15 text-cyan-200 border-cyan-400/45',
-    chipActiveClass: 'bg-cyan-500/20 text-cyan-100 border-cyan-400/60',
-    dotClass: 'bg-cyan-400',
+    hex: '#586ba4',
+    badgeClass: 'bg-[#e6eaf6] text-[#1b2442] border-[#1b2442]',
+    chipActiveClass: 'bg-[#324376] text-[#fffdf7] border-[#1b2442]',
+    dotClass: 'bg-[#586ba4]',
   },
 };
 
@@ -144,20 +162,20 @@ export const NODE_TYPE_META: Record<
   tower: {
     label: 'Monkey',
     pluralLabel: 'Monkeys',
-    hex: '#3B82F6',
-    badgeClass: 'bg-slate-700/80 text-slate-200 border-slate-500/60',
+    hex: '#586ba4',
+    badgeClass: 'bg-[#586ba4] text-[#fffdf7] border-[#1b2442]',
   },
   hero: {
     label: 'Hero',
     pluralLabel: 'Heroes',
-    hex: '#F43F5E',
-    badgeClass: 'bg-rose-500/15 text-rose-300 border-rose-500/45',
+    hex: '#f76c5e',
+    badgeClass: 'bg-[#f76c5e] text-[#1b2442] border-[#1b2442]',
   },
   mk: {
     label: 'Monkey Knowledge',
     pluralLabel: 'MK',
-    hex: '#06B6D4',
-    badgeClass: 'bg-cyan-500/15 text-cyan-300 border-cyan-500/45',
+    hex: '#586ba4',
+    badgeClass: 'bg-[#e6eaf6] text-[#1b2442] border-[#1b2442]',
   },
 };
 
@@ -174,51 +192,51 @@ export const SYNERGY_KIND_META: Record<
   buff: {
     label: 'Buff',
     shortLabel: 'BUFF',
-    hex: '#10B981',
-    badgeClass: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/45',
-    chipActiveClass: 'bg-emerald-500/20 text-emerald-200 border-emerald-400/70',
+    hex: '#324376',
+    badgeClass: 'bg-[#324376] text-[#fffdf7] border-[#1b2442]',
+    chipActiveClass: 'bg-[#324376] text-[#fffdf7] border-[#1b2442]',
   },
   debuff: {
     label: 'Debuff',
     shortLabel: 'DEBUFF',
-    hex: '#F43F5E',
-    badgeClass: 'bg-rose-500/15 text-rose-300 border-rose-500/45',
-    chipActiveClass: 'bg-rose-500/20 text-rose-200 border-rose-400/70',
+    hex: '#f76c5e',
+    badgeClass: 'bg-[#f76c5e] text-[#1b2442] border-[#1b2442]',
+    chipActiveClass: 'bg-[#324376] text-[#fffdf7] border-[#1b2442]',
   },
   economy: {
     label: 'Economy',
     shortLabel: 'ECON',
-    hex: '#F59E0B',
-    badgeClass: 'bg-amber-500/15 text-amber-300 border-amber-500/45',
-    chipActiveClass: 'bg-amber-500/20 text-amber-200 border-amber-400/70',
+    hex: '#c49b27',
+    badgeClass: 'bg-[#f5dd90] text-[#1b2442] border-[#1b2442]',
+    chipActiveClass: 'bg-[#324376] text-[#fffdf7] border-[#1b2442]',
   },
   utility: {
     label: 'Utility',
     shortLabel: 'UTIL',
-    hex: '#38BDF8',
-    badgeClass: 'bg-sky-500/15 text-sky-300 border-sky-500/45',
-    chipActiveClass: 'bg-sky-500/20 text-sky-200 border-sky-400/70',
+    hex: '#586ba4',
+    badgeClass: 'bg-[#586ba4] text-[#fffdf7] border-[#1b2442]',
+    chipActiveClass: 'bg-[#324376] text-[#fffdf7] border-[#1b2442]',
   },
   combo: {
     label: 'Combo',
     shortLabel: 'COMBO',
-    hex: '#A855F7',
-    badgeClass: 'bg-purple-500/15 text-purple-300 border-purple-500/45',
-    chipActiveClass: 'bg-purple-500/20 text-purple-200 border-purple-400/70',
+    hex: '#e06d3b',
+    badgeClass: 'bg-[#f68e5f] text-[#1b2442] border-[#1b2442]',
+    chipActiveClass: 'bg-[#324376] text-[#fffdf7] border-[#1b2442]',
   },
   'mk-upgrade': {
     label: 'MK Upgrade',
     shortLabel: 'MK',
-    hex: '#06B6D4',
-    badgeClass: 'bg-cyan-500/15 text-cyan-300 border-cyan-500/45',
-    chipActiveClass: 'bg-cyan-500/20 text-cyan-200 border-cyan-400/70',
+    hex: '#586ba4',
+    badgeClass: 'bg-[#e6eaf6] text-[#1b2442] border-[#1b2442]',
+    chipActiveClass: 'bg-[#324376] text-[#fffdf7] border-[#1b2442]',
   },
   paragon: {
     label: 'Paragon',
     shortLabel: 'PARA',
-    hex: '#EAB308',
-    badgeClass: 'bg-yellow-500/15 text-yellow-200 border-yellow-500/50',
-    chipActiveClass: 'bg-yellow-500/20 text-yellow-100 border-yellow-400/75',
+    hex: '#b58b1a',
+    badgeClass: 'bg-[#f5dd90] text-[#1b2442] border-[#1b2442]',
+    chipActiveClass: 'bg-[#324376] text-[#fffdf7] border-[#1b2442]',
   },
 };
 
@@ -237,31 +255,32 @@ export const SYNERGY_STRENGTH_META: Record<
   S: {
     label: 'S',
     description: 'Meta-defining synergy',
-    hex: '#F59E0B',
-    badgeClass: 'bg-amber-500/20 text-amber-200 border-amber-400/60 font-bold',
+    hex: '#f76c5e',
+    badgeClass: 'bg-[#f76c5e] text-[#1b2442] border-[#1b2442] font-extrabold',
     cellClass:
-      'bg-amber-500/25 text-amber-100 border-amber-400/60 hover:bg-amber-500/35',
-    strokeWidth: 2.35,
-    defaultOpacity: 0.56,
+      'bg-[#f76c5e] text-[#1b2442] border-[#1b2442] hover:bg-[#f68e5f]',
+    strokeWidth: 2.5,
+    defaultOpacity: 0.72,
   },
   A: {
     label: 'A',
     description: 'Strong reliable synergy',
-    hex: '#38BDF8',
-    badgeClass: 'bg-sky-500/20 text-sky-200 border-sky-400/55 font-semibold',
-    cellClass: 'bg-sky-500/20 text-sky-100 border-sky-400/50 hover:bg-sky-500/30',
-    strokeWidth: 1.55,
-    defaultOpacity: 0.36,
+    hex: '#f68e5f',
+    badgeClass: 'bg-[#f5dd90] text-[#1b2442] border-[#1b2442] font-bold',
+    cellClass:
+      'bg-[#f5dd90] text-[#1b2442] border-[#1b2442] hover:bg-[#fbf0c8]',
+    strokeWidth: 1.7,
+    defaultOpacity: 0.52,
   },
   B: {
     label: 'B',
     description: 'Situational or direct MK link',
-    hex: '#94A3B8',
-    badgeClass: 'bg-slate-600/30 text-slate-200 border-slate-500/55 font-medium',
+    hex: '#586ba4',
+    badgeClass: 'bg-[#e6eaf6] text-[#1b2442] border-[#1b2442] font-bold',
     cellClass:
-      'bg-slate-700/60 text-slate-200 border-slate-500/50 hover:bg-slate-600/70',
-    strokeWidth: 1.0,
-    defaultOpacity: 0.22,
+      'bg-[#e6eaf6] text-[#1b2442] border-[#1b2442] hover:bg-[#f5dd90]',
+    strokeWidth: 1.15,
+    defaultOpacity: 0.36,
   },
 };
 
@@ -272,17 +291,17 @@ export const PLACEMENT_META: Record<
   land: {
     label: 'Land',
     shortLabel: 'Land',
-    badgeClass: 'bg-emerald-500/10 text-emerald-300 border-emerald-500/30',
+    badgeClass: 'bg-[#fffdf7] text-[#1b2442] border-[#1b2442]',
   },
   water: {
     label: 'Water',
     shortLabel: 'Water',
-    badgeClass: 'bg-sky-500/15 text-sky-300 border-sky-500/35',
+    badgeClass: 'bg-[#586ba4] text-[#fffdf7] border-[#1b2442]',
   },
   'land-or-water': {
     label: 'Land / Water',
     shortLabel: 'Amphibious',
-    badgeClass: 'bg-teal-500/15 text-teal-200 border-teal-500/35',
+    badgeClass: 'bg-[#f5dd90] text-[#1b2442] border-[#1b2442]',
   },
 };
 
@@ -356,6 +375,19 @@ export const PRESET_META: Array<{
     description: 'Paragon towers, Paragon MKs & multipliers',
   },
 ];
+
+export function isNodeCardDark(node: AnyNode): boolean {
+  return (
+    node.nodeType === 'tower' &&
+    (node.category === 'Primary' || node.category === 'Military')
+  );
+}
+
+export function getNodeCardBackground(node: AnyNode): string {
+  if (node.nodeType === 'hero') return PALETTE.heroSurface;
+  if (node.nodeType === 'tower') return TOWER_CATEGORY_META[node.category].cardBg;
+  return PALETTE.mkSurface;
+}
 
 export function getNodeAccentColor(node: AnyNode): string {
   if (node.nodeType === 'hero') return PALETTE.hero;

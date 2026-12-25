@@ -11,7 +11,9 @@ import type {
 import type { GraphFilterState } from '../engine/synergyEngine';
 import {
   getNodeAccentColor,
+  getNodeCardBackground,
   getNodeTreeOrCategoryColor,
+  isNodeCardDark,
   MK_TREE_META,
   PALETTE,
   SYNERGY_KIND_META,
@@ -95,6 +97,30 @@ export interface EdgeArrow {
   rightY: number;
 }
 
+export type TrackArrowTone = 'green' | 'red';
+
+export interface TrackChevron {
+  tone: TrackArrowTone;
+  step: 0 | 1 | 2 | 3;
+  x: number;
+  y: number;
+  ux: number;
+  uy: number;
+  size: number;
+}
+
+export interface ChevronBucket {
+  key: string;
+  tone: TrackArrowTone;
+  step: 0 | 1 | 2 | 3;
+  classWide: boolean;
+  color: string;
+  strokeColor: string;
+  opacity: number;
+  chevrons: TrackChevron[];
+  path: Path2D | null;
+}
+
 export interface PreparedEdge {
   id: string;
   edge: SynergyEdge;
@@ -113,6 +139,7 @@ export interface PreparedEdge {
   defaultOpacity: number;
   dashed: boolean;
   arrow: EdgeArrow | null;
+  chevrons: TrackChevron[];
 }
 
 export interface EdgeBucket {
@@ -134,6 +161,7 @@ export interface PreparedGraphData {
   edgeById: Map<string, PreparedEdge>;
   edgesByNodeId: Map<string, PreparedEdge[]>;
   edgeBuckets: EdgeBucket[];
+  chevronBuckets: ChevronBucket[];
   adjacency: Map<string, Set<string>>;
   degreeMap: Map<string, number>;
   densityFactor: number;
@@ -173,16 +201,253 @@ export const MAX_SCALE = 4.5;
 const DEG_TO_RAD = Math.PI / 180;
 const MAX_CACHE_DIM = 2400;
 const FONT_FAMILY =
-  'Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+  '"DM Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
 const GUIDE_FONT = `700 11px ${FONT_FAMILY}`;
 const NODE_FONT_NORMAL = `600 11.5px ${FONT_FAMILY}`;
 const NODE_FONT_ACTIVE = `700 11.5px ${FONT_FAMILY}`;
 const MK_FONT_NORMAL = `600 10px ${FONT_FAMILY}`;
 const MK_FONT_ACTIVE = `700 10px ${FONT_FAMILY}`;
-const DASH_EDGE: number[] = [5, 4];
 const DASH_GUIDE_CIRCLE: number[] = [6, 6];
 const DASH_GUIDE_ARC: number[] = [6, 5];
 const DASH_EMPTY: number[] = [];
+
+const TRACK_CHEVRON_PALETTE: Record<
+  TrackArrowTone,
+  readonly { fill: string; stroke: string; alpha: number }[]
+> = {
+  green: [
+    { fill: '#3ce846', stroke: '#16451a', alpha: 0.96 },
+    { fill: '#4ee857', stroke: '#1d5422', alpha: 0.8 },
+    { fill: '#67eb6f', stroke: '#2a662f', alpha: 0.6 },
+    { fill: '#89f090', stroke: '#3c7a40', alpha: 0.4 },
+  ],
+  red: [
+    { fill: '#e33b24', stroke: '#40120b', alpha: 0.96 },
+    { fill: '#eb6330', stroke: '#521e10', alpha: 0.88 },
+    { fill: '#f0873b', stroke: '#663115', alpha: 0.78 },
+    { fill: '#eab056', stroke: '#784c1e', alpha: 0.64 },
+  ],
+};
+
+function traceBtdChevron(
+  target: CanvasRenderingContext2D | Path2D,
+  cx: number,
+  cy: number,
+  ux: number,
+  uy: number,
+  s: number,
+  simplified = false,
+) {
+  if (simplified) {
+    target.moveTo(cx + 0.54 * s * ux, cy + 0.54 * s * uy);
+    target.lineTo(
+      cx + (-0.36 * ux - 0.54 * uy) * s,
+      cy + (-0.36 * uy + 0.54 * ux) * s,
+    );
+    target.lineTo(
+      cx + (-0.5 * ux - 0.34 * uy) * s,
+      cy + (-0.5 * uy + 0.34 * ux) * s,
+    );
+    target.lineTo(cx - 0.16 * s * ux, cy - 0.16 * s * uy);
+    target.lineTo(
+      cx + (-0.5 * ux + 0.34 * uy) * s,
+      cy + (-0.5 * uy - 0.34 * ux) * s,
+    );
+    target.lineTo(
+      cx + (-0.36 * ux + 0.54 * uy) * s,
+      cy + (-0.36 * uy - 0.54 * ux) * s,
+    );
+    target.closePath();
+    return;
+  }
+
+  const p = (u: number, v: number): [number, number] => [
+    cx + (u * ux - v * uy) * s,
+    cy + (u * uy + v * ux) * s,
+  ];
+
+  const [x0, y0] = p(0.38, -0.14);
+  const [cpNoseX, cpNoseY] = p(0.62, 0);
+  const [x1, y1] = p(0.38, 0.14);
+  const [cpBotOutX, cpBotOutY] = p(0.02, 0.54);
+  const [x2, y2] = p(-0.34, 0.58);
+  const [cpBotTipX, cpBotTipY] = p(-0.56, 0.54);
+  const [x3, y3] = p(-0.48, 0.3);
+  const [cpBotInX, cpBotInY] = p(-0.3, 0.12);
+  const [x4, y4] = p(-0.16, 0);
+  const [cpTopInX, cpTopInY] = p(-0.3, -0.12);
+  const [x5, y5] = p(-0.48, -0.3);
+  const [cpTopTipX, cpTopTipY] = p(-0.56, -0.54);
+  const [x6, y6] = p(-0.34, -0.58);
+  const [cpTopOutX, cpTopOutY] = p(0.02, -0.54);
+
+  target.moveTo(x0, y0);
+  target.quadraticCurveTo(cpNoseX, cpNoseY, x1, y1);
+  target.quadraticCurveTo(cpBotOutX, cpBotOutY, x2, y2);
+  target.quadraticCurveTo(cpBotTipX, cpBotTipY, x3, y3);
+  target.quadraticCurveTo(cpBotInX, cpBotInY, x4, y4);
+  target.quadraticCurveTo(cpTopInX, cpTopInY, x5, y5);
+  target.quadraticCurveTo(cpTopTipX, cpTopTipY, x6, y6);
+  target.quadraticCurveTo(cpTopOutX, cpTopOutY, x0, y0);
+  target.closePath();
+}
+
+function buildEdgeChevrons(
+  edge: SynergyEdge,
+  src: PositionedNode,
+  tgt: PositionedNode,
+  cx: number,
+  cy: number,
+  focusNodeId: string | null,
+  isDense: boolean,
+  densityFactor: number,
+): TrackChevron[] {
+  if (edge.sourceId === edge.targetId) return [];
+
+  const samples = 16;
+  const xs = new Array<number>(samples + 1);
+  const ys = new Array<number>(samples + 1);
+  const cumLen = new Array<number>(samples + 1);
+  cumLen[0] = 0;
+
+  for (let i = 0; i <= samples; i += 1) {
+    const t = i / samples;
+    const omt = 1 - t;
+    const qx = omt * omt * src.x + 2 * omt * t * cx + t * t * tgt.x;
+    const qy = omt * omt * src.y + 2 * omt * t * cy + t * t * tgt.y;
+    xs[i] = qx;
+    ys[i] = qy;
+    if (i > 0) {
+      cumLen[i] = cumLen[i - 1] + Math.hypot(qx - xs[i - 1], qy - ys[i - 1]);
+    }
+  }
+
+  const totalLen = cumLen[samples];
+  const srcPad = src.ring === 'center' ? src.markerRadius + 28 : src.markerRadius + 13;
+  const tgtPad = tgt.ring === 'center' ? tgt.markerRadius + 28 : tgt.markerRadius + 13;
+  const startDist = Math.min(totalLen * 0.4, srcPad);
+  const endDist = Math.max(startDist, totalLen - tgtPad);
+  const usableLen = endDist - startDist;
+  if (usableLen < 12) return [];
+
+  const strengthSize =
+    edge.strength === 'S' ? 16 : edge.strength === 'A' ? 14 : 12.5;
+  const size =
+    strengthSize *
+    (edge.isClassWideMk ? 0.85 : 1) *
+    (densityFactor < 1 ? 0.85 : 1);
+
+  const sampleAtDist = (
+    dist: number,
+    reverse: boolean,
+  ): { x: number; y: number; ux: number; uy: number } => {
+    const clamped = Math.max(0, Math.min(totalLen, dist));
+    let seg = 0;
+    while (seg < samples - 1 && cumLen[seg + 1] < clamped) {
+      seg += 1;
+    }
+    const d0 = cumLen[seg];
+    const d1 = cumLen[seg + 1];
+    const frac = d1 > d0 ? (clamped - d0) / (d1 - d0) : 0;
+    const x = xs[seg] + (xs[seg + 1] - xs[seg]) * frac;
+    const y = ys[seg] + (ys[seg + 1] - ys[seg]) * frac;
+    const t = (seg + frac) / samples;
+    const dx = 2 * (1 - t) * (cx - src.x) + 2 * t * (tgt.x - cx);
+    const dy = 2 * (1 - t) * (cy - src.y) + 2 * t * (tgt.y - cy);
+    const len = Math.hypot(dx, dy) || 1;
+    const sign = reverse ? -1 : 1;
+    return { x, y, ux: (dx / len) * sign, uy: (dy / len) * sign };
+  };
+
+  const out: TrackChevron[] = [];
+  const placeTrain = (
+    fromDist: number,
+    toDist: number,
+    tone: TrackArrowTone,
+    reverse: boolean,
+    maxCount: number,
+    stepOffset = 0,
+  ) => {
+    const span = Math.abs(toDist - fromDist);
+    if (span < 6) return;
+    const count = Math.max(1, Math.min(maxCount, Math.floor(span / (size * 0.68)) + 1));
+    const stepDist =
+      count === 1 ? 0 : Math.min(size * 1.0, span / (count - 1));
+    const trainSpan = stepDist * (count - 1);
+    const mid = (fromDist + toDist) / 2;
+    const dir = toDist >= fromDist ? 1 : -1;
+    const leadDist = mid + dir * (trainSpan / 2);
+
+    for (let k = 0; k < count; k += 1) {
+      const dist = leadDist - dir * k * stepDist;
+      const pt = sampleAtDist(dist, reverse);
+      const step = Math.min(3, k + stepOffset) as 0 | 1 | 2 | 3;
+      out.push({
+        tone,
+        step,
+        x: pt.x,
+        y: pt.y,
+        ux: pt.ux,
+        uy: pt.uy,
+        size,
+      });
+    }
+  };
+
+  if (edge.direction === 'source-buffs-target') {
+    const tone: TrackArrowTone = focusNodeId
+      ? edge.targetId === focusNodeId
+        ? 'green'
+        : edge.sourceId === focusNodeId
+          ? 'red'
+          : edge.kind === 'debuff'
+            ? 'red'
+            : 'green'
+      : edge.kind === 'debuff'
+        ? 'red'
+        : 'green';
+
+    if (isDense) {
+      placeTrain(startDist, endDist, tone, false, 3, 0);
+      return out;
+    }
+
+    const trainCount = usableLen < 135 ? 1 : usableLen < 255 ? 2 : 3;
+    if (trainCount === 1) {
+      const count = usableLen < 32 ? 2 : usableLen < 52 ? 3 : 4;
+      placeTrain(startDist, endDist, tone, false, count, 0);
+    } else {
+      const segment = usableLen / trainCount;
+      for (let tIdx = 0; tIdx < trainCount; tIdx += 1) {
+        const a = startDist + tIdx * segment + 4;
+        const b = startDist + (tIdx + 1) * segment - 4;
+        placeTrain(a, b, tone, false, 4, 0);
+      }
+    }
+    return out;
+  }
+
+  // Mutual ('bidirectional') or 'combo': split at midpoint into green (to center) + red (away)
+  const midDist = (startDist + endDist) / 2;
+  const gap = Math.min(4, usableLen * 0.06);
+  const centerIsSrc = focusNodeId !== null && edge.sourceId === focusNodeId;
+  const countPerHalf =
+    isDense || usableLen < 90 ? 2 : usableLen < 160 ? 3 : 4;
+
+  if (centerIsSrc) {
+    // Green flows mid -> start (toward center source)
+    placeTrain(midDist - gap, startDist, 'green', true, countPerHalf, 0);
+    // Red flows mid -> end (away from center toward partner)
+    placeTrain(midDist + gap, endDist, 'red', false, countPerHalf, 0);
+  } else {
+    // Green flows mid -> end (toward center target, or default target)
+    placeTrain(midDist + gap, endDist, 'green', false, countPerHalf, 0);
+    // Red flows mid -> start (away from center toward source partner)
+    placeTrain(midDist - gap, startDist, 'red', true, countPerHalf, 0);
+  }
+
+  return out;
+}
 
 function polar(radius: number, angleRad: number): { x: number; y: number } {
   return {
@@ -451,7 +716,7 @@ function computeGraphLayout(
         guides.push({
           id: 'ego-hop-1',
           label: hop2.length === 0 ? 'Direct Synergies' : '1-Hop Neighbors',
-          color: '#38BDF8',
+          color: '#586ba4',
           radius: stagger1 ? r1 + 26 : r1,
           labelRadius: r1 - 38,
           startAngle: 0,
@@ -468,7 +733,7 @@ function computeGraphLayout(
         guides.push({
           id: 'ego-hop-2',
           label: '2-Hop Neighbors',
-          color: '#64748B',
+          color: '#324376',
           radius: stagger ? r2 + 37 : r2,
           labelRadius: r2 - 42,
           startAngle: 0,
@@ -567,7 +832,7 @@ function computeGraphLayout(
       guides.push({
         id: 'paragon-support-ring',
         label: 'Paragon MK & Heroes',
-        color: '#EAB308',
+        color: '#c49b27',
         radius: innerR,
         labelRadius: innerR - 38,
         startAngle: 0,
@@ -582,7 +847,7 @@ function computeGraphLayout(
       guides.push({
         id: 'paragon-towers-ring',
         label: 'Paragon Monkeys',
-        color: '#F59E0B',
+        color: '#f68e5f',
         radius: outerR,
         labelRadius: outerR - 42,
         startAngle: 0,
@@ -871,9 +1136,11 @@ export function prepareGraphData(
   }
 
   const densityFactor = edges.length > 260 ? 0.65 : 1;
+  const isDense = edges.length > 260;
   const preparedEdges: PreparedEdge[] = [];
   const edgeById = new Map<string, PreparedEdge>();
   const bucketMap = new Map<string, EdgeBucket>();
+  const chevronBucketMap = new Map<string, ChevronBucket>();
   const hasPath2D = typeof Path2D !== 'undefined';
 
   for (const edge of edges) {
@@ -897,6 +1164,16 @@ export function prepareGraphData(
       edge.direction === 'source-buffs-target'
         ? computeEdgeArrow(src, tgt, cx, cy)
         : null;
+    const chevrons = buildEdgeChevrons(
+      edge,
+      src,
+      tgt,
+      cx,
+      cy,
+      filterState.focusNodeId,
+      isDense,
+      densityFactor,
+    );
 
     const preparedEdge: PreparedEdge = {
       id: edge.id,
@@ -916,6 +1193,7 @@ export function prepareGraphData(
       defaultOpacity: strengthMeta.defaultOpacity,
       dashed,
       arrow,
+      chevrons,
     };
 
     preparedEdges.push(preparedEdge);
@@ -956,7 +1234,39 @@ export function prepareGraphData(
       bucket.path.moveTo(src.x, src.y);
       bucket.path.quadraticCurveTo(cx, cy, tgt.x, tgt.y);
     }
+
+    for (let cIdx = 0; cIdx < chevrons.length; cIdx += 1) {
+      const ch = chevrons[cIdx];
+      const cKey = `${ch.tone}|${ch.step}|${dashed ? 1 : 0}`;
+      let cBucket = chevronBucketMap.get(cKey);
+      if (!cBucket) {
+        const pal = TRACK_CHEVRON_PALETTE[ch.tone][ch.step];
+        cBucket = {
+          key: cKey,
+          tone: ch.tone,
+          step: ch.step,
+          classWide: dashed,
+          color: pal.fill,
+          strokeColor: pal.stroke,
+          opacity: pal.alpha * (dashed ? 0.62 : 1) * densityFactor,
+          chevrons: [],
+          path: hasPath2D ? new Path2D() : null,
+        };
+        chevronBucketMap.set(cKey, cBucket);
+      }
+      cBucket.chevrons.push(ch);
+      if (cBucket.path) {
+        traceBtdChevron(cBucket.path, ch.x, ch.y, ch.ux, ch.uy, ch.size, false);
+      }
+    }
   }
+
+  // Draw class-wide first, then trailing soft steps (3 -> 2 -> 1 -> 0) so vivid leading tips sit cleanly on top
+  const chevronBuckets = Array.from(chevronBucketMap.values()).sort((a, b) => {
+    if (a.classWide !== b.classWide) return a.classWide ? -1 : 1;
+    if (a.step !== b.step) return b.step - a.step;
+    return a.tone.localeCompare(b.tone);
+  });
 
   return {
     layout,
@@ -967,6 +1277,7 @@ export function prepareGraphData(
     edgeById,
     edgesByNodeId,
     edgeBuckets: Array.from(bucketMap.values()),
+    chevronBuckets,
     adjacency,
     degreeMap,
     densityFactor,
@@ -995,27 +1306,29 @@ export function createEdgeCache(data: PreparedGraphData): EdgeCache | null {
   ctx.setTransform(cacheScale, 0, 0, cacheScale, -minX * cacheScale, -minY * cacheScale);
   ctx.lineCap = 'round';
   ctx.lineJoin = 'round';
+  ctx.setLineDash(DASH_EMPTY);
 
-  for (const bucket of data.edgeBuckets) {
-    ctx.strokeStyle = bucket.color;
-    ctx.lineWidth = bucket.strokeWidth;
+  for (const bucket of data.chevronBuckets) {
+    if (bucket.chevrons.length === 0) continue;
+    ctx.fillStyle = bucket.color;
+    ctx.strokeStyle = bucket.strokeColor;
+    ctx.lineWidth = 1.6;
     ctx.globalAlpha = bucket.opacity;
-    ctx.setLineDash(bucket.dashed ? DASH_EDGE : DASH_EMPTY);
 
     if (bucket.path) {
+      ctx.fill(bucket.path);
       ctx.stroke(bucket.path);
     } else {
       ctx.beginPath();
-      for (let i = 0; i < bucket.edges.length; i += 1) {
-        const e = bucket.edges[i];
-        ctx.moveTo(e.srcX, e.srcY);
-        ctx.quadraticCurveTo(e.cx, e.cy, e.tgtX, e.tgtY);
+      for (let i = 0; i < bucket.chevrons.length; i += 1) {
+        const ch = bucket.chevrons[i];
+        traceBtdChevron(ctx, ch.x, ch.y, ch.ux, ch.uy, ch.size, false);
       }
+      ctx.fill();
       ctx.stroke();
     }
   }
 
-  ctx.setLineDash(DASH_EMPTY);
   ctx.globalAlpha = 1;
 
   return {
@@ -1114,7 +1427,7 @@ export function hitTestGraph(
   }
 
   // 2. Check edges via AABB pre-filter + 10-segment quadratic Bézier distance
-  const tol = Math.max(6, 7 / scale);
+  const tol = Math.max(9, 10 / scale);
   let bestDistSq = tol * tol;
   let bestEdgeId: string | null = null;
 
@@ -1218,15 +1531,15 @@ export function renderGraphFrame(
   for (let i = 0; i < data.guides.length; i += 1) {
     const { guide } = data.guides[i];
     ctx.beginPath();
-    ctx.strokeStyle = guide.color;
+    ctx.strokeStyle = '#7b6543';
     if (guide.fullCircle) {
       ctx.globalAlpha = 0.22;
-      ctx.lineWidth = 1.25;
+      ctx.lineWidth = 1.35;
       ctx.setLineDash(guide.dashed ? DASH_GUIDE_CIRCLE : DASH_EMPTY);
       ctx.arc(0, 0, guide.radius, 0, Math.PI * 2);
     } else {
-      ctx.globalAlpha = 0.28;
-      ctx.lineWidth = 1.6;
+      ctx.globalAlpha = 0.26;
+      ctx.lineWidth = 1.75;
       ctx.setLineDash(guide.dashed ? DASH_GUIDE_ARC : DASH_EMPTY);
       ctx.arc(
         0,
@@ -1241,12 +1554,12 @@ export function renderGraphFrame(
   }
   ctx.setLineDash(DASH_EMPTY);
 
-  // Pass 2: Base Curved Synergy Edges (GPU Bitmap Cache or Frustum-Culled Vector)
+  // Pass 2: Base BTD6 Track Chevron Trails (GPU Bitmap Cache or Frustum-Culled Vector)
   const useCache =
     edgeCache !== null && scale * dpr <= edgeCache.scale * 1.25;
 
   if (useCache) {
-    ctx.globalAlpha = hasHighlight ? 0.22 : 1;
+    ctx.globalAlpha = hasHighlight ? 0.15 : 1;
     ctx.drawImage(
       edgeCache.canvas,
       edgeCache.minX,
@@ -1255,35 +1568,58 @@ export function renderGraphFrame(
       edgeCache.height,
     );
   } else {
-    for (let i = 0; i < data.edgeBuckets.length; i += 1) {
-      const bucket = data.edgeBuckets[i];
-      let hasVisible = false;
-      ctx.beginPath();
-      for (let j = 0; j < bucket.edges.length; j += 1) {
-        const e = bucket.edges[j];
-        if (
-          e.maxX < viewMinX ||
-          e.minX > viewMaxX ||
-          e.maxY < viewMinY ||
-          e.minY > viewMaxY
-        ) {
-          continue;
-        }
-        ctx.moveTo(e.srcX, e.srcY);
-        ctx.quadraticCurveTo(e.cx, e.cy, e.tgtX, e.tgtY);
-        hasVisible = true;
+    const isDenseFallback = data.edges.length > 260;
+    const groups: TrackChevron[][] = [[], [], [], [], [], [], [], []];
+    for (let i = 0; i < data.edges.length; i += 1) {
+      const e = data.edges[i];
+      if (
+        e.maxX < viewMinX ||
+        e.minX > viewMaxX ||
+        e.maxY < viewMinY ||
+        e.minY > viewMaxY
+      ) {
+        continue;
       }
-      if (!hasVisible) continue;
-      ctx.strokeStyle = bucket.color;
-      ctx.lineWidth = bucket.strokeWidth;
-      ctx.globalAlpha = hasHighlight ? 0.07 : bucket.opacity;
-      ctx.setLineDash(bucket.dashed ? DASH_EDGE : DASH_EMPTY);
-      ctx.stroke();
+      const chs = e.chevrons;
+      for (let j = 0; j < chs.length; j += 1) {
+        const ch = chs[j];
+        const gIdx = (ch.tone === 'green' ? 0 : 4) + ch.step;
+        groups[gIdx].push(ch);
+      }
     }
+    ctx.lineWidth = isDenseFallback ? 1.2 : 1.6;
     ctx.setLineDash(DASH_EMPTY);
+    for (let step = 3; step >= 0; step -= 1) {
+      for (let tIdx = 0; tIdx < 2; tIdx += 1) {
+        const list = groups[tIdx * 4 + step];
+        if (list.length === 0) continue;
+        const tone: TrackArrowTone = tIdx === 0 ? 'green' : 'red';
+        const pal = TRACK_CHEVRON_PALETTE[tone][step];
+        ctx.beginPath();
+        for (let k = 0; k < list.length; k += 1) {
+          const ch = list[k];
+          traceBtdChevron(
+            ctx,
+            ch.x,
+            ch.y,
+            ch.ux,
+            ch.uy,
+            ch.size,
+            isDenseFallback,
+          );
+        }
+        ctx.fillStyle = pal.fill;
+        ctx.strokeStyle = pal.stroke;
+        ctx.globalAlpha = hasHighlight
+          ? 0.08
+          : pal.alpha * data.densityFactor;
+        ctx.fill();
+        ctx.stroke();
+      }
+    }
   }
 
-  // Pass 3: Emphasized Edges (O(degree) when hovering/selecting)
+  // Pass 3: Emphasized Track Chevrons (O(degree) when hovering/selecting)
   if (hasHighlight) {
     const emphasized = new Map<string, PreparedEdge>();
     if (activeHighlightNodeId !== null) {
@@ -1303,28 +1639,34 @@ export function renderGraphFrame(
       if (e) emphasized.set(e.id, e);
     }
 
-    ctx.globalAlpha = 0.96;
+    const emphGroups: TrackChevron[][] = [[], [], [], [], [], [], [], []];
     for (const e of emphasized.values()) {
-      ctx.beginPath();
-      ctx.moveTo(e.srcX, e.srcY);
-      ctx.quadraticCurveTo(e.cx, e.cy, e.tgtX, e.tgtY);
-      ctx.strokeStyle = e.color;
-      ctx.lineWidth = e.strokeWidth + 1.15;
-      ctx.setLineDash(e.dashed ? DASH_EDGE : DASH_EMPTY);
-      ctx.stroke();
-
-      if (e.arrow !== null) {
-        ctx.setLineDash(DASH_EMPTY);
-        ctx.beginPath();
-        ctx.moveTo(e.arrow.tipX, e.arrow.tipY);
-        ctx.lineTo(e.arrow.leftX, e.arrow.leftY);
-        ctx.lineTo(e.arrow.rightX, e.arrow.rightY);
-        ctx.closePath();
-        ctx.fillStyle = e.color;
-        ctx.fill();
+      for (let i = 0; i < e.chevrons.length; i += 1) {
+        const ch = e.chevrons[i];
+        emphGroups[(ch.tone === 'green' ? 0 : 4) + ch.step].push(ch);
       }
     }
+
     ctx.setLineDash(DASH_EMPTY);
+    ctx.lineWidth = 2.1;
+    for (let step = 3; step >= 0; step -= 1) {
+      for (let tIdx = 0; tIdx < 2; tIdx += 1) {
+        const list = emphGroups[tIdx * 4 + step];
+        if (list.length === 0) continue;
+        const tone: TrackArrowTone = tIdx === 0 ? 'green' : 'red';
+        const pal = TRACK_CHEVRON_PALETTE[tone][step];
+        ctx.beginPath();
+        for (let k = 0; k < list.length; k += 1) {
+          const ch = list[k];
+          traceBtdChevron(ctx, ch.x, ch.y, ch.ux, ch.uy, ch.size * 1.22, false);
+        }
+        ctx.fillStyle = pal.fill;
+        ctx.strokeStyle = pal.stroke;
+        ctx.globalAlpha = Math.min(1, pal.alpha + 0.12);
+        ctx.fill();
+        ctx.stroke();
+      }
+    }
   }
 
   // Pass 4: Guide Label Pills (above edges for legibility)
@@ -1332,21 +1674,21 @@ export function renderGraphFrame(
   ctx.textBaseline = 'middle';
   for (let i = 0; i < data.guides.length; i += 1) {
     const g = data.guides[i];
-    drawRoundedRect(ctx, g.pillX, g.pillY, g.pillW, g.pillH, 5);
-    ctx.globalAlpha = 0.88;
-    ctx.fillStyle = '#0B1120';
+    drawRoundedRect(ctx, g.pillX, g.pillY, g.pillW, g.pillH, 6);
+    ctx.globalAlpha = 0.94;
+    ctx.fillStyle = '#fdf6e3';
     ctx.fill();
-    ctx.globalAlpha = 0.28;
-    ctx.strokeStyle = g.guide.color;
-    ctx.lineWidth = 1;
+    ctx.globalAlpha = 0.35;
+    ctx.strokeStyle = '#1b2442';
+    ctx.lineWidth = 1.2;
     ctx.stroke();
 
-    ctx.globalAlpha = 0.92;
+    ctx.globalAlpha = 1;
     ctx.textAlign = g.textAlign;
-    ctx.strokeStyle = '#0B1120';
-    ctx.lineWidth = 3.5;
+    ctx.strokeStyle = '#fdf6e3';
+    ctx.lineWidth = 3;
     ctx.strokeText(g.upperLabel, g.labelX, g.labelY);
-    ctx.fillStyle = g.guide.color;
+    ctx.fillStyle = '#324376';
     ctx.fillText(g.upperLabel, g.labelX, g.labelY);
   }
 
@@ -1366,15 +1708,17 @@ export function renderGraphFrame(
     const isHovered = n.id === hoveredNodeId;
     const isHighlighted =
       highlightedNodeIds === null || highlightedNodeIds.has(n.id);
-    ctx.globalAlpha = isHighlighted ? 1 : 0.1;
+    ctx.globalAlpha = isHighlighted ? 1 : 0.18;
 
     if (isSelected || isHovered) {
       ctx.beginPath();
       ctx.arc(n.x, n.y, n.r + 6, 0, Math.PI * 2);
-      ctx.strokeStyle = isSelected ? '#38BDF8' : n.accent;
-      ctx.lineWidth = isSelected ? 2.4 : 1.6;
+      ctx.strokeStyle = isSelected ? '#f76c5e' : '#324376';
+      ctx.lineWidth = isSelected ? 2.6 : 1.8;
       ctx.stroke();
     }
+
+    const nodeFill = getNodeCardBackground(n.node);
 
     if (n.isHero) {
       ctx.beginPath();
@@ -1383,50 +1727,50 @@ export function renderGraphFrame(
       ctx.lineTo(n.x, n.y + n.r + 1.5);
       ctx.lineTo(n.x - n.r - 1, n.y);
       ctx.closePath();
-      ctx.fillStyle = '#111827';
+      ctx.fillStyle = nodeFill;
       ctx.fill();
-      ctx.strokeStyle = PALETTE.hero;
-      ctx.lineWidth = isSelected ? 2.8 : 2;
+      ctx.strokeStyle = '#1b2442';
+      ctx.lineWidth = isSelected ? 3 : 2.2;
       ctx.stroke();
     } else if (n.isTower) {
       ctx.beginPath();
       ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-      ctx.fillStyle = '#111827';
+      ctx.fillStyle = nodeFill;
       ctx.fill();
-      ctx.strokeStyle = n.accent;
-      ctx.lineWidth = isSelected ? 2.8 : 2;
+      ctx.strokeStyle = '#1b2442';
+      ctx.lineWidth = isSelected ? 3 : 2.2;
       ctx.stroke();
     } else {
-      drawRoundedRect(ctx, n.x - n.r, n.y - n.r, n.r * 2, n.r * 2, 3);
-      ctx.fillStyle = '#111827';
+      drawRoundedRect(ctx, n.x - n.r, n.y - n.r, n.r * 2, n.r * 2, 3.5);
+      ctx.fillStyle = nodeFill;
       ctx.fill();
-      ctx.strokeStyle = PALETTE.mk;
-      ctx.lineWidth = isSelected ? 2.4 : 1.4;
+      ctx.strokeStyle = '#1b2442';
+      ctx.lineWidth = isSelected ? 2.6 : 1.8;
       ctx.stroke();
     }
 
     // Inner Core Dot
     ctx.beginPath();
     ctx.arc(n.x, n.y, n.isMk ? 3.2 : 4.2, 0, Math.PI * 2);
-    ctx.fillStyle = n.treeOrCatColor;
+    ctx.fillStyle = isNodeCardDark(n.node) ? '#f5dd90' : '#324376';
     ctx.fill();
 
     // Paragon Gold Crown Dot
     if (n.hasParagon) {
       ctx.beginPath();
-      ctx.arc(n.x + n.r * 0.72, n.y - n.r * 0.72, 3.2, 0, Math.PI * 2);
-      ctx.fillStyle = '#EAB308';
+      ctx.arc(n.x + n.r * 0.72, n.y - n.r * 0.72, 3.5, 0, Math.PI * 2);
+      ctx.fillStyle = '#f5dd90';
       ctx.fill();
-      ctx.strokeStyle = '#0B1120';
-      ctx.lineWidth = 1;
+      ctx.strokeStyle = '#1b2442';
+      ctx.lineWidth = 1.4;
       ctx.stroke();
     }
   }
 
   // Pass 6: Entity Node Labels (frustum-culled, drawn above shapes)
   const showMkLabels = forceShowMkLabels || scale >= 1.12;
-  ctx.lineWidth = 3.5;
-  ctx.strokeStyle = '#0B1120';
+  ctx.lineWidth = 4;
+  ctx.strokeStyle = '#fffdf7';
 
   for (let i = 0; i < data.nodes.length; i += 1) {
     const n = data.nodes[i];
@@ -1452,7 +1796,7 @@ export function renderGraphFrame(
       (highlightedNodeIds !== null && highlightedNodeIds.has(n.id));
     if (!showLabel) continue;
 
-    ctx.globalAlpha = isHighlighted ? 1 : 0.1;
+    ctx.globalAlpha = isHighlighted ? 1 : 0.18;
     ctx.textAlign = n.textAlign;
     ctx.textBaseline = n.textBaseline;
     ctx.font = n.isMk
@@ -1466,10 +1810,10 @@ export function renderGraphFrame(
     ctx.strokeText(n.node.name, n.labelX, n.labelY);
     ctx.fillStyle =
       isSelected || isHovered
-        ? '#F8FAFC'
+        ? '#1b2442'
         : n.isMk
-          ? '#CBD5E1'
-          : '#E2E8F0';
+          ? '#586ba4'
+          : '#1b2442';
     ctx.fillText(n.node.name, n.labelX, n.labelY);
   }
 
