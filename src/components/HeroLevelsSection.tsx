@@ -15,39 +15,38 @@ export function HeroLevelsSection({ hero }: HeroLevelsSectionProps) {
     <section
       aria-labelledby="hero-levels-heading"
       data-testid="hero-levels-section"
-      className="space-y-6"
+      className="yt-sheet"
     >
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="space-y-1">
-          <h2
-            id="hero-levels-heading"
-            className="text-xl font-bold tracking-tight text-slate-50"
-          >
-            Levels 1–20
-          </h2>
-          <p className="text-xs sm:text-sm text-slate-400">
-            XP speed: <span className="font-semibold text-slate-200">{hero.xpSpeed}</span>
-            {' · '}Complete level progression and synergy milestones.
-          </p>
-        </div>
+      <div className="px-5 py-5 sm:px-7 sm:py-6 border-b-2 border-[#1b2442] bg-[#fffdf7]">
+        <h2
+          id="hero-levels-heading"
+          className="font-display text-[24px] sm:text-[28px] text-[#1b2442]"
+        >
+          Levels 1–20
+        </h2>
+        <p className="text-xs sm:text-sm font-medium text-[#586ba4] mt-1">
+          XP speed:{' '}
+          <span className="font-extrabold text-[#1b2442]">{hero.xpSpeed}</span>
+          {' · '}Complete level progression and synergy milestones.
+        </p>
       </div>
 
       {hero.synergyHighlights.length > 0 && (
-        <div className="rounded-2xl border border-rose-500/30 bg-rose-500/5 p-4 space-y-3">
-          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-rose-300">
-            <Sparkles className="w-3.5 h-3.5" />
+        <div className="px-5 py-5 sm:px-7 border-b-2 border-[#1b2442] bg-[#fdebe6] space-y-3">
+          <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#1b2442]">
+            <Sparkles className="w-4 h-4 text-[#f76c5e]" strokeWidth={2.4} />
             <span>Key Synergy Milestones</span>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             {hero.synergyHighlights.map((item) => (
               <div
                 key={`${item.level}-${item.effect}`}
-                className="flex items-start gap-2.5 rounded-xl border border-[#334155] bg-[#111827] px-3 py-2.5"
+                className="flex items-start gap-2.5 rounded-xl border-2 border-[#1b2442] bg-[#fffdf7] px-3.5 py-2.5"
               >
-                <span className="shrink-0 rounded-md border border-rose-500/45 bg-rose-500/15 px-2 py-0.5 text-xs font-bold text-rose-200 tabular-nums">
+                <span className="shrink-0 rounded-full border-[1.5px] border-[#1b2442] bg-[#f76c5e] px-2.5 py-0.5 text-xs font-extrabold text-[#1b2442] tabular-nums">
                   Lv. {item.level}
                 </span>
-                <p className="text-xs text-slate-200 leading-relaxed">
+                <p className="text-xs font-medium text-[#1b2442] leading-relaxed">
                   {item.effect}
                 </p>
               </div>
@@ -56,45 +55,47 @@ export function HeroLevelsSection({ hero }: HeroLevelsSectionProps) {
         </div>
       )}
 
-      {hero.levels.length === 0 ? (
-        <div className="rounded-2xl border border-[#334155] bg-[#111827] p-6 text-sm text-slate-400">
-          Detailed level descriptions have not been loaded for {hero.name} yet.
-        </div>
-      ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-          {hero.levels.map((entry) => {
-            const isSynergy = highlightLevels.has(entry.level);
-            const isMilestone = milestoneLevels.has(entry.level);
-            const cardBorder = isSynergy
-              ? 'border-rose-500/45 bg-[#151c2e]'
-              : isMilestone
-                ? 'border-amber-500/40 bg-[#141c2c]'
-                : 'border-[#334155] bg-[#111827]';
-            const badgeClass = isSynergy
-              ? 'border-rose-400/60 bg-rose-500/20 text-rose-100'
-              : isMilestone
-                ? 'border-amber-400/60 bg-amber-500/15 text-amber-200'
-                : 'border-[#334155] bg-[#1E293B] text-slate-200';
+      <div className="p-5 sm:p-7 bg-[#fffdf7]">
+        {hero.levels.length === 0 ? (
+          <p className="text-sm font-medium text-[#586ba4]">
+            Detailed level descriptions have not been loaded for {hero.name} yet.
+          </p>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            {hero.levels.map((entry) => {
+              const isSynergy = highlightLevels.has(entry.level);
+              const isMilestone = milestoneLevels.has(entry.level);
+              const cardStyle = isSynergy
+                ? 'border-[#1b2442] bg-[#fdebe6]'
+                : isMilestone
+                  ? 'border-[#1b2442] bg-[#fbf0c8]'
+                  : 'border-[#324376]/25 bg-[#fffdf7]';
+              const badgeStyle = isSynergy
+                ? 'border-[#1b2442] bg-[#f76c5e] text-[#1b2442]'
+                : isMilestone
+                  ? 'border-[#1b2442] bg-[#f5dd90] text-[#1b2442]'
+                  : 'border-[#1b2442] bg-[#fffdf7] text-[#1b2442]';
 
-            return (
-              <div
-                key={entry.level}
-                data-testid={`hero-level-${entry.level}`}
-                className={`flex items-start gap-3 rounded-xl border p-3.5 ${cardBorder}`}
-              >
-                <span
-                  className={`shrink-0 rounded-lg border px-2.5 py-1 text-xs font-bold tabular-nums min-w-[56px] text-center ${badgeClass}`}
+              return (
+                <div
+                  key={entry.level}
+                  data-testid={`hero-level-${entry.level}`}
+                  className={`flex items-start gap-3 rounded-xl border-2 p-3.5 ${cardStyle}`}
                 >
-                  Lv. {entry.level}
-                </span>
-                <p className="text-xs sm:text-[13px] text-slate-200 leading-relaxed">
-                  {entry.description}
-                </p>
-              </div>
-            );
-          })}
-        </div>
-      )}
+                  <span
+                    className={`shrink-0 rounded-full border-[1.5px] px-2.5 py-0.5 text-xs font-extrabold tabular-nums min-w-[58px] text-center ${badgeStyle}`}
+                  >
+                    Lv. {entry.level}
+                  </span>
+                  <p className="text-xs sm:text-[13px] font-medium text-[#1b2442] leading-relaxed">
+                    {entry.description}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+        )}
+      </div>
     </section>
   );
 }

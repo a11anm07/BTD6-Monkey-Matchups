@@ -17,7 +17,6 @@ import {
   RotateCcw,
   ShieldAlert,
 } from 'lucide-react';
-import { SYNERGY_KINDS } from '../data';
 import type { AnyNode, SynergyEdge } from '../data/types';
 import type { GraphFilterState, GraphPreset } from '../engine/synergyEngine';
 import { EntityBadge, StrengthBadge } from './EntityBadge';
@@ -40,7 +39,6 @@ import {
   formatCash,
   getNodeCategoryLabel,
   PRESET_META,
-  SYNERGY_KIND_META,
 } from './theme';
 
 interface SynergyGraphProps {
@@ -129,7 +127,7 @@ const HoverTooltip = memo(function HoverTooltip({
     return (
       <div
         ref={tooltipElRef}
-        className="pointer-events-none absolute top-0 left-0 z-30 max-w-xs rounded-lg border border-[#334155] bg-[#111827]/95 px-3 py-2.5 shadow-2xl space-y-1.5"
+        className="pointer-events-none absolute top-0 left-0 z-30 max-w-xs rounded-xl border-2 border-[#1b2442] bg-[#fffdf7] px-3 py-2.5 shadow-[3px_4px_0_#1b2442] space-y-1.5"
         style={{
           transform: `translate3d(${pos.x}px, ${pos.y}px, 0)`,
           willChange: 'transform',
@@ -137,11 +135,11 @@ const HoverTooltip = memo(function HoverTooltip({
       >
         <div className="flex items-center justify-between gap-2">
           <EntityBadge node={hoveredNode} size="sm" />
-          <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+          <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#586ba4]">
             {getNodeCategoryLabel(hoveredNode)}
           </span>
         </div>
-        <div className="flex items-center flex-wrap gap-x-3 gap-y-1 text-[11px] text-slate-300 tabular-nums">
+        <div className="flex items-center flex-wrap gap-x-3 gap-y-1 text-[11px] font-semibold text-[#1b2442] tabular-nums">
           {hoveredNode.nodeType === 'hero' && (
             <>
               <span>Cost: {formatCash(hoveredNode.baseCost)}</span>
@@ -152,7 +150,7 @@ const HoverTooltip = memo(function HoverTooltip({
             <>
               <span>Cost: {formatCash(hoveredNode.baseCost)}</span>
               {hoveredNode.paragonName && (
-                <span className="text-yellow-300 font-medium">★ Paragon</span>
+                <span className="text-[#9a7817] font-extrabold">★ Paragon</span>
               )}
             </>
           )}
@@ -164,7 +162,7 @@ const HoverTooltip = memo(function HoverTooltip({
               )}
             </>
           )}
-          <span className="text-emerald-300 font-semibold">
+          <span className="text-[#324376] font-extrabold">
             {preparedGraph.degreeMap.get(hoveredNode.id) ?? 0} visible synergies
           </span>
         </div>
@@ -178,7 +176,7 @@ const HoverTooltip = memo(function HoverTooltip({
   return (
     <div
       ref={tooltipElRef}
-      className="pointer-events-none absolute top-0 left-0 z-30 max-w-xs rounded-lg border border-[#334155] bg-[#111827]/95 px-3 py-2 shadow-2xl space-y-1"
+      className="pointer-events-none absolute top-0 left-0 z-30 max-w-xs rounded-xl border-2 border-[#1b2442] bg-[#fffdf7] px-3 py-2 shadow-[3px_4px_0_#1b2442] space-y-1"
       style={{
         transform: `translate3d(${pos.x}px, ${pos.y}px, 0)`,
         willChange: 'transform',
@@ -186,11 +184,11 @@ const HoverTooltip = memo(function HoverTooltip({
     >
       <div className="flex items-center gap-1.5">
         <StrengthBadge strength={hoveredEdge.strength} size="xs" />
-        <span className="text-xs font-semibold text-slate-100 truncate">
+        <span className="text-xs font-extrabold text-[#1b2442] truncate">
           {hoveredEdge.title}
         </span>
       </div>
-      <p className="text-[11px] text-slate-400 line-clamp-2">
+      <p className="text-[11px] font-medium text-[#586ba4] line-clamp-2">
         {hoveredEdge.mechanism}
       </p>
     </div>
@@ -646,12 +644,12 @@ export function SynergyGraph({
 
   if (!hasNodes) {
     return (
-      <div className="relative flex-1 h-full flex items-center justify-center bg-[#0B1120] p-6">
-        <div className="max-w-md w-full rounded-xl border border-[#334155] bg-[#111827] p-6 text-center space-y-3 shadow-xl">
-          <div className="text-sm font-semibold text-slate-100">
+      <div className="relative flex-1 h-full flex items-center justify-center bg-[#fffdf7] p-6">
+        <div className="max-w-md w-full rounded-2xl border-2 border-[#1b2442] bg-[#fdf6e3] p-6 text-center space-y-3 shadow-[3px_4px_0_#1b2442]">
+          <div className="text-sm font-extrabold text-[#1b2442]">
             No entities match the current filters
           </div>
-          <p className="text-xs text-slate-400 leading-relaxed">
+          <p className="text-xs font-medium text-[#586ba4] leading-relaxed">
             {filterState.chimpsMode
               ? 'CHIMPS Mode hides all Monkey Knowledge nodes and non-CHIMPS synergies. Try switching presets or enabling Heroes/Monkeys.'
               : 'Adjust the sidebar filters or reset all filters to view the full BTD6 Synergy Atlas.'}
@@ -659,7 +657,7 @@ export function SynergyGraph({
           <button
             type="button"
             onClick={onResetFilters}
-            className="inline-flex items-center gap-1.5 rounded-md border border-cyan-500/50 bg-cyan-500/15 px-3.5 py-1.5 text-xs font-semibold text-cyan-200 hover:bg-cyan-500/25 transition-colors cursor-pointer"
+            className="yt-btn inline-flex items-center gap-1.5 bg-[#f5dd90] px-4 py-1.5 text-xs font-extrabold text-[#1b2442] cursor-pointer"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             <span>Reset Filters</span>
@@ -674,20 +672,21 @@ export function SynergyGraph({
       ref={containerRef}
       data-testid="synergy-graph-canvas"
       data-preset={filterState.preset}
-      className="relative flex-1 h-full overflow-hidden bg-[#0B1120] select-none"
+      className="relative flex-1 h-full overflow-hidden bg-[#f6f1e4] select-none"
     >
-      {/* Subtle tactical background radial glow */}
+      {/* Subtle warm dot grid on neutral stone-parchment canvas */}
       <div
-        className="pointer-events-none absolute inset-0"
+        className="pointer-events-none absolute inset-0 opacity-50"
         style={{
-          background:
-            'radial-gradient(circle at 50% 50%, rgba(30,41,59,0.42) 0%, rgba(11,17,32,0) 70%)',
+          backgroundImage:
+            'radial-gradient(rgba(92, 72, 44, 0.14) 1px, transparent 1px)',
+          backgroundSize: '20px 20px',
         }}
       />
 
       <canvas
         ref={canvasRef}
-        className="block w-full h-full cursor-grab"
+        className="relative block w-full h-full cursor-grab"
         style={{ touchAction: 'none' }}
         onPointerEnter={handlePointerEnter}
         onPointerDown={handlePointerDown}
@@ -703,7 +702,7 @@ export function SynergyGraph({
       <SemanticNodeList nodes={nodes} onSelectNode={onSelectNode} />
 
       {requireModifierForWheelZoom && (
-        <div className="pointer-events-none absolute top-3 left-3 z-20 rounded-md border border-[#334155] bg-[#111827]/90 px-2.5 py-1 text-[10px] font-medium text-slate-300 shadow">
+        <div className="pointer-events-none absolute top-3 left-3 z-20 rounded-full border-2 border-[#1b2442] bg-[#fffdf7] px-3 py-1 text-[10px] font-bold text-[#1b2442] shadow-[2px_2px_0_#1b2442]">
           Drag to pan · Ctrl+Scroll or +/- to zoom
         </div>
       )}
@@ -713,35 +712,35 @@ export function SynergyGraph({
         <div className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center p-4">
           <div
             data-testid="chimps-mk-preset-banner"
-            className="pointer-events-auto max-w-md w-full rounded-xl border border-amber-500/45 bg-[#111827]/95 px-4 py-3.5 shadow-2xl text-center space-y-2.5"
+            className="pointer-events-auto max-w-md w-full rounded-2xl border-2 border-[#1b2442] bg-[#fdf6e3] px-4 py-3.5 shadow-[4px_5px_0_#1b2442] text-center space-y-2.5"
           >
-            <div className="inline-flex items-center justify-center gap-1.5 text-xs font-bold text-amber-200">
-              <ShieldAlert className="w-4 h-4 text-amber-400 shrink-0" />
+            <div className="inline-flex items-center justify-center gap-1.5 text-xs font-extrabold text-[#1b2442]">
+              <ShieldAlert className="w-4 h-4 text-[#f76c5e] shrink-0" />
               <span>Monkey Knowledge is disabled in CHIMPS Mode</span>
             </div>
-            <p className="text-[11px] text-slate-300 leading-relaxed">
-              The <span className="font-semibold text-slate-100">{activePresetLabel}</span>{' '}
+            <p className="text-[11px] font-medium text-[#586ba4] leading-relaxed">
+              The <span className="font-bold text-[#1b2442]">{activePresetLabel}</span>{' '}
               lens has 0 active synergies while CHIMPS Mode hides Monkey Knowledge.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-1.5 pt-0.5">
               <button
                 type="button"
                 onClick={() => onApplyPreset('heroes-towers')}
-                className="rounded-md border border-cyan-500/55 bg-cyan-500/15 px-2.5 py-1 text-[11px] font-semibold text-cyan-100 hover:bg-cyan-500/25 transition-colors cursor-pointer"
+                className="rounded-full border-2 border-[#1b2442] bg-[#586ba4] px-3 py-1 text-[11px] font-bold text-[#fffdf7] hover:bg-[#324376] transition-colors cursor-pointer"
               >
                 Heroes ↔ Monkeys
               </button>
               <button
                 type="button"
                 onClick={() => onApplyPreset('all')}
-                className="rounded-md border border-[#334155] bg-[#1E293B] px-2.5 py-1 text-[11px] font-semibold text-slate-200 hover:border-slate-500 hover:text-white transition-colors cursor-pointer"
+                className="rounded-full border-2 border-[#1b2442] bg-[#fffdf7] px-3 py-1 text-[11px] font-bold text-[#1b2442] hover:bg-[#fbf0c8] transition-colors cursor-pointer"
               >
                 All Entities
               </button>
               <button
                 type="button"
                 onClick={onToggleChimps}
-                className="rounded-md border border-rose-500/50 bg-rose-500/15 px-2.5 py-1 text-[11px] font-semibold text-rose-200 hover:bg-rose-500/25 transition-colors cursor-pointer"
+                className="rounded-full border-2 border-[#1b2442] bg-[#f5dd90] px-3 py-1 text-[11px] font-bold text-[#1b2442] hover:bg-[#fbf0c8] transition-colors cursor-pointer"
               >
                 Turn Off CHIMPS
               </button>
@@ -764,66 +763,113 @@ export function SynergyGraph({
 
       {/* Bottom-Left Collapsible Legend Pill */}
       <div className="absolute bottom-3.5 left-3.5 z-20">
-        <div className="rounded-lg border border-[#334155] bg-[#111827]/95 shadow-xl overflow-hidden">
+        <div className="rounded-2xl border-2 border-[#1b2442] bg-[#fffdf7] shadow-[3px_4px_0_#1b2442] overflow-hidden">
           <button
             type="button"
             onClick={() => setLegendOpen((v) => !v)}
-            className="w-full flex items-center justify-between gap-2 px-3 py-1.5 text-[11px] font-semibold text-slate-200 hover:bg-[#1E293B] transition-colors cursor-pointer"
+            className="w-full flex items-center justify-between gap-2 px-3 py-1.5 text-[11px] font-extrabold text-[#1b2442] hover:bg-[#fbf0c8] transition-colors cursor-pointer"
           >
             <span>Atlas Legend</span>
             {legendOpen ? (
-              <ChevronDown className="w-3.5 h-3.5 text-slate-400" />
+              <ChevronDown className="w-3.5 h-3.5 text-[#1b2442]" />
             ) : (
-              <ChevronUp className="w-3.5 h-3.5 text-slate-400" />
+              <ChevronUp className="w-3.5 h-3.5 text-[#1b2442]" />
             )}
           </button>
           {legendOpen && (
-            <div className="px-3 pb-2.5 pt-1 border-t border-[#334155] space-y-2.5 text-[11px] max-w-xs">
+            <div className="px-3 pb-2.5 pt-2 border-t-2 border-[#1b2442] space-y-2.5 text-[11px] max-w-xs bg-[#fffdf7]">
               <div>
-                <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-400 mb-1">
+                <div className="text-[10px] font-extrabold uppercase tracking-wider text-[#586ba4] mb-1">
                   Node Rings
                 </div>
-                <div className="grid grid-cols-2 gap-x-3 gap-y-1 text-slate-300">
+                <div className="grid grid-cols-2 gap-x-3 gap-y-1 font-semibold text-[#1b2442]">
                   <span className="flex items-center gap-1.5">
-                    <span className="w-2.5 h-2.5 rotate-45 inline-block border border-rose-500 bg-rose-500/30" />
+                    <span className="w-2.5 h-2.5 rotate-45 inline-block border-[1.5px] border-[#1b2442] bg-[#f76c5e]" />
                     Heroes
                   </span>
                   <span className="flex items-center gap-1.5">
-                    <span className="w-2.5 h-2.5 rounded-full inline-block bg-blue-500" />
+                    <span className="w-2.5 h-2.5 rounded-full inline-block border-[1.5px] border-[#1b2442] bg-[#586ba4]" />
                     Primary
                   </span>
                   <span className="flex items-center gap-1.5">
-                    <span className="w-2.5 h-2.5 rounded-full inline-block bg-green-500" />
+                    <span className="w-2.5 h-2.5 rounded-full inline-block border-[1.5px] border-[#1b2442] bg-[#324376]" />
                     Military
                   </span>
                   <span className="flex items-center gap-1.5">
-                    <span className="w-2.5 h-2.5 rounded-full inline-block bg-purple-500" />
+                    <span className="w-2.5 h-2.5 rounded-full inline-block border-[1.5px] border-[#1b2442] bg-[#f68e5f]" />
                     Magic
                   </span>
                   <span className="flex items-center gap-1.5">
-                    <span className="w-2.5 h-2.5 rounded-full inline-block bg-amber-500" />
+                    <span className="w-2.5 h-2.5 rounded-full inline-block border-[1.5px] border-[#1b2442] bg-[#f5dd90]" />
                     Support
                   </span>
                   <span className="flex items-center gap-1.5">
-                    <span className="w-2.5 h-2.5 rounded-sm inline-block border border-cyan-400 bg-cyan-500/30" />
+                    <span className="w-2.5 h-2.5 rounded-sm inline-block border-[1.5px] border-[#1b2442] bg-[#e6eaf6]" />
                     Monkey Knowledge
                   </span>
                 </div>
               </div>
               <div>
-                <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-400 mb-1">
-                  Synergy Edges
+                <div className="text-[10px] font-extrabold uppercase tracking-wider text-[#586ba4] mb-1">
+                  Synergy Track Arrows
                 </div>
-                <div className="grid grid-cols-2 gap-x-3 gap-y-1 text-slate-300">
-                  {SYNERGY_KINDS.map((kind) => (
-                    <span key={kind} className="flex items-center gap-1.5">
-                      <span
-                        className="w-3 h-0.5 inline-block rounded-full"
-                        style={{ backgroundColor: SYNERGY_KIND_META[kind].hex }}
+                <div className="space-y-1.5 font-semibold text-[#1b2442]">
+                  <span className="flex items-center gap-2">
+                    <svg width="26" height="14" viewBox="0 0 26 14" aria-hidden="true" className="shrink-0">
+                      <path
+                        d="M9.5 5.4 Q12.5 7 9.5 8.6 Q5.5 12.2 2.2 12 Q0.5 11.4 1.5 9.2 Q3 7.6 4.2 7 Q3 6.4 1.5 4.8 Q0.5 2.6 2.2 2 Q5.5 1.8 9.5 5.4 Z"
+                        fill="#67eb6f"
+                        stroke="#2a662f"
+                        strokeWidth="1.2"
+                        opacity="0.72"
                       />
-                      {SYNERGY_KIND_META[kind].label}
-                    </span>
-                  ))}
+                      <path
+                        d="M21.5 5.4 Q24.5 7 21.5 8.6 Q17.5 12.2 14.2 12 Q12.5 11.4 13.5 9.2 Q15 7.6 16.2 7 Q15 6.4 13.5 4.8 Q12.5 2.6 14.2 2 Q17.5 1.8 21.5 5.4 Z"
+                        fill="#3ce846"
+                        stroke="#16451a"
+                        strokeWidth="1.2"
+                      />
+                    </svg>
+                    <span>Incoming (Buffs unit)</span>
+                  </span>
+                  <span className="flex items-center gap-2">
+                    <svg width="26" height="14" viewBox="0 0 26 14" aria-hidden="true" className="shrink-0">
+                      <path
+                        d="M9.5 5.4 Q12.5 7 9.5 8.6 Q5.5 12.2 2.2 12 Q0.5 11.4 1.5 9.2 Q3 7.6 4.2 7 Q3 6.4 1.5 4.8 Q0.5 2.6 2.2 2 Q5.5 1.8 9.5 5.4 Z"
+                        fill="#f0873b"
+                        stroke="#663115"
+                        strokeWidth="1.2"
+                        opacity="0.82"
+                      />
+                      <path
+                        d="M21.5 5.4 Q24.5 7 21.5 8.6 Q17.5 12.2 14.2 12 Q12.5 11.4 13.5 9.2 Q15 7.6 16.2 7 Q15 6.4 13.5 4.8 Q12.5 2.6 14.2 2 Q17.5 1.8 21.5 5.4 Z"
+                        fill="#e33b24"
+                        stroke="#40120b"
+                        strokeWidth="1.2"
+                      />
+                    </svg>
+                    <span>Outgoing (Buffs partner)</span>
+                  </span>
+                  <span className="flex items-center gap-2">
+                    <svg width="30" height="14" viewBox="0 0 30 14" aria-hidden="true" className="shrink-0">
+                      <path
+                        d="M4.5 5.4 Q1.5 7 4.5 8.6 Q8.5 12.2 11.8 12 Q13.5 11.4 12.5 9.2 Q11 7.6 9.8 7 Q11 6.4 12.5 4.8 Q13.5 2.6 11.8 2 Q8.5 1.8 4.5 5.4 Z"
+                        fill="#3ce846"
+                        stroke="#16451a"
+                        strokeWidth="1.2"
+                      />
+                      <path
+                        d="M25.5 5.4 Q28.5 7 25.5 8.6 Q21.5 12.2 18.2 12 Q16.5 11.4 17.5 9.2 Q19 7.6 20.2 7 Q19 6.4 17.5 4.8 Q16.5 2.6 18.2 2 Q21.5 1.8 25.5 5.4 Z"
+                        fill="#e33b24"
+                        stroke="#40120b"
+                        strokeWidth="1.2"
+                      />
+                    </svg>
+                    <span>Mutual / Combo</span>
+                  </span>
+                  <div className="pt-0.5 text-[10px] font-medium text-[#586ba4]">
+                    Lighter trail = Class-Wide MK
+                  </div>
                 </div>
               </div>
             </div>
@@ -832,34 +878,34 @@ export function SynergyGraph({
       </div>
 
       {/* Bottom-Right Floating Zoom & Viewport Controls */}
-      <div className="absolute bottom-3.5 right-3.5 z-20 flex items-center gap-1 rounded-lg border border-[#334155] bg-[#111827]/95 p-1 shadow-xl">
+      <div className="absolute bottom-3.5 right-3.5 z-20 flex items-center gap-1 rounded-full border-2 border-[#1b2442] bg-[#fffdf7] p-1 shadow-[3px_4px_0_#1b2442]">
         <button
           type="button"
           onClick={() => zoomBy(1.25)}
           aria-label="Zoom in"
           title="Zoom in"
-          className="w-7 h-7 rounded border border-transparent hover:border-[#334155] hover:bg-[#1E293B] text-slate-300 hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+          className="w-7 h-7 rounded-full text-[#1b2442] hover:bg-[#fbf0c8] flex items-center justify-center transition-colors cursor-pointer"
         >
-          <Plus className="w-3.5 h-3.5" />
+          <Plus className="w-3.5 h-3.5" strokeWidth={2.5} />
         </button>
         <button
           type="button"
           onClick={() => zoomBy(0.8)}
           aria-label="Zoom out"
           title="Zoom out"
-          className="w-7 h-7 rounded border border-transparent hover:border-[#334155] hover:bg-[#1E293B] text-slate-300 hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+          className="w-7 h-7 rounded-full text-[#1b2442] hover:bg-[#fbf0c8] flex items-center justify-center transition-colors cursor-pointer"
         >
-          <Minus className="w-3.5 h-3.5" />
+          <Minus className="w-3.5 h-3.5" strokeWidth={2.5} />
         </button>
-        <div className="w-px h-4 bg-[#334155] mx-0.5" />
+        <div className="w-px h-4 bg-[#324376]/25 mx-0.5" />
         <button
           type="button"
           onClick={fitView}
           aria-label="Fit view"
           title="Fit graph to view"
-          className="inline-flex items-center gap-1 rounded px-2 h-7 text-[11px] font-medium text-slate-300 hover:text-white hover:bg-[#1E293B] transition-colors cursor-pointer"
+          className="inline-flex items-center gap-1 rounded-full px-2.5 h-7 text-[11px] font-bold text-[#1b2442] hover:bg-[#fbf0c8] transition-colors cursor-pointer"
         >
-          <Maximize2 className="w-3 h-3" />
+          <Maximize2 className="w-3 h-3" strokeWidth={2.4} />
           <span>Fit View</span>
         </button>
         <button
@@ -870,10 +916,10 @@ export function SynergyGraph({
           }}
           aria-label="Center selected"
           title="Center on selected entity"
-          className="inline-flex items-center gap-1 rounded px-2 h-7 text-[11px] font-medium text-slate-300 hover:text-white hover:bg-[#1E293B] disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
+          className="inline-flex items-center gap-1 rounded-full px-2.5 h-7 text-[11px] font-bold text-[#1b2442] hover:bg-[#fbf0c8] disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
         >
-          <Crosshair className="w-3 h-3" />
-          <span>Center Selected</span>
+          <Crosshair className="w-3 h-3" strokeWidth={2.4} />
+          <span className="hidden sm:inline">Center Selected</span>
         </button>
       </div>
     </div>

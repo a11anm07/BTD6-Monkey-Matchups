@@ -2,9 +2,9 @@ import { useMemo, useState } from 'react';
 import {
   ArrowRight,
   BookOpen,
-  ChevronDown,
-  ChevronUp,
   ExternalLink,
+  Network,
+  Plus,
   ShieldAlert,
   ShieldCheck,
 } from 'lucide-react';
@@ -25,23 +25,11 @@ interface EntitySynergyMapProps {
 const NEIGHBOR_FILTER_OPTIONS: Array<{
   type: NodeType;
   label: string;
-  activeClass: string;
+  dotColor: string;
 }> = [
-  {
-    type: 'hero',
-    label: 'Heroes',
-    activeClass: 'border-rose-400/60 bg-rose-500/20 text-rose-100',
-  },
-  {
-    type: 'tower',
-    label: 'Monkeys',
-    activeClass: 'border-blue-400/60 bg-blue-500/20 text-blue-100',
-  },
-  {
-    type: 'mk',
-    label: 'Monkey Knowledge',
-    activeClass: 'border-cyan-400/60 bg-cyan-500/20 text-cyan-100',
-  },
+  { type: 'hero', label: 'Heroes', dotColor: '#f76c5e' },
+  { type: 'tower', label: 'Monkeys', dotColor: '#586ba4' },
+  { type: 'mk', label: 'Monkey Knowledge', dotColor: '#e6eaf6' },
 ];
 
 export function EntitySynergyMap({
@@ -58,6 +46,7 @@ export function EntitySynergyMap({
   const [includeClassWideMk, setIncludeClassWideMk] = useState(false);
   const [selectedNodeId, setSelectedNodeId] = useState<string | null>(null);
   const [selectedEdgeId, setSelectedEdgeId] = useState<string | null>(null);
+  const [showAllSynergies, setShowAllSynergies] = useState(false);
   const [showGlobalMks, setShowGlobalMks] = useState(false);
 
   const hubGraph = useMemo(
@@ -126,44 +115,50 @@ export function EntitySynergyMap({
     <section
       aria-labelledby="synergy-map-heading"
       data-testid="entity-synergy-map-section"
-      className="space-y-4"
+      className="yt-sheet"
     >
-      <div className="flex flex-wrap items-end justify-between gap-3">
+      {/* Sheet Header */}
+      <div className="px-5 py-5 sm:px-7 sm:py-6 border-b-2 border-[#1b2442] bg-[#fffdf7] flex flex-wrap items-end justify-between gap-3">
         <div className="space-y-1">
           <h2
             id="synergy-map-heading"
-            className="text-xl font-bold tracking-tight text-slate-50"
+            className="font-display text-[24px] sm:text-[28px] text-[#1b2442]"
           >
             Synergy Map
           </h2>
-          <p className="text-xs sm:text-sm text-slate-400">
-            Centered on <span className="font-semibold text-slate-200">{entity.name}</span>
-            {' · '}Showing only direct synergies sprouting from this{' '}
+          <p className="text-xs sm:text-sm font-medium text-[#586ba4]">
+            Centered on{' '}
+            <span className="font-bold text-[#1b2442]">{entity.name}</span>
+            {' · '}Direct synergies sprouting from this{' '}
             {entity.nodeType === 'hero' ? 'hero' : 'tower'}.
           </p>
         </div>
 
         <div
           data-testid="entity-hub-counts"
-          className="inline-flex flex-wrap items-center gap-1.5 rounded-full border border-[#334155] bg-[#111827] px-3 py-1 text-[11px] font-medium tabular-nums"
+          className="inline-flex flex-wrap items-center gap-1.5 rounded-full border-2 border-[#1b2442] bg-[#fdf6e3] px-3 py-1 text-[11px] font-bold text-[#1b2442] tabular-nums"
         >
-          <span className="text-emerald-300">
+          <span className="text-[#324376]">
             {hubGraph.edges.length} synergies
           </span>
-          <span className="text-slate-600">·</span>
-          <span className="text-rose-300">{counts.heroes} Heroes</span>
-          <span className="text-slate-600">·</span>
-          <span className="text-blue-300">{counts.towers} Monkeys</span>
-          <span className="text-slate-600">·</span>
-          <span className={chimpsMode ? 'text-slate-500 line-through' : 'text-cyan-300'}>
+          <span className="text-[#324376]/30">·</span>
+          <span className="text-[#d9483b]">{counts.heroes} Heroes</span>
+          <span className="text-[#324376]/30">·</span>
+          <span className="text-[#586ba4]">{counts.towers} Monkeys</span>
+          <span className="text-[#324376]/30">·</span>
+          <span
+            className={
+              chimpsMode ? 'text-[#586ba4]/60 line-through' : 'text-[#586ba4]'
+            }
+          >
             {chimpsMode ? 0 : counts.mks} MK
           </span>
         </div>
       </div>
 
       {/* Filter Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-2.5 rounded-xl border border-[#334155] bg-[#111827] px-3.5 py-2.5">
-        <div className="flex flex-wrap items-center gap-1.5">
+      <div className="px-5 py-3 sm:px-7 border-b-2 border-[#1b2442] bg-[#fdf6e3] flex flex-wrap items-center justify-between gap-2.5">
+        <div className="flex flex-wrap items-center gap-2">
           {NEIGHBOR_FILTER_OPTIONS.map((opt) => {
             const disabled = chimpsMode && opt.type === 'mk';
             const active = !disabled && enabledTypes.includes(opt.type);
@@ -174,13 +169,18 @@ export function EntitySynergyMap({
                 disabled={disabled}
                 aria-pressed={active}
                 onClick={() => toggleType(opt.type)}
-                className={`rounded-lg border px-2.5 py-1 text-xs font-semibold transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed ${
+                className={`yt-filter-pill inline-flex items-center gap-1.5 px-3 py-1 text-xs font-extrabold cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed ${
                   active
-                    ? opt.activeClass
-                    : 'border-[#334155] bg-[#0B1120] text-slate-400 hover:text-slate-100'
+                    ? 'bg-[#324376] text-[#fffdf7]'
+                    : 'bg-[#fffbf0] text-[#1b2442]'
                 }`}
               >
-                {opt.label}
+                <span
+                  className="w-2.5 h-2.5 rounded-full border border-[#1b2442] shrink-0"
+                  style={{ backgroundColor: active ? '#fffdf7' : opt.dotColor }}
+                  aria-hidden="true"
+                />
+                <span>{opt.label}</span>
               </button>
             );
           })}
@@ -190,7 +190,7 @@ export function EntitySynergyMap({
           {!chimpsMode && hubGraph.classWideMkCount > 0 && (
             <label
               htmlFor="toggle-class-wide-mk"
-              className="inline-flex items-center gap-2 rounded-lg border border-[#334155] bg-[#0B1120] px-2.5 py-1 text-xs text-slate-200 cursor-pointer select-none hover:border-cyan-500/50"
+              className="inline-flex items-center gap-2 rounded-full border-2 border-[#1b2442] bg-[#fffbf0] px-3 py-1 text-xs font-bold text-[#1b2442] cursor-pointer select-none hover:bg-[#fbf0c8] transition-colors"
             >
               <input
                 id="toggle-class-wide-mk"
@@ -198,19 +198,17 @@ export function EntitySynergyMap({
                 type="checkbox"
                 checked={includeClassWideMk}
                 onChange={(e) => setIncludeClassWideMk(e.target.checked)}
-                className="accent-cyan-400"
+                className="accent-[#324376] w-3.5 h-3.5"
               />
-              <span>
-                Class-Wide MK (+{hubGraph.classWideMkCount})
-              </span>
+              <span>Class-Wide MK (+{hubGraph.classWideMkCount})</span>
             </label>
           )}
         </div>
       </div>
 
-      {/* Centered Graph + Side Inspector */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 items-stretch">
-        <div className="lg:col-span-2 h-[480px] sm:h-[540px] rounded-2xl border border-[#334155] overflow-hidden bg-[#0B1120]">
+      {/* Centered Graph + Side Inspector Split */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 items-stretch">
+        <div className="lg:col-span-2 h-[440px] sm:h-[520px] bg-[#fffdf7]">
           <SynergyGraph
             nodes={hubGraph.nodes}
             edges={hubGraph.edges}
@@ -243,7 +241,7 @@ export function EntitySynergyMap({
         {/* Selected Synergy / Partner Card */}
         <div
           data-testid="hub-inspector-card"
-          className="rounded-2xl border border-[#334155] bg-[#111827] p-4 flex flex-col gap-3 max-h-[540px] overflow-y-auto"
+          className="border-t-2 lg:border-t-0 lg:border-l-2 border-[#1b2442] bg-[#fdf6e3]/75 p-4 sm:p-5 flex flex-col gap-3 max-h-[520px] overflow-y-auto"
         >
           {selectedEdge ? (
             (() => {
@@ -254,10 +252,10 @@ export function EntitySynergyMap({
                     <StrengthBadge strength={selectedEdge.strength} />
                     <KindBadge kind={selectedEdge.kind} />
                     <span
-                      className={`inline-flex items-center gap-1 rounded border px-1.5 py-0.5 text-[10px] font-semibold ${
+                      className={`inline-flex items-center gap-1 rounded-full border-[1.5px] border-[#1b2442] px-2 py-0.5 text-[10px] font-bold text-[#1b2442] ${
                         selectedEdge.chimpsLegal
-                          ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300'
-                          : 'border-rose-500/40 bg-rose-500/15 text-rose-300'
+                          ? 'bg-[#f5dd90]'
+                          : 'bg-[#f76c5e]'
                       }`}
                     >
                       {selectedEdge.chimpsLegal ? (
@@ -273,38 +271,38 @@ export function EntitySynergyMap({
                       )}
                     </span>
                   </div>
-                  <h3 className="text-base font-bold text-slate-50 leading-snug">
+                  <h3 className="font-display text-xl text-[#1b2442] leading-snug">
                     {selectedEdge.title}
                   </h3>
-                  <div className="text-[11px] font-medium text-cyan-300">
+                  <div className="text-[11px] font-extrabold text-[#586ba4]">
                     {DIRECTION_LABELS[selectedEdge.direction]}
                   </div>
-                  <p className="text-xs text-slate-200 leading-relaxed">
+                  <p className="text-xs font-medium text-[#1b2442] leading-relaxed">
                     {selectedEdge.mechanism}
                   </p>
-                  <div className="rounded-xl border border-[#334155] bg-[#0B1120] p-3 space-y-1.5 text-[11px]">
-                    <div className="text-slate-300">
-                      <span className="font-semibold text-slate-400">Source: </span>
+                  <div className="rounded-xl border-2 border-[#1b2442] bg-[#fffdf7] p-3 space-y-1.5 text-[11px]">
+                    <div className="text-[#1b2442]">
+                      <span className="font-extrabold">Source: </span>
                       {selectedEdge.sourceDetail}
                     </div>
-                    <div className="text-slate-300">
-                      <span className="font-semibold text-slate-400">Target: </span>
+                    <div className="text-[#1b2442]">
+                      <span className="font-extrabold">Target: </span>
                       {selectedEdge.targetDetail}
                     </div>
                   </div>
                   {partner && (
-                    <div className="mt-auto pt-2 border-t border-[#1E293B] space-y-2">
+                    <div className="mt-auto pt-3 border-t-2 border-dashed border-[#324376]/20 space-y-2">
                       {partner.nodeType === 'mk' ? (
                         <div className="space-y-1.5">
                           <EntityBadge node={partner} size="md" showCategory />
-                          <p className="text-[11px] text-slate-300 leading-relaxed">
+                          <p className="text-[11px] font-medium text-[#1b2442] leading-relaxed">
                             {partner.description}
                           </p>
                           <a
                             href={partner.wikiUrl}
                             target="_blank"
                             rel="noreferrer"
-                            className="inline-flex items-center gap-1 text-xs font-semibold text-cyan-300 hover:text-cyan-200"
+                            className="inline-flex items-center gap-1 text-xs font-bold text-[#324376] underline underline-offset-4 hover:text-[#1b2442]"
                           >
                             <span>Wiki</span>
                             <ExternalLink className="w-3 h-3" />
@@ -314,10 +312,10 @@ export function EntitySynergyMap({
                         <button
                           type="button"
                           onClick={() => onNavigateEntity(partner.id)}
-                          className="w-full inline-flex items-center justify-center gap-2 rounded-xl border border-cyan-500/50 bg-cyan-500/15 px-3 py-2 text-xs font-semibold text-cyan-100 hover:bg-cyan-500/25 cursor-pointer"
+                          className="yt-btn w-full inline-flex items-center justify-center gap-2 bg-[#f5dd90] px-4 py-2 text-xs font-extrabold text-[#1b2442] cursor-pointer"
                         >
                           <span>Open {partner.name} Page</span>
-                          <ArrowRight className="w-3.5 h-3.5" />
+                          <ArrowRight className="w-3.5 h-3.5" strokeWidth={2.4} />
                         </button>
                       )}
                     </div>
@@ -333,14 +331,14 @@ export function EntitySynergyMap({
                   size="md"
                   showCategory
                 />
-                <p className="text-xs text-slate-300 leading-relaxed">
+                <p className="text-xs font-medium text-[#1b2442] leading-relaxed">
                   {selectedPartnerNode.nodeType === 'mk'
                     ? selectedPartnerNode.description
                     : selectedPartnerNode.summary}
                 </p>
               </div>
-              <div className="space-y-2 pt-2 border-t border-[#1E293B]">
-                <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+              <div className="space-y-2 pt-2 border-t-2 border-dashed border-[#324376]/20">
+                <div className="text-[11px] font-extrabold uppercase tracking-wider text-[#586ba4]">
                   Synergies with {entity.name} ({selectedPartnerEdges.length})
                 </div>
                 {selectedPartnerEdges.map((edge) => (
@@ -351,15 +349,15 @@ export function EntitySynergyMap({
                       setSelectedNodeId(null);
                       setSelectedEdgeId(edge.id);
                     }}
-                    className="w-full text-left rounded-xl border border-[#334155] bg-[#0B1120] p-2.5 hover:border-cyan-400/60 transition-colors cursor-pointer space-y-1"
+                    className="w-full text-left rounded-xl border-2 border-[#1b2442] bg-[#fffdf7] p-2.5 hover:bg-[#fbf0c8] transition-colors cursor-pointer space-y-1"
                   >
                     <div className="flex items-center gap-1.5">
                       <StrengthBadge strength={edge.strength} size="xs" />
-                      <span className="text-xs font-bold text-slate-100">
+                      <span className="text-xs font-extrabold text-[#1b2442]">
                         {edge.title}
                       </span>
                     </div>
-                    <p className="text-[11px] text-slate-400 line-clamp-2">
+                    <p className="text-[11px] font-medium text-[#586ba4] line-clamp-2">
                       {edge.mechanism}
                     </p>
                   </button>
@@ -369,17 +367,17 @@ export function EntitySynergyMap({
                 <button
                   type="button"
                   onClick={() => onNavigateEntity(selectedPartnerNode.id)}
-                  className="mt-auto w-full inline-flex items-center justify-center gap-2 rounded-xl border border-cyan-500/50 bg-cyan-500/15 px-3 py-2 text-xs font-semibold text-cyan-100 hover:bg-cyan-500/25 cursor-pointer"
+                  className="yt-btn mt-auto w-full inline-flex items-center justify-center gap-2 bg-[#f5dd90] px-4 py-2 text-xs font-extrabold text-[#1b2442] cursor-pointer"
                 >
                   <span>Open {selectedPartnerNode.name} Page</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  <ArrowRight className="w-3.5 h-3.5" strokeWidth={2.4} />
                 </button>
               ) : (
                 <a
                   href={selectedPartnerNode.wikiUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="mt-auto inline-flex items-center justify-center gap-1.5 rounded-xl border border-cyan-500/40 bg-cyan-500/10 px-3 py-2 text-xs font-semibold text-cyan-200 hover:bg-cyan-500/20"
+                  className="yt-btn mt-auto inline-flex items-center justify-center gap-1.5 bg-[#fffdf7] px-4 py-2 text-xs font-extrabold text-[#1b2442]"
                 >
                   <span>Bloons Wiki</span>
                   <ExternalLink className="w-3 h-3" />
@@ -389,12 +387,12 @@ export function EntitySynergyMap({
           ) : (
             <div className="space-y-3">
               <div className="space-y-1">
-                <h3 className="text-sm font-bold text-slate-100">
+                <h3 className="text-sm font-extrabold text-[#1b2442]">
                   Direct Synergies
                 </h3>
-                <p className="text-xs text-slate-400 leading-relaxed">
-                  Click any node or spoke line on the map to inspect details, or
-                  pick a synergy below.
+                <p className="text-xs font-medium text-[#586ba4] leading-relaxed">
+                  Click any node or arrow trail on the map to inspect details, or pick a
+                  synergy below.
                 </p>
               </div>
               <div className="space-y-2">
@@ -405,19 +403,19 @@ export function EntitySynergyMap({
                       key={edge.id}
                       type="button"
                       onClick={() => setSelectedEdgeId(edge.id)}
-                      className="w-full text-left rounded-xl border border-[#334155] bg-[#0B1120] p-2.5 hover:border-cyan-400/55 transition-colors cursor-pointer space-y-1"
+                      className="w-full text-left rounded-xl border-2 border-[#324376]/25 bg-[#fffdf7] p-2.5 hover:border-[#1b2442] hover:bg-[#fbf0c8] transition-colors cursor-pointer space-y-1"
                     >
                       <div className="flex items-center justify-between gap-2">
                         <div className="flex items-center gap-1.5 min-w-0">
                           <StrengthBadge strength={edge.strength} size="xs" />
-                          <span className="text-xs font-semibold text-slate-100 truncate">
+                          <span className="text-xs font-extrabold text-[#1b2442] truncate">
                             {edge.title}
                           </span>
                         </div>
                         <KindBadge kind={edge.kind} size="xs" />
                       </div>
                       {partner && (
-                        <div className="text-[11px] text-slate-400 truncate">
+                        <div className="text-[11px] font-semibold text-[#586ba4] truncate">
                           {partner.name}
                         </div>
                       )}
@@ -430,118 +428,136 @@ export function EntitySynergyMap({
         </div>
       </div>
 
-      {/* Full Scannable Direct Synergies List */}
-      <div className="rounded-2xl border border-[#334155] bg-[#111827] p-4 space-y-3">
-        <div className="flex items-center justify-between">
-          <h3 className="text-sm font-bold text-slate-100">
-            All Direct Synergies ({hubGraph.edges.length})
-          </h3>
-        </div>
-        {hubGraph.edges.length === 0 ? (
-          <p className="text-xs text-slate-400">
-            No matching synergies with the current filter settings.
-          </p>
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
-            {hubGraph.edges.map((edge) => {
-              const partner = getPartnerForEdge(edge);
-              const isSelected = selectedEdgeId === edge.id;
-              return (
-                <div
-                  key={edge.id}
-                  className={`rounded-xl border p-3 space-y-2 transition-colors ${
-                    isSelected
-                      ? 'border-cyan-400/70 bg-cyan-500/10'
-                      : 'border-[#334155] bg-[#0B1120]'
-                  }`}
-                >
-                  <div className="flex items-start justify-between gap-2">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setSelectedNodeId(null);
-                        setSelectedEdgeId(edge.id);
-                      }}
-                      className="text-left flex items-center gap-1.5 min-w-0 cursor-pointer hover:text-cyan-200"
+      {/* Collapsible Accordion: All Direct Synergies */}
+      <div className="border-t-2 border-[#1b2442]">
+        <button
+          type="button"
+          onClick={() => setShowAllSynergies((v) => !v)}
+          aria-expanded={showAllSynergies}
+          className={`yt-accordion-trigger w-full px-5 sm:px-7 py-4 flex items-center gap-3.5 text-left text-[17px] sm:text-[19px] font-extrabold text-[#1b2442] transition-colors cursor-pointer hover:bg-[#fbf0c8] ${
+            showAllSynergies ? 'bg-[#fbf0c8]' : 'bg-[#fffdf7]'
+          }`}
+        >
+          <Network className="w-5 h-5 shrink-0 text-[#1b2442]" strokeWidth={2.2} />
+          <span>All Direct Synergies ({hubGraph.edges.length})</span>
+          <Plus
+            className={`w-5 h-5 ml-auto shrink-0 text-[#1b2442] transition-transform duration-150 ${
+              showAllSynergies ? 'rotate-45' : ''
+            }`}
+            strokeWidth={2.4}
+          />
+        </button>
+
+        {showAllSynergies && (
+          <div className="border-t-2 border-[#324376]/15 bg-[#fffdf7] px-5 sm:px-7 py-5">
+            {hubGraph.edges.length === 0 ? (
+              <p className="text-sm font-medium text-[#586ba4]">
+                No matching synergies with the current filter settings.
+              </p>
+            ) : (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                {hubGraph.edges.map((edge) => {
+                  const partner = getPartnerForEdge(edge);
+                  const isSelected = selectedEdgeId === edge.id;
+                  return (
+                    <div
+                      key={edge.id}
+                      className={`rounded-xl border-2 p-3.5 space-y-2 transition-colors ${
+                        isSelected
+                          ? 'border-[#1b2442] bg-[#fbf0c8] shadow-[2px_3px_0_#1b2442]'
+                          : 'border-[#324376]/25 bg-[#fdf6e3]/70'
+                      }`}
                     >
-                      <StrengthBadge strength={edge.strength} size="xs" />
-                      <span className="text-xs font-bold text-slate-100 truncate">
-                        {edge.title}
-                      </span>
-                    </button>
-                    <KindBadge kind={edge.kind} size="xs" />
-                  </div>
-                  <p className="text-[11px] text-slate-300 leading-relaxed">
-                    {edge.mechanism}
-                  </p>
-                  {partner && (
-                    <div className="flex items-center justify-between gap-2 pt-1">
-                      <EntityBadge
-                        node={partner}
-                        size="xs"
-                        showCategory
-                        onClick={
-                          partner.nodeType !== 'mk'
-                            ? () => onNavigateEntity(partner.id)
-                            : () => {
-                                setSelectedEdgeId(null);
-                                setSelectedNodeId(partner.id);
-                              }
-                        }
-                      />
-                      {edge.isClassWideMk && (
-                        <span className="text-[10px] font-medium text-cyan-300">
-                          Class-Wide MK
-                        </span>
+                      <div className="flex items-start justify-between gap-2">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setSelectedNodeId(null);
+                            setSelectedEdgeId(edge.id);
+                          }}
+                          className="text-left flex items-center gap-1.5 min-w-0 cursor-pointer hover:underline underline-offset-2"
+                        >
+                          <StrengthBadge strength={edge.strength} size="xs" />
+                          <span className="text-xs font-extrabold text-[#1b2442] truncate">
+                            {edge.title}
+                          </span>
+                        </button>
+                        <KindBadge kind={edge.kind} size="xs" />
+                      </div>
+                      <p className="text-xs font-medium text-[#1b2442]/90 leading-relaxed">
+                        {edge.mechanism}
+                      </p>
+                      {partner && (
+                        <div className="flex items-center justify-between gap-2 pt-1">
+                          <EntityBadge
+                            node={partner}
+                            size="xs"
+                            showCategory
+                            onClick={
+                              partner.nodeType !== 'mk'
+                                ? () => onNavigateEntity(partner.id)
+                                : () => {
+                                    setSelectedEdgeId(null);
+                                    setSelectedNodeId(partner.id);
+                                  }
+                            }
+                          />
+                          {edge.isClassWideMk && (
+                            <span className="text-[10px] font-bold text-[#586ba4]">
+                              Class-Wide MK
+                            </span>
+                          )}
+                        </div>
                       )}
                     </div>
-                  )}
-                </div>
-              );
-            })}
+                  );
+                })}
+              </div>
+            )}
           </div>
         )}
       </div>
 
-      {/* Applicable Class-Wide & Global Monkey Knowledge */}
+      {/* Collapsible Accordion: Applicable Class-Wide & Global Monkey Knowledge */}
       {!chimpsMode && hubGraph.applicableClassAndGlobalMks.length > 0 && (
-        <div className="rounded-2xl border border-cyan-500/35 bg-[#111827] overflow-hidden">
+        <div className="border-t-2 border-[#1b2442]">
           <button
             type="button"
             onClick={() => setShowGlobalMks((v) => !v)}
             aria-expanded={showGlobalMks}
-            className="w-full px-4 py-3 flex items-center justify-between gap-2 text-left hover:bg-[#151f33] transition-colors cursor-pointer"
+            className={`yt-accordion-trigger w-full px-5 sm:px-7 py-4 flex items-center gap-3.5 text-left text-[17px] sm:text-[19px] font-extrabold text-[#1b2442] transition-colors cursor-pointer hover:bg-[#fbf0c8] ${
+              showGlobalMks ? 'bg-[#fbf0c8]' : 'bg-[#fffdf7]'
+            }`}
           >
-            <div className="flex items-center gap-2 text-sm font-bold text-cyan-200">
-              <BookOpen className="w-4 h-4 text-cyan-400" />
-              <span>
-                Class-Wide & Global Monkey Knowledge (
-                {hubGraph.applicableClassAndGlobalMks.length})
-              </span>
-            </div>
-            {showGlobalMks ? (
-              <ChevronUp className="w-4 h-4 text-slate-400" />
-            ) : (
-              <ChevronDown className="w-4 h-4 text-slate-400" />
-            )}
+            <BookOpen className="w-5 h-5 shrink-0 text-[#1b2442]" strokeWidth={2.2} />
+            <span>
+              Class-Wide &amp; Global Monkey Knowledge (
+              {hubGraph.applicableClassAndGlobalMks.length})
+            </span>
+            <Plus
+              className={`w-5 h-5 ml-auto shrink-0 text-[#1b2442] transition-transform duration-150 ${
+                showGlobalMks ? 'rotate-45' : ''
+              }`}
+              strokeWidth={2.4}
+            />
           </button>
 
           {showGlobalMks && (
-            <div className="border-t border-[#334155] p-4 grid grid-cols-1 md:grid-cols-2 gap-2.5">
+            <div className="border-t-2 border-[#324376]/15 bg-[#fffdf7] px-5 sm:px-7 py-5 grid grid-cols-1 md:grid-cols-2 gap-3">
               {hubGraph.applicableClassAndGlobalMks.map((mk) => (
                 <div
                   key={mk.id}
-                  className="rounded-xl border border-[#334155] bg-[#0B1120] p-3 space-y-1.5"
+                  className="rounded-xl border-2 border-[#324376]/25 bg-[#e6eaf6]/65 p-3.5 space-y-1.5"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-bold text-cyan-200">
+                    <span className="text-xs font-extrabold text-[#1b2442]">
                       {mk.name}
                     </span>
-                    <span className="rounded border border-cyan-500/40 bg-cyan-500/10 px-1.5 py-0.5 text-[10px] font-medium text-cyan-300">
+                    <span className="rounded-full border-[1.5px] border-[#1b2442] bg-[#fffbf0] px-2 py-0.5 text-[10px] font-bold text-[#1b2442] shrink-0">
                       {MK_SCOPE_LABELS[mk.scope]}
                     </span>
                   </div>
-                  <p className="text-[11px] text-slate-300 leading-relaxed">
+                  <p className="text-xs font-medium text-[#1b2442]/85 leading-relaxed">
                     {mk.description}
                   </p>
                 </div>

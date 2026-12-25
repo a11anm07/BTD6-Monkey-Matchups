@@ -4,6 +4,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   DEFAULT_FILTER_STATE,
   filterGraph,
+  getEntityHubGraph,
 } from '../../engine/synergyEngine';
 import {
   MAX_SCALE,
@@ -313,6 +314,56 @@ describe('graphRenderer pure geometry & hit-testing', () => {
     const elapsedMs = performance.now() - startMs;
     expect(clearRectCount).toBe(200);
     expect(elapsedMs).toBeLessThan(150);
+  });
+
+  it('builds finite green/red BTD6 track chevrons on ego-hub edges by direction', () => {
+    const hub = getEntityHubGraph('tower:alchemist');
+    expect(hub).not.toBeNull();
+    const prepared = prepareGraphData(hub!.nodes, hub!.edges, hub!.filterState);
+
+    expect(prepared.chevronBuckets.length).toBeGreaterThan(0);
+
+    let sawIncomingGreen = false;
+    let sawOutgoingRed = false;
+    let sawMutualBoth = false;
+
+    for (const e of prepared.edges) {
+      if (e.edge.sourceId === e.edge.targetId) continue;
+      expect(e.chevrons.length).toBeGreaterThan(0);
+
+      let hasGreen = false;
+      let hasRed = false;
+      for (const ch of e.chevrons) {
+        expect(Number.isFinite(ch.x)).toBe(true);
+        expect(Number.isFinite(ch.y)).toBe(true);
+        expect(Number.isFinite(ch.ux)).toBe(true);
+        expect(Number.isFinite(ch.uy)).toBe(true);
+        expect(Number.isFinite(ch.size)).toBe(true);
+        expect(ch.size).toBeGreaterThan(0);
+        if (ch.tone === 'green') hasGreen = true;
+        if (ch.tone === 'red') hasRed = true;
+      }
+
+      if (e.edge.direction === 'source-buffs-target') {
+        if (e.edge.targetId === 'tower:alchemist') {
+          expect(hasGreen).toBe(true);
+          expect(hasRed).toBe(false);
+          sawIncomingGreen = true;
+        } else if (e.edge.sourceId === 'tower:alchemist') {
+          expect(hasRed).toBe(true);
+          expect(hasGreen).toBe(false);
+          sawOutgoingRed = true;
+        }
+      } else {
+        expect(hasGreen).toBe(true);
+        expect(hasRed).toBe(true);
+        sawMutualBoth = true;
+      }
+    }
+
+    expect(sawIncomingGreen).toBe(true);
+    expect(sawOutgoingRed).toBe(true);
+    expect(sawMutualBoth).toBe(true);
   });
 });
 
