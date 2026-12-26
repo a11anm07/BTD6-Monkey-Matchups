@@ -827,59 +827,31 @@ export function SynergyGraph({
                 </div>
                 <div className="space-y-1.5 font-semibold text-[#1b2442]">
                   <span className="flex items-center gap-2">
-                    <svg width="26" height="14" viewBox="0 0 26 14" aria-hidden="true" className="shrink-0">
+                    <svg width="32" height="14" viewBox="0 0 32 14" aria-hidden="true" className="shrink-0">
                       <path
                         d="M9.5 5.4 Q12.5 7 9.5 8.6 Q5.5 12.2 2.2 12 Q0.5 11.4 1.5 9.2 Q3 7.6 4.2 7 Q3 6.4 1.5 4.8 Q0.5 2.6 2.2 2 Q5.5 1.8 9.5 5.4 Z"
-                        fill="#67eb6f"
-                        stroke="#2a662f"
-                        strokeWidth="1.2"
+                        fill="#bbf7c0"
+                        stroke="#64a86a"
+                        strokeWidth="1.1"
                         opacity="0.72"
                       />
                       <path
-                        d="M21.5 5.4 Q24.5 7 21.5 8.6 Q17.5 12.2 14.2 12 Q12.5 11.4 13.5 9.2 Q15 7.6 16.2 7 Q15 6.4 13.5 4.8 Q12.5 2.6 14.2 2 Q17.5 1.8 21.5 5.4 Z"
-                        fill="#3ce846"
-                        stroke="#16451a"
-                        strokeWidth="1.2"
+                        d="M18.5 5.4 Q21.5 7 18.5 8.6 Q14.5 12.2 11.2 12 Q9.5 11.4 10.5 9.2 Q12 7.6 13.2 7 Q12 6.4 10.5 4.8 Q9.5 2.6 11.2 2 Q14.5 1.8 18.5 5.4 Z"
+                        fill="#34c942"
+                        stroke="#1e5c24"
+                        strokeWidth="1.1"
+                        opacity="0.9"
+                      />
+                      <path
+                        d="M27.5 5.4 Q30.5 7 27.5 8.6 Q23.5 12.2 20.2 12 Q18.5 11.4 19.5 9.2 Q21 7.6 22.2 7 Q21 6.4 19.5 4.8 Q18.5 2.6 20.2 2 Q23.5 1.8 27.5 5.4 Z"
+                        fill="#137d20"
+                        stroke="#0a2b0e"
+                        strokeWidth="1.1"
                       />
                     </svg>
-                    <span>Incoming (Buffs unit)</span>
+                    <span>Pale near center, darker outward</span>
                   </span>
-                  <span className="flex items-center gap-2">
-                    <svg width="26" height="14" viewBox="0 0 26 14" aria-hidden="true" className="shrink-0">
-                      <path
-                        d="M9.5 5.4 Q12.5 7 9.5 8.6 Q5.5 12.2 2.2 12 Q0.5 11.4 1.5 9.2 Q3 7.6 4.2 7 Q3 6.4 1.5 4.8 Q0.5 2.6 2.2 2 Q5.5 1.8 9.5 5.4 Z"
-                        fill="#f0873b"
-                        stroke="#663115"
-                        strokeWidth="1.2"
-                        opacity="0.82"
-                      />
-                      <path
-                        d="M21.5 5.4 Q24.5 7 21.5 8.6 Q17.5 12.2 14.2 12 Q12.5 11.4 13.5 9.2 Q15 7.6 16.2 7 Q15 6.4 13.5 4.8 Q12.5 2.6 14.2 2 Q17.5 1.8 21.5 5.4 Z"
-                        fill="#e33b24"
-                        stroke="#40120b"
-                        strokeWidth="1.2"
-                      />
-                    </svg>
-                    <span>Outgoing (Buffs partner)</span>
-                  </span>
-                  <span className="flex items-center gap-2">
-                    <svg width="30" height="14" viewBox="0 0 30 14" aria-hidden="true" className="shrink-0">
-                      <path
-                        d="M4.5 5.4 Q1.5 7 4.5 8.6 Q8.5 12.2 11.8 12 Q13.5 11.4 12.5 9.2 Q11 7.6 9.8 7 Q11 6.4 12.5 4.8 Q13.5 2.6 11.8 2 Q8.5 1.8 4.5 5.4 Z"
-                        fill="#3ce846"
-                        stroke="#16451a"
-                        strokeWidth="1.2"
-                      />
-                      <path
-                        d="M25.5 5.4 Q28.5 7 25.5 8.6 Q21.5 12.2 18.2 12 Q16.5 11.4 17.5 9.2 Q19 7.6 20.2 7 Q19 6.4 17.5 4.8 Q16.5 2.6 18.2 2 Q21.5 1.8 25.5 5.4 Z"
-                        fill="#e33b24"
-                        stroke="#40120b"
-                        strokeWidth="1.2"
-                      />
-                    </svg>
-                    <span>Mutual / Combo</span>
-                  </span>
-                  <div className="pt-0.5 text-[10px] font-medium text-[#586ba4]">
+                  <div className="text-[10px] font-medium text-[#586ba4]">
                     Lighter trail = Class-Wide MK
                   </div>
                 </div>
