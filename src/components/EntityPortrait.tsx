@@ -1,56 +1,42 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
+import type { HeroNode, TowerNode } from '../data/types';
+import { getNodeMonogram } from './theme';
 
-interface EntityPortraitProps {
-  imagePath: string | null;
-  name: string;
-  size?: 'card' | 'hero';
-  accentColor?: string;
-}
+const colors: Record<string, string> = {
+  'admiral-brickell': '#94d8ff',
+  adora: '#ffda7b',
+  benjamin: '#93e7bb',
+  'captain-churchill': '#bbdb8b',
+  corvus: '#c0a5fa',
+  'dan-d-monke': '#ffae98',
+  etienne: '#94e3f1',
+  ezili: '#d8a7f4',
+  geraldo: '#ffcf90',
+  gwendolin: '#ff9c7e',
+  'obyn-greenfoot': '#80ddba',
+  'pat-fusty': '#ffc391',
+  psi: '#c5b1ff',
+  quincy: '#98c8ff',
+  rosalia: '#ffb699',
+  sauda: '#95daee',
+  silas: '#b2d6ff',
+  'striker-jones': '#bddc90',
+  Primary: '#9dd8ff',
+  Military: '#b7df9a',
+  Magic: '#ceb7fc',
+  Support: '#ffda85',
+};
 
-export function EntityPortrait({
-  imagePath,
-  name,
-  size = 'card',
-}: EntityPortraitProps) {
-  const [imgError, setImgError] = useState(false);
-
-  useEffect(() => {
-    setImgError(false);
-  }, [imagePath]);
-
-  const dimensions =
-    size === 'hero'
-      ? 'w-28 h-28 sm:w-36 sm:h-36'
-      : 'w-24 h-24 sm:w-28 sm:h-28';
-
-  const hasValidImage = Boolean(imagePath) && !imgError;
-
-  if (!hasValidImage) {
-    return (
-      <div
-        className="hidden"
-        data-testid="portrait-blank"
-        aria-hidden="true"
-      />
-    );
-  }
-
+export function EntityPortrait({ entity }: { entity: HeroNode | TowerNode }) {
+  const [failed, setFailed] = useState(false);
+  const color = colors[entity.nodeType === 'tower' ? entity.category : entity.id.split(':')[1]];
   return (
-    <div
-      className={`relative shrink-0 flex items-center justify-center ${dimensions}`}
-      data-testid="portrait-image"
-    >
-      <div
-        className="pointer-events-none absolute bottom-1 left-1/2 -translate-x-1/2 h-3 w-3/4 rounded-full bg-[#1b2442]/12"
-        aria-hidden="true"
-      />
-      <img
-        src={imagePath ?? undefined}
-        alt={name}
-        loading="lazy"
-        onError={() => setImgError(true)}
-        className="relative z-10 w-full h-full object-contain drop-shadow-[0_3px_0_rgba(25,36,55,0.18)]"
-      />
-    </div>
+    <span className="portrait" style={{ backgroundColor: color }} aria-hidden="true">
+      {entity.imagePath && !failed ? (
+        <img src={entity.imagePath} alt="" loading="lazy" onError={() => setFailed(true)} />
+      ) : (
+        getNodeMonogram(entity.name)
+      )}
+    </span>
   );
 }

@@ -156,7 +156,7 @@ function compareEdgesByStrengthThenTitle(a: SynergyEdge, b: SynergyEdge): number
   return a.id.localeCompare(b.id);
 }
 
-function isEdgeAllowedInChimps(edge: SynergyEdge): boolean {
+export function isEdgeAllowedInChimps(edge: SynergyEdge): boolean {
   return (
     edge.chimpsLegal &&
     !edge.sourceId.startsWith('mk:') &&

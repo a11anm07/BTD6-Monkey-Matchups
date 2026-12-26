@@ -65,11 +65,12 @@ const SemanticNodeList = memo(function SemanticNodeList({
   onSelectNode: (nodeId: string) => void;
 }) {
   return (
-    <ul className="sr-only" aria-label="Visible graph entities">
+    <ul className="sr-only focus-within:not-sr-only absolute top-0 left-0 z-30 bg-white max-h-full overflow-auto" aria-label="Visible graph entities">
       {nodes.map((node) => (
         <li key={node.id}>
           <button
             type="button"
+            className="px-4 py-2 font-bold focus-visible:bg-teal-100"
             data-node-id={node.id}
             data-node-type={node.nodeType}
             onClick={() => onSelectNode(node.id)}
@@ -231,9 +232,9 @@ export function SynergyGraph({
     edgeId: selectedEdgeId,
   });
   const pointerPosRef = useRef({ x: 0, y: 0 });
+  const portraitsRef = useRef(new Map<string, HTMLImageElement>());
   const edgeCacheRef = useRef<EdgeCache | null>(null);
   const rafRef = useRef<number | null>(null);
-  const hasMeasuredViewportRef = useRef(false);
 
   const dragRef = useRef<{
     active: boolean;
@@ -280,6 +281,7 @@ export function SynergyGraph({
     if (!ctx) return;
     renderGraphFrame(ctx, {
       data: preparedGraphRef.current,
+      portraits: portraitsRef.current,
       edgeCache: edgeCacheRef.current,
       transform: transformRef.current,
       viewportWidth: viewportRef.current.width,
@@ -313,6 +315,25 @@ export function SynergyGraph({
       }
     };
   }, []);
+
+  useEffect(() => {
+    const portraits = new Map<string, HTMLImageElement>();
+    portraitsRef.current = portraits;
+    const pending: HTMLImageElement[] = [];
+    for (const node of nodes) {
+      if (node.nodeType === 'mk' || !node.imagePath) continue;
+      const image = new Image();
+      image.onload = () => {
+        portraits.set(node.id, image);
+        scheduleDraw();
+      };
+      image.src = node.imagePath;
+      pending.push(image);
+    }
+    return () => {
+      for (const image of pending) image.onload = null;
+    };
+  }, [nodes, scheduleDraw]);
 
   // Build offscreen bitmap cache for edges whenever prepared graph changes
   useEffect(() => {
@@ -378,7 +399,6 @@ export function SynergyGraph({
   // Measure container & resize canvas backing store cleanly
   useEffect(() => {
     if (!hasNodes) {
-      hasMeasuredViewportRef.current = false;
       rectRef.current.initialized = false;
       return undefined;
     }
@@ -407,22 +427,12 @@ export function SynergyGraph({
         canvas.height = targetH;
       }
 
-      const hasRealRect = rect.width > 0 && rect.height > 0;
-      if (!hasMeasuredViewportRef.current) {
-        if (hasRealRect) {
-          hasMeasuredViewportRef.current = true;
-        }
+      if (nextW !== prevW || nextH !== prevH) {
         transformRef.current = computeFitTransform(
           preparedGraphRef.current.layout.bounds,
           nextW,
           nextH,
         );
-      } else if (nextW !== prevW || nextH !== prevH) {
-        transformRef.current = {
-          scale: transformRef.current.scale,
-          x: transformRef.current.x + (nextW - prevW) / 2,
-          y: transformRef.current.y + (nextH - prevH) / 2,
-        };
       }
 
       drawNow();
@@ -456,6 +466,7 @@ export function SynergyGraph({
   }, [
     hasNodes,
     fitView,
+    preparedGraph,
     filterState.preset,
     filterState.focusNodeId,
     filterState.hopDepth,
@@ -762,11 +773,12 @@ export function SynergyGraph({
       )}
 
       {/* Bottom-Left Collapsible Legend Pill */}
-      <div className="absolute bottom-3.5 left-3.5 z-20">
+      <div className="map-legend absolute bottom-3.5 left-3.5 z-20">
         <div className="rounded-2xl border-2 border-[#1b2442] bg-[#fffdf7] shadow-[3px_4px_0_#1b2442] overflow-hidden">
           <button
             type="button"
             onClick={() => setLegendOpen((v) => !v)}
+            aria-expanded={legendOpen}
             className="w-full flex items-center justify-between gap-2 px-3 py-1.5 text-[11px] font-extrabold text-[#1b2442] hover:bg-[#fbf0c8] transition-colors cursor-pointer"
           >
             <span>Atlas Legend</span>
@@ -878,7 +890,7 @@ export function SynergyGraph({
       </div>
 
       {/* Bottom-Right Floating Zoom & Viewport Controls */}
-      <div className="absolute bottom-3.5 right-3.5 z-20 flex items-center gap-1 rounded-full border-2 border-[#1b2442] bg-[#fffdf7] p-1 shadow-[3px_4px_0_#1b2442]">
+      <div className="map-zoom absolute bottom-3.5 right-3.5 z-20 flex items-center gap-1 rounded-full border-2 border-[#1b2442] bg-[#fffdf7] p-1 shadow-[3px_4px_0_#1b2442]">
         <button
           type="button"
           onClick={() => zoomBy(1.25)}
