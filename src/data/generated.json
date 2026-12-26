@@ -68,7 +68,7 @@
       "summary": "Defining Magic support tower whose Acidic Mixture Dip, Berserker Brew, Stronger Stimulant, and Permanent Brew elevate almost every multi-projectile tower in BTD6.",
       "wikiUrl": "https://www.bloonswiki.com/Alchemist_(BTD6)",
       "nodeType": "tower",
-      "imagePath": null,
+      "imagePath": "/images/towers/alchemist.webp",
       "upgrades": {
         "top": [
           {
@@ -301,7 +301,7 @@
       "summary": "Primary Support income engine fueling Paragons, Temples, and Boss defenses, with Central Market boosting all Merchantmen and Monkeyopolis sacrifices.",
       "wikiUrl": "https://www.bloonswiki.com/Banana_Farm_(BTD6)",
       "nodeType": "tower",
-      "imagePath": null,
+      "imagePath": "/images/towers/banana-farm.webp",
       "upgrades": {
         "top": [
           {
@@ -537,7 +537,7 @@
       "summary": "Merge-driven Support tower (v36.0) whose aquatic, land, and aerial beasts cannot receive Alchemist buffs but scale fiercely through merging, Village/MIB, Overclock, and debuffs.",
       "wikiUrl": "https://www.bloonswiki.com/Beast_Handler_(BTD6)",
       "nodeType": "tower",
-      "imagePath": null,
+      "imagePath": "/images/towers/beast-handler.webp",
       "upgrades": {
         "top": [
           {
@@ -773,7 +773,7 @@
       "summary": "Modern Bloonchipper-style Support tower (v58.0) specializing in suction stalling, Camo/Lead/Regrow stripping for scrap cash, and the flying R.I.O.T. sawblade.",
       "wikiUrl": "https://www.bloonswiki.com/Bloonscrapper_(BTD6)",
       "nodeType": "tower",
-      "imagePath": null,
+      "imagePath": "/images/towers/bloonscrapper.webp",
       "upgrades": {
         "top": [
           {
@@ -1009,7 +1009,7 @@
       "summary": "Explosive Primary tower specialized in Lead popping, grouped Bloon control, MOAB elimination, and stun locking, paired with the Ballistic Obliteration Missile Bunker Paragon.",
       "wikiUrl": "https://www.bloonswiki.com/Bomb_Shooter_(BTD6)",
       "nodeType": "tower",
-      "imagePath": null,
+      "imagePath": "/images/towers/bomb-shooter.webp",
       "upgrades": {
         "top": [
           {
@@ -1255,7 +1255,7 @@
       "summary": "Curved-path Primary tower excelling at grouped cleanup, MOAB knockback, and the Glaive Dominus Paragon that buffs all other Primary Monkeys globally.",
       "wikiUrl": "https://www.bloonswiki.com/Boomerang_Monkey_(BTD6)",
       "nodeType": "tower",
-      "imagePath": null,
+      "imagePath": "/images/towers/boomerang-monkey.webp",
       "upgrades": {
         "top": [
           {
@@ -1501,7 +1501,7 @@
       "summary": "Low-cost foundational Primary tower with strong early-game value, versatile crosspaths, and the affordable Apex Plasma Master Paragon.",
       "wikiUrl": "https://www.bloonswiki.com/Dart_Monkey_(BTD6)",
       "nodeType": "tower",
-      "imagePath": null,
+      "imagePath": "/images/towers/dart-monkey.webp",
       "upgrades": {
         "top": [
           {
@@ -1746,7 +1746,7 @@
       "summary": "Manually aimed or locked Military firepower offering premier MOAB melting (M.A.D), piercing plasma beams (Ray of Doom), and multi-projectile BEZ DPS.",
       "wikiUrl": "https://www.bloonswiki.com/Dartling_Gunner_(BTD6)",
       "nodeType": "tower",
-      "imagePath": null,
+      "imagePath": "/images/towers/dartling-gunner.webp",
       "upgrades": {
         "top": [
           {
@@ -1984,7 +1984,7 @@
       "summary": "Versatile Primary gunslinger (v49.0) combining early-game burst pistols, Take Aim targeting/immunity buffs, Bounty Hunter 2x marks, and shotgun knockback.",
       "wikiUrl": "https://www.bloonswiki.com/Desperado_(BTD6)",
       "nodeType": "tower",
-      "imagePath": null,
+      "imagePath": "/images/towers/desperado.webp",
       "upgrades": {
         "top": [
           {
@@ -2220,7 +2220,7 @@
       "summary": "Synergy-driven Magic tower combining Poplust-stacked Avatar of Wrath squads, global Spirit of the Forest vines, and the Root of all Nature Paragon.",
       "wikiUrl": "https://www.bloonswiki.com/Druid_(BTD6)",
       "nodeType": "tower",
-      "imagePath": null,
+      "imagePath": "/images/towers/druid.webp",
       "upgrades": {
         "top": [
           {
@@ -2466,7 +2466,7 @@
       "summary": "High-impact Support tower featuring Overclock/Ultraboost, Bloon Trap farming, Cleansing Foam decamo, and the Master Builder Paragon that can Overclock other Paragons.",
       "wikiUrl": "https://www.bloonswiki.com/Engineer_Monkey_(BTD6)",
       "nodeType": "tower",
-      "imagePath": null,
+      "imagePath": "/images/towers/engineer-monkey.webp",
       "upgrades": {
         "top": [
           {
@@ -2711,7 +2711,7 @@
       "summary": "Low-cost Primary crowd-control tower specializing in global vulnerability debuffs, Ceramic melting, and MOAB-class stalling.",
       "wikiUrl": "https://www.bloonswiki.com/Glue_Gunner_(BTD6)",
       "nodeType": "tower",
-      "imagePath": null,
+      "imagePath": "/images/towers/glue-gunner.webp",
       "upgrades": {
         "top": [
           {
@@ -2947,7 +2947,7 @@
       "summary": "Map-wide Military air support providing strong chase DPS, MOAB Shove stalling, and Support Chinook tower repositioning (including Door Gunner MK).",
       "wikiUrl": "https://www.bloonswiki.com/Heli_Pilot_(BTD6)",
       "nodeType": "tower",
-      "imagePath": null,
+      "imagePath": "/images/towers/heli-pilot.webp",
       "upgrades": {
         "top": [
           {
@@ -3183,7 +3183,7 @@
       "summary": "Amphibious Primary support tower offering water platforms, powerful damage-amplification debuffs, and BAD-slowing utility through Herald of Everfrost.",
       "wikiUrl": "https://www.bloonswiki.com/Ice_Monkey_(BTD6)",
       "nodeType": "tower",
-      "imagePath": null,
+      "imagePath": "/images/towers/ice-monkey.webp",
       "upgrades": {
         "top": [
           {
@@ -3429,7 +3429,7 @@
       "summary": "Amphibious Magic support/DPS tower (v44.0) offering water-on-land placement, DoT detonation, Hero cooldown/Magic pierce auras, and global Frigid freezes.",
       "wikiUrl": "https://www.bloonswiki.com/Mermonkey_(BTD6)",
       "nodeType": "tower",
-      "imagePath": null,
+      "imagePath": "/images/towers/mermonkey.webp",
       "upgrades": {
         "top": [
           {
@@ -3665,7 +3665,7 @@
       "summary": "Global-coverage Military aircraft excelling at high projectile DPS, screen-wide Tsar Bomba nukes, and the boss-melting Goliath Doomship Paragon.",
       "wikiUrl": "https://www.bloonswiki.com/Monkey_Ace_(BTD6)",
       "nodeType": "tower",
-      "imagePath": null,
+      "imagePath": "/images/towers/monkey-ace.webp",
       "upgrades": {
         "top": [
           {
@@ -3911,7 +3911,7 @@
       "summary": "Powerful water Military tower driving water-based economies (Merchantmen + Central Market), buffing Aces and water towers, and forming Navarch of the Seas.",
       "wikiUrl": "https://www.bloonswiki.com/Monkey_Buccaneer_(BTD6)",
       "nodeType": "tower",
-      "imagePath": null,
+      "imagePath": "/images/towers/monkey-buccaneer.webp",
       "upgrades": {
         "top": [
           {
@@ -4157,7 +4157,7 @@
       "summary": "Water-based Military staple providing Advanced Intel map-wide sight, reliable decamo, Energizer cooldown reduction, and the Nautic Siege Core Paragon.",
       "wikiUrl": "https://www.bloonswiki.com/Monkey_Sub_(BTD6)",
       "nodeType": "tower",
-      "imagePath": null,
+      "imagePath": "/images/towers/monkey-sub.webp",
       "upgrades": {
         "top": [
           {
@@ -4404,7 +4404,7 @@
       "summary": "Core Support multiplier offering Jungle Drums, Radar Scanner, MIB immunity bypass, Homeland Defense, Primary Expertise, discounts, and Monkeyopolis farming.",
       "wikiUrl": "https://www.bloonswiki.com/Monkey_Village_(BTD6)",
       "nodeType": "tower",
-      "imagePath": null,
+      "imagePath": "/images/towers/monkey-village.webp",
       "upgrades": {
         "top": [
           {
@@ -4640,7 +4640,7 @@
       "summary": "Targeted artillery Military tower that ignores line-of-sight blockers, strips Bloon properties with Signal Flare/Shattering Shells, and applies strong DoTs.",
       "wikiUrl": "https://www.bloonswiki.com/Mortar_Monkey_(BTD6)",
       "nodeType": "tower",
-      "imagePath": null,
+      "imagePath": "/images/towers/mortar-monkey.webp",
       "upgrades": {
         "top": [
           {
@@ -4877,7 +4877,7 @@
       "summary": "Innate-camo Magic tower famous for 20-stack Shinobi Tactics armies, Grand Saboteur HP cuts, and Ascended Shadow's global Camo detection aura.",
       "wikiUrl": "https://www.bloonswiki.com/Ninja_Monkey_(BTD6)",
       "nodeType": "tower",
-      "imagePath": null,
+      "imagePath": "/images/towers/ninja-monkey.webp",
       "upgrades": {
         "top": [
           {
@@ -5124,7 +5124,7 @@
       "summary": "Combo-focused Magic archer (v56.0) built around cross-tower synergies: Aerial Attunement range buffs, Lightning conduits for Energy/Plasma/Sharp hits, Thunder Charge ricochets, and Frozen scaling.",
       "wikiUrl": "https://www.bloonswiki.com/Skywarden_(BTD6)",
       "nodeType": "tower",
-      "imagePath": null,
+      "imagePath": "/images/towers/skywarden.webp",
       "upgrades": {
         "top": [
           {
@@ -5360,7 +5360,7 @@
       "summary": "Infinite-range Military tower delivering global Cripple MOAB debuffs, cash/ammo supply drops, fast single-target damage, and the S.P.I.D.E.R. Monkey Paragon.",
       "wikiUrl": "https://www.bloonswiki.com/Sniper_Monkey_(BTD6)",
       "nodeType": "tower",
-      "imagePath": null,
+      "imagePath": "/images/towers/sniper-monkey.webp",
       "upgrades": {
         "top": [
           {
@@ -5606,7 +5606,7 @@
       "summary": "Reliable track-trap Support tower whose spikes pop Camo natively, excel with stalling and flat-damage buffs, and culminate in the Mega Massive Munitions Factory Paragon.",
       "wikiUrl": "https://www.bloonswiki.com/Spike_Factory_(BTD6)",
       "nodeType": "tower",
-      "imagePath": null,
+      "imagePath": "/images/towers/spike-factory.webp",
       "upgrades": {
         "top": [
           {
@@ -5852,7 +5852,7 @@
       "summary": "Premier high-cost Magic powerhouse whose Sun Temple, True Sun God, and VTSG forms anchor ultra-late-game freeplay via stacked sacrifices and support auras.",
       "wikiUrl": "https://www.bloonswiki.com/Super_Monkey_(BTD6)",
       "nodeType": "tower",
-      "imagePath": null,
+      "imagePath": "/images/towers/super-monkey.webp",
       "upgrades": {
         "top": [
           {
@@ -6088,7 +6088,7 @@
       "summary": "Radial short-range Primary tower whose high projectile count makes it the premier beneficiary of Alchemist brews, debuffs, and Primary Village buffs.",
       "wikiUrl": "https://www.bloonswiki.com/Tack_Shooter_(BTD6)",
       "nodeType": "tower",
-      "imagePath": null,
+      "imagePath": "/images/towers/tack-shooter.webp",
       "upgrades": {
         "top": [
           {
@@ -6334,7 +6334,7 @@
       "summary": "Flexible Magic tower featuring cheap early Wall of Fire cleanup, reliable Shimmer decamo, Necromancer synergy, and the Magus Perfectus Paragon.",
       "wikiUrl": "https://www.bloonswiki.com/Wizard_Monkey_(BTD6)",
       "nodeType": "tower",
-      "imagePath": null,
+      "imagePath": "/images/towers/wizard-monkey.webp",
       "upgrades": {
         "top": [
           {
@@ -6576,7 +6576,7 @@
       "summary": "Purely water-based commander Hero deploying homing sea mines and the powerhouse Naval Tactics buff. Elevates Monkey Subs, Buccaneers, and water-placed Ice Monkeys/Mermonkeys, especially alongside Energizer.",
       "wikiUrl": "https://www.bloonswiki.com/Admiral_Brickell_(BTD6)",
       "nodeType": "hero",
-      "imagePath": null,
+      "imagePath": "/images/heroes/admiral-brickell.webp",
       "levels": [
         {
           "level": 1,
@@ -6699,7 +6699,7 @@
       "summary": "Slow-leveling (1.71x) high-DPS Hero who scales into late-game and Freeplay dominantly via Blood Sacrifice. Sacrificing towers accelerates her XP and grants massive attack-speed and range buffs to Sun Avatars, Temples, and TSG/VTSG.",
       "wikiUrl": "https://www.bloonswiki.com/Adora_(BTD6)",
       "nodeType": "hero",
-      "imagePath": null,
+      "imagePath": "/images/heroes/adora.webp",
       "levels": [
         {
           "level": 1,
@@ -6822,7 +6822,7 @@
       "summary": "Pure economy and utility Hero who generates cash per round, boosts Monkey Bank output, heals lives, and downgrades tough rushes with Syphon Funding. Deals no direct damage, though Bloon Trojan can reduce cash-per-pop from Monkey Town and Bloon Traps.",
       "wikiUrl": "https://www.bloonswiki.com/Benjamin_(BTD6)",
       "nodeType": "hero",
-      "imagePath": null,
+      "imagePath": "/images/heroes/benjamin.webp",
       "levels": [
         {
           "level": 1,
@@ -6945,7 +6945,7 @@
       "summary": "Expensive, slow-leveling (1.71x) tank Hero who fires multi-exploding shells plus a rapid single-target machine gun. Excels as a straight-line carry when paired with Energizer, stunners, and attack-speed buffs.",
       "wikiUrl": "https://www.bloonswiki.com/Captain_Churchill_(BTD6)",
       "nodeType": "hero",
-      "imagePath": null,
+      "imagePath": "/images/heroes/captain-churchill.webp",
       "levels": [
         {
           "level": 1,
@@ -7068,7 +7068,7 @@
       "summary": "High-skill spellcasting Hero commanding a global Spirit sub-tower and a 16-spell Mana Spellbook. Because his Spirit is a sub-tower, it ignores Alchemist/Overclock/Jungle Drums attack-speed buffs, but interacts uniquely with Graveyards, Abyss Dweller pierce, and Soul Barrier life-loss triggers.",
       "wikiUrl": "https://www.bloonswiki.com/Corvus_(BTD6)",
       "nodeType": "hero",
-      "imagePath": null,
+      "imagePath": "/images/heroes/corvus.webp",
       "levels": [
         {
           "level": 1,
@@ -7196,7 +7196,7 @@
       "summary": "Dual-form courtly swordsman Hero (introduced v55.0) who swaps between supportive Dan D'Monke and high-damage Masqued Macaque, immune to Boss/map debuffs. Provides instant tower Reposition, global +40% blowback distance, leak protection, and on-demand life-loss ability triggers via Rabble Rouser.",
       "wikiUrl": "https://www.bloonswiki.com/Dan_D'Monke_(BTD6)",
       "nodeType": "hero",
-      "imagePath": null,
+      "imagePath": "/images/heroes/dan-d-monke.webp",
       "levels": [
         {
           "level": 1,
@@ -7319,7 +7319,7 @@
       "summary": "Drone-commanding support Hero whose Lv. 8 UAV provides permanent global Camo detection, freeing towers from Radar Scanner villages and suboptimal Camo crosspaths. Adds a +10%/+20% range aura and global UCAV DPS.",
       "wikiUrl": "https://www.bloonswiki.com/Etienne_(BTD6)",
       "nodeType": "hero",
-      "imagePath": null,
+      "imagePath": "/images/heroes/etienne.webp",
       "levels": [
         {
           "level": 1,
@@ -7446,7 +7446,7 @@
       "summary": "Anti-blimp and curse specialist with innate Camo and Lead popping, property stripping, and the iconic Lv. 20 MOAB Hex that melts BADs cleanly. Her Sacrificial Totem supercharges Wizards and Necromancer armies.",
       "wikiUrl": "https://www.bloonswiki.com/Ezili_(BTD6)",
       "nodeType": "hero",
-      "imagePath": null,
+      "imagePath": "/images/heroes/ezili.webp",
       "levels": [
         {
           "level": 1,
@@ -7574,7 +7574,7 @@
       "summary": "Versatile shopkeeper Hero with no Activated Abilities, instead offering cash-bought consumables for farming, buffing, stalling, cooldown resets, and Paragon degrees. Excels in Boss Events, Least Tiers, and flexible strategies.",
       "wikiUrl": "https://www.bloonswiki.com/Geraldo_(BTD6)",
       "nodeType": "hero",
-      "imagePath": null,
+      "imagePath": "/images/heroes/geraldo.webp",
       "levels": [
         {
           "level": 1,
@@ -7697,7 +7697,7 @@
       "summary": "Pyromaniac DPS and support Hero whose Heat It Up passive empowers nearby towers with pierce, Lead/Frozen popping, and late-game bonus damage. Globally buffs fire-based Tack, Wizard, and Mortar upgrades starting at Lv. 5.",
       "wikiUrl": "https://www.bloonswiki.com/Gwendolin_(BTD6)",
       "nodeType": "hero",
-      "imagePath": null,
+      "imagePath": "/images/heroes/gwendolin.webp",
       "levels": [
         {
           "level": 1,
@@ -7824,7 +7824,7 @@
       "summary": "Magic-focused support Hero whose Nature's Wrath and Nature's Clarity auras supercharge Druids, Skywardens, and Magic Monkeys with pierce, range, Camo, income, and cooldown reduction. Also slows lanes with Nature's Ward Totems and farms bonus cash via Wall of Trees.",
       "wikiUrl": "https://www.bloonswiki.com/Obyn_Greenfoot_(BTD6)",
       "nodeType": "hero",
-      "imagePath": null,
+      "imagePath": "/images/heroes/obyn-greenfoot.webp",
       "levels": [
         {
           "level": 1,
@@ -7947,7 +7947,7 @@
       "summary": "Amphibious brawler Hero placeable on land or water who stalls rushes with knockback/stuns and crushes blimps with Big Squeeze. His Rallying Roar flat-damage buff massively multiplies fast, multi-projectile towers.",
       "wikiUrl": "https://www.bloonswiki.com/Pat_Fusty_(BTD6)",
       "nodeType": "hero",
-      "imagePath": null,
+      "imagePath": "/images/heroes/pat-fusty.webp",
       "levels": [
         {
           "level": 1,
@@ -8070,7 +8070,7 @@
       "summary": "Global-range, obstacle-ignoring psionic Hero who deletes Bloons cleanly without spawning children. Reaches huge late-game value against dense rounds and DDTs once boosted to Lv. 20, especially with Energizer.",
       "wikiUrl": "https://www.bloonswiki.com/Psi_(BTD6)",
       "nodeType": "hero",
-      "imagePath": null,
+      "imagePath": "/images/heroes/psi.webp",
       "levels": [
         {
           "level": 1,
@@ -8193,7 +8193,7 @@
       "summary": "Low-cost generalist archer with fast-scaling ricocheting Sharp arrows, innate Camo at Lv. 5, and exploding arrows at Lv. 7. Relies on external buffs like AMD or MIB to damage DDTs.",
       "wikiUrl": "https://www.bloonswiki.com/Quincy_(BTD6)",
       "nodeType": "hero",
-      "imagePath": null,
+      "imagePath": "/images/heroes/quincy.webp",
       "levels": [
         {
           "level": 1,
@@ -8320,7 +8320,7 @@
       "summary": "Jetpack-flying tinkerer Hero whose wide workshop discounts and buffs mechanical Tinker Targets (Tack, Sub, Ace, Heli, Spike Factory, Bloonscrapper, plus late-game Anti-Bloon and T4+ Dartlings). Note per live wiki (v58.1) that her Lv. 16 -15% Tinker Target cooldown reduction is currently bugged/unimplemented.",
       "wikiUrl": "https://www.bloonswiki.com/Rosalia_(BTD6)",
       "nodeType": "hero",
-      "imagePath": null,
+      "imagePath": "/images/heroes/rosalia.webp",
       "levels": [
         {
           "level": 1,
@@ -8443,7 +8443,7 @@
       "summary": "Cheap, ultra-fast melee Hero with innate Camo and devastating early-game curve control. Scales explosively with stunners and slowers thanks to bonus damage against stunned, slowed, and debuffed Bloons.",
       "wikiUrl": "https://www.bloonswiki.com/Sauda_(BTD6)",
       "nodeType": "hero",
-      "imagePath": null,
+      "imagePath": "/images/heroes/sauda.webp",
       "levels": [
         {
           "level": 1,
@@ -8570,7 +8570,7 @@
       "summary": "Amphibious Ice Shaper Hero (introduced v50.0) with innate Camo, an Arctic Wind water-platform aura, and Rime-based ricocheting ice orbs. Transforms Ice Monkeys, Coldchain Skywardens, and freezing towers across the map with extra fragments, freeze duration, White-immunity removal, range, discounts, and an extra Tier 5 Ice Monkey.",
       "wikiUrl": "https://www.bloonswiki.com/Silas_(BTD6)",
       "nodeType": "hero",
-      "imagePath": null,
+      "imagePath": "/images/heroes/silas.webp",
       "levels": [
         {
           "level": 1,
@@ -8697,7 +8697,7 @@
       "summary": "Artillery specialist who globally empowers Bomb Shooters and Mortar Monkeys with faster attacks, Black-immunity bypass, Target Focus, and Artillery Command resets. Grants nearby towers a strong +25% pierce aura at Lv. 8.",
       "wikiUrl": "https://www.bloonswiki.com/Striker_Jones_(BTD6)",
       "nodeType": "hero",
-      "imagePath": null,
+      "imagePath": "/images/heroes/striker-jones.webp",
       "levels": [
         {
           "level": 1,

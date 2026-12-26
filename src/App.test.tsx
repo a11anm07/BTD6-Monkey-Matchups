@@ -4,51 +4,33 @@ import App from './App';
 
 beforeEach(() => {
   window.location.hash = '';
+  const storage = new Map<string, string>();
+  vi.stubGlobal('localStorage', {
+    getItem: (key: string) => storage.get(key) ?? null,
+    setItem: (key: string, value: string) => storage.set(key, value),
+  });
   window.scrollTo = vi.fn();
 });
 
 afterEach(() => {
   cleanup();
+  vi.unstubAllGlobals();
 });
 
-describe('BTD6 Synergy Atlas Your Turn UI', () => {
-  it('renders Heroes above Monkeys in 2-col mobile / 3-col desktop BTD6 level cards with 5 medals', () => {
+describe('BTD6 Synergy Atlas', () => {
+  it('shows all heroes followed by monkeys, with portraits, base prices and synergy counts', () => {
     render(<App />);
-
-    const heroesSection = screen.getByTestId('heroes-section');
-    const monkeysSection = screen.getByTestId('monkeys-section');
-    expect(heroesSection).toBeInTheDocument();
-    expect(monkeysSection).toBeInTheDocument();
-
-    // Heroes section appears before Monkeys section in document order
-    expect(
-      heroesSection.compareDocumentPosition(monkeysSection) &
-        Node.DOCUMENT_POSITION_FOLLOWING,
-    ).toBeTruthy();
-
-    const heroesGrid = screen.getByTestId('heroes-grid');
-    const monkeysGrid = screen.getByTestId('monkeys-grid');
-    expect(heroesGrid.className).toContain('grid-cols-2');
-    expect(heroesGrid.className).toContain('lg:grid-cols-3');
-    expect(monkeysGrid.className).toContain('grid-cols-2');
-    expect(monkeysGrid.className).toContain('lg:grid-cols-3');
-
-    expect(heroesGrid.querySelectorAll('[data-entity-type="hero"]').length).toBe(18);
-    expect(monkeysGrid.querySelectorAll('[data-entity-type="tower"]').length).toBe(27);
-
-    // Check Dart Monkey card shows title, price, category, synergy count, 5 medals, and portrait slot
-    const dartCard = screen.getByTestId('entity-card-tower:dart-monkey');
-    expect(within(dartCard).getByText('Dart Monkey')).toBeInTheDocument();
-    expect(within(dartCard).getByTestId('entity-price-tower:dart-monkey')).toHaveTextContent(
-      '$200',
-    );
-    expect(within(dartCard).getByText('Primary')).toBeInTheDocument();
-    expect(within(dartCard).getByText(/\d+ synergies/i)).toBeInTheDocument();
-    expect(within(dartCard).getByTestId('card-medals').children.length).toBe(5);
-    expect(
-      within(dartCard).queryByTestId('portrait-blank') ||
-        within(dartCard).queryByTestId('portrait-image'),
-    ).toBeTruthy();
+    const heroes = screen.getByTestId('heroes-grid');
+    const monkeys = screen.getByTestId('monkeys-grid');
+    expect(heroes.compareDocumentPosition(monkeys) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(heroes.querySelectorAll('[data-entity-type="hero"]')).toHaveLength(18);
+    expect(monkeys.querySelectorAll('[data-entity-type="tower"]')).toHaveLength(27);
+    const dart = screen.getByTestId('entity-card-tower:dart-monkey');
+    expect(dart).toHaveTextContent('Dart Monkey');
+    expect(dart).toHaveTextContent('Primary');
+    expect(dart).toHaveTextContent('$200');
+    expect(dart).toHaveTextContent(/\d+ synergies/i);
+    expect(dart.querySelector('img')).toHaveAttribute('src', '/images/towers/dart-monkey.webp');
   });
 
   it('filters Heroes and Monkeys live with search and explicit input id/name attributes', () => {
@@ -94,25 +76,59 @@ describe('BTD6 Synergy Atlas Your Turn UI', () => {
     expect(screen.queryByTestId('entity-card-tower:wizard-monkey')).not.toBeInTheDocument();
   });
 
-  it('cycles category filters with previous/next arrow buttons and quick dots', () => {
+  it('retains the category, search, view and sort when returning to the catalog', () => {
     render(<App />);
-
-    const nextBtn = screen.getByRole('button', { name: 'Next category' });
-    const prevBtn = screen.getByRole('button', { name: 'Previous category' });
-
-    fireEvent.click(nextBtn);
+    fireEvent.click(screen.getByRole('button', { name: 'Heroes' }));
+    fireEvent.change(screen.getByRole('combobox'), { target: { value: 'cost' } });
+    fireEvent.click(screen.getByRole('button', { name: 'List view' }));
+    const prices = [
+      ...screen.getByTestId('heroes-grid').querySelectorAll('[data-testid^="entity-price-"]'),
+    ].map((el) => Number(el.textContent?.replace(/[^0-9]/g, '')));
+    expect(prices).toEqual([...prices].sort((a, b) => a - b));
+    fireEvent.change(screen.getByRole('textbox'), { target: { value: 'Adora' } });
+    fireEvent.click(screen.getByTestId('entity-card-hero:adora'));
+    fireEvent.click(screen.getByRole('button', { name: 'Synergy milestones only' }));
+    expect(screen.queryByTestId('hero-level-1')).not.toBeInTheDocument();
+    expect(screen.getByTestId('hero-level-7')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /All Towers/ }));
+    expect(screen.getByRole('textbox')).toHaveValue('Adora');
+    expect(screen.getByRole('combobox')).toHaveValue('cost');
+    expect(screen.getByRole('button', { name: 'List view' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
     expect(screen.getByRole('button', { name: 'Heroes' })).toHaveAttribute('aria-pressed', 'true');
-    expect(screen.queryByTestId('monkeys-section')).not.toBeInTheDocument();
+  });
 
-    fireEvent.click(prevBtn);
-    expect(screen.getByRole('button', { name: 'All' })).toHaveAttribute('aria-pressed', 'true');
-    expect(screen.getByTestId('heroes-section')).toBeInTheDocument();
-    expect(screen.getByTestId('monkeys-section')).toBeInTheDocument();
+  it('saves favorites across visits, removes entries, and recovers from empty filters', () => {
+    const page = render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: 'Add Adora to favorites' }));
+    page.unmount();
+    render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: 'Favorites' }));
+    expect(screen.getByTestId('heroes-grid').children).toHaveLength(1);
+    expect(screen.queryByTestId('monkeys-grid')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Remove Adora from favorites' }));
+    expect(screen.getByText('No favorites yet')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /Browse all/ }));
+    fireEvent.change(screen.getByRole('textbox'), { target: { value: 'zzzzzzzz' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Clear filters' }));
+    expect(screen.getByTestId('monkeys-grid').children).toHaveLength(27);
+  });
 
-    fireEvent.click(screen.getByRole('button', { name: 'Show Magic' }));
-    expect(screen.getByRole('button', { name: 'Magic' })).toHaveAttribute('aria-pressed', 'true');
-    expect(screen.getByTestId('entity-card-tower:wizard-monkey')).toBeInTheDocument();
-    expect(screen.queryByTestId('entity-card-tower:dart-monkey')).not.toBeInTheDocument();
+  it('filters graph partners and opens a direct synergy from the list', () => {
+    window.location.hash = '#/entity/hero%3Aadora';
+    render(<App />);
+    const map = within(screen.getByTestId('entity-synergy-map-section'));
+    const panel = within(map.getByTestId('hub-inspector-card'));
+    fireEvent.click(panel.getAllByRole('button')[0]);
+    expect(panel.getByText('Source')).toBeInTheDocument();
+    fireEvent.click(panel.getByRole('button', { name: 'Direct synergies' }));
+    fireEvent.click(map.getByRole('button', { name: /^Monkey Knowledge/ }));
+    expect(
+      map.getByTestId('synergy-graph-canvas').querySelector('[data-node-type="mk"]'),
+    ).toBeNull();
+    expect(map.getByRole('checkbox')).toBeDisabled();
   });
 
   it('opens Dart Monkey detail page with centered synergy map, all 15 upgrades, Paragon, and crosspaths', () => {
@@ -120,9 +136,7 @@ describe('BTD6 Synergy Atlas Your Turn UI', () => {
 
     fireEvent.click(screen.getByTestId('entity-card-tower:dart-monkey'));
 
-    expect(
-      screen.getByRole('heading', { level: 1, name: 'Dart Monkey' }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: 'Dart Monkey' })).toBeInTheDocument();
 
     // Centered synergy map includes Dart Monkey + MK + Towers
     const mapSection = screen.getByTestId('entity-synergy-map-section');
@@ -139,7 +153,10 @@ describe('BTD6 Synergy Atlas Your Turn UI', () => {
     expect(directToggle).toHaveAttribute('aria-expanded', 'false');
     fireEvent.click(directToggle);
     expect(directToggle).toHaveAttribute('aria-expanded', 'true');
-    expect(within(mapSection).getAllByText(/Super Monkey Fan Club|Sharp Shots|Come On Everybody!/i).length).toBeGreaterThan(0);
+    expect(
+      within(mapSection).getAllByText(/Super Monkey Fan Club|Sharp Shots|Come On Everybody!/i)
+        .length,
+    ).toBeGreaterThan(0);
 
     // All 3 paths x 5 tiers rendered
     expect(screen.getByTestId('upgrade-path-top').querySelectorAll('button').length).toBe(5);
@@ -153,9 +170,16 @@ describe('BTD6 Synergy Atlas Your Turn UI', () => {
     fireEvent.click(screen.getByTestId('tier5-build-5-2-0'));
     expect(screen.getByTestId('active-crosspath-code')).toHaveTextContent('5-2-0');
 
+    const total = screen.getByTestId('active-crosspath-total').textContent;
+    fireEvent.click(screen.getByRole('button', { name: 'Hard' }));
+    expect(screen.getByTestId('active-crosspath-total').textContent).not.toBe(total);
+
     // Expand all 63 valid crosspaths table
     fireEvent.click(screen.getByRole('button', { name: /All 63 Valid Crosspaths/i }));
     expect(screen.getByRole('columnheader', { name: /Crosspath/i })).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: '0-0-5' }));
+    expect(screen.getByTestId('active-crosspath-code')).toHaveTextContent('0-0-5');
 
     // Back button returns to catalog
     fireEvent.click(screen.getByRole('button', { name: /All Towers & Heroes/i }));
@@ -167,9 +191,7 @@ describe('BTD6 Synergy Atlas Your Turn UI', () => {
 
     fireEvent.click(screen.getByTestId('entity-card-hero:adora'));
 
-    expect(
-      screen.getByRole('heading', { level: 1, name: 'Adora' }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: 'Adora' })).toBeInTheDocument();
 
     const mapSection = screen.getByTestId('entity-synergy-map-section');
     expect(within(mapSection).getAllByText(/There Can Be Only One/i).length).toBeGreaterThan(0);

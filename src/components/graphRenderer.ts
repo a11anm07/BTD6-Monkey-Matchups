@@ -183,6 +183,7 @@ export type HitTestResult =
 
 export interface RenderFrameOptions {
   data: PreparedGraphData;
+  portraits?: ReadonlyMap<string, HTMLImageElement>;
   edgeCache: EdgeCache | null;
   transform: ViewportTransform;
   viewportWidth: number;
@@ -201,12 +202,8 @@ export const MAX_SCALE = 4.5;
 const DEG_TO_RAD = Math.PI / 180;
 const MAX_CACHE_DIM = 2400;
 const FONT_FAMILY =
-  '"DM Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+  'Nunito, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
 const GUIDE_FONT = `700 11px ${FONT_FAMILY}`;
-const NODE_FONT_NORMAL = `600 11.5px ${FONT_FAMILY}`;
-const NODE_FONT_ACTIVE = `700 11.5px ${FONT_FAMILY}`;
-const MK_FONT_NORMAL = `600 10px ${FONT_FAMILY}`;
-const MK_FONT_ACTIVE = `700 10px ${FONT_FAMILY}`;
 const DASH_GUIDE_CIRCLE: number[] = [6, 6];
 const DASH_GUIDE_ARC: number[] = [6, 5];
 const DASH_EMPTY: number[] = [];
@@ -683,7 +680,7 @@ function computeGraphLayout(
         angle: -Math.PI / 2,
         radius: 0,
         ring: 'center',
-        markerRadius: 17,
+        markerRadius: 29,
         ringIndex: 0,
       });
 
@@ -710,8 +707,8 @@ function computeGraphLayout(
       );
 
       const r1 = Math.max(210, Math.min(350, 150 + hop1.length * 10));
-      const stagger1 = hop1.length > 22 ? r1 + 52 : undefined;
-      placeOnFullRing(hop1, r1, -90, 'inner', 12, positions, stagger1);
+      const stagger1 = hop1.length > 36 ? r1 + 52 : undefined;
+      placeOnFullRing(hop1, r1, -90, 'inner', 18, positions, stagger1);
       if (hop1.length > 0) {
         guides.push({
           id: 'ego-hop-1',
@@ -1077,7 +1074,7 @@ export function prepareGraphData(
     const pos = layout.positions.get(node.id);
     if (!pos) continue;
 
-    const r = pos.markerRadius;
+    const r = node.nodeType === 'mk' ? Math.min(pos.markerRadius, 12) : pos.markerRadius;
     const isCenter = pos.ring === 'center';
     const cosA = Math.cos(pos.angle);
     const sinA = Math.sin(pos.angle);
@@ -1090,7 +1087,15 @@ export function prepareGraphData(
     let textBaseline: CanvasTextBaseline = 'top';
 
     if (!isCenter) {
-      if (nearPole) {
+      // Fan labels out near the top and bottom of crowded single-ring maps.
+      // Neighboring nodes at the poles otherwise have almost identical heights.
+      if (nearPole && filterState.focusNodeId && nodes.length > 16 && nodes.length <= 37) {
+        const pole = Math.abs(cosA) < 0.04;
+        textAlign = pole ? 'center' : cosA > 0 ? 'left' : 'right';
+        labelX = pole ? 0 : Math.sign(cosA) * labelOffset;
+        labelY = Math.sign(sinA) * (r + 10 + Math.max(0, 60 - 110 * Math.abs(cosA)));
+        textBaseline = 'middle';
+      } else if (nearPole) {
         if (Math.abs(cosA) < 0.04) {
           textAlign = 'center';
           labelX = 0;
@@ -1749,11 +1754,18 @@ export function renderGraphFrame(
       ctx.stroke();
     }
 
-    // Inner Core Dot
-    ctx.beginPath();
-    ctx.arc(n.x, n.y, n.isMk ? 3.2 : 4.2, 0, Math.PI * 2);
-    ctx.fillStyle = isNodeCardDark(n.node) ? '#f5dd90' : '#324376';
-    ctx.fill();
+    const portrait = opts.portraits?.get(n.id);
+    if (portrait) {
+      const factor = (n.r * 1.85) / Math.max(portrait.naturalWidth, portrait.naturalHeight);
+      const w = portrait.naturalWidth * factor;
+      const h = portrait.naturalHeight * factor;
+      ctx.drawImage(portrait, n.x - w / 2, n.y - h / 2, w, h);
+    } else {
+      ctx.beginPath();
+      ctx.arc(n.x, n.y, n.isMk ? 3.2 : 4.2, 0, Math.PI * 2);
+      ctx.fillStyle = isNodeCardDark(n.node) ? '#f5dd90' : '#324376';
+      ctx.fill();
+    }
 
     // Paragon Gold Crown Dot
     if (n.hasParagon) {
@@ -1799,22 +1811,18 @@ export function renderGraphFrame(
     ctx.globalAlpha = isHighlighted ? 1 : 0.18;
     ctx.textAlign = n.textAlign;
     ctx.textBaseline = n.textBaseline;
-    ctx.font = n.isMk
-      ? isSelected || isHovered
-        ? MK_FONT_ACTIVE
-        : MK_FONT_NORMAL
-      : isSelected || isHovered
-        ? NODE_FONT_ACTIVE
-        : NODE_FONT_NORMAL;
-
-    ctx.strokeText(n.node.name, n.labelX, n.labelY);
+    // Keep labels legible when fitting a large ring into a small viewport.
+    const size = Math.max(n.isMk ? 14 : 16, Math.min(24, 12 / scale));
+    ctx.font = `${isSelected || isHovered ? 950 : 800} ${size}px ${FONT_FAMILY}`;
+    const room = n.textAlign === 'center' ? 260 : 150;
+    ctx.strokeText(n.node.name, n.labelX, n.labelY, room);
     ctx.fillStyle =
       isSelected || isHovered
         ? '#1b2442'
         : n.isMk
           ? '#586ba4'
           : '#1b2442';
-    ctx.fillText(n.node.name, n.labelX, n.labelY);
+    ctx.fillText(n.node.name, n.labelX, n.labelY, room);
   }
 
   ctx.restore();
