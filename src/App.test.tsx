@@ -116,45 +116,69 @@ describe('BTD6 Synergy Atlas', () => {
     expect(screen.getByTestId('monkeys-grid').children).toHaveLength(27);
   });
 
-  it('filters graph partners and opens a direct synergy from the list', () => {
+  it('groups repeated connections by partner and opens individual synergy details', () => {
     window.location.hash = '#/entity/hero%3Aadora';
     render(<App />);
-    const map = within(screen.getByTestId('entity-synergy-map-section'));
-    const panel = within(map.getByTestId('hub-inspector-card'));
-    fireEvent.click(panel.getAllByRole('button')[0]);
+    const connections = within(screen.getByRole('region', { name: 'Synergy Links' }));
+    const partners = within(connections.getByTestId('synergy-partners'));
+    const panel = within(connections.getByTestId('hub-inspector-card'));
+    expect(partners.getByRole('button', { name: /Super Monkey.*Outgoing/ })).toBeInTheDocument();
+    const sub = partners.getByRole('button', { name: /Monkey Sub.*2 synergies.*Incoming/ });
+    fireEvent.click(sub);
+    expect(sub).toHaveAttribute('aria-pressed', 'true');
+    expect(panel.getByRole('heading', { name: 'Adora + Monkey Sub' })).toBeInTheDocument();
+    expect(panel.getByRole('button', { name: /Nautic Siege Core/ })).toBeInTheDocument();
+    fireEvent.click(panel.getByRole('button', { name: /Energizer/ }));
     expect(panel.getByText('Source')).toBeInTheDocument();
-    fireEvent.click(panel.getByRole('button', { name: 'Direct synergies' }));
-    fireEvent.click(map.getByRole('button', { name: /^Monkey Knowledge/ }));
+    expect(panel.getByText(/Monkey Sub → Adora/)).toBeInTheDocument();
+    fireEvent.click(panel.getByRole('button', { name: 'Back to connection' }));
+    expect(panel.getByRole('button', { name: /Energizer/ })).toBeInTheDocument();
+    fireEvent.click(panel.getByRole('button', { name: 'Back to partners' }));
+    expect(partners.getByRole('heading', { name: 'Connections for Adora' })).toHaveFocus();
+
+    const search = partners.getByRole('searchbox', { name: 'Find a partner or synergy' });
+    fireEvent.change(search, { target: { value: 'Energizer' } });
+    expect(partners.getAllByRole('button')).toEqual([sub]);
+    fireEvent.change(search, { target: { value: 'zzzz' } });
+    expect(partners.getByText('No partners match your search.')).toBeInTheDocument();
+    fireEvent.click(partners.getByRole('button', { name: 'Clear search' }));
+    expect(partners.getByRole('button', { name: /There Can Be Only One/ })).toBeInTheDocument();
+
+    fireEvent.click(connections.getByRole('button', { name: /^Monkey Knowledge/ }));
     expect(
-      map.getByTestId('synergy-graph-canvas').querySelector('[data-node-type="mk"]'),
+      connections.getByTestId('synergy-partners').querySelector('[data-node-type="mk"]'),
     ).toBeNull();
-    expect(map.getByRole('checkbox')).toBeDisabled();
+    expect(connections.getByRole('checkbox')).toBeDisabled();
   });
 
-  it('opens Dart Monkey detail page with centered synergy map, all 15 upgrades, Paragon, and crosspaths', () => {
+  it('opens Dart Monkey detail with same-tower synergies, all 15 upgrades, Paragon, and crosspaths', () => {
     render(<App />);
 
     fireEvent.click(screen.getByTestId('entity-card-tower:dart-monkey'));
 
     expect(screen.getByRole('heading', { level: 1, name: 'Dart Monkey' })).toBeInTheDocument();
 
-    // Centered synergy map includes Dart Monkey + MK + Towers
-    const mapSection = screen.getByTestId('entity-synergy-map-section');
-    expect(mapSection).toBeInTheDocument();
-    const graphCanvas = within(mapSection).getByTestId('synergy-graph-canvas');
-    expect(graphCanvas.querySelector('[data-node-id="tower:dart-monkey"]')).toBeTruthy();
-    expect(graphCanvas.querySelectorAll('[data-node-type="mk"]').length).toBeGreaterThan(0);
-    expect(graphCanvas.querySelectorAll('[data-node-type="tower"]').length).toBeGreaterThan(0);
+    const connectionsSection = screen.getByRole('region', { name: 'Synergy Links' });
+    connectionsSection.scrollIntoView = vi.fn();
+    fireEvent.click(screen.getByRole('button', { name: 'Synergy Links' }));
+    expect(connectionsSection).toHaveFocus();
+    const partners = within(connectionsSection).getByTestId('synergy-partners');
+    expect(partners.querySelectorAll('[data-node-type="mk"]').length).toBeGreaterThan(0);
+    expect(partners.querySelectorAll('[data-node-type="tower"]').length).toBeGreaterThan(1);
+    fireEvent.click(within(partners).getByRole('button', { name: /^Dart Monkey 1 synergy$/ }));
+    const details = within(connectionsSection).getByRole('complementary', { name: 'Synergy details' });
+    expect(within(details).getByRole('heading', { name: 'Same-tower synergies' })).toBeInTheDocument();
+    expect(within(details).getByRole('button', { name: /Plasma Monkey Fan Club Transformation/ })).toBeInTheDocument();
 
     // Expanding All Direct Synergies accordion reveals the full list
-    const directToggle = within(mapSection).getByRole('button', {
+    const directToggle = within(connectionsSection).getByRole('button', {
       name: /All Direct Synergies/i,
     });
     expect(directToggle).toHaveAttribute('aria-expanded', 'false');
     fireEvent.click(directToggle);
     expect(directToggle).toHaveAttribute('aria-expanded', 'true');
     expect(
-      within(mapSection).getAllByText(/Super Monkey Fan Club|Sharp Shots|Come On Everybody!/i)
+      within(connectionsSection).getAllByText(/Super Monkey Fan Club|Sharp Shots|Come On Everybody!/i)
         .length,
     ).toBeGreaterThan(0);
 
@@ -193,9 +217,9 @@ describe('BTD6 Synergy Atlas', () => {
 
     expect(screen.getByRole('heading', { level: 1, name: 'Adora' })).toBeInTheDocument();
 
-    const mapSection = screen.getByTestId('entity-synergy-map-section');
-    expect(within(mapSection).getAllByText(/There Can Be Only One/i).length).toBeGreaterThan(0);
-    expect(within(mapSection).getAllByText(/Super Monkey/i).length).toBeGreaterThan(0);
+    const connectionsSection = screen.getByRole('region', { name: 'Synergy Links' });
+    expect(within(connectionsSection).getAllByText(/There Can Be Only One/i).length).toBeGreaterThan(0);
+    expect(within(connectionsSection).getAllByText(/Super Monkey/i).length).toBeGreaterThan(0);
 
     // All 20 levels rendered
     const levelsSection = screen.getByTestId('hero-levels-section');
@@ -203,11 +227,11 @@ describe('BTD6 Synergy Atlas', () => {
       expect(within(levelsSection).getByTestId(`hero-level-${lvl}`)).toBeInTheDocument();
     }
 
-    // CHIMPS toggle hides MK nodes from the synergy map
+    // CHIMPS toggle hides Monkey Knowledge from Synergy Links
     const chimpsBtn = screen.getByRole('button', { name: /CHIMPS Mode/i });
     fireEvent.click(chimpsBtn);
     expect(chimpsBtn).toHaveAttribute('aria-pressed', 'true');
-    const graphCanvas = within(mapSection).getByTestId('synergy-graph-canvas');
-    expect(graphCanvas.querySelectorAll('[data-node-type="mk"]').length).toBe(0);
+    const partners = within(connectionsSection).getByTestId('synergy-partners');
+    expect(partners.querySelectorAll('[data-node-type="mk"]').length).toBe(0);
   });
 });

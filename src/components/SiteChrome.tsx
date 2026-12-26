@@ -74,8 +74,8 @@ export function SiteHeader({
           on this device.
         </p>
         <p>
-          Open a hero or monkey to see its synergy map. Select a partner or a connection to see how
-          the pair works. S, A, and B rank synergies from strongest to most situational.
+          Open a hero or monkey and select a partner in Synergy Links to see how the pair
+          works. S, A, and B rank synergies from strongest to most situational.
         </p>
         <p>
           <strong>CHIMPS Mode</strong> hides Monkey Knowledge and incompatible synergies. Catalog
