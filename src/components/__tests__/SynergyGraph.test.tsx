@@ -316,54 +316,89 @@ describe('graphRenderer pure geometry & hit-testing', () => {
     expect(elapsedMs).toBeLessThan(150);
   });
 
-  it('builds finite green/red BTD6 track chevrons on ego-hub edges by direction', () => {
+  it('builds continuous outward green track chevrons that darken toward the partner', () => {
     const hub = getEntityHubGraph('tower:alchemist');
     expect(hub).not.toBeNull();
     const prepared = prepareGraphData(hub!.nodes, hub!.edges, hub!.filterState);
 
     expect(prepared.chevronBuckets.length).toBeGreaterThan(0);
 
-    let sawIncomingGreen = false;
-    let sawOutgoingRed = false;
-    let sawMutualBoth = false;
+    const greenFills = ['#bbf7c0', '#90ee98', '#60e06a', '#34c942', '#1fa32e', '#137d20'];
+    for (const bucket of prepared.chevronBuckets) {
+      expect(bucket.color).toBe(greenFills[bucket.step]);
+    }
 
     for (const e of prepared.edges) {
       if (e.edge.sourceId === e.edge.targetId) continue;
-      expect(e.chevrons.length).toBeGreaterThan(0);
+      expect(e.chevrons.length).toBeGreaterThanOrEqual(6);
 
-      let hasGreen = false;
-      let hasRed = false;
-      for (const ch of e.chevrons) {
+      for (let i = 0; i < e.chevrons.length; i += 1) {
+        const ch = e.chevrons[i];
         expect(Number.isFinite(ch.x)).toBe(true);
         expect(Number.isFinite(ch.y)).toBe(true);
         expect(Number.isFinite(ch.ux)).toBe(true);
         expect(Number.isFinite(ch.uy)).toBe(true);
         expect(Number.isFinite(ch.size)).toBe(true);
         expect(ch.size).toBeGreaterThan(0);
-        if (ch.tone === 'green') hasGreen = true;
-        if (ch.tone === 'red') hasRed = true;
+
+        // All arrows point radially outward from center (0, 0)
+        expect(ch.x * ch.ux + ch.y * ch.uy).toBeGreaterThan(0);
+
+        // Pale near center (0) -> darker outward (5)
+        if (i > 0) {
+          const prev = e.chevrons[i - 1];
+          expect(prev.step).toBeLessThanOrEqual(ch.step);
+
+          // Continuous spacing with no gaps between arrow sets
+          const dist = Math.hypot(ch.x - prev.x, ch.y - prev.y);
+          expect(dist).toBeGreaterThanOrEqual(ch.size * 0.85);
+          expect(dist).toBeLessThanOrEqual(ch.size * 1.4);
+        }
       }
 
-      if (e.edge.direction === 'source-buffs-target') {
-        if (e.edge.targetId === 'tower:alchemist') {
-          expect(hasGreen).toBe(true);
-          expect(hasRed).toBe(false);
-          sawIncomingGreen = true;
-        } else if (e.edge.sourceId === 'tower:alchemist') {
-          expect(hasRed).toBe(true);
-          expect(hasGreen).toBe(false);
-          sawOutgoingRed = true;
-        }
-      } else {
-        expect(hasGreen).toBe(true);
-        expect(hasRed).toBe(true);
-        sawMutualBoth = true;
+      expect(e.chevrons[0].step).toBe(0);
+      expect(e.chevrons[e.chevrons.length - 1].step).toBe(5);
+    }
+  });
+
+  it('keeps repeated synergies in separate selectable tracks, including reversed pairs', () => {
+    const sourceId = 'tower:monkey-buccaneer';
+    const targetId = 'tower:monkey-sub';
+    const hub = getEntityHubGraph(sourceId)!;
+    const nodes = hub.nodes.filter(({ id }) => id === sourceId || id === targetId);
+    const edges = hub.edges.filter(
+      (edge) =>
+        (edge.sourceId === sourceId && edge.targetId === targetId) ||
+        (edge.sourceId === targetId && edge.targetId === sourceId),
+    );
+    expect(edges.filter((edge) => edge.sourceId === sourceId)).toHaveLength(2);
+    expect(edges.filter((edge) => edge.sourceId === targetId)).toHaveLength(2);
+
+    const prepared = prepareGraphData(nodes, edges, hub.filterState);
+    const transform = { x: 0, y: 0, scale: 1 };
+    const midpoints = prepared.edges.map((edge) => {
+      expect(edge.chevrons.length).toBeGreaterThan(1);
+      const x = (edge.srcX + 2 * edge.cx + edge.tgtX) / 4;
+      const y = (edge.srcY + 2 * edge.cy + edge.tgtY) / 4;
+      expect(hitTestGraph(prepared, transform, x, y)).toEqual({ type: 'edge', id: edge.id });
+
+      for (const chevron of edge.chevrons) {
+        expect(hitTestGraph(prepared, transform, chevron.x, chevron.y)).toEqual({
+          type: 'edge',
+          id: edge.id,
+        });
+      }
+
+      return { x, y };
+    });
+
+    const minTrackSpacing = 20;
+    for (const [index, midpoint] of midpoints.entries()) {
+      for (const other of midpoints.slice(index + 1)) {
+        expect(Math.hypot(midpoint.x - other.x, midpoint.y - other.y))
+          .toBeGreaterThanOrEqual(minTrackSpacing);
       }
     }
-
-    expect(sawIncomingGreen).toBe(true);
-    expect(sawOutgoingRed).toBe(true);
-    expect(sawMutualBoth).toBe(true);
   });
 });
 

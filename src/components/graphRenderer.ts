@@ -97,11 +97,12 @@ export interface EdgeArrow {
   rightY: number;
 }
 
-export type TrackArrowTone = 'green' | 'red';
+export type ChevronStep = 0 | 1 | 2 | 3 | 4 | 5;
+
+const CHEVRON_STEP_COUNT = 6;
 
 export interface TrackChevron {
-  tone: TrackArrowTone;
-  step: 0 | 1 | 2 | 3;
+  step: ChevronStep;
   x: number;
   y: number;
   ux: number;
@@ -111,8 +112,7 @@ export interface TrackChevron {
 
 export interface ChevronBucket {
   key: string;
-  tone: TrackArrowTone;
-  step: 0 | 1 | 2 | 3;
+  step: ChevronStep;
   classWide: boolean;
   color: string;
   strokeColor: string;
@@ -208,23 +208,14 @@ const DASH_GUIDE_CIRCLE: number[] = [6, 6];
 const DASH_GUIDE_ARC: number[] = [6, 5];
 const DASH_EMPTY: number[] = [];
 
-const TRACK_CHEVRON_PALETTE: Record<
-  TrackArrowTone,
-  readonly { fill: string; stroke: string; alpha: number }[]
-> = {
-  green: [
-    { fill: '#3ce846', stroke: '#16451a', alpha: 0.96 },
-    { fill: '#4ee857', stroke: '#1d5422', alpha: 0.8 },
-    { fill: '#67eb6f', stroke: '#2a662f', alpha: 0.6 },
-    { fill: '#89f090', stroke: '#3c7a40', alpha: 0.4 },
-  ],
-  red: [
-    { fill: '#e33b24', stroke: '#40120b', alpha: 0.96 },
-    { fill: '#eb6330', stroke: '#521e10', alpha: 0.88 },
-    { fill: '#f0873b', stroke: '#663115', alpha: 0.78 },
-    { fill: '#eab056', stroke: '#784c1e', alpha: 0.64 },
-  ],
-};
+const TRACK_CHEVRON_PALETTE = [
+  { fill: '#bbf7c0', stroke: '#64a86a', alpha: 0.62 },
+  { fill: '#90ee98', stroke: '#499150', alpha: 0.72 },
+  { fill: '#60e06a', stroke: '#2f7836', alpha: 0.82 },
+  { fill: '#34c942', stroke: '#1e5c24', alpha: 0.9 },
+  { fill: '#1fa32e', stroke: '#124218', alpha: 0.96 },
+  { fill: '#137d20', stroke: '#0a2b0e', alpha: 1.0 },
+] as const;
 
 function traceBtdChevron(
   target: CanvasRenderingContext2D | Path2D,
@@ -295,7 +286,7 @@ function buildEdgeChevrons(
   tgt: PositionedNode,
   cx: number,
   cy: number,
-  focusNodeId: string | null,
+  reverse: boolean,
   isDense: boolean,
   densityFactor: number,
 ): TrackChevron[] {
@@ -320,15 +311,15 @@ function buildEdgeChevrons(
   }
 
   const totalLen = cumLen[samples];
-  const srcPad = src.ring === 'center' ? src.markerRadius + 28 : src.markerRadius + 13;
-  const tgtPad = tgt.ring === 'center' ? tgt.markerRadius + 28 : tgt.markerRadius + 13;
+  const srcPad = src.ring === 'center' ? src.markerRadius + 22 : src.markerRadius + 12;
+  const tgtPad = tgt.ring === 'center' ? tgt.markerRadius + 22 : tgt.markerRadius + 12;
   const startDist = Math.min(totalLen * 0.4, srcPad);
   const endDist = Math.max(startDist, totalLen - tgtPad);
   const usableLen = endDist - startDist;
   if (usableLen < 12) return [];
 
   const strengthSize =
-    edge.strength === 'S' ? 16 : edge.strength === 'A' ? 14 : 12.5;
+    edge.strength === 'S' ? 12.6 : edge.strength === 'A' ? 11.88 : 11.16;
   const size =
     strengthSize *
     (edge.isClassWideMk ? 0.85 : 1) *
@@ -336,7 +327,6 @@ function buildEdgeChevrons(
 
   const sampleAtDist = (
     dist: number,
-    reverse: boolean,
   ): { x: number; y: number; ux: number; uy: number } => {
     const clamped = Math.max(0, Math.min(totalLen, dist));
     let seg = 0;
@@ -356,91 +346,29 @@ function buildEdgeChevrons(
     return { x, y, ux: (dx / len) * sign, uy: (dy / len) * sign };
   };
 
+  const fromDist = reverse ? endDist : startDist;
+  const toDist = reverse ? startDist : endDist;
+  const count = isDense
+    ? Math.max(3, Math.min(6, Math.round(usableLen / (size * 1.65)) + 1))
+    : Math.max(2, Math.round(usableLen / (size * 1.15)) + 1);
+
   const out: TrackChevron[] = [];
-  const placeTrain = (
-    fromDist: number,
-    toDist: number,
-    tone: TrackArrowTone,
-    reverse: boolean,
-    maxCount: number,
-    stepOffset = 0,
-  ) => {
-    const span = Math.abs(toDist - fromDist);
-    if (span < 6) return;
-    const count = Math.max(1, Math.min(maxCount, Math.floor(span / (size * 0.68)) + 1));
-    const stepDist =
-      count === 1 ? 0 : Math.min(size * 1.0, span / (count - 1));
-    const trainSpan = stepDist * (count - 1);
-    const mid = (fromDist + toDist) / 2;
-    const dir = toDist >= fromDist ? 1 : -1;
-    const leadDist = mid + dir * (trainSpan / 2);
-
-    for (let k = 0; k < count; k += 1) {
-      const dist = leadDist - dir * k * stepDist;
-      const pt = sampleAtDist(dist, reverse);
-      const step = Math.min(3, k + stepOffset) as 0 | 1 | 2 | 3;
-      out.push({
-        tone,
-        step,
-        x: pt.x,
-        y: pt.y,
-        ux: pt.ux,
-        uy: pt.uy,
-        size,
-      });
-    }
-  };
-
-  if (edge.direction === 'source-buffs-target') {
-    const tone: TrackArrowTone = focusNodeId
-      ? edge.targetId === focusNodeId
-        ? 'green'
-        : edge.sourceId === focusNodeId
-          ? 'red'
-          : edge.kind === 'debuff'
-            ? 'red'
-            : 'green'
-      : edge.kind === 'debuff'
-        ? 'red'
-        : 'green';
-
-    if (isDense) {
-      placeTrain(startDist, endDist, tone, false, 3, 0);
-      return out;
-    }
-
-    const trainCount = usableLen < 135 ? 1 : usableLen < 255 ? 2 : 3;
-    if (trainCount === 1) {
-      const count = usableLen < 32 ? 2 : usableLen < 52 ? 3 : 4;
-      placeTrain(startDist, endDist, tone, false, count, 0);
-    } else {
-      const segment = usableLen / trainCount;
-      for (let tIdx = 0; tIdx < trainCount; tIdx += 1) {
-        const a = startDist + tIdx * segment + 4;
-        const b = startDist + (tIdx + 1) * segment - 4;
-        placeTrain(a, b, tone, false, 4, 0);
-      }
-    }
-    return out;
-  }
-
-  // Mutual ('bidirectional') or 'combo': split at midpoint into green (to center) + red (away)
-  const midDist = (startDist + endDist) / 2;
-  const gap = Math.min(4, usableLen * 0.06);
-  const centerIsSrc = focusNodeId !== null && edge.sourceId === focusNodeId;
-  const countPerHalf =
-    isDense || usableLen < 90 ? 2 : usableLen < 160 ? 3 : 4;
-
-  if (centerIsSrc) {
-    // Green flows mid -> start (toward center source)
-    placeTrain(midDist - gap, startDist, 'green', true, countPerHalf, 0);
-    // Red flows mid -> end (away from center toward partner)
-    placeTrain(midDist + gap, endDist, 'red', false, countPerHalf, 0);
-  } else {
-    // Green flows mid -> end (toward center target, or default target)
-    placeTrain(midDist + gap, endDist, 'green', false, countPerHalf, 0);
-    // Red flows mid -> start (away from center toward source partner)
-    placeTrain(midDist - gap, startDist, 'red', true, countPerHalf, 0);
+  for (let i = 0; i < count; i += 1) {
+    const frac = count === 1 ? 1 : i / (count - 1);
+    const dist = fromDist + (toDist - fromDist) * frac;
+    const pt = sampleAtDist(dist);
+    const step = Math.min(
+      CHEVRON_STEP_COUNT - 1,
+      Math.floor(frac * CHEVRON_STEP_COUNT),
+    ) as ChevronStep;
+    out.push({
+      step,
+      x: pt.x,
+      y: pt.y,
+      ux: pt.ux,
+      uy: pt.uy,
+      size,
+    });
   }
 
   return out;
@@ -889,32 +817,39 @@ function computeGraphLayout(
   return finalizeBounds(positions, guides);
 }
 
-function getEdgeControlPoint(
+// Leave room for the widest chevrons, including the hover outline.
+const PAIRED_TRACK_SPACING = 21;
+
+function getEdgeTrack(
   src: PositionedNode,
   tgt: PositionedNode,
   edgeIndexInPair: number,
   pairTotal: number,
-): { cx: number; cy: number } {
+): { src: PositionedNode; tgt: PositionedNode; cx: number; cy: number } {
   const dx = tgt.x - src.x;
   const dy = tgt.y - src.y;
   const dist = Math.hypot(dx, dy) || 1;
   const mx = (src.x + tgt.x) / 2;
   const my = (src.y + tgt.y) / 2;
 
-  const nx = -dy / dist;
-  const ny = dx / dist;
-
-  let bend = 0;
   if (pairTotal > 1) {
-    const offsetIndex = edgeIndexInPair - (pairTotal - 1) / 2;
-    bend = offsetIndex * Math.min(48, Math.max(22, dist * 0.12));
-  } else if (src.ring === tgt.ring && src.ring !== 'center') {
-    return { cx: mx * 0.72, cy: my * 0.72 };
-  } else {
-    bend = Math.min(34, dist * 0.08);
+    // Keep the same side of the pair when an edge is stored in reverse order.
+    const orientation = src.node.id < tgt.node.id ? 1 : -1;
+    const offset = (edgeIndexInPair - (pairTotal - 1) / 2) * PAIRED_TRACK_SPACING;
+    const x = -dy / dist * offset * orientation;
+    const y = dx / dist * offset * orientation;
+    return {
+      src: { ...src, x: src.x + x, y: src.y + y },
+      tgt: { ...tgt, x: tgt.x + x, y: tgt.y + y },
+      cx: mx + x,
+      cy: my + y,
+    };
   }
-
-  return { cx: mx + nx * bend, cy: my + ny * bend };
+  if (src.ring === tgt.ring && src.ring !== 'center') {
+    return { src, tgt, cx: mx * 0.72, cy: my * 0.72 };
+  }
+  const bend = Math.min(34, dist * 0.08);
+  return { src, tgt, cx: mx - dy / dist * bend, cy: my + dx / dist * bend };
 }
 
 function computeEdgeArrow(
@@ -1148,10 +1083,11 @@ export function prepareGraphData(
   const chevronBucketMap = new Map<string, ChevronBucket>();
   const hasPath2D = typeof Path2D !== 'undefined';
 
+  const focusNodeId = filterState.focusNodeId;
   for (const edge of edges) {
-    const src = layout.positions.get(edge.sourceId);
-    const tgt = layout.positions.get(edge.targetId);
-    if (!src || !tgt) continue;
+    const sourceNode = layout.positions.get(edge.sourceId);
+    const targetNode = layout.positions.get(edge.targetId);
+    if (!sourceNode || !targetNode) continue;
 
     const pk =
       edge.sourceId < edge.targetId
@@ -1161,7 +1097,11 @@ export function prepareGraphData(
     seenPerPair.set(pk, idx + 1);
     const total = pairCounts.get(pk) ?? 1;
 
-    const { cx, cy } = getEdgeControlPoint(src, tgt, idx, total);
+    const { src, tgt, cx, cy } = getEdgeTrack(sourceNode, targetNode, idx, total);
+    const reverse =
+      focusNodeId === edge.targetId ||
+      (focusNodeId !== edge.sourceId &&
+        Math.hypot(sourceNode.x, sourceNode.y) > Math.hypot(targetNode.x, targetNode.y));
     const color = SYNERGY_KIND_META[edge.kind].hex;
     const strengthMeta = SYNERGY_STRENGTH_META[edge.strength];
     const dashed = Boolean(edge.isClassWideMk);
@@ -1175,7 +1115,7 @@ export function prepareGraphData(
       tgt,
       cx,
       cy,
-      filterState.focusNodeId,
+      reverse,
       isDense,
       densityFactor,
     );
@@ -1242,13 +1182,12 @@ export function prepareGraphData(
 
     for (let cIdx = 0; cIdx < chevrons.length; cIdx += 1) {
       const ch = chevrons[cIdx];
-      const cKey = `${ch.tone}|${ch.step}|${dashed ? 1 : 0}`;
+      const cKey = `${ch.step}|${dashed ? 1 : 0}`;
       let cBucket = chevronBucketMap.get(cKey);
       if (!cBucket) {
-        const pal = TRACK_CHEVRON_PALETTE[ch.tone][ch.step];
+        const pal = TRACK_CHEVRON_PALETTE[ch.step];
         cBucket = {
           key: cKey,
-          tone: ch.tone,
           step: ch.step,
           classWide: dashed,
           color: pal.fill,
@@ -1266,11 +1205,10 @@ export function prepareGraphData(
     }
   }
 
-  // Draw class-wide first, then trailing soft steps (3 -> 2 -> 1 -> 0) so vivid leading tips sit cleanly on top
+  // Draw class-wide first, then pale (0) -> dark (5) so darker outer arrows sit cleanly on top
   const chevronBuckets = Array.from(chevronBucketMap.values()).sort((a, b) => {
     if (a.classWide !== b.classWide) return a.classWide ? -1 : 1;
-    if (a.step !== b.step) return b.step - a.step;
-    return a.tone.localeCompare(b.tone);
+    return a.step - b.step;
   });
 
   return {
@@ -1574,7 +1512,10 @@ export function renderGraphFrame(
     );
   } else {
     const isDenseFallback = data.edges.length > 260;
-    const groups: TrackChevron[][] = [[], [], [], [], [], [], [], []];
+    const groups: TrackChevron[][] = Array.from(
+      { length: CHEVRON_STEP_COUNT },
+      () => [],
+    );
     for (let i = 0; i < data.edges.length; i += 1) {
       const e = data.edges[i];
       if (
@@ -1588,39 +1529,35 @@ export function renderGraphFrame(
       const chs = e.chevrons;
       for (let j = 0; j < chs.length; j += 1) {
         const ch = chs[j];
-        const gIdx = (ch.tone === 'green' ? 0 : 4) + ch.step;
-        groups[gIdx].push(ch);
+        groups[ch.step].push(ch);
       }
     }
     ctx.lineWidth = isDenseFallback ? 1.2 : 1.6;
     ctx.setLineDash(DASH_EMPTY);
-    for (let step = 3; step >= 0; step -= 1) {
-      for (let tIdx = 0; tIdx < 2; tIdx += 1) {
-        const list = groups[tIdx * 4 + step];
-        if (list.length === 0) continue;
-        const tone: TrackArrowTone = tIdx === 0 ? 'green' : 'red';
-        const pal = TRACK_CHEVRON_PALETTE[tone][step];
-        ctx.beginPath();
-        for (let k = 0; k < list.length; k += 1) {
-          const ch = list[k];
-          traceBtdChevron(
-            ctx,
-            ch.x,
-            ch.y,
-            ch.ux,
-            ch.uy,
-            ch.size,
-            isDenseFallback,
-          );
-        }
-        ctx.fillStyle = pal.fill;
-        ctx.strokeStyle = pal.stroke;
-        ctx.globalAlpha = hasHighlight
-          ? 0.08
-          : pal.alpha * data.densityFactor;
-        ctx.fill();
-        ctx.stroke();
+    for (let step = 0; step < CHEVRON_STEP_COUNT; step += 1) {
+      const list = groups[step];
+      if (list.length === 0) continue;
+      const pal = TRACK_CHEVRON_PALETTE[step];
+      ctx.beginPath();
+      for (let k = 0; k < list.length; k += 1) {
+        const ch = list[k];
+        traceBtdChevron(
+          ctx,
+          ch.x,
+          ch.y,
+          ch.ux,
+          ch.uy,
+          ch.size,
+          isDenseFallback,
+        );
       }
+      ctx.fillStyle = pal.fill;
+      ctx.strokeStyle = pal.stroke;
+      ctx.globalAlpha = hasHighlight
+        ? 0.08
+        : pal.alpha * data.densityFactor;
+      ctx.fill();
+      ctx.stroke();
     }
   }
 
@@ -1644,33 +1581,33 @@ export function renderGraphFrame(
       if (e) emphasized.set(e.id, e);
     }
 
-    const emphGroups: TrackChevron[][] = [[], [], [], [], [], [], [], []];
+    const emphGroups: TrackChevron[][] = Array.from(
+      { length: CHEVRON_STEP_COUNT },
+      () => [],
+    );
     for (const e of emphasized.values()) {
       for (let i = 0; i < e.chevrons.length; i += 1) {
         const ch = e.chevrons[i];
-        emphGroups[(ch.tone === 'green' ? 0 : 4) + ch.step].push(ch);
+        emphGroups[ch.step].push(ch);
       }
     }
 
     ctx.setLineDash(DASH_EMPTY);
     ctx.lineWidth = 2.1;
-    for (let step = 3; step >= 0; step -= 1) {
-      for (let tIdx = 0; tIdx < 2; tIdx += 1) {
-        const list = emphGroups[tIdx * 4 + step];
-        if (list.length === 0) continue;
-        const tone: TrackArrowTone = tIdx === 0 ? 'green' : 'red';
-        const pal = TRACK_CHEVRON_PALETTE[tone][step];
-        ctx.beginPath();
-        for (let k = 0; k < list.length; k += 1) {
-          const ch = list[k];
-          traceBtdChevron(ctx, ch.x, ch.y, ch.ux, ch.uy, ch.size * 1.22, false);
-        }
-        ctx.fillStyle = pal.fill;
-        ctx.strokeStyle = pal.stroke;
-        ctx.globalAlpha = Math.min(1, pal.alpha + 0.12);
-        ctx.fill();
-        ctx.stroke();
+    for (let step = 0; step < CHEVRON_STEP_COUNT; step += 1) {
+      const list = emphGroups[step];
+      if (list.length === 0) continue;
+      const pal = TRACK_CHEVRON_PALETTE[step];
+      ctx.beginPath();
+      for (let k = 0; k < list.length; k += 1) {
+        const ch = list[k];
+        traceBtdChevron(ctx, ch.x, ch.y, ch.ux, ch.uy, ch.size * 1.22, false);
       }
+      ctx.fillStyle = pal.fill;
+      ctx.strokeStyle = pal.stroke;
+      ctx.globalAlpha = Math.min(1, pal.alpha + 0.12);
+      ctx.fill();
+      ctx.stroke();
     }
   }
 
