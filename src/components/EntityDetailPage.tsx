@@ -2,7 +2,7 @@ import { ArrowLeft, Check, ExternalLink, Layers, Minus, Network } from 'lucide-r
 import { COVERAGE_KEYS } from '../data';
 import type { HeroNode, TowerNode } from '../data/types';
 import { EntityPortrait } from './EntityPortrait';
-import { EntitySynergyMap } from './EntitySynergyMap';
+import { EntitySynergyLinks } from './EntitySynergyLinks';
 import { HeroLevelsSection } from './HeroLevelsSection';
 import { FavoriteButton } from './TowerCard';
 import { TowerUpgradesSection } from './TowerUpgradesSection';
@@ -13,7 +13,6 @@ interface EntityDetailPageProps {
   chimpsMode: boolean;
   favorite: boolean;
   onFavorite: () => void;
-  onToggleChimps: () => void;
   onBack: () => void;
   onNavigateEntity: (entityId: string) => void;
 }
@@ -23,7 +22,6 @@ export function EntityDetailPage({
   chimpsMode,
   favorite,
   onFavorite,
-  onToggleChimps,
   onBack,
   onNavigateEntity,
 }: EntityDetailPageProps) {
@@ -84,19 +82,18 @@ export function EntityDetailPage({
         </div>
       </section>
       <nav className="row jumps" aria-label="On this page">
-        <button className="link" onClick={() => jumpTo('map')}>
+        <button className="link" onClick={() => jumpTo('synergy-links')}>
           <Network size={17} />
-          Synergy map
+          Synergy Links
         </button>
         <button className="link" onClick={() => jumpTo('progression')}>
           <Layers size={17} />
           {hero ? 'Hero levels' : 'Upgrades & crosspaths'}
         </button>
       </nav>
-      <EntitySynergyMap
+      <EntitySynergyLinks
         entity={entity}
         chimpsMode={chimpsMode}
-        onToggleChimps={onToggleChimps}
         onNavigateEntity={onNavigateEntity}
       />
       {hero ? <HeroLevelsSection hero={entity} /> : <TowerUpgradesSection tower={entity} />}

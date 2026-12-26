@@ -90,7 +90,6 @@ export default function App() {
           key={entity.id}
           entity={entity}
           chimpsMode={chimpsMode}
-          onToggleChimps={toggleChimps}
           onBack={browse}
           onNavigateEntity={openEntity}
           favorite={favorites.includes(entity.id)}
