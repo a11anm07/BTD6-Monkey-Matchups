@@ -1,8 +1,8 @@
-import { useMemo, useState } from 'react';
+import { memo, useMemo, useState } from 'react';
 import { Sparkles } from 'lucide-react';
 import type { HeroNode } from '../data/types';
 
-export function HeroLevelsSection({ hero }: { hero: HeroNode }) {
+export const HeroLevelsSection = memo(function HeroLevelsSection({ hero }: { hero: HeroNode }) {
   const [highlightsOnly, setHighlightsOnly] = useState(false);
 
   const highlightsByLevel = useMemo(() => {
@@ -65,4 +65,4 @@ export function HeroLevelsSection({ hero }: { hero: HeroNode }) {
       )}
     </section>
   );
-}
+});

@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { memo, useMemo, useState } from 'react';
 import { Crown, ListTree, ChevronDown } from 'lucide-react';
 import type { TowerNode } from '../data/types';
 import {
@@ -10,6 +10,7 @@ import {
   getTier5Crosspaths,
   getUpgradeCostForDifficulty,
   roundBtd6Cost,
+  type CrosspathSummary,
   type CrosspathTuple,
   type DifficultyKey,
   type UpgradePathKey,
@@ -33,7 +34,7 @@ interface TowerUpgradesSectionProps {
   tower: TowerNode;
 }
 
-export function TowerUpgradesSection({ tower }: TowerUpgradesSectionProps) {
+export const TowerUpgradesSection = memo(function TowerUpgradesSection({ tower }: TowerUpgradesSectionProps) {
   const [difficulty, setDifficulty] = useState<DifficultyKey>('medium');
   const [crosspath, setCrosspath] = useState<CrosspathTuple>([0, 0, 0]);
   const [allTableOpen, setAllTableOpen] = useState(false);
@@ -75,19 +76,6 @@ export function TowerUpgradesSection({ tower }: TowerUpgradesSectionProps) {
   const handleSelectTier = (pathIndex: 0 | 1 | 2, tier: number) => {
     setCrosspath((prev) => applyCrosspathStep(prev, pathIndex, tier));
   };
-
-  function buildName(build: typeof activeSummary) {
-    const primary = build.primaryPath;
-    if (!primary) return tower.name;
-    const pIdx = primary === 'top' ? 0 : primary === 'middle' ? 1 : 2;
-    const pName = tower.upgrades[primary][build.tuple[pIdx] - 1]?.name;
-    const secondary = build.secondaryPath;
-    if (!secondary) return pName || tower.name;
-    const sIdx = secondary === 'top' ? 0 : secondary === 'middle' ? 1 : 2;
-    const sName = tower.upgrades[secondary][build.tuple[sIdx] - 1]?.name;
-    if (pName && sName) return `${pName} + ${sName}`;
-    return pName || sName || tower.name;
-  }
 
   return (
     <section
@@ -235,7 +223,7 @@ export function TowerUpgradesSection({ tower }: TowerUpgradesSectionProps) {
                     <b className="code">{build.code}</b>
                     <b className="cash">{formatCash(build.totalCost)}</b>
                   </span>
-                  {buildName(build)}
+                  {buildName(tower, build)}
                 </button>
               ))}
             </div>
@@ -284,19 +272,13 @@ export function TowerUpgradesSection({ tower }: TowerUpgradesSectionProps) {
                 </thead>
                 <tbody>
                   {visibleCrosspaths.map((build) => (
-                    <tr
+                    <CrosspathRow
                       key={build.code}
-                      data-active={build.code === activeSummary.code}
-                      onClick={() => setCrosspath(build.tuple)}
-                    >
-                      <td>
-                        <button className="code" aria-pressed={build.code === activeSummary.code}>
-                          {build.code}
-                        </button>
-                      </td>
-                      <td>{buildName(build)}</td>
-                      <td>{formatCash(build.totalCost)}</td>
-                    </tr>
+                      build={build}
+                      active={build.code === activeSummary.code}
+                      tower={tower}
+                      setCrosspath={setCrosspath}
+                    />
                   ))}
                 </tbody>
               </table>
@@ -306,4 +288,41 @@ export function TowerUpgradesSection({ tower }: TowerUpgradesSectionProps) {
       )}
     </section>
   );
+});
+
+function buildName(tower: TowerNode, build: CrosspathSummary) {
+  const primary = build.primaryPath;
+  if (!primary) return tower.name;
+  const pIdx = primary === 'top' ? 0 : primary === 'middle' ? 1 : 2;
+  const pName = tower.upgrades[primary][build.tuple[pIdx] - 1]?.name;
+  const secondary = build.secondaryPath;
+  if (!secondary) return pName || tower.name;
+  const sIdx = secondary === 'top' ? 0 : secondary === 'middle' ? 1 : 2;
+  const sName = tower.upgrades[secondary][build.tuple[sIdx] - 1]?.name;
+  if (pName && sName) return `${pName} + ${sName}`;
+  return pName || sName || tower.name;
 }
+
+const CrosspathRow = memo(function CrosspathRow({
+  build, active, tower, setCrosspath,
+}: {
+  build: CrosspathSummary;
+  active: boolean;
+  tower: TowerNode;
+  setCrosspath: (tuple: CrosspathTuple) => void;
+}) {
+  return (
+    <tr
+      data-active={active}
+      onClick={() => setCrosspath(build.tuple)}
+    >
+      <td>
+        <button className="code" aria-pressed={active}>
+          {build.code}
+        </button>
+      </td>
+      <td>{buildName(tower, build)}</td>
+      <td>{formatCash(build.totalCost)}</td>
+    </tr>
+  );
+});

@@ -1,3 +1,4 @@
+import { detailChunks } from './scripts/detail-chunks';
 import { defineConfig } from 'vitest/config';
 import type { Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
@@ -44,12 +45,14 @@ function lucideDirectImports(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [lucideDirectImports(), react(), tailwindcss()],
+  plugins: [detailChunks(), lucideDirectImports(), react(), tailwindcss()],
+  // The direct icon modules are already ESM. Optimizing each on discovery
+  // forces a dev-page reload when the lazy detail view first mounts.
+  optimizeDeps: { exclude: ['lucide-react'] },
   build: {
     rollupOptions: {
       output: {
         manualChunks(id) {
-          if (id.includes('src/data/generated.json')) return 'dataset';
           if (id.includes('node_modules/react') || id.includes('node_modules/react-dom')) {
             return 'react-vendor';
           }

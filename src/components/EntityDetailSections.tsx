@@ -1,5 +1,6 @@
 import { Layers, Network } from 'lucide-react';
-import { getNodeById } from '../data';
+import { memo } from 'react';
+import type { EntityDetails } from '../data/details';
 import { EntitySynergyLinks } from './EntitySynergyLinks';
 import { HeroLevelsSection } from './HeroLevelsSection';
 import { TowerUpgradesSection } from './TowerUpgradesSection';
@@ -10,17 +11,16 @@ function jumpTo(id: string) {
   section?.scrollIntoView();
 }
 
-export function EntityDetailSections({
-  entityId,
+export const EntityDetailSections = memo(function EntityDetailSections({
+  details,
   chimpsMode,
   onNavigateEntity,
 }: {
-  entityId: string;
+  details: EntityDetails;
   chimpsMode: boolean;
   onNavigateEntity: (entityId: string) => void;
 }) {
-  const entity = getNodeById(entityId);
-  if (!entity || entity.nodeType === 'mk') return <p role="status">Synergies and progression are unavailable.</p>;
+  const { entity } = details;
   const hero = entity.nodeType === 'hero';
 
   return (
@@ -35,8 +35,8 @@ export function EntityDetailSections({
           {hero ? 'Hero levels' : 'Upgrades & crosspaths'}
         </button>
       </nav>
-      <EntitySynergyLinks entity={entity} chimpsMode={chimpsMode} onNavigateEntity={onNavigateEntity} />
+      <EntitySynergyLinks details={details} chimpsMode={chimpsMode} onNavigateEntity={onNavigateEntity} />
       {hero ? <HeroLevelsSection hero={entity} /> : <TowerUpgradesSection tower={entity} />}
     </>
   );
-}
+});

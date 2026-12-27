@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react';
+import { memo, useCallback, useMemo, useRef, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -10,15 +10,14 @@ import {
   Network,
   Search,
 } from 'lucide-react';
-import { getNodeById } from '../data';
-import type { AnyNode, HeroNode, NodeType, SynergyEdge, TowerNode } from '../data/types';
-import { getEntityHubGraph } from '../engine/synergyEngine';
+import type { NodeType } from '../data/types';
+import { filterDetails, type EntityDetails, type Partner, type DetailEdge } from '../data/details';
 import { entityHref, isPlainLinkClick } from '../navigation';
 import { EntityBadge, KindBadge, StrengthBadge } from './EntityBadge';
 import { MK_SCOPE_LABELS } from './theme';
 
 interface EntitySynergyLinksProps {
-  entity: HeroNode | TowerNode;
+  details: EntityDetails;
   chimpsMode: boolean;
   onNavigateEntity: (entityId: string) => void;
 }
@@ -32,22 +31,22 @@ const types = Object.keys(nodeLabels) as NodeType[];
 
 const directions = ['Incoming', 'Outgoing', 'Mutual', 'Combo'] as const;
 
-function directionFrom(edge: SynergyEdge, entityId: string): (typeof directions)[number] {
+function directionFrom(edge: DetailEdge, entityId: string): (typeof directions)[number] {
   if (edge.direction === 'bidirectional') return 'Mutual';
   if (edge.direction === 'combo') return 'Combo';
   return edge.sourceId === entityId ? 'Outgoing' : 'Incoming';
 }
 
-function connectionLabel(edge: SynergyEdge) {
-  const source = getNodeById(edge.sourceId)?.name;
-  const target = getNodeById(edge.targetId)?.name;
+function connectionLabel(edge: DetailEdge, nodes: Map<string, Partner>) {
+  const source = nodes.get(edge.sourceId)?.name;
+  const target = nodes.get(edge.targetId)?.name;
   if (edge.sourceId === edge.targetId) return `${source} + ${source}`;
   if (edge.direction === 'combo') return `Combo · ${source} + ${target}`;
   if (edge.direction === 'bidirectional') return `Mutual · ${source} + ${target}`;
   return `${source} → ${target}`;
 }
 
-function EdgeTitle({ edge }: { edge: SynergyEdge }) {
+function EdgeTitle({ edge }: { edge: DetailEdge }) {
   return (
     <span className="edge-title">
       <StrengthBadge strength={edge.strength} />
@@ -57,7 +56,7 @@ function EdgeTitle({ edge }: { edge: SynergyEdge }) {
   );
 }
 
-function PartnerLink({ node, onOpen }: { node: AnyNode; onOpen: (id: string) => void }) {
+function PartnerLink({ node, onOpen }: { node: Partner; onOpen: (id: string) => void }) {
   return node.nodeType === 'mk' ? (
     <a className="link" href={node.wikiUrl} target="_blank" rel="noreferrer">
       <EntityBadge node={node} />
@@ -76,7 +75,7 @@ function PartnerLink({ node, onOpen }: { node: AnyNode; onOpen: (id: string) => 
 }
 
 export function EntitySynergyLinks({
-  entity,
+  details,
   chimpsMode,
   onNavigateEntity,
 }: EntitySynergyLinksProps) {
@@ -89,21 +88,16 @@ export function EntitySynergyLinks({
   const [allOpen, setAllOpen] = useState(false);
   const [knowledgeOpen, setKnowledgeOpen] = useState(false);
 
+  const { entity } = details;
   const graph = useMemo(
-    () =>
-      getEntityHubGraph(entity.id, {
-        chimpsMode,
-        includeClassWideMk,
-        neighborTypes: enabled,
-      }),
-    [entity.id, chimpsMode, includeClassWideMk, enabled],
+    () => filterDetails(details, chimpsMode, includeClassWideMk, enabled),
+    [details, chimpsMode, includeClassWideMk, enabled],
   );
 
   const indexed = useMemo(() => {
-    if (!graph) return null;
     const { nodes, edges } = graph;
-    const partnerEdges = new Map<string, SynergyEdge[]>();
-    const edgeById = new Map<string, SynergyEdge>();
+    const partnerEdges = new Map<string, DetailEdge[]>();
+    const edgeById = new Map<string, DetailEdge>();
     for (let i = 0; i < edges.length; i += 1) {
       const edge = edges[i];
       edgeById.set(edge.id, edge);
@@ -112,7 +106,7 @@ export function EntitySynergyLinks({
       if (group) group.push(edge);
       else partnerEdges.set(id, [edge]);
     }
-    const nodeById = new Map<string, AnyNode>();
+    const nodeById = new Map<string, Partner>();
     const typeCounts: Record<NodeType, number> = { hero: 0, tower: 0, mk: 0 };
     const partnerDirs = new Map<string, Array<(typeof directions)[number]>>();
     const searchByNodeId = new Map<string, string>();
@@ -141,11 +135,10 @@ export function EntitySynergyLinks({
   const normalizedQuery = query.trim().toLowerCase();
 
   const groupedPartners = useMemo(() => {
-    if (!graph || !indexed) return null;
     const { nodes } = graph;
     const { partnerEdges, searchByNodeId } = indexed;
-    const sameTower: AnyNode[] = [];
-    const byType: Record<NodeType, AnyNode[]> = { hero: [], tower: [], mk: [] };
+    const sameTower: Partner[] = [];
+    const byType: Record<NodeType, Partner[]> = { hero: [], tower: [], mk: [] };
     let totalMatching = 0;
 
     for (let i = 0; i < nodes.length; i += 1) {
@@ -165,17 +158,16 @@ export function EntitySynergyLinks({
     return { sameTower, byType, totalMatching };
   }, [graph, indexed, normalizedQuery, entity.id]);
 
-  if (!graph || !indexed || !groupedPartners) return null;
   const { nodes, edges, applicableClassAndGlobalMks: knowledge } = graph;
   const { partnerEdges, edgeById, nodeById, typeCounts, partnerDirs } = indexed;
-  const partnerId = (edge: SynergyEdge) =>
+  const partnerId = (edge: DetailEdge) =>
     edge.sourceId === entity.id ? edge.targetId : edge.sourceId;
   const selectedEdge = selection ? edgeById.get(selection) : undefined;
   const activePartnerId = selectedEdge ? partnerId(selectedEdge) : selection;
   const activePartner = activePartnerId ? nodeById.get(activePartnerId) : undefined;
   const activeEdges = activePartner ? partnerEdges.get(activePartner.id) : undefined;
 
-  function partnerGroup(label: string, partners: AnyNode[]) {
+  function partnerGroup(label: string, partners: Partner[]) {
     if (!partners.length) return null;
     return (
       <div key={label} className="partner-group">
@@ -185,28 +177,15 @@ export function EntitySynergyLinks({
             const connections = partnerEdges.get(node.id) ?? [];
             const dirList = partnerDirs.get(node.id) ?? [];
             return (
-              <li key={node.id}>
-                <button
-                  className="partner-option"
-                  data-node-id={node.id}
-                  data-node-type={node.nodeType}
-                  aria-pressed={node.id === activePartner?.id}
-                  onClick={() => inspect(node.id)}
-                >
-                  <EntityBadge node={node} />
-                  <span className="partner-count">
-                    {connections.length} {connections.length === 1 ? 'synergy' : 'synergies'}
-                  </span>
-                  <ChevronRight size={16} aria-hidden="true" />
-                  {node.id !== entity.id && (
-                    <span className="partner-directions">
-                      {dirList.map((direction) => (
-                        <span key={direction} data-direction={direction}>{direction}</span>
-                      ))}
-                    </span>
-                  )}
-                </button>
-              </li>
+              <PartnerOption
+                key={node.id}
+                node={node}
+                self={node.id === entity.id}
+                active={node.id === activePartner?.id}
+                count={connections.length}
+                dirList={dirList}
+                inspect={inspect}
+              />
             );
           })}
         </ul>
@@ -214,13 +193,13 @@ export function EntitySynergyLinks({
     );
   }
 
-  function inspect(id: string | null) {
+  const inspect = useCallback((id: string | null) => {
     setSelection(id);
     if (inspector.current) inspector.current.scrollTop = 0;
     const destination = id ? inspector.current : partnerHeading.current;
     destination?.focus({ preventScroll: true });
     destination?.scrollIntoView?.({ block: 'nearest' });
-  }
+  }, []);
 
   function reset() {
     setEnabled(types);
@@ -345,7 +324,7 @@ export function EntitySynergyLinks({
                 <div className="connection-detail">
                   <EdgeTitle edge={selectedEdge} />
                   <small>
-                    {connectionLabel(selectedEdge)} ·{' '}
+                    {connectionLabel(selectedEdge, nodeById)} ·{' '}
                     {selectedEdge.chimpsLegal ? 'CHIMPS legal' : 'Unavailable in CHIMPS'}
                   </small>
                   <p>{selectedEdge.mechanism}</p>
@@ -361,7 +340,7 @@ export function EntitySynergyLinks({
                   {activeEdges.map((edge) => (
                     <button key={edge.id} className="edge" onClick={() => inspect(edge.id)}>
                       <EdgeTitle edge={edge} />
-                      <small>{connectionLabel(edge)}</small>
+                      <small>{connectionLabel(edge, nodeById)}</small>
                     </button>
                   ))}
                 </div>
@@ -381,24 +360,13 @@ export function EntitySynergyLinks({
         All Direct Synergies ({edges.length})<ChevronDown size={18} />
       </button>
       {allOpen && (
-        <div className="reference-grid panel-body">
-          {!edges.length && <p>No matching synergies.</p>}
-          {edges.map((edge) => {
-            const node = getNodeById(partnerId(edge));
-            return (
-              <div key={edge.id} className="reference">
-                <button onClick={() => inspect(edge.id)}>
-                  <EdgeTitle edge={edge} />
-                </button>
-                <p>{edge.mechanism}</p>
-                {node && node.id !== entity.id && (
-                  <PartnerLink node={node} onOpen={onNavigateEntity} />
-                )}
-                {edge.isClassWideMk && <small>Class-wide knowledge</small>}
-              </div>
-            );
-          })}
-        </div>
+        <DirectSynergies
+          edges={edges}
+          nodeById={nodeById}
+          entityId={entity.id}
+          inspect={inspect}
+          onNavigateEntity={onNavigateEntity}
+        />
       )}
       {!chimpsMode && knowledge.length > 0 && (
         <>
@@ -411,20 +379,98 @@ export function EntitySynergyLinks({
             Class-wide &amp; global Monkey Knowledge ({knowledge.length})<ChevronDown size={18} />
           </button>
           {knowledgeOpen && (
-            <div className="reference-grid panel-body">
-              {knowledge.map((mk) => (
-                <div key={mk.id} className="reference">
-                  <div className="spread">
-                    <PartnerLink node={mk} onOpen={onNavigateEntity} />
-                    <small>{MK_SCOPE_LABELS[mk.scope]}</small>
-                  </div>
-                  <p>{mk.description}</p>
-                </div>
-              ))}
-            </div>
+            <KnowledgeList knowledge={knowledge} onNavigateEntity={onNavigateEntity} />
           )}
         </>
       )}
     </section>
   );
 }
+
+const PartnerOption = memo(function PartnerOption({
+  node, self, active, count, dirList, inspect,
+}: {
+  node: Partner;
+  self: boolean;
+  active: boolean;
+  count: number;
+  dirList: readonly string[];
+  inspect: (id: string) => void;
+}) {
+  return (
+    <li>
+      <button
+        className="partner-option"
+        data-node-id={node.id}
+        data-node-type={node.nodeType}
+        aria-pressed={active}
+        onClick={() => inspect(node.id)}
+      >
+        <EntityBadge node={node} />
+        <span className="partner-count">
+          {count} {count === 1 ? 'synergy' : 'synergies'}
+        </span>
+        <ChevronRight size={16} aria-hidden="true" />
+        {!self && (
+          <span className="partner-directions">
+            {dirList.map((direction) => (
+              <span key={direction} data-direction={direction}>{direction}</span>
+            ))}
+          </span>
+        )}
+      </button>
+    </li>
+  );
+});
+
+const DirectSynergies = memo(function DirectSynergies({
+  edges, nodeById, entityId, inspect, onNavigateEntity,
+}: {
+  edges: DetailEdge[];
+  nodeById: Map<string, Partner>;
+  entityId: string;
+  inspect: (id: string) => void;
+  onNavigateEntity: (id: string) => void;
+}) {
+  return (
+    <div className="reference-grid panel-body">
+      {!edges.length && <p>No matching synergies.</p>}
+      {edges.map((edge) => {
+        const node = nodeById.get(edge.sourceId === entityId ? edge.targetId : edge.sourceId);
+        return (
+          <div key={edge.id} className="reference">
+            <button onClick={() => inspect(edge.id)}>
+              <EdgeTitle edge={edge} />
+            </button>
+            <p>{edge.mechanism}</p>
+            {node && node.id !== entityId && (
+              <PartnerLink node={node} onOpen={onNavigateEntity} />
+            )}
+            {edge.isClassWideMk && <small>Class-wide knowledge</small>}
+          </div>
+        );
+      })}
+    </div>
+  );
+});
+
+const KnowledgeList = memo(function KnowledgeList({
+  knowledge, onNavigateEntity,
+}: {
+  knowledge: EntityDetails['knowledge'];
+  onNavigateEntity: (id: string) => void;
+}) {
+  return (
+    <div className="reference-grid panel-body">
+      {knowledge.map((mk) => (
+        <div key={mk.id} className="reference">
+          <div className="spread">
+            <PartnerLink node={mk} onOpen={onNavigateEntity} />
+            <small>{MK_SCOPE_LABELS[mk.scope]}</small>
+          </div>
+          <p>{mk.description}</p>
+        </div>
+      ))}
+    </div>
+  );
+});

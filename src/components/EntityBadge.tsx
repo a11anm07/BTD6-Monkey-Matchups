@@ -6,7 +6,7 @@ import { SYNERGY_KIND_META, SYNERGY_STRENGTH_META } from './theme';
 export const EntityBadge = memo(function EntityBadge({
   node,
 }: {
-  node: AnyNode;
+  node: Pick<AnyNode, 'nodeType' | 'name'> & { imagePath?: string | null };
   size?: 'sm';
 }) {
   return (
@@ -14,7 +14,7 @@ export const EntityBadge = memo(function EntityBadge({
       {node.nodeType === 'mk' ? (
         <BookOpen size={17} />
       ) : (
-        node.imagePath && <img src={node.imagePath} alt="" decoding="async" />
+        node.imagePath && <img src={'/thumbs/56' + node.imagePath} loading="lazy" alt="" decoding="async" />
       )}
       {node.name}
     </span>

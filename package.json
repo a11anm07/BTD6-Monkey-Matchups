@@ -6,9 +6,11 @@
   "scripts": {
     "dev": "vite",
     "build:data": "node scripts/compile-research.mjs",
-    "build": "npm run build:data && tsc --noEmit && vite build",
+    "build": "npm run build:data && node scripts/thumbnails.mjs && tsc --noEmit && vite build",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "bench": "node scripts/benchmark.mjs",
+    "predev": "node scripts/thumbnails.mjs"
   },
   "dependencies": {
     "@fontsource-variable/nunito": "^6.0.0",
@@ -25,6 +27,8 @@
     "@types/react-dom": "^19.1.2",
     "@vitejs/plugin-react": "^4.5.0",
     "jsdom": "^26.1.0",
+    "playwright-core": "^1.66.1",
+    "sharp": "^0.35.6",
     "tailwindcss": "^4.1.7",
     "typescript": "^5.8.3",
     "vite": "^6.3.5",
