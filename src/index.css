@@ -237,25 +237,29 @@ footer {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: end;
-  align-self: stretch;
-  min-height: 185px;
-  padding-inline: 5%;
-  border-bottom: 1px solid #ada58e;
-  background: linear-gradient(transparent 60%, #eee7d4);
+  justify-items: center;
+  justify-self: center;
+  width: min(100%, 390px);
+  padding-block: 5px 8px;
 }
 .banner-art img {
-  width: 100%;
-  height: 142px;
+  width: 116%;
+  max-width: none;
+  height: clamp(108px, 10.4vw, 150px);
   object-fit: contain;
   object-position: center bottom;
-  filter: drop-shadow(0 5px 3px #473d2926);
+  filter: drop-shadow(0 4px 3px #473d2926);
+}
+.banner-art img:first-child {
+  margin: 0 -18% 12px 0;
 }
 .banner-art img:nth-child(2) {
-  height: 173px;
-  width: 122%;
-  max-width: none;
-  margin-left: -11%;
+  height: clamp(132px, 13vw, 182px);
+  width: 128%;
   z-index: 1;
+}
+.banner-art img:last-child {
+  margin: 0 18% 22px 0;
 }
 .search-field {
   width: min(100%, 470px);
@@ -562,12 +566,6 @@ kbd {
   }
   .display-tools {
     padding-block: 3px;
-  }
-  .banner-art img {
-    height: 118px;
-  }
-  .banner-art img:nth-child(2) {
-    height: 145px;
   }
 }
 @media (max-width: 660px) {
