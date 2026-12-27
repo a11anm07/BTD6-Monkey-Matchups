@@ -24,7 +24,7 @@ export function SiteHeader({
         <button className="brand" onClick={onBrandClick}>
           <img src="/atlas.svg" width="42" height="42" alt="" />
           <span>
-            BTD6 <span>Synergy Atlas</span>
+            Monkey <span>Matchups</span>
           </span>
         </button>
         <span className="version">v{DATASET.meta.gameVersion}</span>
@@ -89,7 +89,7 @@ export function SiteHeader({
 export function SiteFooter() {
   return (
     <footer className="wrap">
-      <span>BTD6 Synergy Atlas · v{DATASET.meta.gameVersion}</span>
+      <span>Monkey Matchups · v{DATASET.meta.gameVersion}</span>
       <span>Unofficial fan guide · Bloons TD 6 artwork © Ninja Kiwi</span>
     </footer>
   );

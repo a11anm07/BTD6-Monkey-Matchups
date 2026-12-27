@@ -1,6 +1,6 @@
-# BTD6 Complete Synergy Atlas — Implementation Plan
+# Monkey Matchups — Implementation Plan
 
-**Goal:** Build and verify the interactive Bloons TD 6 v58.1 Synergy Atlas web app from the validated Bloons Wiki research dataset.
+**Goal:** Build and verify the Monkey Matchups web app for Bloons TD 6 v58.1 from the validated Bloons Wiki research dataset.
 
 **Spec:** [2026-12-25-btd6-synergy-map-design.md](file:///home/max/Documents/Projects/btd6Map/docs/superpowers/specs/2026-12-25-btd6-synergy-map-design.md)
 
@@ -30,7 +30,7 @@
 
 **Verification:** `npm run build:data && npx tsc --noEmit && npm test && npm run build`, clean commit to `main`.
 
-## Thread 2 (Neon High): Interactive Synergy Atlas Frontend UI
+## Thread 2 (Neon High): Monkey Matchups Frontend UI
 **Deliverables:**
 - `src/components/theme.ts`
 - `src/components/EntityBadge.tsx`
