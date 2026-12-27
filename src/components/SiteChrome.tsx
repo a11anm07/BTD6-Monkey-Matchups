@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { memo, useRef } from 'react';
 import { CircleHelp, Heart, ShieldCheck, X } from 'lucide-react';
 import { GAME_VERSION } from '../data/catalog';
 import { catalogHref, isPlainLinkClick } from '../navigation';
@@ -11,7 +11,7 @@ interface SiteHeaderProps {
   onFavorites: () => void;
 }
 
-export function SiteHeader({
+export const SiteHeader = memo(function SiteHeader({
   chimpsMode,
   onToggleChimps,
   onBrandClick,
@@ -93,13 +93,13 @@ export function SiteHeader({
       </dialog>
     </header>
   );
-}
+});
 
-export function SiteFooter() {
+export const SiteFooter = memo(function SiteFooter() {
   return (
     <footer className="wrap">
       <span>Monkey Matchups · v{GAME_VERSION}</span>
       <span>Unofficial fan guide · Bloons TD 6 artwork © Ninja Kiwi</span>
     </footer>
   );
-}
+});

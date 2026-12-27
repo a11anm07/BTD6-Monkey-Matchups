@@ -1,6 +1,7 @@
-import { useEffect, useState } from 'react';
+import { memo, useEffect, useState } from 'react';
 import { ArrowLeft, Check, ExternalLink, Minus } from 'lucide-react';
 import type { CatalogEntity } from '../data/catalog';
+import { getLoadedDetails, loadDetails } from '../data/loadDetails';
 import { COVERAGE_KEYS } from '../data/types';
 import { catalogHref, isPlainLinkClick } from '../navigation';
 import { EntityPortrait } from './EntityPortrait';
@@ -16,9 +17,6 @@ interface EntityDetailPageProps {
   onNavigateEntity: (entityId: string) => void;
 }
 
-type DetailSections = typeof import('./EntityDetailSections').EntityDetailSections;
-let loadedSections: DetailSections | undefined;
-
 export function EntityDetailPage({
   entity,
   chimpsMode,
@@ -27,25 +25,17 @@ export function EntityDetailPage({
   onBack,
   onNavigateEntity,
 }: EntityDetailPageProps) {
-  const [Sections, setSections] = useState(() => loadedSections);
+  const [page, setPage] = useState(() => getLoadedDetails(entity.id));
   const [loadFailed, setLoadFailed] = useState(false);
   useEffect(() => {
-    if (loadedSections) {
-      setSections(() => loadedSections);
-      return;
-    }
+    if (page) return;
     let active = true;
-    import('./EntityDetailSections').then(
-      ({ EntityDetailSections }) => {
-        loadedSections = EntityDetailSections;
-        if (active) setSections(() => EntityDetailSections);
-      },
-      () => {
-        if (active) setLoadFailed(true);
-      },
+    loadDetails(entity.id).then(
+      result => { if (active) setPage(result); },
+      () => { if (active) setLoadFailed(true); },
     );
     return () => { active = false; };
-  }, []);
+  }, [entity.id, page]);
 
   const hero = entity.nodeType === 'hero';
   return (
@@ -87,23 +77,10 @@ export function EntityDetailPage({
             ))}
           </div>
         </div>
-        <div className="coverage">
-          {COVERAGE_KEYS.map((key) => {
-            const covered = entity.coverage[key];
-            const Icon = covered ? Check : Minus;
-            const meta = COVERAGE_META[key];
-            return (
-              <span key={key} title={meta.description} data-covered={covered}>
-                <Icon size={15} />
-                <span className="sr-only">{covered ? 'Covers ' : 'No '}</span>
-                {meta.label}
-              </span>
-            );
-          })}
-        </div>
+        <Coverage entity={entity} />
       </section>
-      {Sections ? (
-        <Sections entityId={entity.id} chimpsMode={chimpsMode} onNavigateEntity={onNavigateEntity} />
+      {page ? (
+        <page.Sections details={page.details} chimpsMode={chimpsMode} onNavigateEntity={onNavigateEntity} />
       ) : (
         <div className="row jumps">
           <p role="status">{loadFailed ? 'Couldn’t load synergies and progression.' : 'Loading synergies and progression…'}</p>
@@ -115,3 +92,22 @@ export function EntityDetailPage({
     </main>
   );
 }
+
+const Coverage = memo(function Coverage({ entity }: { entity: CatalogEntity }) {
+  return (
+    <div className="coverage">
+      {COVERAGE_KEYS.map((key) => {
+        const covered = entity.coverage[key];
+        const Icon = covered ? Check : Minus;
+        const meta = COVERAGE_META[key];
+        return (
+          <span key={key} title={meta.description} data-covered={covered}>
+            <Icon size={15} />
+            <span className="sr-only">{covered ? 'Covers ' : 'No '}</span>
+            {meta.label}
+          </span>
+        );
+      })}
+    </div>
+  );
+});

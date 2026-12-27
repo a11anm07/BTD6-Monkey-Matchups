@@ -2,6 +2,7 @@ import { memo, useCallback } from 'react';
 import type { MouseEvent, MouseEventHandler } from 'react';
 import { Heart, Network } from 'lucide-react';
 import type { CatalogEntity } from '../data/catalog';
+import { preloadDetails } from '../data/loadDetails';
 import { COVERAGE_KEYS } from '../data/types';
 import type { CoverageKey } from '../data/types';
 import { entityHref, isPlainLinkClick } from '../navigation';
@@ -73,9 +74,13 @@ export const TowerCard = memo(function TowerCard({
         id={`catalog-card-${entity.id}`}
         href={entityHref(entity.id)}
         data-testid={`entity-card-${entity.id}`}
+        onPointerDown={event => {
+          // A touch press often starts a scroll through the catalog.
+          if (event.pointerType === 'mouse' && isPlainLinkClick(event)) preloadDetails(entity.id);
+        }}
         onClick={handleSelect}
       >
-        <EntityPortrait entity={entity} />
+        <EntityPortrait entity={entity} compact />
         <span className="card-info">
           <strong>{entity.name}</strong>
           <span className="card-type">

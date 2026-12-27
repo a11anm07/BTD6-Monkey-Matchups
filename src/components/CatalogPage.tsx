@@ -12,7 +12,14 @@ import {
 import { HEROES, TOWERS } from '../data/catalog';
 import type { CatalogEntity } from '../data/catalog';
 import type { TowerCategory } from '../data/types';
+import { portraitSources } from './EntityPortrait';
 import { TowerCard } from './TowerCard';
+
+const bannerImages = [
+  '/images/heroes/adora.webp',
+  '/images/towers/dart-monkey.webp',
+  '/images/towers/monkey-buccaneer.webp',
+];
 
 const filters = [
   ['all', 'All'],
@@ -247,9 +254,9 @@ export function CatalogPage({
         </div>
         {!favoritesOnly && (
           <div className="banner-art" aria-hidden="true">
-            <img src="/images/heroes/adora.webp" alt="" />
-            <img src="/images/towers/dart-monkey.webp" alt="" />
-            <img src="/images/towers/monkey-buccaneer.webp" alt="" />
+            {bannerImages.map(path => (
+              <img key={path} src={path} srcSet={portraitSources(path)} alt="" loading="lazy" />
+            ))}
           </div>
         )}
       </section>

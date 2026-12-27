@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { preloadDetails } from './data/loadDetails';
 import { getCatalogEntity } from './data/catalog';
 import { CatalogPage, defaultOptions } from './components/CatalogPage';
 import { EntityDetailPage } from './components/EntityDetailPage';
 import { SiteFooter, SiteHeader } from './components/SiteChrome';
 import { catalogHref, entityHref } from './navigation';
 
-function currentEntity() {
+export function currentEntity() {
   const id = window.location.hash.match(/^#\/entity\/(.+)$/)?.[1];
   if (!id) return;
   try {
@@ -63,6 +64,7 @@ export default function App() {
       catalogScroll.current = window.scrollY;
       catalogOrigin.current = id;
     }
+    preloadDetails(id);
     window.location.hash = entityHref(id);
     setEntity(currentEntity());
   }, []);
