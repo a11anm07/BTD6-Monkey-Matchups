@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Crown, ListTree, ChevronDown } from 'lucide-react';
 import type { TowerNode } from '../data/types';
 import {
+  VALID_CROSSPATH_COUNT,
   applyCrosspathStep,
   computeCrosspathSummary,
   getAllValidCrosspaths,
@@ -51,14 +52,15 @@ export function TowerUpgradesSection({ tower }: TowerUpgradesSectionProps) {
   const tier5Builds = useMemo(() => getTier5Crosspaths(tower, difficulty), [tower, difficulty]);
 
   const allCrosspaths = useMemo(
-    () => getAllValidCrosspaths(tower, difficulty),
-    [tower, difficulty],
+    () => (allTableOpen ? getAllValidCrosspaths(tower, difficulty) : []),
+    [tower, difficulty, allTableOpen],
   );
 
   const visibleCrosspaths = useMemo(() => {
+    if (!allTableOpen) return [];
     if (tablePathFilter === 'all') return allCrosspaths;
     return allCrosspaths.filter((cp) => cp.primaryPath === tablePathFilter);
-  }, [allCrosspaths, tablePathFilter]);
+  }, [allCrosspaths, tablePathFilter, allTableOpen]);
 
   const paragonCost = useMemo(() => {
     const p = tower.upgrades.paragon;
@@ -75,14 +77,16 @@ export function TowerUpgradesSection({ tower }: TowerUpgradesSectionProps) {
   };
 
   function buildName(build: typeof activeSummary) {
-    const highest = new Map<UpgradePathKey, string>();
-    for (const { path, upgrade } of build.upgrades) highest.set(path, upgrade.name);
-    return (
-      [build.primaryPath, build.secondaryPath]
-        .map((path) => path && highest.get(path))
-        .filter(Boolean)
-        .join(' + ') || tower.name
-    );
+    const primary = build.primaryPath;
+    if (!primary) return tower.name;
+    const pIdx = primary === 'top' ? 0 : primary === 'middle' ? 1 : 2;
+    const pName = tower.upgrades[primary][build.tuple[pIdx] - 1]?.name;
+    const secondary = build.secondaryPath;
+    if (!secondary) return pName || tower.name;
+    const sIdx = secondary === 'top' ? 0 : secondary === 'middle' ? 1 : 2;
+    const sName = tower.upgrades[secondary][build.tuple[sIdx] - 1]?.name;
+    if (pName && sName) return `${pName} + ${sName}`;
+    return pName || sName || tower.name;
   }
 
   return (
@@ -246,7 +250,7 @@ export function TowerUpgradesSection({ tower }: TowerUpgradesSectionProps) {
             onClick={() => setAllTableOpen(!allTableOpen)}
           >
             <ListTree size={20} />
-            All {allCrosspaths.length} Valid Crosspaths
+            All {VALID_CROSSPATH_COUNT} Valid Crosspaths
             <ChevronDown size={18} />
           </button>
           {allTableOpen && (

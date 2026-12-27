@@ -15,9 +15,9 @@ import {
   Wrench,
   X,
 } from 'lucide-react';
-import { HEROES, SYNERGIES, TOWERS } from '../data';
+import { HEROES, TOWERS } from '../data';
 import type { HeroNode, TowerCategory, TowerNode } from '../data/types';
-import { isEdgeAllowedInChimps } from '../engine/synergyEngine';
+import { getEntitySynergyCount } from '../engine/synergyEngine';
 import { TowerCard } from './TowerCard';
 
 const filters = [
@@ -50,8 +50,66 @@ interface CatalogPageProps {
   options: CatalogOptions;
   onChange: (options: CatalogOptions) => void;
   favorites: string[];
+  favoriteSet?: ReadonlySet<string>;
   onFavorite: (id: string) => void;
   onSelectEntity: (id: string) => void;
+}
+
+// Precompute normalized searchable text & name sort rank once for all heroes/towers
+const SEARCH_TEXT_BY_ID = new Map<string, string>();
+const NAME_RANK_BY_ID = new Map<string, number>();
+
+function buildCatalogIndex() {
+  if (SEARCH_TEXT_BY_ID.size > 0) return;
+  const all: Array<HeroNode | TowerNode> = [...HEROES, ...TOWERS];
+  const sorted = all.slice().sort((a, b) => a.name.localeCompare(b.name));
+  for (let i = 0; i < sorted.length; i += 1) {
+    const entity = sorted[i];
+    NAME_RANK_BY_ID.set(entity.id, i);
+    const type = entity.nodeType === 'hero' ? 'hero' : entity.category;
+    const fields = [entity.name, entity.summary, type, ...entity.roles];
+    if (entity.nodeType === 'tower' && entity.paragonName) fields.push(entity.paragonName);
+    SEARCH_TEXT_BY_ID.set(
+      entity.id,
+      fields.join('\0').toLowerCase().replaceAll('-', ' '),
+    );
+  }
+}
+
+function filterAndSortEntities(
+  entities: readonly (HeroNode | TowerNode)[],
+  term: string,
+  category: CatalogOptions['category'],
+  sort: CatalogOptions['sort'],
+  favoritesOnly: boolean,
+  favSet: ReadonlySet<string>,
+  chimpsMode: boolean,
+): Array<HeroNode | TowerNode> {
+  buildCatalogIndex();
+  const filtered: Array<HeroNode | TowerNode> = [];
+  for (let i = 0; i < entities.length; i += 1) {
+    const entity = entities[i];
+    if (favoritesOnly && !favSet.has(entity.id)) continue;
+    const type = entity.nodeType === 'hero' ? 'hero' : entity.category;
+    if (category !== 'all' && type !== category) continue;
+    if (term.length > 0 && !(SEARCH_TEXT_BY_ID.get(entity.id)?.includes(term) ?? false)) {
+      continue;
+    }
+    filtered.push(entity);
+  }
+
+  filtered.sort((a, b) => {
+    if (sort === 'cost' && a.baseCost !== b.baseCost) return a.baseCost - b.baseCost;
+    if (sort === 'synergies') {
+      const diff =
+        getEntitySynergyCount(b.id, chimpsMode) -
+        getEntitySynergyCount(a.id, chimpsMode);
+      if (diff !== 0) return diff;
+    }
+    return (NAME_RANK_BY_ID.get(a.id) ?? 0) - (NAME_RANK_BY_ID.get(b.id) ?? 0);
+  });
+
+  return filtered;
 }
 
 export function CatalogPage({
@@ -59,6 +117,7 @@ export function CatalogPage({
   options,
   onChange,
   favorites,
+  favoriteSet,
   onFavorite,
   onSelectEntity,
 }: CatalogPageProps) {
@@ -87,43 +146,53 @@ export function CatalogPage({
     return () => window.removeEventListener('keydown', focusSearch);
   }, []);
 
-  const counts = useMemo(() => {
-    const map = new Map<string, number>();
-    for (const edge of SYNERGIES) {
-      if (chimpsMode && !isEdgeAllowedInChimps(edge)) continue;
-      for (const id of new Set([edge.sourceId, edge.targetId])) {
-        map.set(id, (map.get(id) ?? 0) + 1);
-      }
-    }
-    return map;
-  }, [chimpsMode]);
+  const favSet = useMemo(
+    () => favoriteSet ?? new Set(favorites),
+    [favoriteSet, favorites],
+  );
 
   const term = query.trim().toLowerCase().replaceAll('-', ' ');
-  function results(entities: readonly (HeroNode | TowerNode)[]) {
-    return entities
-      .filter((entity) => {
-        if (favoritesOnly && !favorites.includes(entity.id)) return false;
-        const type = entity.nodeType === 'hero' ? 'hero' : entity.category;
-        if (category !== 'all' && type !== category) return false;
-        const fields = [entity.name, entity.summary, type, ...entity.roles];
-        if (entity.nodeType === 'tower' && entity.paragonName) fields.push(entity.paragonName);
-        return fields.some((field) => field.toLowerCase().replaceAll('-', ' ').includes(term));
-      })
-      .sort((a, b) => {
-        if (sort === 'cost' && a.baseCost !== b.baseCost) return a.baseCost - b.baseCost;
-        if (sort === 'synergies') {
-          const diff = (counts.get(b.id) ?? 0) - (counts.get(a.id) ?? 0);
-          if (diff) return diff;
-        }
-        return a.name.localeCompare(b.name);
-      });
-  }
 
-  const groups = [
-    { id: 'heroes', label: 'Heroes', icon: Crown, entries: results(HEROES) },
-    { id: 'monkeys', label: 'Monkeys', icon: Crosshair, entries: results(TOWERS) },
-  ];
-  const total = groups.reduce((sum, group) => sum + group.entries.length, 0);
+  // Only recompute filtered/sorted lists when relevant filter/sort inputs actually change
+  const effectiveFavSet = favoritesOnly ? favSet : null;
+  const effectiveChimps = sort === 'synergies' ? chimpsMode : false;
+
+  const groups = useMemo(() => {
+    const activeFavs = effectiveFavSet ?? favSet;
+    return [
+      {
+        id: 'heroes',
+        label: 'Heroes',
+        icon: Crown,
+        entries: filterAndSortEntities(
+          HEROES,
+          term,
+          category,
+          sort,
+          favoritesOnly,
+          activeFavs,
+          effectiveChimps,
+        ),
+      },
+      {
+        id: 'monkeys',
+        label: 'Monkeys',
+        icon: Crosshair,
+        entries: filterAndSortEntities(
+          TOWERS,
+          term,
+          category,
+          sort,
+          favoritesOnly,
+          activeFavs,
+          effectiveChimps,
+        ),
+      },
+    ];
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [term, category, sort, favoritesOnly, effectiveFavSet, effectiveChimps]);
+
+  const total = groups[0].entries.length + groups[1].entries.length;
   const noFavorites = favoritesOnly && favorites.length === 0;
   const clearSearch = () => {
     onChange({ ...options, query: '' });
@@ -222,8 +291,8 @@ export function CatalogPage({
                   <TowerCard
                     key={entity.id}
                     entity={entity}
-                    synergyCount={counts.get(entity.id) ?? 0}
-                    favorite={favorites.includes(entity.id)}
+                    synergyCount={getEntitySynergyCount(entity.id, chimpsMode)}
+                    favorite={favSet.has(entity.id)}
                     onFavorite={onFavorite}
                     onSelect={onSelectEntity}
                   />

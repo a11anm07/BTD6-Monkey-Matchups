@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { memo, useState } from 'react';
 import type { HeroNode, TowerNode } from '../data/types';
 import { getNodeMonogram } from './theme';
 
@@ -27,16 +27,20 @@ const colors: Record<string, string> = {
   Support: '#ffda85',
 };
 
-export function EntityPortrait({ entity }: { entity: HeroNode | TowerNode }) {
+export const EntityPortrait = memo(function EntityPortrait({
+  entity,
+}: {
+  entity: HeroNode | TowerNode;
+}) {
   const [failed, setFailed] = useState(false);
   const color = colors[entity.nodeType === 'tower' ? entity.category : entity.id.split(':')[1]];
   return (
     <span className="portrait" style={{ backgroundColor: color }} aria-hidden="true">
       {entity.imagePath && !failed ? (
-        <img src={entity.imagePath} alt="" loading="lazy" onError={() => setFailed(true)} />
+        <img src={entity.imagePath} alt="" loading="lazy" decoding="async" onError={() => setFailed(true)} />
       ) : (
         getNodeMonogram(entity.name)
       )}
     </span>
   );
-}
+});

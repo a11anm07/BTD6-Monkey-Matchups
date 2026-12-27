@@ -1,9 +1,24 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Sparkles } from 'lucide-react';
 import type { HeroNode } from '../data/types';
 
 export function HeroLevelsSection({ hero }: { hero: HeroNode }) {
   const [highlightsOnly, setHighlightsOnly] = useState(false);
+
+  const highlightsByLevel = useMemo(() => {
+    const map = new Map<number, string[]>();
+    for (let i = 0; i < hero.synergyHighlights.length; i += 1) {
+      const item = hero.synergyHighlights[i];
+      let list = map.get(item.level);
+      if (!list) {
+        list = [];
+        map.set(item.level, list);
+      }
+      list.push(item.effect);
+    }
+    return map;
+  }, [hero.synergyHighlights]);
+
   return (
     <section
       tabIndex={-1}
@@ -27,14 +42,14 @@ export function HeroLevelsSection({ hero }: { hero: HeroNode }) {
       </div>
       <ol className="levels">
         {hero.levels.map((entry) => {
-          const highlights = hero.synergyHighlights.filter((item) => item.level === entry.level);
-          if (highlightsOnly && !highlights.length) return null;
+          const highlights = highlightsByLevel.get(entry.level);
+          if (highlightsOnly && !highlights) return null;
           return (
             <li key={entry.level} data-testid={`hero-level-${entry.level}`}>
               <b>Lv. {entry.level}</b>
               <div>
                 {entry.description}
-                {highlights.map(({ effect }) => (
+                {highlights?.map((effect) => (
                   <p key={effect}>
                     <Sparkles size={17} />
                     {effect}
