@@ -2,17 +2,11 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef } from 'react'
 import {
   ArrowDownAZ,
   ChevronDown,
-  Crosshair,
-  Crown,
   Grid2X2,
   Heart,
-  LayoutGrid,
   List,
   Search,
   SearchX,
-  Shield,
-  Sparkles,
-  Wrench,
   X,
 } from 'lucide-react';
 import { HEROES, TOWERS } from '../data/catalog';
@@ -21,12 +15,12 @@ import type { TowerCategory } from '../data/types';
 import { TowerCard } from './TowerCard';
 
 const filters = [
-  ['all', 'All', LayoutGrid, 'currentColor'],
-  ['hero', 'Heroes', Crown, '#e4880d'],
-  ['Primary', 'Primary', Crosshair, '#3083e9'],
-  ['Military', 'Military', Shield, '#4d9944'],
-  ['Magic', 'Magic', Sparkles, '#9651dd'],
-  ['Support', 'Support', Wrench, '#dd6736'],
+  ['all', 'All'],
+  ['hero', 'Heroes'],
+  ['Primary', 'Primary'],
+  ['Military', 'Military'],
+  ['Magic', 'Magic'],
+  ['Support', 'Support'],
 ] as const;
 
 export interface CatalogOptions {
@@ -187,7 +181,6 @@ export function CatalogPage({
       {
         id: 'heroes',
         label: 'Heroes',
-        icon: Crown,
         entries: filterAndSortEntities(
           HEROES,
           term,
@@ -201,7 +194,6 @@ export function CatalogPage({
       {
         id: 'monkeys',
         label: 'Monkeys',
-        icon: Crosshair,
         entries: filterAndSortEntities(
           TOWERS,
           term,
@@ -225,42 +217,50 @@ export function CatalogPage({
 
   return (
     <main className="wrap catalog" ref={catalog}>
-      <section className="banner">
-        <h1 id="page-heading" tabIndex={-1}>{favoritesOnly ? 'Favorites' : 'Heroes & Monkeys'}</h1>
-        <p>Explore synergies, upgrades, and Monkey Knowledge.</p>
-        <div className="search-field">
-          <Search size={21} />
-          <input
-            ref={search}
-            id="catalog-search"
-            name="catalog-search"
-            aria-label="Search heroes or monkeys"
-            aria-keyshortcuts="Alt+/"
-            placeholder="Search heroes or monkeys..."
-            value={query}
-            onChange={(e) => onChange({ ...options, query: e.target.value })}
-            onKeyDown={(e) => {
-              if (e.key === 'Escape') clearSearch();
-            }}
-          />
-          {query ? (
-            <button className="icon-button" onClick={clearSearch} aria-label="Clear search">
-              <X size={18} />
-            </button>
-          ) : (
-            <kbd>Alt + /</kbd>
-          )}
+      <section className="banner" data-favorites={favoritesOnly}>
+        <div className="banner-copy">
+          <h1 id="page-heading" tabIndex={-1}>{favoritesOnly ? 'Favorites' : 'Heroes & Monkeys'}</h1>
+          <p>{favoritesOnly ? 'Heroes and monkeys saved on this device.' : 'Explore synergies, upgrades, and Monkey Knowledge.'}</p>
+          <div className="search-field">
+            <Search size={21} />
+            <input
+              ref={search}
+              id="catalog-search"
+              name="catalog-search"
+              aria-label="Search heroes or monkeys"
+              aria-keyshortcuts="Alt+/"
+              placeholder="Search heroes or monkeys..."
+              value={query}
+              onChange={(e) => onChange({ ...options, query: e.target.value })}
+              onKeyDown={(e) => {
+                if (e.key === 'Escape') clearSearch();
+              }}
+            />
+            {query ? (
+              <button className="icon-button" onClick={clearSearch} aria-label="Clear search">
+                <X size={18} />
+              </button>
+            ) : (
+              <kbd>Alt + /</kbd>
+            )}
+          </div>
         </div>
+        {!favoritesOnly && (
+          <div className="banner-art" aria-hidden="true">
+            <img src="/images/heroes/adora.webp" alt="" />
+            <img src="/images/towers/dart-monkey.webp" alt="" />
+            <img src="/images/towers/monkey-buccaneer.webp" alt="" />
+          </div>
+        )}
       </section>
       <div className="catalog-tools">
         <div className="filters" role="group" aria-label="Filter by type or category">
-          {filters.map(([id, label, Icon, color]) => (
+          {filters.map(([id, label]) => (
             <button
               key={id}
               aria-pressed={category === id}
               onClick={() => onChange({ ...options, category: id })}
             >
-              <Icon size={17} color={category === id ? 'currentColor' : color} strokeWidth={2.5} />
               {label}
             </button>
           ))}
@@ -303,11 +303,10 @@ export function CatalogPage({
         {total} results
       </span>
       {groups.map(
-        ({ id, label, icon: Icon, entries }) =>
+        ({ id, label, entries }) =>
           entries.length > 0 && (
             <section key={id} className="group-section" data-testid={id + '-section'}>
               <h2>
-                <Icon size={25} strokeWidth={2.25} />
                 {label}
                 <span className="count">{entries.length}</span>
               </h2>

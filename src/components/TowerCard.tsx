@@ -91,13 +91,15 @@ export const TowerCard = memo(function TowerCard({
               </span>
             ))}
           </span>
+        </span>
+        <span className="card-meta">
+          <span className="price" data-testid={`entity-price-${entity.id}`}>
+            {formatCash(entity.baseCost)}
+          </span>
           <span className="card-count">
-            <Network size={15} />
+            <Network size={14} />
             {synergyCount} {synergyCount === 1 ? 'synergy' : 'synergies'}
           </span>
-        </span>
-        <span className="price" data-testid={`entity-price-${entity.id}`}>
-          {formatCash(entity.baseCost)}
         </span>
       </a>
       <FavoriteButton
