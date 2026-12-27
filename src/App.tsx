@@ -40,7 +40,7 @@ export default function App() {
   }, []);
 
   useLayoutEffect(() => {
-    document.title = entity ? entity.name + ' · BTD6 Synergy Atlas' : 'BTD6 Synergy Atlas';
+    document.title = entity ? entity.name + ' · Monkey Matchups' : 'Monkey Matchups';
     window.scrollTo({ top: entity ? 0 : catalogScroll.current });
   }, [entity]);
 

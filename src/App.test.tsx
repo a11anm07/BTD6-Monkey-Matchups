@@ -17,7 +17,7 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-describe('BTD6 Synergy Atlas', () => {
+describe('Monkey Matchups', () => {
   it('shows all heroes followed by monkeys, with portraits, base prices and synergy counts', () => {
     render(<App />);
     const heroes = screen.getByTestId('heroes-grid');

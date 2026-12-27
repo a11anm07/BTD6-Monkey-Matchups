@@ -663,7 +663,7 @@ export function SynergyGraph({
           <p className="text-xs font-medium text-[#586ba4] leading-relaxed">
             {filterState.chimpsMode
               ? 'CHIMPS Mode hides all Monkey Knowledge nodes and non-CHIMPS synergies. Try switching presets or enabling Heroes/Monkeys.'
-              : 'Adjust the sidebar filters or reset all filters to view the full BTD6 Synergy Atlas.'}
+              : 'Adjust the sidebar filters or reset all filters to view the full Monkey Matchups.'}
           </p>
           <button
             type="button"

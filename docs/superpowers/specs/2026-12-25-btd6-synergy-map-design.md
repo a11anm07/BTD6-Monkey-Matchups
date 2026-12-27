@@ -1,7 +1,7 @@
-# BTD6 Complete Synergy Atlas — Design Spec
+# Monkey Matchups — Design Spec
 
 ## 1. Intent & Scope
-Build an interactive web application (`BTD6 Synergy Atlas — v58.1`) that maps, filters, and analyzes synergies across **every Bloons TD 6 Monkey (27 Towers), Hero (18 Heroes), and Monkey Knowledge point (145 active MKs across 6 trees)**.
+Build an interactive web application (`Monkey Matchups — v58.1`) that maps, filters, and analyzes synergies across **every Bloons TD 6 Monkey (27 Towers), Hero (18 Heroes), and Monkey Knowledge point (145 active MKs across 6 trees)**.
 
 The app satisfies both broad and focused exploration patterns through one-click preset lenses:
 - **All Entities**: full tri-layer atlas linking Monkeys, Heroes, and Monkey Knowledge.
