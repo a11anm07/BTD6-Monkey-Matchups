@@ -36,7 +36,7 @@ export const EntityDetailSections = memo(function EntityDetailSections({
         </button>
       </nav>
       <EntitySynergyLinks details={details} chimpsMode={chimpsMode} onNavigateEntity={onNavigateEntity} />
-      {hero ? <HeroLevelsSection hero={entity} /> : <TowerUpgradesSection tower={entity} />}
+      {hero ? <HeroLevelsSection hero={entity} /> : <TowerUpgradesSection tower={entity} chimpsMode={chimpsMode} />}
     </>
   );
 });
