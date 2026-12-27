@@ -1,6 +1,7 @@
+import { memo, useCallback } from 'react';
 import { Heart, Network } from 'lucide-react';
 import { COVERAGE_KEYS } from '../data';
-import type { HeroNode, TowerNode } from '../data/types';
+import type { CoverageKey, HeroNode, TowerNode } from '../data/types';
 import { EntityPortrait } from './EntityPortrait';
 import { COVERAGE_META, formatCash, getNodeCategoryLabel } from './theme';
 
@@ -12,7 +13,17 @@ interface TowerCardProps {
   onSelect: (id: string) => void;
 }
 
-export function FavoriteButton({
+const coveredKeysCache = new WeakMap<HeroNode | TowerNode, CoverageKey[]>();
+function getCoveredKeys(entity: HeroNode | TowerNode): CoverageKey[] {
+  let keys = coveredKeysCache.get(entity);
+  if (!keys) {
+    keys = COVERAGE_KEYS.filter((key) => entity.coverage[key]);
+    coveredKeysCache.set(entity, keys);
+  }
+  return keys;
+}
+
+export const FavoriteButton = memo(function FavoriteButton({
   name,
   favorite,
   onClick,
@@ -33,21 +44,25 @@ export function FavoriteButton({
       <Heart size={17} fill={favorite ? 'currentColor' : 'none'} />
     </button>
   );
-}
+});
 
-export function TowerCard({
+export const TowerCard = memo(function TowerCard({
   entity,
   synergyCount,
   favorite,
   onFavorite,
   onSelect,
 }: TowerCardProps) {
+  const handleSelect = useCallback(() => onSelect(entity.id), [onSelect, entity.id]);
+  const handleFavorite = useCallback(() => onFavorite(entity.id), [onFavorite, entity.id]);
+  const coveredKeys = getCoveredKeys(entity);
+
   return (
     <article className="entity-card" data-entity-type={entity.nodeType}>
       <button
         className="card-link"
         data-testid={`entity-card-${entity.id}`}
-        onClick={() => onSelect(entity.id)}
+        onClick={handleSelect}
       >
         <EntityPortrait entity={entity} />
         <span className="card-info">
@@ -59,7 +74,7 @@ export function TowerCard({
               : entity.paragonName && ' · Paragon'}
           </span>
           <span className="card-coverage">
-            {COVERAGE_KEYS.filter((key) => entity.coverage[key]).map((key) => (
+            {coveredKeys.map((key) => (
               <span key={key} title={COVERAGE_META[key].description}>
                 {COVERAGE_META[key].label}
               </span>
@@ -77,8 +92,8 @@ export function TowerCard({
       <FavoriteButton
         name={entity.name}
         favorite={favorite}
-        onClick={() => onFavorite(entity.id)}
+        onClick={handleFavorite}
       />
     </article>
   );
-}
+});

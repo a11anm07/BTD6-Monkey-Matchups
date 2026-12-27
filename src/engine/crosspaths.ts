@@ -15,6 +15,25 @@ export interface CrosspathSummary {
   secondaryPath: UpgradePathKey | null;
 }
 
+interface CrosspathTemplate {
+  readonly tuple: CrosspathTuple;
+  readonly code: string;
+  readonly primaryPath: UpgradePathKey | null;
+  readonly secondaryPath: UpgradePathKey | null;
+}
+
+interface TowerDifficultyCache {
+  readonly baseCost: number;
+  readonly topPrefixCost: Int32Array;
+  readonly midPrefixCost: Int32Array;
+  readonly botPrefixCost: Int32Array;
+  readonly topUpgSlices: Array<Array<{ path: UpgradePathKey; upgrade: TowerUpgrade }>>;
+  readonly midUpgSlices: Array<Array<{ path: UpgradePathKey; upgrade: TowerUpgrade }>>;
+  readonly botUpgSlices: Array<Array<{ path: UpgradePathKey; upgrade: TowerUpgrade }>>;
+  tier5: CrosspathSummary[] | null;
+  allValid: CrosspathSummary[] | null;
+}
+
 const PATH_KEYS: readonly UpgradePathKey[] = ['top', 'middle', 'bottom'];
 
 export function getDifficultyMultiplier(difficulty: DifficultyKey): number {
@@ -67,15 +86,234 @@ export function isValidCrosspath(
   middle: number,
   bottom: number,
 ): boolean {
-  const vals = [top, middle, bottom];
-  let nonZeroCount = 0;
-  let aboveTwoCount = 0;
-  for (const v of vals) {
-    if (!Number.isInteger(v) || v < 0 || v > 5) return false;
-    if (v > 0) nonZeroCount += 1;
-    if (v > 2) aboveTwoCount += 1;
+  if (
+    !Number.isInteger(top) ||
+    top < 0 ||
+    top > 5 ||
+    !Number.isInteger(middle) ||
+    middle < 0 ||
+    middle > 5 ||
+    !Number.isInteger(bottom) ||
+    bottom < 0 ||
+    bottom > 5
+  ) {
+    return false;
   }
-  return nonZeroCount <= 2 && aboveTwoCount <= 1;
+  const nonZeroCount = (top > 0 ? 1 : 0) + (middle > 0 ? 1 : 0) + (bottom > 0 ? 1 : 0);
+  if (nonZeroCount > 2) return false;
+  const aboveTwoCount = (top > 2 ? 1 : 0) + (middle > 2 ? 1 : 0) + (bottom > 2 ? 1 : 0);
+  return aboveTwoCount <= 1;
+}
+
+function getPrimaryAndSecondary(
+  t0: number,
+  t1: number,
+  t2: number,
+): { primaryPath: UpgradePathKey | null; secondaryPath: UpgradePathKey | null } {
+  // Rank active paths by tier descending, tie-break by path index ascending
+  let p0 = -1;
+  let p1 = -1;
+  let v0 = 0;
+  let v1 = 0;
+
+  if (t0 > 0) {
+    p0 = 0;
+    v0 = t0;
+  }
+  if (t1 > 0) {
+    if (t1 > v0) {
+      p1 = p0;
+      v1 = v0;
+      p0 = 1;
+      v0 = t1;
+    } else {
+      p1 = 1;
+      v1 = t1;
+    }
+  }
+  if (t2 > 0) {
+    if (t2 > v0) {
+      p1 = p0;
+      v1 = v0;
+      p0 = 2;
+      v0 = t2;
+    } else if (t2 > v1) {
+      p1 = 2;
+      v1 = t2;
+    }
+  }
+
+  return {
+    primaryPath: p0 >= 0 ? PATH_KEYS[p0] : null,
+    secondaryPath: p1 >= 0 ? PATH_KEYS[p1] : null,
+  };
+}
+
+// Precompute canonical sorted templates for all 63 valid non-zero BTD6 crosspaths once
+const ALL_VALID_TEMPLATES: readonly CrosspathTemplate[] = (() => {
+  const list: CrosspathTemplate[] = [];
+  for (let top = 0; top <= 5; top += 1) {
+    for (let middle = 0; middle <= 5; middle += 1) {
+      for (let bottom = 0; bottom <= 5; bottom += 1) {
+        if (top === 0 && middle === 0 && bottom === 0) continue;
+        if (!isValidCrosspath(top, middle, bottom)) continue;
+        const { primaryPath, secondaryPath } = getPrimaryAndSecondary(top, middle, bottom);
+        list.push({
+          tuple: [top, middle, bottom],
+          code: `${top}-${middle}-${bottom}`,
+          primaryPath,
+          secondaryPath,
+        });
+      }
+    }
+  }
+
+  const pathOrder: Record<UpgradePathKey, number> = {
+    top: 0,
+    middle: 1,
+    bottom: 2,
+  };
+
+  list.sort((a, b) => {
+    const pA = a.primaryPath ? pathOrder[a.primaryPath] : 9;
+    const pB = b.primaryPath ? pathOrder[b.primaryPath] : 9;
+    if (pA !== pB) return pA - pB;
+    const maxA = Math.max(a.tuple[0], a.tuple[1], a.tuple[2]);
+    const maxB = Math.max(b.tuple[0], b.tuple[1], b.tuple[2]);
+    if (maxA !== maxB) return maxB - maxA;
+    const secA = a.tuple[0] + a.tuple[1] + a.tuple[2] - maxA;
+    const secB = b.tuple[0] + b.tuple[1] + b.tuple[2] - maxB;
+    if (secA !== secB) return secB - secA;
+    return a.code.localeCompare(b.code);
+  });
+
+  return list;
+})();
+
+const TIER5_TEMPLATES: readonly CrosspathTemplate[] = (
+  [
+    [5, 2, 0],
+    [5, 0, 2],
+    [2, 5, 0],
+    [0, 5, 2],
+    [2, 0, 5],
+    [0, 2, 5],
+  ] as CrosspathTuple[]
+).map((tuple) => {
+  const { primaryPath, secondaryPath } = getPrimaryAndSecondary(tuple[0], tuple[1], tuple[2]);
+  return {
+    tuple,
+    code: `${tuple[0]}-${tuple[1]}-${tuple[2]}`,
+    primaryPath,
+    secondaryPath,
+  };
+});
+
+export const VALID_CROSSPATH_COUNT = ALL_VALID_TEMPLATES.length;
+
+const towerCacheMap = new WeakMap<
+  TowerNode,
+  Partial<Record<DifficultyKey, TowerDifficultyCache>>
+>();
+
+function buildPathPrefix(
+  pathList: TowerUpgrade[],
+  pathKey: UpgradePathKey,
+  difficulty: DifficultyKey,
+): {
+  costs: Int32Array;
+  slices: Array<Array<{ path: UpgradePathKey; upgrade: TowerUpgrade }>>;
+} {
+  const costs = new Int32Array(6);
+  const slices: Array<Array<{ path: UpgradePathKey; upgrade: TowerUpgrade }>> = new Array(6);
+  slices[0] = [];
+  for (let tier = 1; tier <= 5; tier += 1) {
+    let sum = 0;
+    const items: Array<{ path: UpgradePathKey; upgrade: TowerUpgrade }> = [];
+    for (let i = 0; i < pathList.length; i += 1) {
+      const upg = pathList[i];
+      if (upg.tier <= tier) {
+        items.push({ path: pathKey, upgrade: upg });
+        sum += getUpgradeCostForDifficulty(upg, difficulty);
+      }
+    }
+    costs[tier] = sum;
+    slices[tier] = items;
+  }
+  return { costs, slices };
+}
+
+function getTowerDifficultyCache(
+  tower: TowerNode,
+  difficulty: DifficultyKey,
+): TowerDifficultyCache {
+  let byDiff = towerCacheMap.get(tower);
+  if (!byDiff) {
+    byDiff = {};
+    towerCacheMap.set(tower, byDiff);
+  }
+  let cache = byDiff[difficulty];
+  if (!cache) {
+    const top = buildPathPrefix(tower.upgrades.top, 'top', difficulty);
+    const mid = buildPathPrefix(tower.upgrades.middle, 'middle', difficulty);
+    const bot = buildPathPrefix(tower.upgrades.bottom, 'bottom', difficulty);
+    cache = {
+      baseCost: getBaseCostForDifficulty(tower, difficulty),
+      topPrefixCost: top.costs,
+      midPrefixCost: mid.costs,
+      botPrefixCost: bot.costs,
+      topUpgSlices: top.slices,
+      midUpgSlices: mid.slices,
+      botUpgSlices: bot.slices,
+      tier5: null,
+      allValid: null,
+    };
+    byDiff[difficulty] = cache;
+  }
+  return cache;
+}
+
+function buildSummaryFromTemplate(
+  cache: TowerDifficultyCache,
+  tmpl: CrosspathTemplate,
+): CrosspathSummary {
+  const [t0, t1, t2] = tmpl.tuple;
+  const upgradeCost =
+    cache.topPrefixCost[t0] + cache.midPrefixCost[t1] + cache.botPrefixCost[t2];
+
+  let upgrades: Array<{ path: UpgradePathKey; upgrade: TowerUpgrade }>;
+  if (t0 > 0 && t1 === 0 && t2 === 0) {
+    upgrades = cache.topUpgSlices[t0];
+  } else if (t1 > 0 && t0 === 0 && t2 === 0) {
+    upgrades = cache.midUpgSlices[t1];
+  } else if (t2 > 0 && t0 === 0 && t1 === 0) {
+    upgrades = cache.botUpgSlices[t2];
+  } else {
+    upgrades = [];
+    if (t0 > 0) {
+      const s = cache.topUpgSlices[t0];
+      for (let i = 0; i < s.length; i += 1) upgrades.push(s[i]);
+    }
+    if (t1 > 0) {
+      const s = cache.midUpgSlices[t1];
+      for (let i = 0; i < s.length; i += 1) upgrades.push(s[i]);
+    }
+    if (t2 > 0) {
+      const s = cache.botUpgSlices[t2];
+      for (let i = 0; i < s.length; i += 1) upgrades.push(s[i]);
+    }
+  }
+
+  return {
+    tuple: tmpl.tuple,
+    code: tmpl.code,
+    upgrades,
+    baseCost: cache.baseCost,
+    upgradeCost,
+    totalCost: cache.baseCost + upgradeCost,
+    primaryPath: tmpl.primaryPath,
+    secondaryPath: tmpl.secondaryPath,
+  };
 }
 
 /**
@@ -96,18 +334,13 @@ export function applyCrosspathStep(
     return next;
   }
 
-  const otherIndices: Array<0 | 1 | 2> = (
-    [0, 1, 2] as Array<0 | 1 | 2>
-  ).filter((i) => i !== pathIndex);
+  const a: 0 | 1 | 2 = pathIndex === 0 ? 1 : 0;
+  const b: 0 | 1 | 2 = pathIndex === 2 ? 1 : 2;
 
-  // If all 3 paths would be non-zero, zero out the weakest other path
-  const nonZeroOthers = otherIndices.filter((i) => next[i] > 0);
-  if (nonZeroOthers.length === 2) {
-    const [a, b] = nonZeroOthers;
+  // If all 3 paths would be non-zero, zero out the weakest other path (ties break toward later index b)
+  if (next[a] > 0 && next[b] > 0) {
     if (next[a] < next[b]) {
       next[a] = 0;
-    } else if (next[b] < next[a]) {
-      next[b] = 0;
     } else {
       next[b] = 0;
     }
@@ -115,11 +348,8 @@ export function applyCrosspathStep(
 
   // If target path is now > 2, clamp any other path > 2 down to 2
   if (clamped > 2) {
-    for (const i of otherIndices) {
-      if (next[i] > 2) {
-        next[i] = 2;
-      }
-    }
+    if (next[a] > 2) next[a] = 2;
+    if (next[b] > 2) next[b] = 2;
   }
 
   return next;
@@ -130,38 +360,38 @@ export function computeCrosspathSummary(
   tuple: CrosspathTuple,
   difficulty: DifficultyKey = 'medium',
 ): CrosspathSummary {
-  const activeUpgrades: Array<{ path: UpgradePathKey; upgrade: TowerUpgrade }> =
-    [];
-  let upgradeCost = 0;
+  const cache = getTowerDifficultyCache(tower, difficulty);
+  const t0 = tuple[0];
+  const t1 = tuple[1];
+  const t2 = tuple[2];
+  const upgradeCost =
+    (t0 > 0 ? cache.topPrefixCost[t0] : 0) +
+    (t1 > 0 ? cache.midPrefixCost[t1] : 0) +
+    (t2 > 0 ? cache.botPrefixCost[t2] : 0);
 
-  for (let i = 0; i < 3; i += 1) {
-    const tierLimit = tuple[i];
-    if (tierLimit <= 0) continue;
-    const pathKey = PATH_KEYS[i];
-    const pathList = tower.upgrades[pathKey];
-    for (const upg of pathList) {
-      if (upg.tier <= tierLimit) {
-        activeUpgrades.push({ path: pathKey, upgrade: upg });
-        upgradeCost += getUpgradeCostForDifficulty(upg, difficulty);
-      }
-    }
+  const activeUpgrades: Array<{ path: UpgradePathKey; upgrade: TowerUpgrade }> = [];
+  if (t0 > 0) {
+    const s = cache.topUpgSlices[t0];
+    for (let i = 0; i < s.length; i += 1) activeUpgrades.push(s[i]);
+  }
+  if (t1 > 0) {
+    const s = cache.midUpgSlices[t1];
+    for (let i = 0; i < s.length; i += 1) activeUpgrades.push(s[i]);
+  }
+  if (t2 > 0) {
+    const s = cache.botUpgSlices[t2];
+    for (let i = 0; i < s.length; i += 1) activeUpgrades.push(s[i]);
   }
 
-  const ranked = ([0, 1, 2] as const)
-    .filter((i) => tuple[i] > 0)
-    .sort((a, b) => tuple[b] - tuple[a] || a - b);
-
-  const primaryPath = ranked.length > 0 ? PATH_KEYS[ranked[0]] : null;
-  const secondaryPath = ranked.length > 1 ? PATH_KEYS[ranked[1]] : null;
-  const baseCost = getBaseCostForDifficulty(tower, difficulty);
+  const { primaryPath, secondaryPath } = getPrimaryAndSecondary(t0, t1, t2);
 
   return {
     tuple,
-    code: formatCrosspathCode(tuple),
+    code: `${t0}-${t1}-${t2}`,
     upgrades: activeUpgrades,
-    baseCost,
+    baseCost: cache.baseCost,
     upgradeCost,
-    totalCost: baseCost + upgradeCost,
+    totalCost: cache.baseCost + upgradeCost,
     primaryPath,
     secondaryPath,
   };
@@ -171,55 +401,28 @@ export function getTier5Crosspaths(
   tower: TowerNode,
   difficulty: DifficultyKey = 'medium',
 ): CrosspathSummary[] {
-  const tuples: CrosspathTuple[] = [
-    [5, 2, 0],
-    [5, 0, 2],
-    [2, 5, 0],
-    [0, 5, 2],
-    [2, 0, 5],
-    [0, 2, 5],
-  ];
-  return tuples.map((t) => computeCrosspathSummary(tower, t, difficulty));
+  const cache = getTowerDifficultyCache(tower, difficulty);
+  if (cache.tier5 === null) {
+    const result: CrosspathSummary[] = new Array(TIER5_TEMPLATES.length);
+    for (let i = 0; i < TIER5_TEMPLATES.length; i += 1) {
+      result[i] = buildSummaryFromTemplate(cache, TIER5_TEMPLATES[i]);
+    }
+    cache.tier5 = result;
+  }
+  return cache.tier5;
 }
 
 export function getAllValidCrosspaths(
   tower: TowerNode,
   difficulty: DifficultyKey = 'medium',
 ): CrosspathSummary[] {
-  const tuples: CrosspathTuple[] = [];
-  for (let top = 0; top <= 5; top += 1) {
-    for (let middle = 0; middle <= 5; middle += 1) {
-      for (let bottom = 0; bottom <= 5; bottom += 1) {
-        if (top === 0 && middle === 0 && bottom === 0) continue;
-        if (isValidCrosspath(top, middle, bottom)) {
-          tuples.push([top, middle, bottom]);
-        }
-      }
+  const cache = getTowerDifficultyCache(tower, difficulty);
+  if (cache.allValid === null) {
+    const result: CrosspathSummary[] = new Array(ALL_VALID_TEMPLATES.length);
+    for (let i = 0; i < ALL_VALID_TEMPLATES.length; i += 1) {
+      result[i] = buildSummaryFromTemplate(cache, ALL_VALID_TEMPLATES[i]);
     }
+    cache.allValid = result;
   }
-
-  const summaries = tuples.map((t) =>
-    computeCrosspathSummary(tower, t, difficulty),
-  );
-
-  const pathOrder: Record<UpgradePathKey, number> = {
-    top: 0,
-    middle: 1,
-    bottom: 2,
-  };
-
-  summaries.sort((a, b) => {
-    const pA = a.primaryPath ? pathOrder[a.primaryPath] : 9;
-    const pB = b.primaryPath ? pathOrder[b.primaryPath] : 9;
-    if (pA !== pB) return pA - pB;
-    const maxA = Math.max(...a.tuple);
-    const maxB = Math.max(...b.tuple);
-    if (maxA !== maxB) return maxB - maxA;
-    const secA = a.tuple.reduce((sum, v) => sum + v, 0) - maxA;
-    const secB = b.tuple.reduce((sum, v) => sum + v, 0) - maxB;
-    if (secA !== secB) return secB - secA;
-    return a.code.localeCompare(b.code);
-  });
-
-  return summaries;
+  return cache.allValid;
 }

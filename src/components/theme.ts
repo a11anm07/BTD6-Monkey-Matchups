@@ -424,6 +424,39 @@ export function getNodeMonogram(name: string): string {
   return `${words[0][0]}${words[1][0]}`.toUpperCase();
 }
 
+const US_NUMBER_FORMAT = new Intl.NumberFormat('en-US');
+
+function pad3(n: number): string {
+  return n < 10 ? `00${n}` : n < 100 ? `0${n}` : `${n}`;
+}
+
 export function formatCash(amount: number): string {
-  return `$${amount.toLocaleString('en-US')}`;
+  if (Number.isInteger(amount)) {
+    const neg = amount < 0;
+    const n = neg ? -amount : amount;
+    if (n < 1000) {
+      return neg ? `$-${n}` : `$${n}`;
+    }
+    if (n < 1000000) {
+      const hi = (n / 1000) | 0;
+      const lo = n - hi * 1000;
+      return neg ? `$-${hi},${pad3(lo)}` : `$${hi},${pad3(lo)}`;
+    }
+    if (n < 1000000000) {
+      const m = (n / 1000000) | 0;
+      const rem = n - m * 1000000;
+      const k = (rem / 1000) | 0;
+      const lo = rem - k * 1000;
+      return neg ? `$-${m},${pad3(k)},${pad3(lo)}` : `$${m},${pad3(k)},${pad3(lo)}`;
+    }
+    const s = String(n);
+    let out = '';
+    let i = s.length;
+    while (i > 3) {
+      out = `,${s.slice(i - 3, i)}${out}`;
+      i -= 3;
+    }
+    return neg ? `$-${s.slice(0, i)}${out}` : `$${s.slice(0, i)}${out}`;
+  }
+  return `$${US_NUMBER_FORMAT.format(amount)}`;
 }

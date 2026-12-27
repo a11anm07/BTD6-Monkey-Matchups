@@ -94,29 +94,81 @@ export function EntitySynergyLinks({
     [entity.id, chimpsMode, includeClassWideMk, enabled],
   );
 
-  if (!graph) return null;
+  const indexed = useMemo(() => {
+    if (!graph) return null;
+    const { nodes, edges } = graph;
+    const partnerEdges = new Map<string, SynergyEdge[]>();
+    const edgeById = new Map<string, SynergyEdge>();
+    for (let i = 0; i < edges.length; i += 1) {
+      const edge = edges[i];
+      edgeById.set(edge.id, edge);
+      const id = edge.sourceId === entity.id ? edge.targetId : edge.sourceId;
+      const group = partnerEdges.get(id);
+      if (group) group.push(edge);
+      else partnerEdges.set(id, [edge]);
+    }
+    const nodeById = new Map<string, AnyNode>();
+    const typeCounts: Record<NodeType, number> = { hero: 0, tower: 0, mk: 0 };
+    const partnerDirs = new Map<string, Array<(typeof directions)[number]>>();
+    const searchByNodeId = new Map<string, string>();
+    for (let i = 0; i < nodes.length; i += 1) {
+      const node = nodes[i];
+      nodeById.set(node.id, node);
+      if (node.id !== entity.id) typeCounts[node.nodeType] += 1;
+      const conns = partnerEdges.get(node.id);
+      if (conns) {
+        const labelSet = new Set<(typeof directions)[number]>();
+        let searchStr = node.name;
+        for (let j = 0; j < conns.length; j += 1) {
+          labelSet.add(directionFrom(conns[j], entity.id));
+          searchStr += '\0' + conns[j].title;
+        }
+        partnerDirs.set(
+          node.id,
+          directions.filter((d) => labelSet.has(d)),
+        );
+        searchByNodeId.set(node.id, searchStr.toLowerCase());
+      }
+    }
+    return { partnerEdges, edgeById, nodeById, typeCounts, partnerDirs, searchByNodeId };
+  }, [graph, entity.id]);
+
+  const normalizedQuery = query.trim().toLowerCase();
+
+  const groupedPartners = useMemo(() => {
+    if (!graph || !indexed) return null;
+    const { nodes } = graph;
+    const { partnerEdges, searchByNodeId } = indexed;
+    const sameTower: AnyNode[] = [];
+    const byType: Record<NodeType, AnyNode[]> = { hero: [], tower: [], mk: [] };
+    let totalMatching = 0;
+
+    for (let i = 0; i < nodes.length; i += 1) {
+      const node = nodes[i];
+      if (!partnerEdges.has(node.id)) continue;
+      if (
+        normalizedQuery.length > 0 &&
+        !(searchByNodeId.get(node.id)?.includes(normalizedQuery) ?? false)
+      ) {
+        continue;
+      }
+      totalMatching += 1;
+      if (node.id === entity.id) sameTower.push(node);
+      else byType[node.nodeType].push(node);
+    }
+
+    return { sameTower, byType, totalMatching };
+  }, [graph, indexed, normalizedQuery, entity.id]);
+
+  if (!graph || !indexed || !groupedPartners) return null;
   const { nodes, edges, applicableClassAndGlobalMks: knowledge } = graph;
-  const selectedEdge = edges.find((edge) => edge.id === selection);
+  const { partnerEdges, edgeById, nodeById, typeCounts, partnerDirs } = indexed;
   const partnerId = (edge: SynergyEdge) =>
     edge.sourceId === entity.id ? edge.targetId : edge.sourceId;
-  const partnerEdges = new Map<string, SynergyEdge[]>();
-  for (const edge of edges) {
-    const id = partnerId(edge);
-    const group = partnerEdges.get(id);
-    if (group) group.push(edge);
-    else partnerEdges.set(id, [edge]);
-  }
+  const selectedEdge = selection ? edgeById.get(selection) : undefined;
   const activePartnerId = selectedEdge ? partnerId(selectedEdge) : selection;
-  const activePartner = nodes.find((node) => node.id === activePartnerId);
+  const activePartner = activePartnerId ? nodeById.get(activePartnerId) : undefined;
   const activeEdges = activePartner ? partnerEdges.get(activePartner.id) : undefined;
-  const normalizedQuery = query.trim().toLowerCase();
-  const matchingPartners = nodes.filter((node) => {
-    const connections = partnerEdges.get(node.id);
-    return connections && (
-      node.name.toLowerCase().includes(normalizedQuery) ||
-      connections.some((edge) => edge.title.toLowerCase().includes(normalizedQuery))
-    );
-  });
 
   function partnerGroup(label: string, partners: AnyNode[]) {
     if (!partners.length) return null;
@@ -126,7 +178,7 @@ export function EntitySynergyLinks({
         <ul>
           {partners.map((node) => {
             const connections = partnerEdges.get(node.id) ?? [];
-            const labels = new Set(connections.map((edge) => directionFrom(edge, entity.id)));
+            const dirList = partnerDirs.get(node.id) ?? [];
             return (
               <li key={node.id}>
                 <button
@@ -143,7 +195,7 @@ export function EntitySynergyLinks({
                   <ChevronRight size={16} aria-hidden="true" />
                   {node.id !== entity.id && (
                     <span className="partner-directions">
-                      {directions.filter((direction) => labels.has(direction)).map((direction) => (
+                      {dirList.map((direction) => (
                         <span key={direction} data-direction={direction}>{direction}</span>
                       ))}
                     </span>
@@ -203,7 +255,7 @@ export function EntitySynergyLinks({
               {active && !disabled && <Check size={14} />}
               {nodeLabels[type]}
               {active && !disabled && (
-                <span>{nodes.filter((n) => n.id !== entity.id && n.nodeType === type).length}</span>
+                <span>{typeCounts[type]}</span>
               )}
             </button>
           );
@@ -248,12 +300,9 @@ export function EntitySynergyLinks({
             </label>
           </div>
           <div className="partner-groups">
-            {partnerGroup('Same tower', matchingPartners.filter((node) => node.id === entity.id))}
-            {types.map((type) => partnerGroup(
-              nodeLabels[type],
-              matchingPartners.filter((node) => node.id !== entity.id && node.nodeType === type),
-            ))}
-            {!matchingPartners.length && (
+            {partnerGroup('Same tower', groupedPartners.sameTower)}
+            {types.map((type) => partnerGroup(nodeLabels[type], groupedPartners.byType[type]))}
+            {!groupedPartners.totalMatching && (
               <div className="partner-empty" role="status">
                 <p>{edges.length ? 'No partners match your search.' : 'No connections match these filters.'}</p>
                 <button className="link" onClick={edges.length ? () => setQuery('') : reset}>
