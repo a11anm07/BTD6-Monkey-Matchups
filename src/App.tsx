@@ -1,15 +1,15 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { getNodeById } from './data';
+import { getCatalogEntity } from './data/catalog';
 import { CatalogPage, defaultOptions } from './components/CatalogPage';
 import { EntityDetailPage } from './components/EntityDetailPage';
 import { SiteFooter, SiteHeader } from './components/SiteChrome';
+import { catalogHref, entityHref } from './navigation';
 
 function currentEntity() {
   const id = window.location.hash.match(/^#\/entity\/(.+)$/)?.[1];
   if (!id) return;
   try {
-    const node = getNodeById(decodeURIComponent(id));
-    if (node && node.nodeType !== 'mk') return node;
+    return getCatalogEntity(decodeURIComponent(id));
   } catch {
     // Malformed links open the catalog.
   }
@@ -19,7 +19,7 @@ const storageKey = 'atlas.favorites';
 function readFavorites(): string[] {
   try {
     const ids: unknown = JSON.parse(localStorage.getItem(storageKey) ?? '[]');
-    if (Array.isArray(ids)) return ids.filter((id) => typeof id === 'string' && getNodeById(id));
+    if (Array.isArray(ids)) return ids.filter((id) => typeof id === 'string' && getCatalogEntity(id));
   } catch {
     // The catalog also works with storage disabled.
   }
@@ -32,6 +32,8 @@ export default function App() {
   const [options, setOptions] = useState(defaultOptions);
   const [favorites, setFavorites] = useState(readFavorites);
   const catalogScroll = useRef(0);
+  const catalogOrigin = useRef<string | null>(null);
+  const previousEntity = useRef(entity);
   const entityRef = useRef(entity);
   entityRef.current = entity;
 
@@ -46,22 +48,34 @@ export default function App() {
   useLayoutEffect(() => {
     document.title = entity ? entity.name + ' · Monkey Matchups' : 'Monkey Matchups';
     window.scrollTo({ top: entity ? 0 : catalogScroll.current });
+    if (previousEntity.current !== entity) {
+      const origin = !entity && catalogOrigin.current
+        ? document.getElementById('catalog-card-' + catalogOrigin.current)
+        : null;
+      if (origin) origin.focus();
+      else document.getElementById('page-heading')?.focus({ preventScroll: true });
+      previousEntity.current = entity;
+    }
   }, [entity]);
 
   const openEntity = useCallback((id: string) => {
-    if (!entityRef.current) catalogScroll.current = window.scrollY;
-    window.location.hash = '#/entity/' + encodeURIComponent(id);
+    if (!entityRef.current) {
+      catalogScroll.current = window.scrollY;
+      catalogOrigin.current = id;
+    }
+    window.location.hash = entityHref(id);
     setEntity(currentEntity());
   }, []);
 
   const browse = useCallback(() => {
-    if (entityRef.current) window.location.hash = '#/';
+    if (entityRef.current) window.location.hash = catalogHref;
     setEntity(undefined);
   }, []);
 
   const showCatalog = useCallback(
     (favoritesOnly: boolean) => {
       catalogScroll.current = 0;
+      catalogOrigin.current = null;
       setOptions((prev) => ({ ...prev, query: '', category: 'all', favoritesOnly }));
       browse();
       window.scrollTo({ top: 0 });
@@ -87,6 +101,7 @@ export default function App() {
   const handleBrandClick = useCallback(() => showCatalog(false), [showCatalog]);
   const handleFavorites = useCallback(() => {
     catalogScroll.current = 0;
+    catalogOrigin.current = null;
     const isDetail = Boolean(entityRef.current);
     setOptions((prev) => ({
       ...prev,

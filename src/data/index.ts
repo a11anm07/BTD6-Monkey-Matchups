@@ -2,7 +2,6 @@ import rawDataset from './generated.json';
 import type {
   AnyNode,
   CompiledDataset,
-  CoverageKey,
   HeroNode,
   MkTree,
   MonkeyKnowledgeNode,
@@ -95,14 +94,4 @@ export const SYNERGY_KINDS: readonly SynergyKind[] = [
 
 export const SYNERGY_STRENGTHS: readonly SynergyStrength[] = ['S', 'A', 'B'];
 
-export const COVERAGE_KEYS: readonly CoverageKey[] = [
-  'camo',
-  'lead',
-  'purple',
-  'ddt',
-  'moab',
-  'economy',
-  'buff',
-  'debuff',
-  'cooldown',
-];
+export { COVERAGE_KEYS } from './types';

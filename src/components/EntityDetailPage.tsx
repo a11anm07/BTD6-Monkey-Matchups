@@ -1,21 +1,23 @@
-import { ArrowLeft, Check, ExternalLink, Layers, Minus, Network } from 'lucide-react';
-import { COVERAGE_KEYS } from '../data';
-import type { HeroNode, TowerNode } from '../data/types';
+import { useEffect, useState } from 'react';
+import { ArrowLeft, Check, ExternalLink, Minus } from 'lucide-react';
+import type { CatalogEntity } from '../data/catalog';
+import { COVERAGE_KEYS } from '../data/types';
+import { catalogHref, isPlainLinkClick } from '../navigation';
 import { EntityPortrait } from './EntityPortrait';
-import { EntitySynergyLinks } from './EntitySynergyLinks';
-import { HeroLevelsSection } from './HeroLevelsSection';
 import { FavoriteButton } from './TowerCard';
-import { TowerUpgradesSection } from './TowerUpgradesSection';
 import { COVERAGE_META, PLACEMENT_META, formatCash, getNodeCategoryLabel } from './theme';
 
 interface EntityDetailPageProps {
-  entity: HeroNode | TowerNode;
+  entity: CatalogEntity;
   chimpsMode: boolean;
   favorite: boolean;
   onFavorite: () => void;
   onBack: () => void;
   onNavigateEntity: (entityId: string) => void;
 }
+
+type DetailSections = typeof import('./EntityDetailSections').EntityDetailSections;
+let loadedSections: DetailSections | undefined;
 
 export function EntityDetailPage({
   entity,
@@ -25,19 +27,38 @@ export function EntityDetailPage({
   onBack,
   onNavigateEntity,
 }: EntityDetailPageProps) {
-  function jumpTo(id: string) {
-    const section = document.getElementById(id);
-    section?.focus({ preventScroll: true });
-    section?.scrollIntoView();
-  }
+  const [Sections, setSections] = useState(() => loadedSections);
+  const [loadFailed, setLoadFailed] = useState(false);
+  useEffect(() => {
+    if (loadedSections) {
+      setSections(() => loadedSections);
+      return;
+    }
+    let active = true;
+    import('./EntityDetailSections').then(
+      ({ EntityDetailSections }) => {
+        loadedSections = EntityDetailSections;
+        if (active) setSections(() => EntityDetailSections);
+      },
+      () => {
+        if (active) setLoadFailed(true);
+      },
+    );
+    return () => { active = false; };
+  }, []);
+
   const hero = entity.nodeType === 'hero';
   return (
     <main className="wrap detail">
       <div className="spread breadcrumbs">
-        <button className="link" onClick={onBack}>
+        <a className="link" href={catalogHref} onClick={(event) => {
+          if (!isPlainLinkClick(event)) return;
+          event.preventDefault();
+          onBack();
+        }}>
           <ArrowLeft size={18} />
           All Towers &amp; Heroes
-        </button>
+        </a>
         <a className="link" href={entity.wikiUrl} target="_blank" rel="noreferrer">
           Bloons Wiki <ExternalLink size={15} />
         </a>
@@ -46,7 +67,7 @@ export function EntityDetailPage({
         <EntityPortrait entity={entity} />
         <div className="overview-copy">
           <div className="spread">
-            <h1>{entity.name}</h1>
+            <h1 id="page-heading" tabIndex={-1}>{entity.name}</h1>
             <FavoriteButton name={entity.name} favorite={favorite} onClick={onFavorite} />
           </div>
           <div className="row stats">
@@ -81,22 +102,16 @@ export function EntityDetailPage({
           })}
         </div>
       </section>
-      <nav className="row jumps" aria-label="On this page">
-        <button className="link" onClick={() => jumpTo('synergy-links')}>
-          <Network size={17} />
-          Synergy Links
-        </button>
-        <button className="link" onClick={() => jumpTo('progression')}>
-          <Layers size={17} />
-          {hero ? 'Hero levels' : 'Upgrades & crosspaths'}
-        </button>
-      </nav>
-      <EntitySynergyLinks
-        entity={entity}
-        chimpsMode={chimpsMode}
-        onNavigateEntity={onNavigateEntity}
-      />
-      {hero ? <HeroLevelsSection hero={entity} /> : <TowerUpgradesSection tower={entity} />}
+      {Sections ? (
+        <Sections entityId={entity.id} chimpsMode={chimpsMode} onNavigateEntity={onNavigateEntity} />
+      ) : (
+        <div className="row jumps">
+          <p role="status">{loadFailed ? 'Couldn’t load synergies and progression.' : 'Loading synergies and progression…'}</p>
+          {loadFailed && (
+            <button className="link" onClick={() => window.location.reload()}>Reload page</button>
+          )}
+        </div>
+      )}
     </main>
   );
 }

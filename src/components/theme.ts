@@ -401,7 +401,11 @@ export function getNodeTreeOrCategoryColor(node: AnyNode): string {
   return MK_TREE_META[node.tree].hex;
 }
 
-export function getNodeCategoryLabel(node: AnyNode): string {
+export function getNodeCategoryLabel(node:
+  | { nodeType: 'hero' }
+  | { nodeType: 'tower'; category: TowerCategory }
+  | { nodeType: 'mk'; tree: MkTree },
+): string {
   if (node.nodeType === 'hero') return 'Hero';
   if (node.nodeType === 'tower') return node.category;
   return `${node.tree} MK`;

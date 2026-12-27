@@ -30,7 +30,9 @@ const colors: Record<string, string> = {
 export const EntityPortrait = memo(function EntityPortrait({
   entity,
 }: {
-  entity: HeroNode | TowerNode;
+  entity:
+    | Pick<HeroNode, 'id' | 'nodeType' | 'name' | 'imagePath'>
+    | Pick<TowerNode, 'id' | 'nodeType' | 'name' | 'imagePath' | 'category'>;
 }) {
   const [failed, setFailed] = useState(false);
   const color = colors[entity.nodeType === 'tower' ? entity.category : entity.id.split(':')[1]];

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import {
   ArrowDownAZ,
   ChevronDown,
@@ -15,9 +15,9 @@ import {
   Wrench,
   X,
 } from 'lucide-react';
-import { HEROES, TOWERS } from '../data';
-import type { HeroNode, TowerCategory, TowerNode } from '../data/types';
-import { getEntitySynergyCount } from '../engine/synergyEngine';
+import { HEROES, TOWERS } from '../data/catalog';
+import type { CatalogEntity } from '../data/catalog';
+import type { TowerCategory } from '../data/types';
 import { TowerCard } from './TowerCard';
 
 const filters = [
@@ -61,8 +61,7 @@ const NAME_RANK_BY_ID = new Map<string, number>();
 
 function buildCatalogIndex() {
   if (SEARCH_TEXT_BY_ID.size > 0) return;
-  const all: Array<HeroNode | TowerNode> = [...HEROES, ...TOWERS];
-  const sorted = all.slice().sort((a, b) => a.name.localeCompare(b.name));
+  const sorted = [...HEROES, ...TOWERS].sort((a, b) => a.name.localeCompare(b.name));
   for (let i = 0; i < sorted.length; i += 1) {
     const entity = sorted[i];
     NAME_RANK_BY_ID.set(entity.id, i);
@@ -76,17 +75,21 @@ function buildCatalogIndex() {
   }
 }
 
+function synergyCount(entity: CatalogEntity, chimpsMode: boolean) {
+  return chimpsMode ? entity.chimpsSynergyCount : entity.synergyCount;
+}
+
 function filterAndSortEntities(
-  entities: readonly (HeroNode | TowerNode)[],
+  entities: readonly CatalogEntity[],
   term: string,
   category: CatalogOptions['category'],
   sort: CatalogOptions['sort'],
   favoritesOnly: boolean,
   favSet: ReadonlySet<string>,
   chimpsMode: boolean,
-): Array<HeroNode | TowerNode> {
+): CatalogEntity[] {
   buildCatalogIndex();
-  const filtered: Array<HeroNode | TowerNode> = [];
+  const filtered: CatalogEntity[] = [];
   for (let i = 0; i < entities.length; i += 1) {
     const entity = entities[i];
     if (favoritesOnly && !favSet.has(entity.id)) continue;
@@ -101,9 +104,7 @@ function filterAndSortEntities(
   filtered.sort((a, b) => {
     if (sort === 'cost' && a.baseCost !== b.baseCost) return a.baseCost - b.baseCost;
     if (sort === 'synergies') {
-      const diff =
-        getEntitySynergyCount(b.id, chimpsMode) -
-        getEntitySynergyCount(a.id, chimpsMode);
+      const diff = synergyCount(b, chimpsMode) - synergyCount(a, chimpsMode);
       if (diff !== 0) return diff;
     }
     return (NAME_RANK_BY_ID.get(a.id) ?? 0) - (NAME_RANK_BY_ID.get(b.id) ?? 0);
@@ -122,15 +123,22 @@ export function CatalogPage({
   onSelectEntity,
 }: CatalogPageProps) {
   const { query, category, sort, view, favoritesOnly } = options;
+  const catalog = useRef<HTMLElement>(null);
   const search = useRef<HTMLInputElement>(null);
+  const emptyAction = useRef<HTMLButtonElement>(null);
+  const focusAfterRemoval = useRef<HTMLButtonElement | null | undefined>(undefined);
 
   useEffect(() => {
     function focusSearch(e: KeyboardEvent) {
       if (
-        e.key !== '/' ||
+        (e.key !== '/' && e.code !== 'Slash') ||
+        !e.altKey ||
         e.ctrlKey ||
         e.metaKey ||
-        e.altKey ||
+        e.shiftKey ||
+        e.defaultPrevented ||
+        e.isComposing ||
+        e.getModifierState('AltGraph') ||
         document.querySelector('dialog[open]')
       )
         return;
@@ -145,6 +153,22 @@ export function CatalogPage({
     window.addEventListener('keydown', focusSearch);
     return () => window.removeEventListener('keydown', focusSearch);
   }, []);
+
+  const handleFavorite = useCallback((id: string, button: HTMLButtonElement) => {
+    if (favoritesOnly && catalog.current) {
+      const buttons = Array.from(catalog.current.querySelectorAll<HTMLButtonElement>('.favorite'));
+      const index = buttons.indexOf(button);
+      if (index >= 0) focusAfterRemoval.current = buttons[index + 1] ?? buttons[index - 1] ?? null;
+    }
+    onFavorite(id);
+  }, [favoritesOnly, onFavorite]);
+
+  useLayoutEffect(() => {
+    if (focusAfterRemoval.current === undefined) return;
+    const next = focusAfterRemoval.current;
+    focusAfterRemoval.current = undefined;
+    (next?.isConnected ? next : emptyAction.current ?? search.current)?.focus();
+  }, [favorites]);
 
   const favSet = useMemo(
     () => favoriteSet ?? new Set(favorites),
@@ -200,9 +224,9 @@ export function CatalogPage({
   };
 
   return (
-    <main className="wrap catalog">
+    <main className="wrap catalog" ref={catalog}>
       <section className="banner">
-        <h1>{favoritesOnly ? 'Favorites' : 'Heroes & Monkeys'}</h1>
+        <h1 id="page-heading" tabIndex={-1}>{favoritesOnly ? 'Favorites' : 'Heroes & Monkeys'}</h1>
         <p>Explore synergies, upgrades, and Monkey Knowledge.</p>
         <div className="search-field">
           <Search size={21} />
@@ -211,6 +235,7 @@ export function CatalogPage({
             id="catalog-search"
             name="catalog-search"
             aria-label="Search heroes or monkeys"
+            aria-keyshortcuts="Alt+/"
             placeholder="Search heroes or monkeys..."
             value={query}
             onChange={(e) => onChange({ ...options, query: e.target.value })}
@@ -223,7 +248,7 @@ export function CatalogPage({
               <X size={18} />
             </button>
           ) : (
-            <kbd>/</kbd>
+            <kbd>Alt + /</kbd>
           )}
         </div>
       </section>
@@ -291,9 +316,9 @@ export function CatalogPage({
                   <TowerCard
                     key={entity.id}
                     entity={entity}
-                    synergyCount={getEntitySynergyCount(entity.id, chimpsMode)}
+                    synergyCount={synergyCount(entity, chimpsMode)}
                     favorite={favSet.has(entity.id)}
-                    onFavorite={onFavorite}
+                    onFavorite={handleFavorite}
                     onSelect={onSelectEntity}
                   />
                 ))}
@@ -310,7 +335,14 @@ export function CatalogPage({
               ? 'Select the heart on a hero or monkey to save it here.'
               : 'Try another name or category.'}
           </p>
-          <button className="action" onClick={() => onChange({ ...defaultOptions, view, sort })}>
+          <button
+            className="action"
+            ref={emptyAction}
+            onClick={() => {
+              onChange({ ...defaultOptions, view, sort });
+              search.current?.focus();
+            }}
+          >
             {favoritesOnly ? 'Browse all heroes and monkeys' : 'Clear filters'}
           </button>
         </section>

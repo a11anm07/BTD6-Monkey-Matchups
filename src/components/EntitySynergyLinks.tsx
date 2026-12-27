@@ -13,6 +13,7 @@ import {
 import { getNodeById } from '../data';
 import type { AnyNode, HeroNode, NodeType, SynergyEdge, TowerNode } from '../data/types';
 import { getEntityHubGraph } from '../engine/synergyEngine';
+import { entityHref, isPlainLinkClick } from '../navigation';
 import { EntityBadge, KindBadge, StrengthBadge } from './EntityBadge';
 import { MK_SCOPE_LABELS } from './theme';
 
@@ -63,10 +64,14 @@ function PartnerLink({ node, onOpen }: { node: AnyNode; onOpen: (id: string) => 
       <ExternalLink size={14} />
     </a>
   ) : (
-    <button className="link" onClick={() => onOpen(node.id)}>
+    <a className="link" href={entityHref(node.id)} onClick={(event) => {
+      if (!isPlainLinkClick(event)) return;
+      event.preventDefault();
+      onOpen(node.id);
+    }}>
       <EntityBadge node={node} />
       <ArrowRight size={15} />
-    </button>
+    </a>
   );
 }
 

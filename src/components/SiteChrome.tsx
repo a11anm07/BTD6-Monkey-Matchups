@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import { CircleHelp, Heart, ShieldCheck, X } from 'lucide-react';
-import { DATASET } from '../data';
+import { GAME_VERSION } from '../data/catalog';
+import { catalogHref, isPlainLinkClick } from '../navigation';
 
 interface SiteHeaderProps {
   chimpsMode: boolean;
@@ -21,13 +22,21 @@ export function SiteHeader({
   return (
     <header className="site-header">
       <div className="wrap header-inner">
-        <button className="brand" onClick={onBrandClick}>
+        <a
+          className="brand"
+          href={catalogHref}
+          onClick={(event) => {
+            if (!isPlainLinkClick(event)) return;
+            event.preventDefault();
+            onBrandClick();
+          }}
+        >
           <img src="/atlas.svg" width="42" height="42" alt="" />
           <span>
             Monkey <span>Matchups</span>
           </span>
-        </button>
-        <span className="version">v{DATASET.meta.gameVersion}</span>
+        </a>
+        <span className="version">v{GAME_VERSION}</span>
         <div className="header-actions">
           <button
             className="favorites"
@@ -70,8 +79,8 @@ export function SiteHeader({
         </button>
         <h2 id="help-title">Using the atlas</h2>
         <p>
-          Press <kbd>/</kbd> to search by name, role, or Paragon. Select a heart to save a favorite
-          on this device.
+          In the catalog, press <kbd>Alt + /</kbd> to search by name, role, or Paragon.
+          Select a heart to save a favorite on this device.
         </p>
         <p>
           Open a hero or monkey and select a partner in Synergy Links to see how the pair
@@ -89,7 +98,7 @@ export function SiteHeader({
 export function SiteFooter() {
   return (
     <footer className="wrap">
-      <span>Monkey Matchups · v{DATASET.meta.gameVersion}</span>
+      <span>Monkey Matchups · v{GAME_VERSION}</span>
       <span>Unofficial fan guide · Bloons TD 6 artwork © Ninja Kiwi</span>
     </footer>
   );

@@ -8,6 +8,7 @@ const __dirname = path.dirname(__filename);
 const ROOT_DIR = path.resolve(__dirname, '..');
 const RESEARCH_DIR = path.join(ROOT_DIR, 'research');
 const OUTPUT_PATH = path.join(ROOT_DIR, 'src', 'data', 'generated.json');
+const CATALOG_PATH = path.join(ROOT_DIR, 'src', 'data', 'generated-catalog.json');
 
 const TOWER_CATEGORIES = ['Primary', 'Military', 'Magic', 'Support'];
 const MK_TREES = ['Primary', 'Military', 'Magic', 'Support', 'Heroes', 'Powers'];
@@ -412,6 +413,29 @@ function main() {
 
   fs.mkdirSync(path.dirname(OUTPUT_PATH), { recursive: true });
   fs.writeFileSync(OUTPUT_PATH, `${JSON.stringify(dataset, null, 2)}\n`, 'utf8');
+
+  const counts = new Map([...towers, ...heroes].map(({ id }) => [
+    id, { synergyCount: 0, chimpsSynergyCount: 0 },
+  ]));
+  for (const edge of synergies) {
+    // CHIMPS legality has already been normalized, and self-synergies count once.
+    for (const id of new Set([edge.sourceId, edge.targetId])) {
+      const count = counts.get(id);
+      if (!count) continue;
+      count.synergyCount += 1;
+      if (edge.chimpsLegal) count.chimpsSynergyCount += 1;
+    }
+  }
+  const catalog = {
+    gameVersion: dataset.meta.gameVersion,
+    towers: towers.map(({ upgrades, keyPaths, ...tower }) => ({
+      ...tower, ...counts.get(tower.id),
+    })),
+    heroes: heroes.map(({ levels, synergyHighlights, ...hero }) => ({
+      ...hero, ...counts.get(hero.id),
+    })),
+  };
+  fs.writeFileSync(CATALOG_PATH, `${JSON.stringify(catalog, null, 2)}\n`, 'utf8');
 
   console.log(
     `Compiled BTD6 v${dataset.meta.gameVersion} dataset -> ${path.relative(ROOT_DIR, OUTPUT_PATH)} ` +
