@@ -50,6 +50,10 @@ export type CoverageKey =
 
 export type CoverageMap = Record<CoverageKey, boolean>;
 
+export const COVERAGE_KEYS: readonly CoverageKey[] = [
+  'camo', 'lead', 'purple', 'ddt', 'moab', 'economy', 'buff', 'debuff', 'cooldown',
+];
+
 export interface DifficultyCosts {
   easy?: number;
   medium: number;

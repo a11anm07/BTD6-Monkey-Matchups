@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { getEntitySynergyCount } from '../../engine/synergyEngine';
+import { GAME_VERSION, HEROES as CATALOG_HEROES, TOWERS as CATALOG_TOWERS } from '../catalog';
 import {
   ALL_NODES,
   DATASET,
@@ -12,6 +14,16 @@ import {
 } from '../index';
 
 describe('BTD6 v58.1 compiled dataset integrity', () => {
+  it('keeps the catalog projection in sync with the full synergy data', () => {
+    expect(GAME_VERSION).toBe(DATASET.meta.gameVersion);
+    expect(CATALOG_HEROES.map(({ id }) => id)).toEqual(HEROES.map(({ id }) => id));
+    expect(CATALOG_TOWERS.map(({ id }) => id)).toEqual(TOWERS.map(({ id }) => id));
+    for (const entity of [...CATALOG_HEROES, ...CATALOG_TOWERS]) {
+      expect(entity.synergyCount, entity.id).toBe(getEntitySynergyCount(entity.id, false));
+      expect(entity.chimpsSynergyCount, entity.id).toBe(getEntitySynergyCount(entity.id, true));
+    }
+  });
+
   it('contains exact canonical entity counts and metadata totals', () => {
     expect(DATASET.meta.gameVersion).toBe('58.1');
     expect(TOWERS).toHaveLength(27);

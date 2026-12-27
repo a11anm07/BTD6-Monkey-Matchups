@@ -26,6 +26,7 @@ describe('Monkey Matchups', () => {
     expect(heroes.querySelectorAll('[data-entity-type="hero"]')).toHaveLength(18);
     expect(monkeys.querySelectorAll('[data-entity-type="tower"]')).toHaveLength(27);
     const dart = screen.getByTestId('entity-card-tower:dart-monkey');
+    expect(dart).toHaveAttribute('href', '#/entity/tower%3Adart-monkey');
     expect(dart).toHaveTextContent('Dart Monkey');
     expect(dart).toHaveTextContent('Primary');
     expect(dart).toHaveTextContent('$200');
@@ -50,16 +51,20 @@ describe('Monkey Matchups', () => {
     expect(screen.queryByTestId('entity-card-tower:dart-monkey')).not.toBeInTheDocument();
   });
 
-  it('focuses search on "/" key outside inputs without hijacking typing inside inputs', () => {
+  it('focuses search on Alt+/ without intercepting plain slash or typing in an input', () => {
     render(<App />);
     const search = screen.getByRole('textbox', { name: /Search heroes or monkeys/i });
     expect(document.activeElement).not.toBe(search);
 
     fireEvent.keyDown(window, { key: '/' });
+    expect(search).not.toHaveFocus();
+    fireEvent.keyDown(window, { key: '/', altKey: true });
     expect(document.activeElement).toBe(search);
 
     fireEvent.change(search, { target: { value: 'Dart' } });
-    const innerEvent = new KeyboardEvent('keydown', { key: '/', bubbles: true, cancelable: true });
+    const innerEvent = new KeyboardEvent('keydown', {
+      key: '/', altKey: true, bubbles: true, cancelable: true,
+    });
     search.dispatchEvent(innerEvent);
     expect(innerEvent.defaultPrevented).toBe(false);
   });
@@ -76,7 +81,7 @@ describe('Monkey Matchups', () => {
     expect(screen.queryByTestId('entity-card-tower:wizard-monkey')).not.toBeInTheDocument();
   });
 
-  it('retains the category, search, view and sort when returning to the catalog', () => {
+  it('restores catalog focus, category, search, view and sort on return', async () => {
     render(<App />);
     fireEvent.click(screen.getByRole('button', { name: 'Heroes' }));
     fireEvent.change(screen.getByRole('combobox'), { target: { value: 'cost' } });
@@ -87,10 +92,12 @@ describe('Monkey Matchups', () => {
     expect(prices).toEqual([...prices].sort((a, b) => a - b));
     fireEvent.change(screen.getByRole('textbox'), { target: { value: 'Adora' } });
     fireEvent.click(screen.getByTestId('entity-card-hero:adora'));
-    fireEvent.click(screen.getByRole('button', { name: 'Synergy milestones only' }));
+    expect(screen.getByRole('heading', { level: 1, name: 'Adora' })).toHaveFocus();
+    fireEvent.click(await screen.findByRole('button', { name: 'Synergy milestones only' }));
     expect(screen.queryByTestId('hero-level-1')).not.toBeInTheDocument();
     expect(screen.getByTestId('hero-level-7')).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: /All Towers/ }));
+    fireEvent.click(screen.getByRole('link', { name: /All Towers/ }));
+    expect(screen.getByTestId('entity-card-hero:adora')).toHaveFocus();
     expect(screen.getByRole('textbox')).toHaveValue('Adora');
     expect(screen.getByRole('combobox')).toHaveValue('cost');
     expect(screen.getByRole('button', { name: 'List view' })).toHaveAttribute(
@@ -103,23 +110,30 @@ describe('Monkey Matchups', () => {
   it('saves favorites across visits, removes entries, and recovers from empty filters', () => {
     const page = render(<App />);
     fireEvent.click(screen.getByRole('button', { name: 'Add Adora to favorites' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Add Benjamin to favorites' }));
     page.unmount();
     render(<App />);
     fireEvent.click(screen.getByRole('button', { name: 'Favorites' }));
-    expect(screen.getByTestId('heroes-grid').children).toHaveLength(1);
+    expect(screen.getByTestId('heroes-grid').children).toHaveLength(2);
     expect(screen.queryByTestId('monkeys-grid')).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: 'Remove Adora from favorites' }));
+    const nextFavorite = screen.getByRole('button', { name: 'Remove Benjamin from favorites' });
+    expect(nextFavorite).toHaveFocus();
+    fireEvent.click(nextFavorite);
     expect(screen.getByText('No favorites yet')).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: /Browse all/ }));
+    const browse = screen.getByRole('button', { name: /Browse all/ });
+    expect(browse).toHaveFocus();
+    fireEvent.click(browse);
+    expect(screen.getByRole('textbox')).toHaveFocus();
     fireEvent.change(screen.getByRole('textbox'), { target: { value: 'zzzzzzzz' } });
     fireEvent.click(screen.getByRole('button', { name: 'Clear filters' }));
     expect(screen.getByTestId('monkeys-grid').children).toHaveLength(27);
   });
 
-  it('groups repeated connections by partner and opens individual synergy details', () => {
+  it('groups repeated connections by partner and opens individual synergy details', async () => {
     window.location.hash = '#/entity/hero%3Aadora';
     render(<App />);
-    const connections = within(screen.getByRole('region', { name: 'Synergy Links' }));
+    const connections = within(await screen.findByRole('region', { name: 'Synergy Links' }));
     const partners = within(connections.getByTestId('synergy-partners'));
     const panel = within(connections.getByTestId('hub-inspector-card'));
     expect(partners.getByRole('button', { name: /Super Monkey.*Outgoing/ })).toBeInTheDocument();
@@ -127,6 +141,7 @@ describe('Monkey Matchups', () => {
     fireEvent.click(sub);
     expect(sub).toHaveAttribute('aria-pressed', 'true');
     expect(panel.getByRole('heading', { name: 'Adora + Monkey Sub' })).toBeInTheDocument();
+    expect(panel.getByRole('link', { name: 'Monkey Sub' })).toHaveAttribute('href', '#/entity/tower%3Amonkey-sub');
     expect(panel.getByRole('button', { name: /Nautic Siege Core/ })).toBeInTheDocument();
     fireEvent.click(panel.getByRole('button', { name: /Energizer/ }));
     expect(panel.getByText('Source')).toBeInTheDocument();
@@ -151,14 +166,14 @@ describe('Monkey Matchups', () => {
     expect(connections.getByRole('checkbox')).toBeDisabled();
   });
 
-  it('opens Dart Monkey detail with same-tower synergies, all 15 upgrades, Paragon, and crosspaths', () => {
+  it('opens Dart Monkey detail with same-tower synergies, all 15 upgrades, Paragon, and crosspaths', async () => {
     render(<App />);
 
     fireEvent.click(screen.getByTestId('entity-card-tower:dart-monkey'));
 
     expect(screen.getByRole('heading', { level: 1, name: 'Dart Monkey' })).toBeInTheDocument();
 
-    const connectionsSection = screen.getByRole('region', { name: 'Synergy Links' });
+    const connectionsSection = await screen.findByRole('region', { name: 'Synergy Links' });
     connectionsSection.scrollIntoView = vi.fn();
     fireEvent.click(screen.getByRole('button', { name: 'Synergy Links' }));
     expect(connectionsSection).toHaveFocus();
@@ -206,18 +221,18 @@ describe('Monkey Matchups', () => {
     expect(screen.getByTestId('active-crosspath-code')).toHaveTextContent('0-0-5');
 
     // Back button returns to catalog
-    fireEvent.click(screen.getByRole('button', { name: /All Towers & Heroes/i }));
+    fireEvent.click(screen.getByRole('link', { name: /All Towers & Heroes/i }));
     expect(screen.getByTestId('heroes-grid')).toBeInTheDocument();
   });
 
-  it('opens Adora detail page with MK synergies, all 20 levels, and CHIMPS toggle removing MK', () => {
+  it('opens Adora detail page with MK synergies, all 20 levels, and CHIMPS toggle removing MK', async () => {
     render(<App />);
 
     fireEvent.click(screen.getByTestId('entity-card-hero:adora'));
 
     expect(screen.getByRole('heading', { level: 1, name: 'Adora' })).toBeInTheDocument();
 
-    const connectionsSection = screen.getByRole('region', { name: 'Synergy Links' });
+    const connectionsSection = await screen.findByRole('region', { name: 'Synergy Links' });
     expect(within(connectionsSection).getAllByText(/There Can Be Only One/i).length).toBeGreaterThan(0);
     expect(within(connectionsSection).getAllByText(/Super Monkey/i).length).toBeGreaterThan(0);
 

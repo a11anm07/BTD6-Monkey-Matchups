@@ -1,20 +1,23 @@
 import { memo, useCallback } from 'react';
+import type { MouseEvent, MouseEventHandler } from 'react';
 import { Heart, Network } from 'lucide-react';
-import { COVERAGE_KEYS } from '../data';
-import type { CoverageKey, HeroNode, TowerNode } from '../data/types';
+import type { CatalogEntity } from '../data/catalog';
+import { COVERAGE_KEYS } from '../data/types';
+import type { CoverageKey } from '../data/types';
+import { entityHref, isPlainLinkClick } from '../navigation';
 import { EntityPortrait } from './EntityPortrait';
 import { COVERAGE_META, formatCash, getNodeCategoryLabel } from './theme';
 
 interface TowerCardProps {
-  entity: HeroNode | TowerNode;
+  entity: CatalogEntity;
   synergyCount: number;
   favorite: boolean;
-  onFavorite: (id: string) => void;
+  onFavorite: (id: string, button: HTMLButtonElement) => void;
   onSelect: (id: string) => void;
 }
 
-const coveredKeysCache = new WeakMap<HeroNode | TowerNode, CoverageKey[]>();
-function getCoveredKeys(entity: HeroNode | TowerNode): CoverageKey[] {
+const coveredKeysCache = new WeakMap<CatalogEntity, CoverageKey[]>();
+function getCoveredKeys(entity: CatalogEntity): CoverageKey[] {
   let keys = coveredKeysCache.get(entity);
   if (!keys) {
     keys = COVERAGE_KEYS.filter((key) => entity.coverage[key]);
@@ -30,7 +33,7 @@ export const FavoriteButton = memo(function FavoriteButton({
 }: {
   name: string;
   favorite: boolean;
-  onClick: () => void;
+  onClick: MouseEventHandler<HTMLButtonElement>;
 }) {
   const action = favorite ? `Remove ${name} from favorites` : `Add ${name} to favorites`;
   return (
@@ -53,14 +56,22 @@ export const TowerCard = memo(function TowerCard({
   onFavorite,
   onSelect,
 }: TowerCardProps) {
-  const handleSelect = useCallback(() => onSelect(entity.id), [onSelect, entity.id]);
-  const handleFavorite = useCallback(() => onFavorite(entity.id), [onFavorite, entity.id]);
+  const handleSelect = useCallback((event: MouseEvent<HTMLAnchorElement>) => {
+    if (!isPlainLinkClick(event)) return;
+    event.preventDefault();
+    onSelect(entity.id);
+  }, [onSelect, entity.id]);
+  const handleFavorite = useCallback((event: MouseEvent<HTMLButtonElement>) => {
+    onFavorite(entity.id, event.currentTarget);
+  }, [onFavorite, entity.id]);
   const coveredKeys = getCoveredKeys(entity);
 
   return (
     <article className="entity-card" data-entity-type={entity.nodeType}>
-      <button
+      <a
         className="card-link"
+        id={`catalog-card-${entity.id}`}
+        href={entityHref(entity.id)}
         data-testid={`entity-card-${entity.id}`}
         onClick={handleSelect}
       >
@@ -88,7 +99,7 @@ export const TowerCard = memo(function TowerCard({
         <span className="price" data-testid={`entity-price-${entity.id}`}>
           {formatCash(entity.baseCost)}
         </span>
-      </button>
+      </a>
       <FavoriteButton
         name={entity.name}
         favorite={favorite}
