@@ -1,5 +1,6 @@
 import { ArrowLeft, ChevronLeft, ChevronRight, TriangleAlert } from 'lucide-react';
 import { bloonName, counters, rounds, superCeramicStart, threats } from '../data/rounds';
+import { debuts } from '../data/bloonDebuts';
 import { catalogHref, entityHref } from '../navigation';
 import './rounds.css';
 
@@ -10,6 +11,7 @@ interface RoundTimelineProps {
 
 export function RoundTimeline({ selected, select }: RoundTimelineProps) {
   const round = rounds[selected - 1];
+  const newBloons = debuts[selected - 1];
   return (
     <main className="wrap round-page">
       <a href={catalogHref}><ArrowLeft size={18} /> Back to catalog</a>
@@ -39,8 +41,21 @@ export function RoundTimeline({ selected, select }: RoundTimelineProps) {
             {Object.entries(round.counts).map(([type, count]) =>
               <li key={type}>{count} × {bloonName(type, selected)}</li>)}
           </ul>
-          {selected >= superCeramicStart && (
+          {selected === superCeramicStart && (
             <p>From round {superCeramicStart}, all Ceramics become Super Ceramics, including those inside blimps. Their shells take 60 damage to break (120 if Fortified) and release one Rainbow.</p>
+          )}
+          {newBloons.length > 0 && (
+            <section aria-label="First appearances">
+              <h3>First appearances</h3>
+              <p>Base shell HP and speed relative to Red, before round scaling.</p>
+              {newBloons.map(({ name, hp, speed, note }) => (
+                <div className="round-debut" key={name}>
+                  <strong>{name}</strong>
+                  <span>{hp.toLocaleString('en-US')} HP · {speed}× speed</span>
+                  {note && <p>{note}</p>}
+                </div>
+              ))}
+            </section>
           )}
           <h3>Suggested counters</h3>
           {counters(round).map(({ id, upgrade, tip }) => (

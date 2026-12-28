@@ -1,8 +1,9 @@
+import { debuts } from '../../data/bloonDebuts';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
 import App from '../../App';
 import { getCatalogEntity } from '../../data/catalog';
-import { counters, rounds, threats } from '../../data/rounds';
+import { bloonName, counters, rounds, threats } from '../../data/rounds';
 
 afterEach(() => {
   cleanup();
@@ -93,4 +94,29 @@ it('leaves Escape to dialogs and falls back to the catalog on direct links', () 
   fireEvent.keyDown(window, { key: 'Escape' });
   expect(screen.getByText('Heroes & Monkeys')).toBeInTheDocument();
   expect(window.location.hash).toBe('#/');
+});
+
+it('shows each direct variant exactly once on its earliest round', () => {
+  const seen = new Set<string>();
+  rounds.forEach(({ counts, round }, index) => {
+    const names = Object.keys(counts).map(type => bloonName(type, round));
+    expect(debuts[index].map(entry => entry.name)).toEqual(names.filter(name => !seen.has(name)));
+    names.forEach(name => seen.add(name));
+  });
+  expect(debuts[44]).toContainEqual(expect.objectContaining({ name: 'Fortified Lead', hp: 4 }));
+  expect(debuts[82].map(entry => entry.hp)).toEqual([60, 60, 120]);
+  expect(debuts[89]).toHaveLength(2);
+  expect(debuts[98][0]).toMatchObject({ name: 'Fortified Camo DDT', hp: 800, speed: 2.64 });
+});
+
+it('keeps debut stats tied to the round when revisiting it', async () => {
+  vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
+  render(<App />);
+  fireEvent.click(screen.getByText(/Round threat timeline/));
+  const first = await screen.findByLabelText('First appearances');
+  expect(first).toHaveTextContent('200 HP · 1× speed');
+  fireEvent.click(screen.getByLabelText(/^Round 63,/));
+  expect(screen.queryByLabelText('First appearances')).toBeNull();
+  fireEvent.click(screen.getByLabelText(/^Round 40,/));
+  expect(screen.getByLabelText('First appearances')).toHaveTextContent('200 HP · 1× speed');
 });
