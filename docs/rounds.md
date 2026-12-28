@@ -15,3 +15,9 @@ All 100 totals by type were compared with the pinned groups. [Blons regular roun
 - Counts describe direct spawns. Timing, child Bloons, speed and health scaling are outside the snapshot. From round 81, the display applies [Super Ceramic mechanics](https://btd.hiho.jp/wiki/index.php?%E8%B6%85%E9%99%B6%E5%99%A8=) without changing the snapshot. Round 81 has 17 BFBs whose descendants include Super Ceramics. Direct Super Ceramic spawns occur on rounds 83 and 91.
 - Standard rounds only. No Alternate Bloons Rounds, special events, custom round sets or freeplay. The CHIMPS switch does not change the timeline or filter starting rounds.
 - Highlights are editorial warnings. Counter suggestions use Bloon properties and catalog upgrades. They do not simulate affordability, team composition, map geometry, ability cooldowns or guaranteed wins.
+
+## First appearances
+
+Each distinct direct spawn gets stats on its earliest standard round, including modifier combinations. Super Ceramic variants count separately from regular Ceramics. The round 81 warning covers children before their first direct spawn on round 83.
+
+Base shell HP, Red-relative speed, splits and resistances follow the [Monkey Intel Bloon and blimp tables](https://todro5912.github.io/btd6-planner/guides/bloons/). Fortified multiplies Lead HP by four and other eligible shells by two. These values exclude children, difficulty adjustments and round scaling, so the BAD shows 20,000 base HP before the round 100 multiplier.
