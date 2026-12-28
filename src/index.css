@@ -60,6 +60,9 @@ a {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
+#page-heading:focus {
+  outline: none;
+}
 ::selection {
   background: #e9d4a0;
   color: var(--ink);

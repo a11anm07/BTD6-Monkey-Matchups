@@ -72,6 +72,7 @@ it('steps back through the timeline and preserves browser Forward', async () => 
   await screen.findByRole('heading', { name: 'Monkey Village', level: 1 });
   fireEvent.keyDown(window, { key: 'Escape' });
   expect(await screen.findByText('9 × Fortified Camo DDT')).toBeInTheDocument();
+  expect(screen.getByRole('heading', { level: 1 })).toHaveFocus();
   fireEvent.keyDown(window, { key: 'Escape' });
   await screen.findByText('Heroes & Monkeys');
   window.history.forward();
