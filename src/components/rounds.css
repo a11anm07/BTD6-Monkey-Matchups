@@ -5,8 +5,21 @@
   color: var(--accent);
   font-weight: 900;
 }
-.round-link { margin-bottom: 14px; }
-.round-link:hover, .round-page a:hover { text-decoration: underline; }
+.round-link {
+  min-height: 44px;
+  margin-bottom: 14px;
+  padding: 8px 16px;
+  gap: 10px;
+  border-radius: 12px;
+  background: var(--accent);
+  color: var(--surface);
+}
+.round-link:hover { background: var(--forest); }
+@media (max-width: 480px) {
+  .round-link { width: 100%; }
+  .round-link svg:last-child { margin-left: auto; }
+}
+.round-page a:hover { text-decoration: underline; }
 .round-page { padding-block: 28px 48px; }
 .round-page h1 { margin: 16px 0 6px; font-size: clamp(2.25rem, 5vw, 4rem); }
 .round-layout {
