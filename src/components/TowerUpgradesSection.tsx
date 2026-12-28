@@ -1,3 +1,4 @@
+import { BuffCalculator } from './BuffCalculator';
 import { memo, useMemo, useState } from 'react';
 import { Crown, ListTree, ChevronDown } from 'lucide-react';
 import type { TowerNode } from '../data/types';
@@ -32,9 +33,10 @@ const paths = [
 
 interface TowerUpgradesSectionProps {
   tower: TowerNode;
+  chimpsMode: boolean;
 }
 
-export const TowerUpgradesSection = memo(function TowerUpgradesSection({ tower }: TowerUpgradesSectionProps) {
+export const TowerUpgradesSection = memo(function TowerUpgradesSection({ tower, chimpsMode }: TowerUpgradesSectionProps) {
   const [difficulty, setDifficulty] = useState<DifficultyKey>('medium');
   const [crosspath, setCrosspath] = useState<CrosspathTuple>([0, 0, 0]);
   const [allTableOpen, setAllTableOpen] = useState(false);
@@ -157,6 +159,7 @@ export const TowerUpgradesSection = memo(function TowerUpgradesSection({ tower }
               </div>
             )}
           </div>
+          <BuffCalculator key={tower.id} tower={tower} path={crosspath} chimps={chimpsMode} />
           <div className="three-cols">
             {paths.map(({ key, index, label }) => (
               <div key={key} data-testid={'upgrade-path-' + key} className={'path ' + key}>
