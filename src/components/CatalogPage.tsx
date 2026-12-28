@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import {
   ArrowDownAZ,
+  ArrowRight,
+  ChartNoAxesCombined,
   ChevronDown,
   Grid2X2,
   Heart,
@@ -228,7 +230,11 @@ export function CatalogPage({
         <div className="banner-copy">
           <h1 id="page-heading" tabIndex={-1}>{favoritesOnly ? 'Favorites' : 'Heroes & Monkeys'}</h1>
           <p>{favoritesOnly ? 'Heroes and monkeys saved on this device.' : 'Explore synergies, upgrades, and Monkey Knowledge.'}</p>
-          <a className="round-link" href="#/rounds">Round threat timeline →</a>
+          <a className="round-link" href="#/rounds">
+            <ChartNoAxesCombined size={20} aria-hidden="true" />
+            Round threat timeline
+            <ArrowRight size={18} aria-hidden="true" />
+          </a>
           <div className="search-field">
             <Search size={21} />
             <input
