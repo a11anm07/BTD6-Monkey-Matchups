@@ -17,6 +17,14 @@ export function currentEntity() {
   }
 }
 
+// Native hash links create entries without state. Tag each entry once so
+// Back and Forward preserve whether Escape can safely stay in the app.
+function markEntry(hasAppBack: boolean) {
+  if (history.state?.atlasBack === undefined) {
+    history.replaceState({ ...history.state, atlasBack: hasAppBack }, '');
+  }
+}
+
 const storageKey = 'atlas.favorites';
 function readFavorites(): string[] {
   try {
@@ -44,7 +52,9 @@ export default function App() {
   const favoriteSet = useMemo(() => new Set(favorites), [favorites]);
 
   useEffect(() => {
+    markEntry(false);
     const sync = () => {
+      markEntry(true);
       const showTimeline = window.location.hash === '#/rounds';
       if (showTimeline) {
         catalogOrigin.current = null;
@@ -53,8 +63,31 @@ export default function App() {
       setTimeline(showTimeline);
       setEntity(currentEntity());
     };
+    const goBack = (event: KeyboardEvent) => {
+      if (
+        event.key !== 'Escape' || event.defaultPrevented || event.repeat || event.isComposing ||
+        event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
+        document.querySelector('dialog[open], [aria-modal="true"]') ||
+        (event.target instanceof HTMLElement &&
+          (event.target.isContentEditable || event.target.matches('input, textarea, select'))) ||
+        (window.location.hash !== '#/rounds' && !currentEntity())
+      ) return;
+
+      event.preventDefault();
+      if (history.state?.atlasBack) {
+        history.back();
+      } else {
+        // A direct link has no known in-app predecessor.
+        history.replaceState(history.state, '', catalogHref);
+        sync();
+      }
+    };
     window.addEventListener('hashchange', sync);
-    return () => window.removeEventListener('hashchange', sync);
+    window.addEventListener('keydown', goBack);
+    return () => {
+      window.removeEventListener('hashchange', sync);
+      window.removeEventListener('keydown', goBack);
+    };
   }, []);
 
   useLayoutEffect(() => {
@@ -77,6 +110,7 @@ export default function App() {
     }
     preloadDetails(id);
     window.location.hash = entityHref(id);
+    markEntry(true);
     setEntity(currentEntity());
   }, []);
 

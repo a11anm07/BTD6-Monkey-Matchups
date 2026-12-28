@@ -42,3 +42,35 @@ it('opens from the catalog, updates threats and respects both bounds', async () 
   fireEvent.click(screen.getByText('Back to catalog'));
   expect(await screen.findByText('Heroes & Monkeys')).toBeInTheDocument();
 });
+
+it('steps back through the timeline and preserves browser Forward', async () => {
+  vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
+  render(<App />);
+  fireEvent.click(screen.getByText(/Round threat timeline/));
+  await screen.findByText('1 × MOAB');
+  fireEvent.click(screen.getByLabelText('Round 99, Fortified DDTs'));
+  fireEvent.click(screen.getByText(/Monkey Intelligence Bureau/));
+  await screen.findByRole('heading', { name: 'Monkey Village', level: 1 });
+  fireEvent.keyDown(window, { key: 'Escape' });
+  expect(await screen.findByText('9 × Fortified Camo DDT')).toBeInTheDocument();
+  fireEvent.keyDown(window, { key: 'Escape' });
+  await screen.findByText('Heroes & Monkeys');
+  window.history.forward();
+  expect(await screen.findByText('9 × Fortified Camo DDT')).toBeInTheDocument();
+});
+
+it('leaves Escape to dialogs and falls back to the catalog on direct links', () => {
+  vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
+  window.history.replaceState(null, '', '#/rounds');
+  render(<App />);
+  const help = document.querySelector('dialog')!;
+  help.setAttribute('open', '');
+  fireEvent.keyDown(help, { key: 'Escape' });
+  expect(window.location.hash).toBe('#/rounds');
+  help.removeAttribute('open');
+  fireEvent.keyDown(window, { key: 'Escape', repeat: true });
+  expect(window.location.hash).toBe('#/rounds');
+  fireEvent.keyDown(window, { key: 'Escape' });
+  expect(screen.getByText('Heroes & Monkeys')).toBeInTheDocument();
+  expect(window.location.hash).toBe('#/');
+});
