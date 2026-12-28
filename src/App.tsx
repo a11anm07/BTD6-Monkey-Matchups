@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { preloadDetails } from './data/loadDetails';
 import { getCatalogEntity } from './data/catalog';
+import { RoundTimeline } from './components/RoundTimeline';
 import { CatalogPage, defaultOptions } from './components/CatalogPage';
 import { EntityDetailPage } from './components/EntityDetailPage';
 import { SiteFooter, SiteHeader } from './components/SiteChrome';
@@ -28,6 +29,8 @@ function readFavorites(): string[] {
 }
 
 export default function App() {
+  const [selectedRound, selectRound] = useState(40);
+  const [timeline, setTimeline] = useState(window.location.hash === '#/rounds');
   const [entity, setEntity] = useState(currentEntity);
   const [chimpsMode, setChimpsMode] = useState(false);
   const [options, setOptions] = useState(defaultOptions);
@@ -41,23 +44,31 @@ export default function App() {
   const favoriteSet = useMemo(() => new Set(favorites), [favorites]);
 
   useEffect(() => {
-    const sync = () => setEntity(currentEntity());
+    const sync = () => {
+      const showTimeline = window.location.hash === '#/rounds';
+      if (showTimeline) {
+        catalogOrigin.current = null;
+        catalogScroll.current = 0;
+      }
+      setTimeline(showTimeline);
+      setEntity(currentEntity());
+    };
     window.addEventListener('hashchange', sync);
     return () => window.removeEventListener('hashchange', sync);
   }, []);
 
   useLayoutEffect(() => {
-    document.title = entity ? entity.name + ' · Monkey Matchups' : 'Monkey Matchups';
-    window.scrollTo({ top: entity ? 0 : catalogScroll.current });
-    if (previousEntity.current !== entity) {
-      const origin = !entity && catalogOrigin.current
+    document.title = timeline ? 'Round threat timeline · Monkey Matchups' : entity ? entity.name + ' · Monkey Matchups' : 'Monkey Matchups';
+    window.scrollTo({ top: timeline || entity ? 0 : catalogScroll.current });
+    if (timeline || previousEntity.current !== entity) {
+      const origin = !timeline && !entity && catalogOrigin.current
         ? document.getElementById('catalog-card-' + catalogOrigin.current)
         : null;
       if (origin) origin.focus();
       else document.getElementById('page-heading')?.focus({ preventScroll: true });
       previousEntity.current = entity;
     }
-  }, [entity]);
+  }, [entity, timeline]);
 
   const openEntity = useCallback((id: string) => {
     if (!entityRef.current) {
@@ -70,7 +81,7 @@ export default function App() {
   }, []);
 
   const browse = useCallback(() => {
-    if (entityRef.current) window.location.hash = catalogHref;
+    if (window.location.hash === '#/rounds' || entityRef.current) window.location.hash = catalogHref;
     setEntity(undefined);
   }, []);
 
@@ -104,7 +115,7 @@ export default function App() {
   const handleFavorites = useCallback(() => {
     catalogScroll.current = 0;
     catalogOrigin.current = null;
-    const isDetail = Boolean(entityRef.current);
+    const isDetail = Boolean(entityRef.current) || window.location.hash === '#/rounds';
     setOptions((prev) => ({
       ...prev,
       query: '',
@@ -125,10 +136,10 @@ export default function App() {
         chimpsMode={chimpsMode}
         onToggleChimps={toggleChimps}
         onBrandClick={handleBrandClick}
-        favoritesOnly={!entity && options.favoritesOnly}
+        favoritesOnly={!timeline && !entity && options.favoritesOnly}
         onFavorites={handleFavorites}
       />
-      {entity ? (
+      {timeline ? <RoundTimeline selected={selectedRound} select={selectRound} /> : entity ? (
         <EntityDetailPage
           key={entity.id}
           entity={entity}

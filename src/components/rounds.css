@@ -1,0 +1,65 @@
+.round-link, .round-page a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--accent);
+  font-weight: 900;
+}
+.round-link { margin-bottom: 14px; }
+.round-link:hover, .round-page a:hover { text-decoration: underline; }
+.round-page { padding-block: 28px 48px; }
+.round-page h1 { margin: 16px 0 6px; font-size: clamp(2.25rem, 5vw, 4rem); }
+.round-layout {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 32px;
+  margin-top: 24px;
+  align-items: start;
+}
+.round-key {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--rust);
+  font-weight: 900;
+  margin-bottom: 12px;
+}
+.round-key svg { flex-shrink: 0; }
+.round-grid {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 6px;
+}
+.round-page button {
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface);
+  font-weight: 900;
+  min-height: clamp(36px, 4vw, 50px);
+}
+.round-grid [data-threat=true] {
+  color: var(--rust);
+  background: #fae1ce;
+  border-bottom: 3px solid var(--rust);
+}
+.round-grid [aria-pressed=true] { background: var(--forest); color: white; }
+.round-page button:hover:enabled { box-shadow: inset 0 0 0 2px var(--accent); }
+.round-details {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  padding: clamp(16px, 2vw, 28px);
+  border-radius: 20px;
+}
+.round-controls { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.round-controls button { width: 42px; min-height: 42px; }
+.round-details h3 { margin: 18px 0 8px; font-size: 1.125rem; font-weight: 900; }
+.round-bloons { display: flex; flex-wrap: wrap; gap: 6px; }
+.round-bloons li { background: var(--selection); border-radius: 8px; padding: 4px 10px; font-weight: 800; }
+.round-tip { margin-bottom: 12px; }
+.round-details small { display: block; color: var(--muted); border-top: 1px solid var(--line); padding-top: 12px; }
+@media (max-width: 900px) {
+  .round-layout { grid-template-columns: 1fr; gap: 18px; }
+  .round-grid { gap: 3px; font-size: .875rem; }
+}

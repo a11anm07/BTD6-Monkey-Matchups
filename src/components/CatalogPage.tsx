@@ -228,6 +228,7 @@ export function CatalogPage({
         <div className="banner-copy">
           <h1 id="page-heading" tabIndex={-1}>{favoritesOnly ? 'Favorites' : 'Heroes & Monkeys'}</h1>
           <p>{favoritesOnly ? 'Heroes and monkeys saved on this device.' : 'Explore synergies, upgrades, and Monkey Knowledge.'}</p>
+          <a className="round-link" href="#/rounds">Round threat timeline →</a>
           <div className="search-field">
             <Search size={21} />
             <input
