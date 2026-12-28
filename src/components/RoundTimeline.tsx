@@ -1,5 +1,5 @@
 import { ArrowLeft, ChevronLeft, ChevronRight, TriangleAlert } from 'lucide-react';
-import { bloonName, counters, rounds, threats } from '../data/rounds';
+import { bloonName, counters, rounds, superCeramicStart, threats } from '../data/rounds';
 import { catalogHref, entityHref } from '../navigation';
 import './rounds.css';
 
@@ -37,8 +37,11 @@ export function RoundTimeline({ selected, select }: RoundTimelineProps) {
           <h3>Incoming Bloons</h3>
           <ul className="round-bloons">
             {Object.entries(round.counts).map(([type, count]) =>
-              <li key={type}>{count} × {bloonName(type)}</li>)}
+              <li key={type}>{count} × {bloonName(type, selected)}</li>)}
           </ul>
+          {selected >= superCeramicStart && (
+            <p>From round {superCeramicStart}, all Ceramics become Super Ceramics, including those inside blimps. Their shells take 60 damage to break (120 if Fortified) and release one Rainbow.</p>
+          )}
           <h3>Suggested counters</h3>
           {counters(round).map(({ id, upgrade, tip }) => (
             <div className="round-tip" key={id}>

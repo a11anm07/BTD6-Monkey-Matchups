@@ -6,6 +6,7 @@ export interface Round {
 }
 
 export const rounds: readonly Round[] = data;
+export const superCeramicStart = 81;
 export const threats: Partial<Record<number, string>> = {
   24: 'First Camo',
   25: 'First Purples',
@@ -18,7 +19,9 @@ export const threats: Partial<Record<number, string>> = {
   76: 'Regrow Ceramic rush',
   78: 'Camo Ceramic rush',
   80: 'First ZOMG',
-  81: 'Super Ceramics begin',
+  [superCeramicStart]: 'Super Ceramics begin',
+  83: 'First direct Super Ceramic rush',
+  91: 'Fortified Super Ceramic rush',
   90: 'First DDTs',
   93: 'DDTs and Fortified BFBs',
   95: 'Mass DDT rush',
@@ -27,8 +30,9 @@ export const threats: Partial<Record<number, string>> = {
   100: 'The BAD',
 };
 
-export function bloonName(type: string) {
+export function bloonName(type: string, round: number) {
   const [base, ...traits] = type.split(/(?=[A-Z])/);
+  if (base === 'Ceramic' && round >= superCeramicStart) return [...traits, 'Super Ceramic'].join(' ');
   return [...traits, /^(Moab|Bfb|Zomg|Ddt|Bad)$/.test(base) ? base.toUpperCase() : base].join(' ');
 }
 
@@ -56,7 +60,10 @@ export function counters({ counts, round }: Round) {
   if (has(/Moab|Bfb|Zomg|Ddt/)) {
     add('bomb-shooter', 'MOAB Assassin', 'Use the missile against blimps and save area damage for the Bloons inside.');
   }
-  if (has(/Ceramic|Rainbow|Bfb|Zomg|Ddt|Bad/)) {
+  if (round >= superCeramicStart && has(/Ceramic|Moab|Bfb|Zomg|Ddt|Bad/)) {
+    add('glue-gunner', 'The Bloon Solver', 'Place it just past your blimp damage so corrosive glue hits exposed Super Ceramics early. Add Radar Scanner for Camo children.');
+    add('heli-pilot', 'Downdraft', 'Hover over the cleanup area to blow Super Ceramics back into range of your damage dealers.');
+  } else if (has(/Ceramic|Rainbow|Bfb|Zomg|Ddt|Bad/)) {
     add('dart-monkey', 'Juggernaut', 'Aim down a straight lane to pierce packed Ceramics. Add Enhanced Eyesight for Camo.');
   }
   if (has(/Lead/) && !has(/Ddt/)) {
