@@ -135,10 +135,15 @@ describe('Monkey Matchups', () => {
     render(<App />);
     const connections = within(await screen.findByRole('region', { name: 'Synergy Links' }));
     const partners = within(connections.getByTestId('synergy-partners'));
-    const panel = within(connections.getByTestId('hub-inspector-card'));
+    const inspector = connections.getByTestId('hub-inspector-card');
+    const panel = within(inspector);
+    const layout = inspector.parentElement;
+    expect(layout).toHaveAttribute('data-inspecting', 'false');
     expect(partners.getByRole('button', { name: /Super Monkey.*Outgoing/ })).toBeInTheDocument();
     const sub = partners.getByRole('button', { name: /Monkey Sub.*2 synergies.*Incoming/ });
     fireEvent.click(sub);
+    expect(layout).toHaveAttribute('data-inspecting', 'true');
+    expect(inspector).toHaveFocus();
     expect(sub).toHaveAttribute('aria-pressed', 'true');
     expect(panel.getByRole('heading', { name: 'Adora + Monkey Sub' })).toBeInTheDocument();
     expect(panel.getByRole('link', { name: 'Monkey Sub' })).toHaveAttribute('href', '#/entity/tower%3Amonkey-sub');
@@ -149,6 +154,7 @@ describe('Monkey Matchups', () => {
     fireEvent.click(panel.getByRole('button', { name: 'Back to connection' }));
     expect(panel.getByRole('button', { name: /Energizer/ })).toBeInTheDocument();
     fireEvent.click(panel.getByRole('button', { name: 'Back to partners' }));
+    expect(layout).toHaveAttribute('data-inspecting', 'false');
     expect(partners.getByRole('heading', { name: 'Connections for Adora' })).toHaveFocus();
 
     const search = partners.getByRole('searchbox', { name: 'Find a partner or synergy' });
