@@ -1,4 +1,5 @@
 import { memo, useCallback, useMemo, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import {
   ArrowLeft,
   ArrowRight,
@@ -194,7 +195,8 @@ export function EntitySynergyLinks({
   }
 
   const inspect = useCallback((id: string | null) => {
-    setSelection(id);
+    // On mobile the destination is hidden until the selected pane changes.
+    flushSync(() => setSelection(id));
     if (inspector.current) inspector.current.scrollTop = 0;
     const destination = id ? inspector.current : partnerHeading.current;
     destination?.focus({ preventScroll: true });
@@ -262,7 +264,7 @@ export function EntitySynergyLinks({
         )}
       </div>
 
-      <div className="synergy-links-layout">
+      <div className="synergy-links-layout" data-inspecting={!!activeEdges}>
         <div className="partner-directory" data-testid="synergy-partners">
           <div className="partner-directory-header">
             <h3 ref={partnerHeading} tabIndex={-1}>Connections for {entity.name}</h3>
