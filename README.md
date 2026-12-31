@@ -5,106 +5,104 @@
 <h1 align="center">Monkey Matchups</h1>
 
 <p align="center">
-  An interactive Bloons TD 6 field guide for exploring hero and tower synergies, crosspath costs, hero level progression, and Monkey Knowledge interactions.
+  Plan your next Bloons TD 6 strategy. Discover hero and tower synergies, compare crosspaths, calculate stacked buffs, and prepare for the rounds ahead.
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Bloons_TD_6-v58.1-263d30?style=flat-square" alt="Bloons TD 6 v58.1" />
-  <img src="https://img.shields.io/badge/React-19-263d30?style=flat-square" alt="React 19" />
-  <img src="https://img.shields.io/badge/TypeScript-5.8-263d30?style=flat-square" alt="TypeScript 5.8" />
-  <img src="https://img.shields.io/badge/Vite-6-263d30?style=flat-square" alt="Vite 6" />
-  <img src="https://img.shields.io/badge/Cloudflare_Workers-Static_SPA-263d30?style=flat-square" alt="Cloudflare Workers" />
+  <a href="https://btd6-matchups.max-allanfitzgerald.co.uk/"><strong>https://btd6-matchups.max-allanfitzgerald.co.uk/</strong></a>
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/catalog.png" alt="Monkey Matchups catalog showing Heroes and Monkeys with search, category filters, and CHIMPS Mode toggle" width="100%" />
+  <img src="https://img.shields.io/badge/Catalog-v58.1-263d30?style=flat-square" alt="Catalog based on Bloons TD 6 v58.1" />
+  <img src="https://img.shields.io/badge/Heroes-18-263d30?style=flat-square" alt="18 heroes" />
+  <img src="https://img.shields.io/badge/Monkeys-27-263d30?style=flat-square" alt="27 monkeys" />
+  <img src="https://img.shields.io/badge/Synergies-421-263d30?style=flat-square" alt="421 synergies" />
 </p>
-
-## Dataset at a glance
-
-Built against **Bloons TD 6 v58.1** data compiled from structured JSON sources in `research/`.
-
-| Collection | Count | Details |
-| --- | ---: | --- |
-| Monkeys | 27 | Primary (7), Military (7), Magic (7), Support (6) — all 15 upgrades each plus 14 Paragons |
-| Heroes | 18 | Full Lv. 1–20 descriptions with synergy milestone callouts |
-| Monkey Knowledge | 145 | Primary (32), Military (32), Magic (25), Support (28), Heroes (13), Powers (15) |
-| Synergy links | 421 | 371 curated + 50 synthesized direct MK links (182 CHIMPS-legal), ranked `S`, `A`, or `B` |
-
-## What it does
-
-### Field-guide catalog and CHIMPS Mode
-Browse all 45 heroes and monkeys in grid or list view, filter by type or tower category, and sort by name, Medium base cost, or synergy count. Press `Alt + /` to search across names, roles, categories, summaries, and Paragon titles, or pin favorites locally in `localStorage`.
-
-Flipping **CHIMPS Mode** in the header strips out Monkey Knowledge and CHIMPS-illegal synergies everywhere at once, recalculating catalog counts and updating detail pages in place.
-
-### Synergy Links inspector
-Open any hero or monkey to see its partners grouped into same-tower synergies, heroes, monkeys, and Monkey Knowledge. Each partner displays directional badges (`Incoming`, `Outgoing`, `Mutual`, `Combo`) from the open entity's perspective, with live filtering and an optional toggle for class-wide Monkey Knowledge.
-
-Selecting a partner opens the inspector with strength ranks (`S`, `A`, `B`), synergy kinds (`buff`, `debuff`, `economy`, `utility`, `combo`, `mk-upgrade`, `paragon`), exact mechanics, and source/target upgrade notes. Expandable tables below list every direct synergy and applicable class-wide or global Monkey Knowledge.
 
 <p align="center">
-  <img src="docs/screenshots/synergy-links.png" alt="Synergy Links panel for Adora showing partner groups, direction badges, and the Super Monkey Blood Sacrifice detail inspector" width="100%" />
+  <img src="docs/screenshots/catalog.png" alt="Monkey Matchups catalog with hero and monkey search, category filters, favorites, and CHIMPS Mode" width="100%" />
 </p>
 
-### Interactive crosspath builder and pricing
-Every tower page includes a crosspath builder that enforces BTD6's two-path and tier-2 locking rules while updating base, upgrade, and total costs across **Easy**, **Medium**, **Hard**, and **Impoppable** difficulties. Click upgrade cards directly to step tiers, jump to any of the six Tier-5 builds (`5-2-0`, `5-0-2`, `2-5-0`, `0-5-2`, `2-0-5`, `0-2-5`), inspect Paragon costs and effects, or expand the table of all 63 valid crosspaths filtered by primary path.
+Monkey Matchups is an interactive field guide for choosing towers, understanding their interactions, and planning upgrades. Move from a hero or monkey to its partners, explore the builds that make a combination work, and check the threats your defense will face.
+
+## Explore heroes and monkeys
+
+Browse **18 heroes and 27 monkeys** in grid or list view. Search by name, role, category, summary, or Paragon title, then filter to Heroes, Primary, Military, Magic, or Support. Sort each group alphabetically, by base cost, or by synergy count.
+
+Every profile brings together a unit’s role, Medium base price, land or water placement, and coverage of Camo, Lead, Purple, DDT, MOAB, economy, buffs, debuffs, and cooldown support. Hero profiles include XP speed, while supported tower profiles identify their Paragon. Direct Bloons Wiki links provide further reading.
+
+Save favorites from the catalog or a profile to build a personal shortlist. Favorites are stored on your device and available from the header.
+
+## Find combinations that work together
+
+Explore **421 synergy links** across heroes, monkeys, and Monkey Knowledge. The Synergy Links directory groups partners into same-tower interactions, heroes, monkeys, and Knowledge, with search and type filters to narrow the results.
+
+- **Understand the direction.** Incoming, Outgoing, Mutual, and Combo badges show how each relationship works from the selected unit’s perspective.
+- **Compare the strength.** S, A, and B ranks highlight combinations from strongest to most situational.
+- **Inspect the mechanics.** Select a partner to read the effects, requirements, and relevant source and target upgrades.
+- **Explore every interaction.** Review buffs, debuffs, economy, utility, combos, Monkey Knowledge upgrades, and Paragon relationships in the expandable synergy table.
+- **Include broader Knowledge.** Toggle class-wide Knowledge and review applicable class-wide or global effects alongside direct connections.
+
+Follow a partner to its profile to continue exploring a strategy.
 
 <p align="center">
-  <img src="docs/screenshots/crosspath-builder.png" alt="Dart Monkey upgrades and crosspath builder set to 5-2-0 on Hard difficulty" width="100%" />
+  <img src="docs/screenshots/synergy-links.png" alt="Adora’s Synergy Links directory and inspector explaining the Super Monkey Blood Sacrifice interaction" width="100%" />
 </p>
 
-### Hero levels and coverage strip
-Hero pages list all 20 levels with a **Synergy milestones only** toggle that filters down to levels with partner interactions. Both hero and tower headers surface placement (`Land`, `Water`, `Land / Water`), XP speed or Paragon name, role tags, a 9-attribute coverage checklist (`Camo`, `Lead`, `Purple`, `DDT`, `MOAB`, `Economy`, `Buff`, `Debuff`, `Cooldown`), and a direct link to the Bloons Wiki.
+## Build and price your crosspaths
 
-## Getting started
+Choose upgrades across a tower’s three paths and see its base price, upgrade subtotal, and total investment update immediately. The builder follows the two-path rule, with only one path allowed above tier 2.
 
-Requires **Node.js 20+**.
+Switch between **Easy, Medium, Hard, and Impoppable** pricing. Select upgrade cards directly, jump to any of the six fully crosspathed Tier-5 builds, or compare all **63 valid crosspaths** in a table with primary-path filters. Tower profiles also include descriptions for all 15 upgrades and costs and effects for the **14 included Paragons**.
 
-```bash
-git clone https://github.com/a11anm07/BTD6-Monkey-Matchups.git
-cd BTD6-Monkey-Matchups
-npm install
-npm run dev
-```
+<p align="center">
+  <img src="docs/screenshots/crosspath-builder.png" alt="Dart Monkey crosspath builder showing a 5-2-0 build and Hard difficulty pricing" width="100%" />
+</p>
 
-### Scripts
+## Calculate stacked buffs
 
-| Command | Description |
-| --- | --- |
-| `npm run dev` | Start the Vite development server |
-| `npm run build:data` | Validate `research/*.json` and compile `src/data/generated*.json` |
-| `npm run build` | Compile datasets, run `tsc --noEmit`, and build `dist/` |
-| `npm run typecheck` | Type-check with TypeScript without emitting files |
-| `npm test` | Run the Vitest test suite |
+The buff stacking calculator follows your selected crosspath and compares base and effective **damage, pierce, attack interval, range, and attacks per second**.
 
-## Architecture and data pipeline
+- Combine Alchemist brews, Village auras, selected Pat Fusty or Gwendolin effects, and Engineer Overclock.
+- Add up to ten permanent Ultraboost stacks, including combinations with Overclock.
+- Apply supported Monkey Knowledge effects for eligible towers and builds.
+- Start from **1,250 attack presets across 22 towers**, edit the base stats, or enter values manually for a build without a preset.
+- Review each active buff’s contribution and clear selections to start again.
 
-```text
-research/                 Source JSON for towers, heroes, upgrades, levels, MK, and synergies
-scripts/
-  compile-research.mjs    Validates references, normalizes CHIMPS flags, compiles output bundles
-  fetch-upgrades.mjs      Pulls tower upgrade and hero level data from Bloons Wiki
-  fetch-images.mjs        Downloads and saves hero portrait and tower icon artwork
-src/
-  data/                   Compiled catalog (generated-catalog.json) and full dataset (generated.json)
-  engine/                 Pre-indexed synergy query engine (synergyEngine.ts) and crosspath pricing (crosspaths.ts)
-  components/             Catalog, Synergy Links inspector, crosspath builder, hero levels, and site chrome
-public/                   App icon (atlas.svg), trimmed WebP portraits/icons, and credits
-wrangler.jsonc            Cloudflare Workers static SPA configuration
-```
+Higher tiers include earlier effects within their group, and eligibility restrictions appear in the controls. CHIMPS Mode disables Monkey Knowledge contributions.
 
-Running `npm run build:data` checks that every synergy endpoint, Monkey Knowledge prerequisite, affected entity ID, and local image path exists, enforces `chimpsLegal: false` on any edge touching Monkey Knowledge, and synthesizes direct links for single-tower and single-hero Monkey Knowledge entries that are not already hand-curated. It emits two deterministic bundles:
+Results estimate one standard attack per hit with the selected buffs active and in range. Presets span multiple game versions and can be edited to match your build. Uptime, critical hits, extra projectiles, target bonuses, and other special attack behavior are outside the estimate. Income, support, and special attacks for Banana Farm, Beast Handler, Glue Gunner, and non-attacking Village builds are outside the calculator’s coverage.
 
-- `src/data/generated-catalog.json` — lightweight catalog data loaded immediately on startup.
-- `src/data/generated.json` — full upgrades, hero levels, Monkey Knowledge, and synergy graph loaded on demand when opening an entity page.
+## Prepare for rounds 1–100
 
-## Tech stack
+Open the **Round threat timeline** from the catalog to inspect any standard round. Highlighted rounds call out new threats and heavy rushes, while previous and next controls let you work through a section of your run.
 
-- **UI:** React 19, TypeScript 5.8, Vite 6, Tailwind CSS v4, Lucide icons, Fontsource (`Lilita One` and `Nunito`)
-- **Testing:** Vitest, Testing Library, `jsdom`
-- **Deployment:** Static SPA configured for Cloudflare Workers via [`wrangler.jsonc`](wrangler.jsonc)
+Each round includes incoming Bloon types and counts, preserving modifiers such as Camo, Regrow, and Fortified. First-appearance cards show base shell HP, speed relative to a Red Bloon, and relevant properties. A round 81 warning explains the transition to Super Ceramics, including those released from blimps.
 
-## Credits
+Suggested counters link directly to tower profiles and provide upgrade tips for the selected threats. Your selected round is remembered while the app stays open, so you can inspect a counter and return to your planning.
 
-Monkey Matchups is an unofficial fan reference guide and is not affiliated with Ninja Kiwi. Bloons TD 6 hero portraits and tower icons are copyright Ninja Kiwi; see [`public/images/CREDITS.md`](public/images/CREDITS.md) for asset sources.
+The timeline covers standard rounds 1–100. Counts represent direct spawns and exclude children. First-appearance stats show base values before round scaling. Counter suggestions depend on your map, budget, and placement. The timeline uses the same round data with CHIMPS Mode enabled.
+
+## Track hero progression
+
+Read the full **level 1–20 progression** for every hero, with partner interactions called out at relevant levels. Turn on **Synergy milestones only** to focus on the levels that unlock or strengthen combinations with other units.
+
+## Plan for CHIMPS
+
+Enable **CHIMPS Mode** from the header to hide Monkey Knowledge and incompatible synergy links. Catalog synergy counts and profile connections update with the mode, and the buff calculator excludes Knowledge effects. Use the toggle while comparing partners and builds for a CHIMPS run.
+
+## Quick start
+
+1. Search for a hero or monkey, or browse a category.
+2. Open a profile and select a partner under **Synergy Links** to inspect the interaction.
+3. Choose a crosspath and difficulty, then experiment with buffs, or review a hero’s level milestones.
+4. Open **Round threat timeline** from the catalog to prepare for upcoming threats.
+5. Save useful picks with the heart button and return to them through **Favorites**.
+
+Press **Alt + /** in the catalog to focus search. Press **Escape** in search to clear it, or from a profile or the timeline to go back. Profiles and the timeline have direct links you can bookmark or share.
+
+## Coverage and credits
+
+The catalog covers **Bloons TD 6 v58.1**, with 27 monkeys, 18 heroes, 145 Monkey Knowledge entries, and 421 synergy links. Attack presets and standard-round data are separate community snapshots and may reflect different game versions.
+
+Monkey Matchups is an unofficial fan reference guide. Bloons TD 6 and its hero portraits and tower artwork belong to Ninja Kiwi. Asset sources are listed in [artwork credits](public/images/CREDITS.md).
